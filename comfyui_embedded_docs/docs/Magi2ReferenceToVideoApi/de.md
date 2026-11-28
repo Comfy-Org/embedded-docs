@@ -1,6 +1,6 @@
 # MAGI-2 Referenz zu Video
 
-Erzeugt mit dem MAGI-2-Modell ein Video aus einem Text-Prompt und optionalen Referenzbildern, -videos und -audio. Referenzmedien halten Charaktere, Orte, Kamerabewegungen oder Stimmen konsistent und werden im Prompt als @Image1, @Video1 und @Audio1 referenziert. Der Node lädt die Referenzen hoch, sendet die Anfrage an die MAGI-API und gibt ein 1080p-Video mit 4 bis 30 Sekunden Länge und nativem Audio, wenn `generate_audio` aktiviert ist zurück.
+Erzeugt mit dem MAGI-2-Modell ein Video aus einem Text-Prompt und Referenzbildern, -videos oder -audio. Referenzmedien halten Charaktere, Orte, Kamerabewegungen oder Stimmen konsistent und werden im Prompt als @Image1, @Video1 und @Audio1 referenziert. Der Node lädt die Referenzen hoch, sendet die Anfrage an die MAGI-API und gibt ein 1080p-Video mit 4 bis 30 Sekunden Länge und nativem Audio, wenn `generate_audio` aktiviert ist zurück. Mindestens ein Referenzeingang ist erforderlich.
 
 ## Eingaben
 

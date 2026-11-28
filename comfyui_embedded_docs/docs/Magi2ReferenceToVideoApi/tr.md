@@ -1,6 +1,6 @@
 # MAGI-2 Referanstan Videoya
 
-MAGI-2 modeliyle bir metin isteminden ve isteğe bağlı referans görseller, videolar ve sesten video üretir. Referans medya; karakterleri, mekanları, kamera hareketlerini veya sesleri tutarlı tutar ve istemde @Image1, @Video1 ve @Audio1 olarak belirtilir. Düğüm, referansları yükler, isteği MAGI API'sine gönderir ve `generate_audio` açıkken yerleşik sesli, 4 ile 30 saniye arasında 1080p bir video döndürür.
+MAGI-2 modeliyle bir metin isteminden ve referans görseller, videolar veya sesten video üretir. Referans medya; karakterleri, mekanları, kamera hareketlerini veya sesleri tutarlı tutar ve istemde @Image1, @Video1 ve @Audio1 olarak belirtilir. Düğüm, referansları yükler, isteği MAGI API'sine gönderir ve `generate_audio` açıkken yerleşik sesli, 4 ile 30 saniye arasında 1080p bir video döndürür. En az bir referans girişi bağlanmalıdır.
 
 ## Girdiler
 

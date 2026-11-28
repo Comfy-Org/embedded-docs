@@ -1,6 +1,6 @@
 # MAGI-2 da riferimento a video
 
-Genera un video da un prompt testuale e da immagini, video e audio di riferimento opzionali con il modello MAGI-2. I media di riferimento mantengono coerenti personaggi, luoghi, movimenti di camera o voci, e vengono indicati nel prompt come @Image1, @Video1 e @Audio1. Il nodo carica i riferimenti, invia la richiesta all'API MAGI e restituisce un video a 1080p da 4 a 30 secondi con audio nativo quando `generate_audio` è attivo.
+Genera un video da un prompt testuale e da immagini, video o audio di riferimento con il modello MAGI-2. I media di riferimento mantengono coerenti personaggi, luoghi, movimenti di camera o voci, e vengono indicati nel prompt come @Image1, @Video1 e @Audio1. Il nodo carica i riferimenti, invia la richiesta all'API MAGI e restituisce un video a 1080p da 4 a 30 secondi con audio nativo quando `generate_audio` è attivo. È necessario collegare almeno un input di riferimento.
 
 ## Input
 
