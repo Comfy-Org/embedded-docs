@@ -1,6 +1,6 @@
 # MAGI-2 Image to Video
 
-Animates a first frame, or moves from a first frame to a last frame, with the MAGI-2 model. The node uploads the frames, submits the prompt and settings to the MAGI API, and returns a 1080p video of 4 to 30 seconds with native audio. The result varies between runs even when the seed is unchanged.
+Animates a first frame, or moves from a first frame to a last frame, with the MAGI-2 model. The node uploads the frames, submits the prompt and settings to the MAGI API, and returns a 1080p video of 4 to 30 seconds with native audio when `generate_audio` is enabled. The result varies between runs even when the seed is unchanged.
 
 ## Inputs
 

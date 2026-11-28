@@ -1,6 +1,6 @@
 # MAGI-2 Bild zu Video
 
-Animiert mit dem MAGI-2-Modell ein Startbild oder erzeugt eine Bewegung von einem Startbild zu einem Endbild. Der Node lädt die Frames hoch, übermittelt den Prompt und die Einstellungen an die MAGI-API und gibt ein 1080p-Video mit 4 bis 30 Sekunden Länge und nativem Audio zurück. Das Ergebnis variiert zwischen den Durchläufen, selbst wenn der Seed unverändert bleibt.
+Animiert mit dem MAGI-2-Modell ein Startbild oder erzeugt eine Bewegung von einem Startbild zu einem Endbild. Der Node lädt die Frames hoch, übermittelt den Prompt und die Einstellungen an die MAGI-API und gibt ein 1080p-Video mit 4 bis 30 Sekunden Länge und nativem Audio, wenn `generate_audio` aktiviert ist zurück. Das Ergebnis variiert zwischen den Durchläufen, selbst wenn der Seed unverändert bleibt.
 
 ## Eingaben
 
@@ -24,7 +24,7 @@ Animiert mit dem MAGI-2-Modell ein Startbild oder erzeugt eine Bewegung von eine
 **Einschränkungen:**
 
 - Der Prompt ist erforderlich; ein leerer Prompt oder ein Prompt, der nur aus Leerraumzeichen besteht, wird abgelehnt.
-- `duration` akzeptiert nur ganze Sekunden, von 4 bis 30.
+- `Dauer` akzeptiert nur ganze Sekunden, von 4 bis 30.
 - Wenn `aspect_ratio` auf "auto" gesetzt ist, werden die Frames auf das Verhältnis gestreckt, das dem Startbild am nächsten liegt.
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2ImageToVideoApi/de.md)

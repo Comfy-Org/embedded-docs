@@ -1,6 +1,6 @@
 # MAGI-2 Texto para Vídeo
 
-Gera um vídeo a partir de um prompt de texto com o modelo MAGI-2. O nó envia o prompt e as configurações selecionadas para a API do MAGI e retorna um vídeo em 1080p de 4 a 30 segundos com áudio nativo. O resultado varia entre execuções mesmo quando a `seed` não é alterada.
+Gera um vídeo a partir de um prompt de texto com o modelo MAGI-2. O nó envia o prompt e as configurações selecionadas para a API do MAGI e retorna um vídeo em 1080p de 4 a 30 segundos com áudio nativo quando `generate_audio` está ativado. O resultado varia entre execuções mesmo quando a `seed` não é alterada.
 
 ## Entradas
 

@@ -1,13 +1,13 @@
 # MAGI-2 Imagem para Vídeo
 
-Anima um primeiro quadro, ou faz a transição de um primeiro quadro para um último quadro, com o modelo MAGI-2. O nó faz upload dos quadros, envia o prompt e as configurações para a API MAGI e retorna um vídeo em 1080p de 4 a 30 segundos com áudio nativo. O resultado varia entre execuções mesmo quando a seed não é alterada.
+Anima um primeiro quadro, ou faz a transição de um primeiro quadro para um último quadro, com o modelo MAGI-2. O nó faz upload dos quadros, envia o prompt e as configurações para a API MAGI e retorna um vídeo em 1080p de 4 a 30 segundos com áudio nativo quando `generate_audio` está ativado. O resultado varia entre execuções mesmo quando a seed não é alterada.
 
 ## Entradas
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
 | `first_frame` | Imagem usada como primeiro quadro do vídeo. | IMAGE | Sim | - |
-| `prompt` | Descrição textual do movimento e do conteúdo do vídeo. Deve conter pelo menos um caractere que não seja espaço em branco. Padrão: vazio. | STRING | Sim | Texto multilinha, até 15,000 caracteres |
+| `prompt` | Descrição textual do movimento e do conteúdo do vídeo. Deve conter pelo menos um caractere que não seja espaço em branco. Padrão: vazio. | STRING | Sim | Texto multilinha, até 15.000 caracteres |
 | `duration` | Duração do vídeo de saída em segundos. Padrão: 5. | INT | Sim | 4 a 30 segundos (passo 1) |
 | `aspect_ratio` | Proporção de aspecto do vídeo de saída. Com "auto", usa-se a proporção mais próxima do primeiro quadro e o MAGI-2 estica os quadros para essa proporção. Padrão: auto. | COMBO | Sim | "auto"<br>"16:9"<br>"9:16"<br>"1:1"<br>"4:3"<br>"3:4"<br>"21:9" |
 | `resolution` | Resolução do vídeo de saída. | COMBO | Sim | "1080p" |

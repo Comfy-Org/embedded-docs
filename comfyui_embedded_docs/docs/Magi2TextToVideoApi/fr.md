@@ -1,6 +1,6 @@
 # MAGI-2 Texte vers vidéo
 
-Génère une vidéo à partir d’un prompt texte avec le modèle MAGI-2. Le nœud envoie le prompt et les paramètres sélectionnés à l’API MAGI, puis renvoie une vidéo 1080p de 4 à 30 secondes avec audio natif. Le résultat varie d’une exécution à l’autre même si la graine reste inchangée.
+Génère une vidéo à partir d’un prompt texte avec le modèle MAGI-2. Le nœud envoie le prompt et les paramètres sélectionnés à l’API MAGI, puis renvoie une vidéo 1080p de 4 à 30 secondes avec audio natif lorsque `generate_audio` est activé. Le résultat varie d’une exécution à l’autre même si la graine reste inchangée.
 
 ## Entrées
 

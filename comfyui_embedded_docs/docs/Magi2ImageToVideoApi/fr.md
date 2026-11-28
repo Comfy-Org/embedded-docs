@@ -1,6 +1,6 @@
 # MAGI-2 Image vers vidéo
 
-Anime une première image, ou effectue un mouvement d’une première image à une dernière image, avec le modèle MAGI-2. Le nœud téléverse les images, soumet le prompt et les paramètres à l’API MAGI, puis renvoie une vidéo 1080p de 4 à 30 secondes avec audio natif. Le résultat varie d’une exécution à l’autre même lorsque la graine est inchangée.
+Anime une première image, ou effectue un mouvement d’une première image à une dernière image, avec le modèle MAGI-2. Le nœud téléverse les images, soumet le prompt et les paramètres à l’API MAGI, puis renvoie une vidéo 1080p de 4 à 30 secondes avec audio natif lorsque `generate_audio` est activé. Le résultat varie d’une exécution à l’autre même lorsque la graine est inchangée.
 
 ## Entrées
 

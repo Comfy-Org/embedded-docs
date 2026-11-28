@@ -1,12 +1,12 @@
 # MAGI-2 da riferimento a video
 
-Genera un video da un prompt testuale e da immagini, video e audio di riferimento opzionali con il modello MAGI-2. I media di riferimento mantengono coerenti personaggi, luoghi, movimenti di camera o voci, e vengono indicati nel prompt come @Image1, @Video1 e @Audio1. Il nodo carica i riferimenti, invia la richiesta all'API MAGI e restituisce un video a 1080p da 4 a 30 secondi con audio nativo.
+Genera un video da un prompt testuale e da immagini, video e audio di riferimento opzionali con il modello MAGI-2. I media di riferimento mantengono coerenti personaggi, luoghi, movimenti di camera o voci, e vengono indicati nel prompt come @Image1, @Video1 e @Audio1. Il nodo carica i riferimenti, invia la richiesta all'API MAGI e restituisce un video a 1080p da 4 a 30 secondi con audio nativo quando `generate_audio` è attivo.
 
 ## Input
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | Descrizione testuale del video. Fare riferimento ai riferimenti collegati come @Image1, @Video1 e @Audio1, numerati per tipo nell'ordine di input; ogni immagine di un batch viene conteggiata. Deve contenere almeno un carattere non di spaziatura. Predefinito: vuoto. | STRING | Sì | Testo multiriga, fino a 15,000 caratteri |
+| `prompt` | Descrizione testuale del video. Fare riferimento ai riferimenti collegati come @Image1, @Video1 e @Audio1, numerati per tipo nell'ordine di input; ogni immagine di un batch viene conteggiata. Deve contenere almeno un carattere non di spaziatura. Predefinito: vuoto. | STRING | Sì | Testo multiriga, fino a 15.000 caratteri |
 | `reference_images` | Slot espandibile: collega fino a 10 immagini di riferimento. Ogni slot contiene un'immagine e ogni immagine di un batch viene conteggiata ai fini del limite. | IMAGE | No | 0 a 10 immagini |
 | `reference_videos` | Slot espandibile: collega fino a 5 video di riferimento. Le clip più lunghe di 30 s vengono ritagliate ai primi 30 s e ciascun tipo viene limitato a 30 s in totale; ciascun video deve durare almeno 2 s. | VIDEO | No | 0 a 5 video |
 | `reference_audios` | Slot espandibile: collega fino a 5 clip audio di riferimento. Le clip più lunghe di 30 s vengono ritagliate ai primi 30 s e ciascun tipo viene limitato a 30 s in totale; l'audio più breve di 2 s viene riempito con silenzio. | AUDIO | No | 0 a 5 clip audio |

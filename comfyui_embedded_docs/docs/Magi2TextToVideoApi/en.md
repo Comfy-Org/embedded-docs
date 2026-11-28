@@ -1,6 +1,6 @@
 # MAGI-2 Text to Video
 
-Generates a video from a text prompt with the MAGI-2 model. The node sends the prompt and the selected settings to the MAGI API and returns a 1080p video of 4 to 30 seconds with native audio. The result varies between runs even when the seed is unchanged.
+Generates a video from a text prompt with the MAGI-2 model. The node sends the prompt and the selected settings to the MAGI API and returns a 1080p video of 4 to 30 seconds with native audio when `generate_audio` is enabled. The result varies between runs even when the seed is unchanged.
 
 ## Inputs
 

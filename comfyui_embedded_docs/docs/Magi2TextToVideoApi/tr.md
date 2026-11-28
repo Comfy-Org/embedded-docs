@@ -1,6 +1,6 @@
 # MAGI-2 Metinden Videoya
 
-MAGI-2 modeliyle bir metin isteminden video oluşturur. Düğüm, istemi ve seçilen ayarları MAGI API'sine gönderir ve yerleşik ses içeren 4 ile 30 saniye arasında 1080p bir video döndürür. Seed değiştirilmediğinde bile sonuç çalıştırmalar arasında değişiklik gösterir.
+MAGI-2 modeliyle bir metin isteminden video oluşturur. Düğüm, istemi ve seçilen ayarları MAGI API'sine gönderir ve `generate_audio` açıkken yerleşik ses içeren 4 ile 30 saniye arasında 1080p bir video döndürür. Seed değiştirilmediğinde bile sonuç çalıştırmalar arasında değişiklik gösterir.
 
 ## Girdiler
 

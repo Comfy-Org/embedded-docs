@@ -1,6 +1,6 @@
 # MAGI-2 Text zu Video
 
-Generiert ein Video aus einem Text-Prompt mit dem MAGI-2-Modell. Der Node sendet den Prompt und die ausgewählten Einstellungen an die MAGI-API und gibt ein 1080p-Video von 4 bis 30 Sekunden mit nativem Audio zurück. Das Ergebnis variiert zwischen den Ausführungen, selbst wenn der Seed unverändert bleibt.
+Generiert ein Video aus einem Text-Prompt mit dem MAGI-2-Modell. Der Node sendet den Prompt und die ausgewählten Einstellungen an die MAGI-API und gibt ein 1080p-Video von 4 bis 30 Sekunden mit nativem Audio, wenn `generate_audio` aktiviert ist zurück. Das Ergebnis variiert zwischen den Ausführungen, selbst wenn der Seed unverändert bleibt.
 
 ## Eingaben
 
@@ -22,7 +22,7 @@ Generiert ein Video aus einem Text-Prompt mit dem MAGI-2-Modell. Der Node sendet
 **Einschränkungen:**
 
 - Der Prompt ist erforderlich; ein leerer Prompt oder ein Prompt, der nur aus Leerzeichen besteht, wird abgelehnt.
-- `duration` akzeptiert nur ganze Sekunden, von 4 bis 30.
+- `Dauer` akzeptiert nur ganze Sekunden, von 4 bis 30.
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2TextToVideoApi/de.md)
 

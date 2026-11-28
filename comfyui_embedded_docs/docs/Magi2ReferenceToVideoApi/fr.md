@@ -1,6 +1,6 @@
 # MAGI-2 Référence vers vidéo
 
-Génère une vidéo à partir d'un prompt textuel et, en option, d'images, de vidéos et d'audio de référence avec le modèle MAGI-2. Les médias de référence permettent de maintenir la cohérence des personnages, des lieux, des mouvements de caméra ou des voix, et sont référencés dans le prompt sous la forme @Image1, @Video1 et @Audio1. Le nœud téléverse les références, soumet la requête à l'API MAGI et renvoie une vidéo 1080p de 4 à 30 secondes avec audio natif.
+Génère une vidéo à partir d'un prompt textuel et, en option, d'images, de vidéos et d'audio de référence avec le modèle MAGI-2. Les médias de référence permettent de maintenir la cohérence des personnages, des lieux, des mouvements de caméra ou des voix, et sont référencés dans le prompt sous la forme @Image1, @Video1 et @Audio1. Le nœud téléverse les références, soumet la requête à l'API MAGI et renvoie une vidéo 1080p de 4 à 30 secondes avec audio natif lorsque `generate_audio` est activé.
 
 ## Entrées
 

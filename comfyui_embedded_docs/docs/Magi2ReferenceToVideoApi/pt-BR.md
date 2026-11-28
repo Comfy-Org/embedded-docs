@@ -1,6 +1,6 @@
 # MAGI-2 Referência para Vídeo
 
-Gera um vídeo a partir de um prompt de texto e de imagens, vídeos e áudio de referência opcionais com o modelo MAGI-2. A mídia de referência mantém personagens, locais, movimentos de câmera ou vozes consistentes e é referenciada no prompt como @Image1, @Video1 e @Audio1. O nó faz upload das referências, envia a solicitação à API MAGI e retorna um vídeo em 1080p de 4 a 30 segundos com áudio nativo.
+Gera um vídeo a partir de um prompt de texto e de imagens, vídeos e áudio de referência opcionais com o modelo MAGI-2. A mídia de referência mantém personagens, locais, movimentos de câmera ou vozes consistentes e é referenciada no prompt como @Image1, @Video1 e @Audio1. O nó faz upload das referências, envia a solicitação à API MAGI e retorna um vídeo em 1080p de 4 a 30 segundos com áudio nativo quando `generate_audio` está ativado.
 
 ## Entradas
 

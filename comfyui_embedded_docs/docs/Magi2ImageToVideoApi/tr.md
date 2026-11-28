@@ -1,6 +1,6 @@
 # MAGI-2 Görüntüden Videoya
 
-MAGI-2 modeliyle bir ilk kareyi canlandırır veya bir ilk kareden son kareye hareket oluşturur. Düğüm kareleri yükler, istemi ve ayarları MAGI API'sine gönderir ve yerel ses içeren 4 ila 30 saniyelik 1080p bir video döndürür. `seed` değişmese bile sonuç çalıştırmalar arasında değişir.
+MAGI-2 modeliyle bir ilk kareyi canlandırır veya bir ilk kareden son kareye hareket oluşturur. Düğüm kareleri yükler, istemi ve ayarları MAGI API'sine gönderir ve `generate_audio` açıkken yerel ses içeren 4 ila 30 saniyelik 1080p bir video döndürür. `seed` değişmese bile sonuç çalıştırmalar arasında değişir.
 
 ## Girdiler
 
