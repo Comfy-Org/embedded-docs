@@ -28,7 +28,7 @@ Erzeugt mit dem MAGI-2-Modell ein Video aus einem Text-Prompt und optionalen Ref
 - Der Prompt ist erforderlich; ein leerer Prompt oder ein Prompt, der nur aus Leerraum besteht, wird abgelehnt.
 - Insgesamt höchstens 10 Referenzbilder, wobei jedes Bild jedes Batches gezählt wird.
 - Jedes Referenzvideo muss mindestens 2 Sekunden lang sein. Clips, die länger als 30 Sekunden sind, werden auf ihre ersten 30 Sekunden gekürzt, und die Gesamtdauer jedes Referenztyps ist auf 30 Sekunden begrenzt. Wenn Referenzen gekürzt werden, werden sie vom Anfang des Clips entnommen.
-- Referenzaudio, das kürzer als 2 Sekunden ist, wird mit Stille aufgefüllt. Referenzvideos, die größer als 200 MB sind, werden vor dem Hochladen herunterskaliert, um in 1920x1080 zu passen.
+- Referenzaudio, das kürzer als 2 Sekunden ist, wird mit Stille aufgefüllt. Referenzvideos, die größer als 200 MB sind, werden vor dem Hochladen auf ein Budget von 1920×1080 Pixeln (2.073.600 Pixel) unter Beibehaltung des Seitenverhältnisses herunterskaliert.
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2ReferenceToVideoApi/de.md)
 

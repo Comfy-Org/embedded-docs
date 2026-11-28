@@ -28,7 +28,7 @@ Genera un video da un prompt testuale e da immagini, video e audio di riferiment
 - Il prompt è obbligatorio; un prompt vuoto o composto solo da spazi bianchi viene rifiutato.
 - Al massimo 10 immagini di riferimento in totale, conteggiando ogni immagine di ogni batch.
 - Ciascun video di riferimento deve durare almeno 2 s. Le clip più lunghe di 30 s vengono ritagliate ai primi 30 s e la durata totale di ciascun tipo di riferimento è limitata a 30 s. Quando i riferimenti vengono ritagliati, viene considerata la parte iniziale della clip.
-- L'audio di riferimento più breve di 2 s viene riempito con silenzio. I video di riferimento più grandi di 200 MB vengono ridimensionati verso il basso per rientrare entro 1920x1080 prima del caricamento.
+- L'audio di riferimento più breve di 2 s viene riempito con silenzio. I video di riferimento più grandi di 200 MB vengono ridimensionati prima del caricamento a un budget di 1920×1080 pixel (2.073.600 pixel) mantenendo le proporzioni.
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2ReferenceToVideoApi/it.md)
 

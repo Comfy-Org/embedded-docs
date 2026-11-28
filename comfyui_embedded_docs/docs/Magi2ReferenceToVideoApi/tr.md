@@ -28,7 +28,7 @@ MAGI-2 modeliyle bir metin isteminden ve isteğe bağlı referans görseller, vi
 - İstem zorunludur; boş veya yalnızca boşluklardan oluşan bir istem reddedilir.
 - Toplamda en fazla 10 referans görsel; her toplu işteki her görsel sayılır.
 - Her referans video en az 2 sn uzunluğunda olmalıdır. 30 sn'den uzun klipler ilk 30 sn'lerine kısaltılır ve her referans türünün toplam süresi 30 sn ile sınırlandırılır. Referanslar kısaltıldığında klip başından alınır.
-- 2 sn'den kısa referans sesler sessizlikle doldurulur. 200 MB'tan büyük referans videolar, yüklemeden önce 1920x1080 içine sığacak şekilde küçültülür.
+- 2 sn'den kısa referans sesler sessizlikle doldurulur. 200 MB'tan büyük referans videolar, yüklemeden önce en-boy oranı korunarak 1920×1080 piksel bütçesine (2.073.600 piksel) küçültülür.
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2ReferenceToVideoApi/tr.md)
 

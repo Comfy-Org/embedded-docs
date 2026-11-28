@@ -8,7 +8,7 @@ Dieser Node generiert Textantworten mit den GPT-Modellen von OpenAI. Er sendet e
 |-----------|-------------|-----------|----------|-------|
 | `model` | Das Modell, das zur Generierung der Antwort verwendet wird. Jedes Modell stellt die von ihm unterstützten `reasoning_effort`-Stufen bereit (Standard: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Ja | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Texteingabe für das Modell (Standard: leerer String). | STRING | Ja | - |
-| `images` | Erweiterbarer Slot: 1..16 Elemente verbinden (`image_1`, `image_2`, ...). Optionale Bilder, die als Kontext für das Modell verwendet werden. | IMAGE | Nein | 0 bis 16 Bilder |
+| `images` | Erweiterbarer Slot: 1..16 Elemente verbinden (`image_1`, `image_2`, ...). Optionale Bilder, die als Kontext für das Modell verwendet werden. Jeder Slot kann einen Batch aufnehmen, und jedes Bild des Batches wird gesendet. | IMAGE | Nein | 0 bis 16 Bild-Eingänge |
 | `files` | Optionale Dateien, die als Kontext für das Modell verwendet werden. Akzeptiert Eingaben vom Node OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | Nein | - |
 | `reasoning_effort` | Wie stark das Modell vor der Antwort nachdenkt. Höhere Stufen verwenden mehr Tokens und dauern länger. Die angebotenen Stufen hängen vom ausgewählten Modell ab (Standard: `"medium"`, `"high"` für `gpt-5.5-pro`). | COMBO | Ja | Siehe die modellspezifische Liste unten |
 | `max_output_tokens` | Maximale Anzahl zu generierender Tokens, einschließlich Reasoning-Tokens. Ein niedriger Wert zusammen mit einem hohen `reasoning_effort` kann dazu führen, dass kein Platz für die Antwort bleibt (Standard: 32768). | INT | Ja | 16 bis 128000 |
@@ -26,7 +26,7 @@ Dieser Node generiert Textantworten mit den GPT-Modellen von OpenAI. Er sendet e
 
 - Es wird nur der Antworttext zurückgegeben. Nachrichten, die das Modell in seiner Kommentarphase während des Nachdenkens ausgibt, werden übersprungen.
 - Wenn das Token-Budget aufgebraucht ist, bevor die Antwort geschrieben wurde, löst der Node einen Fehler aus, der Sie auffordert, `max_output_tokens` zu erhöhen.
-- Bilder werden in ihrer eigenen Auflösung mit der automatischen Detailstufe der API gesendet, sodass große Bilder mehr Tokens verbrauchen.
+- Bilder, die ein Budget von 2048×2048 Pixeln (4.194.304 Pixel) überschreiten, werden vor dem Hochladen unter Beibehaltung des Seitenverhältnisses verkleinert; kleinere Bilder werden unverändert gesendet. Jedes Bild eines verbundenen Batches wird als eigener Bild-Eingang gesendet, und die automatische Detailstufe der API bestimmt die Token-Kosten.
 - Jede Anfrage wird auf OpenAI-Seite gespeichert, und der zurückgegebene Text verbindet die Antwortteile mit Zeilenumbrüchen.
 
 ## Ausgaben

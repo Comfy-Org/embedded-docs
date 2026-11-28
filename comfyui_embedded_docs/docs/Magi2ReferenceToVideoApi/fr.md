@@ -28,7 +28,7 @@ Génère une vidéo à partir d'un prompt textuel et, en option, d'images, de vi
 - Le prompt est obligatoire ; un prompt vide ou ne contenant que des espaces est rejeté.
 - Au maximum 10 images de référence au total, en comptant chaque image de chaque lot.
 - Chaque vidéo de référence doit durer au moins 2 s. Les clips de plus de 30 s sont coupés à leurs 30 premières secondes, et la durée totale de chaque type de référence est plafonnée à 30 s. Lorsque des références sont coupées, elles sont extraites depuis le début du clip.
-- L'audio de référence de moins de 2 s est complété par du silence. Les vidéos de référence de plus de 200 Mo sont réduites pour tenir dans 1920x1080 avant le téléversement.
+- L'audio de référence de moins de 2 s est complété par du silence. Les vidéos de référence de plus de 200 Mo sont réduites avant le téléversement à un budget de 1920×1080 pixels (2 073 600 pixels) en conservant le rapport d’aspect.
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Magi2ReferenceToVideoApi/fr.md)
 
