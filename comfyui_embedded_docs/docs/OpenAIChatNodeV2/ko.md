@@ -6,7 +6,7 @@
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 응답을 생성하는 데 사용할 모델입니다. 각 모델은 지원하는 `reasoning_effort` 수준을 표시합니다(기본값: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | 예 | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `모델` | 응답을 생성하는 데 사용할 모델입니다. 각 모델은 지원하는 `reasoning_effort` 수준을 표시합니다(기본값: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | 예 | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | 모델에 전달할 텍스트 입력입니다(기본값: 빈 문자열). | STRING | 예 | - |
 | `images` | 확장 가능한 슬롯: 1~16개 항목(`image_1`, `image_2`, ...)을 연결합니다. 모델의 컨텍스트로 사용할 선택적 이미지입니다. 각 슬롯은 배치를 받을 수 있으며, 배치의 모든 이미지가 전송됩니다. | IMAGE | 아니요 | 0~16개 이미지 입력 |
 | `files` | 모델의 컨텍스트로 사용할 선택적 파일입니다. OpenAI ChatGPT Input Files 노드의 입력을 받습니다. | OPENAI_INPUT_FILES | 아니요 | - |

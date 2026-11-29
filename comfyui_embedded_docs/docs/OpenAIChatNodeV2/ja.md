@@ -6,7 +6,7 @@
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 応答の生成に使用するモデルです。各モデルは、サポートする `reasoning_effort` レベルを公開します（デフォルト: `"gpt-6.2-sol"`）。 | DYNAMIC_COMBO | はい | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `モデル` | 応答の生成に使用するモデルです。各モデルは、サポートする `reasoning_effort` レベルを公開します（デフォルト: `"gpt-6.2-sol"`）。 | DYNAMIC_COMBO | はい | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | モデルへのテキスト入力です（デフォルト: 空文字列）。 | STRING | はい | - |
 | `images` | 拡張可能スロット: 1～16 個の項目（`image_1`、`image_2`、...）を接続します。モデルのコンテキストとして使用する任意の画像です。 各スロットはバッチを受け取ることができ、バッチ内の各画像が送信されます。 | IMAGE | いいえ | 0～16 個の画像入力 |
 | `files` | モデルのコンテキストとして使用する任意のファイルです。OpenAI ChatGPT Input Files ノードからの入力を受け付けます。 | OPENAI_INPUT_FILES | いいえ | - |

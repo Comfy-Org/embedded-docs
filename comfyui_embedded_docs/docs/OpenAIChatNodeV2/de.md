@@ -6,7 +6,7 @@ Dieser Node generiert Textantworten mit den GPT-Modellen von OpenAI. Er sendet e
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Das Modell, das zur Generierung der Antwort verwendet wird. Jedes Modell stellt die von ihm unterstützten `reasoning_effort`-Stufen bereit (Standard: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Ja | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `Modell` | Das Modell, das zur Generierung der Antwort verwendet wird. Jedes Modell stellt die von ihm unterstützten `reasoning_effort`-Stufen bereit (Standard: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Ja | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Texteingabe für das Modell (Standard: leerer String). | STRING | Ja | - |
 | `images` | Erweiterbarer Slot: 1..16 Elemente verbinden (`image_1`, `image_2`, ...). Optionale Bilder, die als Kontext für das Modell verwendet werden. Jeder Slot kann einen Batch aufnehmen, und jedes Bild des Batches wird gesendet. | IMAGE | Nein | 0 bis 16 Bild-Eingänge |
 | `files` | Optionale Dateien, die als Kontext für das Modell verwendet werden. Akzeptiert Eingaben vom Node OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | Nein | - |
