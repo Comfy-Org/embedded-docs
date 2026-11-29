@@ -8,7 +8,7 @@ Ce nœud génère des réponses textuelles avec les modèles GPT d’OpenAI. Il 
 |-----------|-------------|-----------------|--------|-------|
 | `model` | Le modèle utilisé pour générer la réponse. Chaque modèle expose les niveaux `reasoning_effort` qu’il prend en charge (par défaut : `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Oui | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Entrée texte pour le modèle (par défaut : chaîne vide). | STRING | Oui | - |
-| `images` | Emplacement extensible : connectez 1..16 éléments (`image_1`, `image_2`, ...). Image(s) facultative(s) utilisée(s) comme contexte pour le modèle. | IMAGE | Non | 0 à 16 images |
+| `images` | Emplacement extensible : connectez 1..16 éléments (`image_1`, `image_2`, ...). Image(s) facultative(s) utilisée(s) comme contexte pour le modèle. Chaque emplacement peut recevoir un lot et chaque image du lot est envoyée. | IMAGE | Non | 0 à 16 entrées d’image |
 | `files` | Fichier(s) facultatif(s) utilisé(s) comme contexte pour le modèle. Accepte les entrées du nœud OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | Non | - |
 | `reasoning_effort` | Dans quelle mesure le modèle raisonne avant de répondre. Les niveaux plus élevés consomment plus de jetons et prennent plus de temps. Les niveaux proposés dépendent du modèle sélectionné (par défaut : `"medium"`, `"high"` pour `gpt-5.5-pro`). | COMBO | Oui | Voir la liste par modèle ci-dessous |
 | `max_output_tokens` | Nombre maximal de jetons à générer, y compris les jetons de raisonnement. Une valeur faible associée à un `reasoning_effort` élevé peut ne laisser aucune place pour la réponse (par défaut : 32768). | INT | Oui | 16 à 128000 |
@@ -26,7 +26,7 @@ Ce nœud génère des réponses textuelles avec les modèles GPT d’OpenAI. Il 
 
 - Seul le texte de la réponse est renvoyé. Les messages que le modèle émet dans sa phase de commentaire pendant la réflexion sont ignorés.
 - Si le budget de jetons s’épuise avant que la réponse soit écrite, le nœud lève une erreur vous invitant à augmenter `max_output_tokens`.
-- Les images sont envoyées à leur propre résolution avec le niveau de détail automatique de l’API ; les grandes images consomment donc plus de jetons.
+- Les images dépassant un budget de 2048×2048 pixels (4 194 304 pixels) sont réduites avant le téléversement en conservant le rapport d’aspect ; les images plus petites sont envoyées inchangées. Chaque image d’un lot connecté est envoyée comme sa propre entrée d’image, et le niveau de détail automatique de l’API détermine le coût en jetons.
 - Chaque requête est stockée côté OpenAI, et le texte renvoyé concatène les parties de la réponse avec des retours à la ligne.
 
 ## Sorties

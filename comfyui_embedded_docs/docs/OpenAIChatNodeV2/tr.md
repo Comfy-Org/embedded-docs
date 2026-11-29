@@ -8,7 +8,7 @@ Bu düğüm, OpenAI'nin GPT modelleriyle metin yanıtları üretir. Bir metin is
 |-----------|-------------|-----------|----------|-------|
 | `model` | Yanıtı oluşturmak için kullanılan model. Her model, desteklediği `reasoning_effort` seviyelerini sunar (varsayılan: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Evet | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Modele verilen metin girdisi (varsayılan: boş dize). | STRING | Evet | - |
-| `images` | Genişletilebilir yuva: 1..16 öğe bağlayın (`image_1`, `image_2`, ...). Model için bağlam olarak kullanılan isteğe bağlı görsel(ler). | IMAGE | Hayır | 0 ile 16 görsel arası |
+| `images` | Genişletilebilir yuva: 1..16 öğe bağlayın (`image_1`, `image_2`, ...). Model için bağlam olarak kullanılan isteğe bağlı görsel(ler). Her yuva bir toplu iş alabilir ve toplu işteki her görsel gönderilir. | IMAGE | Hayır | 0 ile 16 görsel girişi arası |
 | `files` | Model için bağlam olarak kullanılan isteğe bağlı dosya(lar). OpenAI ChatGPT Input Files düğümünden girdileri kabul eder. | OPENAI_INPUT_FILES | Hayır | - |
 | `reasoning_effort` | Modelin yanıt vermeden önce ne kadar akıl yürüteceği. Daha yüksek seviyeler daha fazla token kullanır ve daha uzun sürer. Sunulan seviyeler seçilen modele bağlıdır (varsayılan: `"medium"`, `gpt-5.5-pro` için `"high"`). | COMBO | Evet | Aşağıdaki model başına listeye bakın |
 | `max_output_tokens` | Üretilecek maksimum token sayısı; reasoning token'ları dahil. Düşük bir değer, yüksek bir `reasoning_effort` ile birlikte yanıt için yer bırakmayabilir (varsayılan: 32768). | INT | Evet | 16 ile 128000 arası |
@@ -26,7 +26,7 @@ Bu düğüm, OpenAI'nin GPT modelleriyle metin yanıtları üretir. Bir metin is
 
 - Yalnızca yanıt metni döndürülür. Modelin düşünürken yorum aşamasında yaydığı mesajlar atlanır.
 - Yanıt yazılmadan önce token bütçesi tükenirse düğüm, `max_output_tokens` değerini artırmanızı söyleyen bir hata verir.
-- Görseller kendi çözünürlüklerinde ve API'nin otomatik ayrıntı düzeyiyle gönderilir; bu nedenle büyük görseller daha fazla token kullanır.
+- 2048×2048 piksel bütçesini (4.194.304 piksel) aşan görseller, en-boy oranı korunarak yüklemeden önce küçültülür; daha küçük görseller değiştirilmeden gönderilir. Bağlı bir toplu işteki her görsel kendi görsel girişi olarak gönderilir ve token maliyetini API'nin otomatik ayrıntı düzeyi belirler.
 - Her istek OpenAI tarafında saklanır ve döndürülen metin, yanıt parçalarını yeni satırlarla birleştirir.
 
 ## Çıktılar
