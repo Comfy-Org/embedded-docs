@@ -7,7 +7,7 @@ Generiert synchron 3D-Modelle basierend auf einem einzelnen Bild unter Verwendun
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
 | `Bild` | Das Eingabebild, das zur Generierung des 3D-Modells verwendet wird. Es muss ein Bild bereitgestellt werden, andernfalls löst der Node einen Fehler aus. | IMAGE | Ja | - |
-| `Modellversion` | Die für die Generierung zu verwendende Modellversion. | COMBO | Nein | `"v3.1-20260211"`<br>`"v3.0-20250812"` |
+| `Modellversion` | Die für die Generierung zu verwendende Modellversion. | COMBO | Nein | `"v3.5-20261108"`<br>`"v3.1-20260211"`<br>`"v3.0-20250812"` |
 | `Stil` | Wird von Tripo nicht mehr unterstützt und ignoriert. Für ältere Workflows beibehalten. (Standard: `"None"`) | COMBO | Nein | `"None"`<br>`"realistic"`<br>`"cartoon"`<br>`"sculpture"`<br>`"low_poly"` |
 | `Textur` | Textur-Maps generieren. Wenn deaktiviert, wird reine Geometrie zurückgegeben und `pbr` ignoriert. (Standard: True) | BOOLEAN | Nein | True<br>False |
 | `PBR` | PBR-Material-Maps (Basisfarbe, Metallic, Rauheit, Normal). Erfordert `texture`. (Standard: True) | BOOLEAN | Nein | True<br>False |

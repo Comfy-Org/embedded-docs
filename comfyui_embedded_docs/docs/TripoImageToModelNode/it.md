@@ -7,7 +7,7 @@ Genera modelli 3D in modo sincrono basandosi su una singola immagine usando l'AP
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|-----------|----------|-------|
 | `immagine` | L'immagine di input usata per generare il modello 3D. È necessario fornire un'immagine, altrimenti il nodo genera un errore. | IMAGE | Sì | - |
-| `versione modello` | La versione del modello da usare per la generazione. | COMBO | No | `"v3.1-20260211"`<br>`"v3.0-20250812"` |
+| `versione modello` | La versione del modello da usare per la generazione. | COMBO | No | `"v3.5-20261108"`<br>`"v3.1-20260211"`<br>`"v3.0-20250812"` |
 | `stile` | Non è più supportato da Tripo e viene ignorato. Mantenuto per i flussi di lavoro precedenti. (predefinito: `"None"`) | COMBO | No | `"None"`<br>`"realistic"`<br>`"cartoon"`<br>`"sculpture"`<br>`"low_poly"` |
 | `texture` | Genera mappe di texture. Se disattivato restituisce solo la geometria e ignora `pbr`. (predefinito: True) | BOOLEAN | No | True<br>False |
 | `pbr` | Mappe dei materiali PBR (colore base, metallico, rugosità, normale). Richiede `texture`. (predefinito: True) | BOOLEAN | No | True<br>False |

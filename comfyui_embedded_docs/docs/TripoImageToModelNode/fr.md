@@ -7,7 +7,7 @@ Génère des modèles 3D de manière synchrone à partir d'une seule image à l'
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
 | `image` | L'image d'entrée utilisée pour générer le modèle 3D. Une image doit être fournie, sinon le nœud lève une erreur. | IMAGE | Oui | - |
-| `version_modèle` | Version du modèle à utiliser pour la génération. | COMBO | Non | `"v3.1-20260211"`<br>`"v3.0-20250812"` |
+| `version_modèle` | Version du modèle à utiliser pour la génération. | COMBO | Non | `"v3.5-20261108"`<br>`"v3.1-20260211"`<br>`"v3.0-20250812"` |
 | `style` | N'est plus pris en charge par Tripo et est ignoré. Conservé pour les anciens workflows. (par défaut : `"None"`) | COMBO | Non | `"None"`<br>`"realistic"`<br>`"cartoon"`<br>`"sculpture"`<br>`"low_poly"` |
 | `texture` | Génère des cartes de texture. Désactivé, renvoie une géométrie brute et ignore `pbr`. (par défaut : True) | BOOLEAN | Non | True<br>False |
 | `pbr` | Cartes de matériau PBR (couleur de base, métallique, rugosité, normale). Nécessite `texture`. (par défaut : True) | BOOLEAN | Non | True<br>False |

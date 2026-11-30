@@ -7,7 +7,7 @@ Tripo API'sini kullanarak tek bir görsele dayalı olarak 3B modelleri eşzamanl
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
 | `görüntü` | 3B modeli oluşturmak için kullanılan giriş görseli. Bir görsel sağlanmalıdır; aksi takdirde düğüm hata verir. | IMAGE | Evet | - |
-| `model_sürümü` | Oluşturma için kullanılacak model sürümü. | COMBO | Hayır | `"v3.1-20260211"`<br>`"v3.0-20250812"` |
+| `model_sürümü` | Oluşturma için kullanılacak model sürümü. | COMBO | Hayır | `"v3.5-20261108"`<br>`"v3.1-20260211"`<br>`"v3.0-20250812"` |
 | `stil` | Tripo tarafından artık desteklenmiyor ve yok sayılıyor. Daha eski iş akışları için korunmuştur. (varsayılan: `"None"`) | COMBO | Hayır | `"None"`<br>`"realistic"`<br>`"cartoon"`<br>`"sculpture"`<br>`"low_poly"` |
 | `doku` | Doku haritaları oluşturur. Kapalı olduğunda yalın geometri döndürür ve `pbr` yok sayılır. (varsayılan: True) | BOOLEAN | Hayır | True<br>False |
 | `pbr` | PBR malzeme haritaları (temel renk, metalik, pürüzlülük, normal). `texture` gerektirir. (varsayılan: True) | BOOLEAN | Hayır | True<br>False |

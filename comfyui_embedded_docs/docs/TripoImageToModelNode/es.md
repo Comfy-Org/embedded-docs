@@ -7,7 +7,7 @@ Genera modelos 3D de forma síncrona a partir de una sola imagen usando la API d
 | Parámetro | Descripción | Tipo de datos | Requerido | Rango |
 |-----------|-------------|-----------|----------|-------|
 | `imagen` | La imagen de entrada utilizada para generar el modelo 3D. Se debe proporcionar una imagen; de lo contrario, el nodo lanza un error. | IMAGE | Sí | - |
-| `versión_modelo` | La versión del modelo que se usará para la generación. | COMBO | No | `"v3.1-20260211"`<br>`"v3.0-20250812"` |
+| `versión_modelo` | La versión del modelo que se usará para la generación. | COMBO | No | `"v3.5-20261108"`<br>`"v3.1-20260211"`<br>`"v3.0-20250812"` |
 | `estilo` | Ya no es compatible con Tripo y se ignora. Se conserva para flujos de trabajo anteriores. (predeterminado: `"None"`) | COMBO | No | `"None"`<br>`"realistic"`<br>`"cartoon"`<br>`"sculpture"`<br>`"low_poly"` |
 | `textura` | Genera mapas de textura. Desactivado devuelve geometría sin texturas e ignora `pbr`. (predeterminado: True) | BOOLEAN | No | True<br>False |
 | `pbr` | Mapas de material PBR (color base, metálico, rugosidad, normal). Requiere `texture`. (predeterminado: True) | BOOLEAN | No | True<br>False |
