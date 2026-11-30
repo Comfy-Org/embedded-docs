@@ -15,7 +15,7 @@ ByteDance Seedream 4.5 e 5.0 geram imagens a partir de um prompt de texto (texto
 
 | Parâmetro | Descrição | Tipo de dado | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Escolha um tamanho recomendado. Selecione Custom para usar a largura e a altura abaixo. Padrão: primeira predefinição recomendada para este modelo. | COMBO | Não | Predefinições de tamanho recomendadas específicas do modelo<br>"Custom" |
+| `size_preset` | Escolha um tamanho recomendado. Selecione `Custom` para usar a largura e a altura abaixo. Padrão: "(2K) Auto". `Auto` permite que o modelo escolha a proporção: geralmente mantém o formato de uma única imagem de referência; caso contrário, escolhe uma que se ajuste ao prompt. | COMBO | Não | Predefinições de tamanho recomendadas específicas do modelo<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Largura personalizada da imagem. O valor só funciona se `size_preset` estiver definido como `Custom`. Padrão: 2048. | INT | Não | 240 a 8594 (passo 2) |
 | `height` | Altura personalizada da imagem. O valor só funciona se `size_preset` estiver definido como `Custom`. Padrão: 2048. | INT | Não | 240 a 8594 (passo 2) |
 | `background` | `auto` decide pelo prompt e devolve transparência principalmente para adesivos e logotipos; `opaque` nunca devolve transparência; `transparent` funciona melhor quando o prompt descreve um assunto isolado. Padrão: `"auto"`. | COMBO | Não | `"auto"`<br>`"opaque"`<br>`"transparent"` |
@@ -26,7 +26,7 @@ ByteDance Seedream 4.5 e 5.0 geram imagens a partir de um prompt de texto (texto
 
 | Parâmetro | Descrição | Tipo de dado | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Escolha um tamanho recomendado. Selecione Custom para usar a largura e a altura abaixo. Padrão: primeira predefinição recomendada para este modelo. | COMBO | Não | Predefinições de tamanho recomendadas específicas do modelo<br>"Custom" |
+| `size_preset` | Escolha um tamanho recomendado. Selecione `Custom` para usar a largura e a altura abaixo. Padrão: "(1K) Auto". `Auto` permite que o modelo escolha a proporção: geralmente mantém o formato de uma única imagem de referência; caso contrário, escolhe uma que se ajuste ao prompt. | COMBO | Não | Predefinições de tamanho recomendadas específicas do modelo<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Largura personalizada da imagem. O valor só funciona se `size_preset` estiver definido como `Custom`. Padrão: 2048. | INT | Não | 1024 a 4514 (passo 2) |
 | `height` | Altura personalizada da imagem. O valor só funciona se `size_preset` estiver definido como `Custom`. Padrão: 2048. | INT | Não | 1024 a 4514 (passo 2) |
 | `prompt_optimization` | Modo de otimização de prompt quando imagens de referência são fornecidas: 'standard' oferece maior qualidade, 'fast' menor tempo de geração. Padrão: "standard". | COMBO | Não | "standard"<br>"fast" |
@@ -38,7 +38,7 @@ ByteDance Seedream 4.5 e 5.0 geram imagens a partir de um prompt de texto (texto
 
 | Parâmetro | Descrição | Tipo de dado | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Escolha um tamanho recomendado. Selecione Custom para usar a largura e a altura abaixo. Padrão: primeira predefinição recomendada para este modelo. | COMBO | Não | Predefinições de tamanho recomendadas específicas do modelo<br>"Custom" |
+| `size_preset` | Escolha um tamanho recomendado. Selecione `Custom` para usar a largura e a altura abaixo. Padrão: "(1K) Auto". `Auto` permite que o modelo escolha a proporção: geralmente mantém o formato de uma única imagem de referência; caso contrário, escolhe uma que se ajuste ao prompt. | COMBO | Não | Predefinições de tamanho recomendadas específicas do modelo<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Largura personalizada da imagem. O valor só funciona se `size_preset` estiver definido como `Custom`. Padrão: 2048. | INT | Não | 1024 a 4514 (passo 2) |
 | `height` | Altura personalizada da imagem. O valor só funciona se `size_preset` estiver definido como `Custom`. Padrão: 2048. | INT | Não | 1024 a 4514 (passo 2) |
 | `seed` | Semente a ser usada para geração. Padrão: 42. | INT | Não | 0 a 2147483647 |
@@ -114,4 +114,4 @@ ByteDance Seedream 4.5 e 5.0 geram imagens a partir de um prompt de texto (texto
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `4f95fbf4bd2af6044c2a4213e3c239554a6247c001d4d864135b17da31e549e1`
+**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`

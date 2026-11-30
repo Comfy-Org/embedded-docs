@@ -18,11 +18,12 @@ Bu düğüm, bir nesnenin farklı görünümlerini (ön, sol, arka, sağ) göste
 | `doku_tohumu` | Doku üretimi için rastgele tohum (varsayılan: 42). | INT | Hayır | 0 ile 2.147.483.647 |
 | `doku_kalitesi` | Doku üretimi için kalite düzeyi (varsayılan: `"standard"`). `"detailed"` = HD dokular, `"extreme"` = 8K Ultra dokular. | COMBO | Hayır | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `doku_hizalama` | Dokuları modele hizalamak için kullanılan yöntem (varsayılan: `"original_image"`). | COMBO | Hayır | `"original_image"`<br>`"geometry"` |
-| `yüz_sınırı` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.x standardında yaklaşık 1,4M yüz, `detailed` seçeneğinde 2M). Tripo sessizce sınırlar: quad ağlarda 150.000. (varsayılan: -1) | INT | Hayır | -1 ile 2.000.000 |
+| `yüz_sınırı` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.1'de yaklaşık 1.4M yüz, v3.5'te 1.9M; ayrıntılı geometri ile 2M ve 4.7M). Tripo sessizce sınırlar: quad ağlarda 150.000. (varsayılan: -1) | INT | Hayır | -1 ile 5.000.000 |
 | `dörtgen` | Quad ağ çıktısı. Tripo, quad ağları FBX olarak teslim eder; bu nedenle sonuç FBX çıktısına gelir ve GLB çıktısı boş kalır. (varsayılan: False) | BOOLEAN | Hayır | - |
 | `geometry_quality` | Geometri üretimi için kalite düzeyi (varsayılan: `"standard"`). | COMBO | Hayır | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Temiz, el yapımı tarzda topolojiye sahip düşük poligonlu ağ (500-20.000 yüz, quad 500-10.000). Basit nesneler için en iyisidir; karmaşık olanlar başarısız olabilir. (varsayılan: False) | BOOLEAN | Hayır | - |
 | `auto_size` | Dokulu modelleri metre cinsinden gerçek dünya boyutlarına ölçeklendirin. Tripo, boyutu modelin sahne dönüşümü olarak saklar ve model dönüştürüldüğünde, riglendiğinde veya yeniden hedeflendiğinde bunu sabitler; doku olmadan yok sayılır. (varsayılan: False) | BOOLEAN | Hayır | - |
+| `upscale` | Üretimden önce giriş görüntüsünü büyüt (Text to Model'de, oluşturulan konsept görüntüsü). Yaklaşık 256 px altındaki görüntülerde büyük kazanç sağlar, üstündekilerde az. Yalnızca `model_version` v3.5-20261108 ile. | BOOLEAN | Hayır | - |
 
 **Not:** Ön görüntü (`image`) her zaman gereklidir ve `image_left`, `image_back` veya `image_right` görüntülerinden en az biri de sağlanmalıdır. `texture` kapatıldığında `pbr` de otomatik olarak kapanır, çünkü `pbr` doku gerektirir. `smart_low_poly` etkinleştirildiğinde ve `face_limit` -1 olarak bırakılmadığında, `face_limit` üçgen ağlar için 500 ile 20.000 arasında veya quad ağlar için 500 ile 10.000 arasında olmalıdır.
 
@@ -38,4 +39,4 @@ Bu düğüm, bir nesnenin farklı görünümlerini (ön, sol, arka, sağ) göste
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoMultiviewToModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `b66df4cad6167fa27edf1fe21b96cb47af90027b3fbe0a3c9c14101506281ed7`
+**Source fingerprint (SHA-256):** `af8229e009cd175c8d4b49d5aca51c5e097ec5a5e8b68d044939332aa4aed43b`

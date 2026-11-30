@@ -16,11 +16,12 @@ Tripo の API を使用して、単一の画像から同期的に 3D モデル�
 | `texture_seed` | テクスチャ生成用のランダムシードです。（デフォルト: 42） | INT | いいえ | 0～2147483647 |
 | `texture_quality` | テクスチャ生成の品質レベルです。`detailed` = HD テクスチャ、`extreme` = 8K Ultra テクスチャ。（デフォルト: `"standard"`） | COMBO | いいえ | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `texture_alignment` | テクスチャマッピングの位置合わせ方法です。（デフォルト: `"original_image"`） | COMBO | いいえ | `"original_image"`<br>`"geometry"` |
-| `face_limit` | 最大フェイス数です。-1 にすると Tripo が適応的に選択します（v3.x standard では約 140 万フェイス、detailed では 200 万フェイス）。Tripo は通知なしにクランプします。クアッドメッシュでは 150,000 です。（デフォルト: -1） | INT | いいえ | -1～2000000 |
+| `face_limit` | 最大フェイス数です。-1 にすると Tripo が適応的に選択します（v3.1で約1.4M面、v3.5で1.9M面。詳細ジオメトリでは2M面および4.7M面）。Tripo は通知なしにクランプします。クアッドメッシュでは 150,000 です。（デフォルト: -1） | INT | いいえ | -1～5000000 |
 | `quad` | クアッドメッシュを出力します。Tripo はクアッドメッシュを FBX として提供するため、結果は FBX 出力に渡され、GLB 出力は空のままです。（デフォルト: False） | BOOLEAN | いいえ | True<br>False |
 | `ジオメトリ品質` | ジオメトリ生成の品質レベルです。（デフォルト: `"standard"`） | COMBO | いいえ | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | クリーンで手作り風のトポロジーを持つローポリメッシュです（500～20,000 フェイス、クアッドでは 500～10,000）。単純な被写体に最適で、複雑なものは失敗する場合があります。（デフォルト: False） | BOOLEAN | いいえ | True<br>False |
 | `auto_size` | テクスチャ付きモデルを実世界のメートル単位のサイズにスケーリングします。Tripo はサイズをモデルのシーン変換として保存し、モデルが変換、リギング、リターゲティングされるときにベイクします。テクスチャがない場合は無視されます。（デフォルト: True） | BOOLEAN | いいえ | True<br>False |
+| `upscale` | 生成前に入力画像をアップスケールします（Text to Model では、生成されたコンセプト画像）。約256 px未満の画像では大きな効果がありますが、それを超えるとほとんど効果はありません。`model_version` v3.5-20261108 の場合のみ使用できます。 | BOOLEAN | いいえ | True<br>False |
 
 注: `image` は必須です。存在しない場合、ノードは RuntimeError を発生させます。`texture` が False の場合、モデルにはベアジオメトリのみが含まれ、`pbr` は強制的に False になります。`smart_low_poly` が有効な場合、`face_limit` は三角形メッシュでは 500～20,000、`quad` も有効な場合は 500～10,000 の範囲である必要があります。制限値が無効な場合、ノードは ValueError を発生させます。`face_limit` を -1（デフォルト）に設定すると、API に明示的なフェイス制限を送信せず、Tripo に適応的に選択させます。
 
@@ -36,4 +37,4 @@ Tripo の API を使用して、単一の画像から同期的に 3D モデル�
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `3b278abfd13329ee58ebab1bfeb47d32d09f4797f3d8628a35a028c3d15a7314`
+**Source fingerprint (SHA-256):** `410bf90b622fedeefb912fa97d4fbccf37a174eca847c1d5e7ca2f8607937205`

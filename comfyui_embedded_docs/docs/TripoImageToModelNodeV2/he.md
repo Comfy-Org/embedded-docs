@@ -15,11 +15,12 @@
 | `texture_seed` | ערך Seed המשמש לשלב יצירת הטקסטורה (ברירת מחדל: 42). | INT | לא | 0 עד 2147483647 |
 | `texture_quality` | detailed = טקסטורות HD, extreme = טקסטורות 8K Ultra (ברירת מחדל: "standard"). | COMBO | לא | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | כיצד הטקסטורות מיושרות על הגאומטריה שנוצרה (ברירת מחדל: "original_image"). | COMBO | לא | "original_image"<br>"geometry" |
-| `face_limit` | מספר הפאות המקסימלי. -1 מאפשר ל-Tripo לבחור באופן אדפטיבי (כ-1.4M פאות ב-v3.x standard, 2M ב-detailed). Tripo מגביל בשקט: רשתות quad ב-150,000 (ברירת מחדל: -1). | INT | לא | -1 עד 2000000 |
+| `face_limit` | מספר הפאות המקסימלי. -1 מאפשר ל-Tripo לבחור באופן אדפטיבי (כ-1.4M פאות ב-v3.1, 1.9M ב-v3.5; עם גיאומטריה מפורטת 2M ו-4.7M). Tripo מגביל בשקט: רשתות quad ב-150,000 (ברירת מחדל: -1). | INT | לא | -1 עד 5000000 |
 | `quad` | פלט רשת quad. Tripo מספק רשתות quad כ-FBX, כך שהתוצאה מגיעה לפלט FBX ופלט GLB נשאר ריק (ברירת מחדל: false). | BOOLEAN | לא | true<br>false |
 | `geometry_quality` | רמת האיכות של הגאומטריה שנוצרה (ברירת מחדל: "standard"). | COMBO | לא | "standard"<br>"detailed" |
 | `smart_low_poly` | רשת low-poly עם טופולוגיה נקייה בסגנון עבודת יד (500-20,000 פאות, quad 500-10,000). מתאים ביותר לאובייקטים פשוטים; אובייקטים מורכבים עלולים להיכשל (ברירת מחדל: false). | BOOLEAN | לא | true<br>false |
 | `auto_size` | מתאים את קנה המידה של מודלים עם טקסטורה לגודל המציאותי שלהם במטרים. Tripo שומר את הגודל כטרנספורם הסצנה של המודל וצורב אותו פנימה כאשר המודל מומר, מורכב עליו ריג או עובר retargeting; מתעלם ממנו כשאין טקסטורה (ברירת מחדל: true). | BOOLEAN | לא | true<br>false |
+| `upscale` | הגדל את תמונת הקלט לפני היצירה (ב-Text to Model, תמונת הקונספט שנוצרה). שיפור גדול עבור תמונות מתחת לכ-256 px, מועט מעל. רק עם `model_version` v3.5-20261108. | BOOLEAN | לא | true<br>false |
 
 **הערות:**
 
@@ -40,4 +41,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `c8c069432f67a019995b9f4dedbf5ca3f7594ae4004104277068106821189c11`
+**Source fingerprint (SHA-256):** `b15e76c943fb56beab096980b610be0d6e55e7b9a886d6631ebdaa7838ac1b56`

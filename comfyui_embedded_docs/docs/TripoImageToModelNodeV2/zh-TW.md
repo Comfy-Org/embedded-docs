@@ -15,11 +15,12 @@ Tripo: Image to Model 節點使用 Tripo 的 image-to-model 服務，將單一�
 | `紋理種子` | 用於紋理生成步驟的種子（預設：42）。 | INT | 否 | 0 到 2147483647 |
 | `紋理品質` | detailed = HD 紋理，extreme = 8K Ultra 紋理（預設："standard"）。 | COMBO | 否 | "standard"<br>"detailed"<br>"extreme" |
 | `紋理對齊` | 紋理在生成幾何上的對齊方式（預設："original_image"）。 | COMBO | 否 | "original_image"<br>"geometry" |
-| `面數上限` | 最大面數。-1 讓 Tripo 自適應選擇（在 v3.x standard 上約 1.4M 面，detailed 約 2M 面）。Tripo 會默默限制：quad 網格為 150,000（預設：-1）。 | INT | 否 | -1 到 2000000 |
+| `面數上限` | 最大面數。-1 讓 Tripo 自適應選擇（v3.1 約 1.4M 面，v3.5 約 1.9M 面；搭配精細幾何時則為 2M 與 4.7M 面）。Tripo 會默默限制：quad 網格為 150,000（預設：-1）。 | INT | 否 | -1 到 5000000 |
 | `四邊形網格` | 四邊形網格輸出。Tripo 以 FBX 格式提供 quad 網格，因此結果會出現在 FBX 輸出，而 GLB 輸出會保持為空（預設：false）。 | BOOLEAN | 否 | true<br>false |
 | `幾何品質` | 生成幾何的品質等級（預設："standard"）。 | COMBO | 否 | "standard"<br>"detailed" |
 | `智慧低多邊形` | 具有乾淨、手工風格拓撲的低多邊形網格（500-20,000 面，quad 500-10,000）。最適合簡單主體；複雜主體可能會失敗（預設：false）。 | BOOLEAN | 否 | true<br>false |
 | `自動尺寸` | 將有紋理的模型縮放至以公尺為單位的實際大小。Tripo 會將大小儲存為模型的場景變換，並在模型被轉換、綁定或重新定向時將其烘焙進去；沒有紋理時會被忽略（預設：true）。 | BOOLEAN | 否 | true<br>false |
+| `upscale` | 生成前先放大輸入影像（在 Text to Model 中，則是所產生的概念影像）。對約 256 px 以下的影像提升幅度大，超過則提升幅度小。僅適用於 `model_version` v3.5-20261108。 | BOOLEAN | 否 | true<br>false |
 
 **注意事項：**
 
@@ -40,4 +41,4 @@ Tripo: Image to Model 節點使用 Tripo 的 image-to-model 服務，將單一�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `c8c069432f67a019995b9f4dedbf5ca3f7594ae4004104277068106821189c11`
+**Source fingerprint (SHA-256):** `b15e76c943fb56beab096980b610be0d6e55e7b9a886d6631ebdaa7838ac1b56`

@@ -15,11 +15,12 @@ Generates a 3D model from a text description using the Tripo service. The node s
 | `model_seed` | Model üretimi için seed değeri (varsayılan: 42). | INT | Hayır | 0 - 2147483647 |
 | `texture_seed` | Doku üretimi için seed değeri (varsayılan: 42). | INT | Hayır | 0 - 2147483647 |
 | `texture_quality` | Doku ayrıntı düzeyi (varsayılan: "standard"). "detailed" = HD dokular, "extreme" = 8K Ultra dokular. | COMBO | Hayır | `"standard"`<br>`"detailed"`<br>`"extreme"` |
-| `face_limit` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.x standardında yaklaşık 1,4M yüz, detailed'da 2M). Tripo sessizce sınırlar: quad ağlarda 150.000 (varsayılan: -1). | INT | Hayır | -1 - 2000000 |
+| `face_limit` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.1'de yaklaşık 1.4M yüz, v3.5'te 1.9M; ayrıntılı geometri ile 2M ve 4.7M). Tripo sessizce sınırlar: quad ağlarda 150.000 (varsayılan: -1). | INT | Hayır | -1 - 5000000 |
 | `quad` | Quad ağ çıktısı. Tripo quad ağları FBX olarak teslim eder, bu nedenle sonuç FBX çıktısına gelir ve GLB çıktısı boş kalır (varsayılan: False). | BOOLEAN | Hayır | True<br>False |
 | `geometry_quality` | Geometri ayrıntı düzeyi (varsayılan: "standard"). | COMBO | Hayır | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Temiz, el yapımı tarzı topolojiye sahip düşük poligonlu ağ (500-20.000 yüz, quad 500-10.000). Basit konular için en iyisidir; karmaşık olanlar başarısız olabilir (varsayılan: False). | BOOLEAN | Hayır | True<br>False |
 | `auto_size` | Dokulu modelleri metre cinsinden gerçek dünya boyutlarına ölçekler. Tripo, boyutu modelin sahne dönüşümü olarak saklar ve model dönüştürüldüğünde, riglendiğinde veya yeniden hedeflendiğinde bunu gömer; doku olmadan yok sayılır (varsayılan: True). | BOOLEAN | Hayır | True<br>False |
+| `upscale` | Üretimden önce giriş görüntüsünü büyüt (Text to Model'de, oluşturulan konsept görüntüsü). Yaklaşık 256 px altındaki görüntülerde büyük kazanç sağlar, üstündekilerde az. Yalnızca `model_version` v3.5-20261108 ile. | BOOLEAN | Hayır | True<br>False |
 
 ### Notlar
 
@@ -39,4 +40,4 @@ Generates a 3D model from a text description using the Tripo service. The node s
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNodeV2/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `8af7044188c6dbb87d23298bf7b99fe826bdc7bd7ba0948db2066887274faa00`
+**Source fingerprint (SHA-256):** `785bee571e651ac791a3981d7f206c85e8a22333accbd6efc7d77b87360a784a`

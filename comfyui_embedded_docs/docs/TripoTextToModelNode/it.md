@@ -16,11 +16,12 @@ Questo nodo legacy genera modelli 3D finiti a partire da una descrizione testual
 | `seme_modello` | Seme utilizzato per la fase di generazione del modello (predefinito: 42). | INT | No | 0 a 2147483647 |
 | `seme_texture` | Seme utilizzato per la fase di generazione della texture (predefinito: 42). | INT | No | 0 a 2147483647 |
 | `qualità_texture` | Qualità delle texture generate. detailed = texture HD, extreme = texture 8K Ultra (predefinito: standard). | COMBO | No | "standard"<br>"detailed"<br>"extreme" |
-| `limite_facce` | Numero massimo di facce. -1 lascia che Tripo scelga in modo adattivo (circa 1,4 milioni di facce su v3.x standard, 2 milioni su detailed). Tripo applica dei limiti silenziosamente: mesh quad a 150.000. (predefinito: -1) | INT | No | -1 a 2000000 |
+| `limite_facce` | Numero massimo di facce. -1 lascia che Tripo scelga in modo adattivo (circa 1.4M facce su v3.1, 1.9M su v3.5; con geometria dettagliata 2M e 4.7M). Tripo applica dei limiti silenziosamente: mesh quad a 150.000. (predefinito: -1) | INT | No | -1 a 5000000 |
 | `quad` | Output con mesh a quad. Tripo consegna le mesh a quad in formato FBX, quindi il risultato arriva sull'output FBX e l'output GLB rimane vuoto. (predefinito: False) | BOOLEAN | No | true / false |
 | `qualità_geometria` | Qualità della geometria generata (predefinito: standard). | COMBO | No | "standard"<br>"detailed" |
 | `smart_low_poly` | Mesh low-poly con topologia pulita in stile artigianale (da 500 a 20.000 facce, quad da 500 a 10.000). Ideale per soggetti semplici; quelli complessi potrebbero fallire. (predefinito: False) | BOOLEAN | No | true / false |
 | `auto_size` | Ridimensiona i modelli texturizzati alle loro dimensioni reali in metri. Tripo memorizza la dimensione come trasformazione di scena del modello e la incorpora quando il modello viene convertito, riggato o ritargettato; ignorato senza texture. (predefinito: True) | BOOLEAN | No | true / false |
+| `upscale` | Esegui l'upscale dell'immagine di input prima della generazione (su Text to Model, l'immagine concept generata). Guadagno elevato per immagini sotto circa 256 px, limitato al di sopra. Solo con `model_version` v3.5-20261108. | BOOLEAN | No | true / false |
 
 **Note:**
 - Questo nodo è deprecato e contrassegnato come nodo legacy. Viene mantenuto per la compatibilità con i flussi di lavoro più datati.
@@ -42,4 +43,4 @@ Questo nodo legacy genera modelli 3D finiti a partire da una descrizione testual
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `c26c8437ea66d08f7f39865fedeaaf4cf8583ca64b368f3b767ea18918dd6c08`
+**Source fingerprint (SHA-256):** `ea96758fc0da24fa20f539ebdac543c55742e9601024957da9abc127116c5ba8`

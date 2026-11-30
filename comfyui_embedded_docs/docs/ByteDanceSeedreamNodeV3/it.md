@@ -15,7 +15,7 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `size_preset` | Scegli una dimensione consigliata. Seleziona Custom per usare la larghezza e l'altezza di seguito. Predefinito: primo preset consigliato per questo modello. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"Custom" |
+| `size_preset` | Scegli una dimensione consigliata. Seleziona `Custom` per usare la larghezza e l'altezza indicate di seguito. Predefinito: "(2K) Auto". `Auto` consente al modello di scegliere le proporzioni: di solito mantiene la forma di una singola immagine di riferimento, altrimenti ne sceglie una adatta al prompt. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Larghezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 240 a 8594 (passo 2) |
 | `height` | Altezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 240 a 8594 (passo 2) |
 | `background` | `auto` decide dal prompt e restituisce trasparenza soprattutto per adesivi e loghi; `opaque` non restituisce mai trasparenza; `transparent` funziona meglio quando il prompt descrive un soggetto isolato. Predefinito: `"auto"`. | COMBO | No | `"auto"`<br>`"opaque"`<br>`"transparent"` |
@@ -26,7 +26,7 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `size_preset` | Scegli una dimensione consigliata. Seleziona Custom per usare la larghezza e l'altezza di seguito. Predefinito: primo preset consigliato per questo modello. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"Custom" |
+| `size_preset` | Scegli una dimensione consigliata. Seleziona `Custom` per usare la larghezza e l'altezza indicate di seguito. Predefinito: "(1K) Auto". `Auto` consente al modello di scegliere le proporzioni: di solito mantiene la forma di una singola immagine di riferimento, altrimenti ne sceglie una adatta al prompt. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Larghezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 1024 a 4514 (passo 2) |
 | `height` | Altezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 1024 a 4514 (passo 2) |
 | `prompt_optimization` | Modalità di ottimizzazione del prompt quando vengono fornite immagini di riferimento: 'standard' offre una qualità superiore, 'fast' un tempo di generazione più breve. Predefinito: "standard". | COMBO | No | "standard"<br>"fast" |
@@ -38,7 +38,7 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `size_preset` | Scegli una dimensione consigliata. Seleziona Custom per usare la larghezza e l'altezza di seguito. Predefinito: primo preset consigliato per questo modello. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"Custom" |
+| `size_preset` | Scegli una dimensione consigliata. Seleziona `Custom` per usare la larghezza e l'altezza indicate di seguito. Predefinito: "(1K) Auto". `Auto` consente al modello di scegliere le proporzioni: di solito mantiene la forma di una singola immagine di riferimento, altrimenti ne sceglie una adatta al prompt. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Larghezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 1024 a 4514 (passo 2) |
 | `height` | Altezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 1024 a 4514 (passo 2) |
 | `seed` | Seed da utilizzare per la generazione. Predefinito: 42. | INT | No | 0 a 2147483647 |
@@ -114,4 +114,4 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `4f95fbf4bd2af6044c2a4213e3c239554a6247c001d4d864135b17da31e549e1`
+**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`

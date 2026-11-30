@@ -15,11 +15,12 @@ Erzeugt mithilfe des Tripo-Dienstes ein 3D-Modell aus einer Textbeschreibung. De
 | `model_seed` | Seed-Wert für die Modellgenerierung (Standard: 42). | INT | Nein | 0 bis 2147483647 |
 | `texture_seed` | Seed-Wert für die Texturgenerierung (Standard: 42). | INT | Nein | 0 bis 2147483647 |
 | `texture_quality` | Texturdetailgrad (Standard: "standard"). "detailed" = HD-Texturen, "extreme" = 8K-Ultra-Texturen. | COMBO | Nein | `"standard"`<br>`"detailed"`<br>`"extreme"` |
-| `face_limit` | Maximale Flächenanzahl. -1 lässt Tripo adaptiv wählen (etwa 1,4 Mio. Flächen bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt stillschweigend: Quad-Meshes bei 150.000 (Standard: -1). | INT | Nein | -1 bis 2000000 |
+| `face_limit` | Maximale Flächenanzahl. -1 lässt Tripo adaptiv wählen (ca. 1.4M Flächen bei v3.1, 1.9M bei v3.5; mit detaillierter Geometrie 2M und 4.7M). Tripo begrenzt stillschweigend: Quad-Meshes bei 150.000 (Standard: -1). | INT | Nein | -1 bis 5000000 |
 | `quad` | Quad-Mesh-Ausgabe. Tripo liefert Quad-Meshes als FBX, daher kommt das Ergebnis an der FBX-Ausgabe an und die GLB-Ausgabe bleibt leer (Standard: False). | BOOLEAN | Nein | True<br>False |
 | `geometry_quality` | Geometriedetailgrad (Standard: "standard"). | COMBO | Nein | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Low-Poly-Mesh mit sauberer, handgefertigt wirkender Topologie (500–20.000 Flächen, Quad 500–10.000). Am besten für einfache Motive geeignet; komplexe können fehlschlagen (Standard: False). | BOOLEAN | Nein | True<br>False |
 | `auto_size` | Skaliert texturierte Modelle auf ihre reale Größe in Metern. Tripo speichert die Größe als Szenentransformation des Modells und backt sie ein, wenn das Modell konvertiert, geriggt oder retargetet wird; ohne Textur ignoriert (Standard: True). | BOOLEAN | Nein | True<br>False |
+| `upscale` | Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Deutlicher Gewinn bei Bildern unter etwa 256 px, darüber kaum. Nur mit `model_version` v3.5-20261108. | BOOLEAN | Nein | True<br>False |
 
 ### Hinweise
 
@@ -39,4 +40,4 @@ Erzeugt mithilfe des Tripo-Dienstes ein 3D-Modell aus einer Textbeschreibung. De
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNodeV2/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `8af7044188c6dbb87d23298bf7b99fe826bdc7bd7ba0948db2066887274faa00`
+**Source fingerprint (SHA-256):** `785bee571e651ac791a3981d7f206c85e8a22333accbd6efc7d77b87360a784a`

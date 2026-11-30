@@ -15,11 +15,12 @@ Genera un modello 3D da una descrizione testuale utilizzando il servizio Tripo. 
 | `model_seed` | Valore di seed per la generazione del modello (predefinito: 42). | INT | No | 0 - 2147483647 |
 | `texture_seed` | Valore di seed per la generazione della texture (predefinito: 42). | INT | No | 0 - 2147483647 |
 | `texture_quality` | Livello di dettaglio della texture (predefinito: "standard"). "detailed" = texture HD, "extreme" = texture 8K Ultra. | COMBO | No | `"standard"`<br>`"detailed"`<br>`"extreme"` |
-| `face_limit` | Numero massimo di facce. -1 lascia che Tripo scelga in modo adattivo (circa 1,4M di facce su v3.x standard, 2M su detailed). Tripo limita silenziosamente: mesh quad a 150.000 (predefinito: -1). | INT | No | -1 - 2000000 |
+| `face_limit` | Numero massimo di facce. -1 lascia che Tripo scelga in modo adattivo (circa 1.4M facce su v3.1, 1.9M su v3.5; con geometria dettagliata 2M e 4.7M). Tripo limita silenziosamente: mesh quad a 150.000 (predefinito: -1). | INT | No | -1 - 5000000 |
 | `quad` | Output con mesh quad. Tripo fornisce le mesh quad come FBX, quindi il risultato arriva sull'output FBX e l'output GLB rimane vuoto (predefinito: False). | BOOLEAN | No | True<br>False |
 | `geometry_quality` | Livello di dettaglio della geometria (predefinito: "standard"). | COMBO | No | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Mesh low-poly con topologia pulita e in stile artigianale (500-20.000 facce, quad 500-10.000). Ideale per soggetti semplici; quelli complessi potrebbero fallire (predefinito: False). | BOOLEAN | No | True<br>False |
 | `auto_size` | Ridimensiona i modelli texturizzati alla loro dimensione reale in metri. Tripo memorizza la dimensione come trasformazione di scena del modello e la incorpora quando il modello viene convertito, riggato o retargetizzato; ignorato senza texture (predefinito: True). | BOOLEAN | No | True<br>False |
+| `upscale` | Esegui l'upscale dell'immagine di input prima della generazione (su Text to Model, l'immagine concept generata). Guadagno elevato per immagini sotto circa 256 px, limitato al di sopra. Solo con `model_version` v3.5-20261108. | BOOLEAN | No | True<br>False |
 
 ### Note
 
@@ -39,4 +40,4 @@ Genera un modello 3D da una descrizione testuale utilizzando il servizio Tripo. 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNodeV2/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `8af7044188c6dbb87d23298bf7b99fe826bdc7bd7ba0948db2066887274faa00`
+**Source fingerprint (SHA-256):** `785bee571e651ac791a3981d7f206c85e8a22333accbd6efc7d77b87360a784a`

@@ -15,11 +15,12 @@ Der Node Tripo: Image to Model wandelt ein einzelnes Referenzbild mithilfe des B
 | `texture_seed` | Seed für den Textur-Generierungsschritt (Standard: 42). | INT | Nein | 0 bis 2147483647 |
 | `texture_quality` | detailed = HD-Texturen, extreme = 8K-Ultra-Texturen (Standard: "standard"). | COMBO | Nein | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Wie Texturen auf der generierten Geometrie ausgerichtet werden (Standard: "original_image"). | COMBO | Nein | "original_image"<br>"geometry" |
-| `face_limit` | Maximale Anzahl an Faces. -1 lässt Tripo adaptiv wählen (etwa 1,4 Mio. Faces bei v3.x standard, 2 Mio. bei detailed). Tripo begrenzt stillschweigend: Quad-Meshes bei 150.000 (Standard: -1). | INT | Nein | -1 bis 2000000 |
+| `face_limit` | Maximale Anzahl an Faces. -1 lässt Tripo adaptiv wählen (ca. 1.4M Flächen bei v3.1, 1.9M bei v3.5; mit detaillierter Geometrie 2M und 4.7M). Tripo begrenzt stillschweigend: Quad-Meshes bei 150.000 (Standard: -1). | INT | Nein | -1 bis 5000000 |
 | `quad` | Quad-Mesh-Ausgabe. Tripo liefert Quad-Meshes als FBX, daher kommt das Ergebnis am FBX-Ausgang an und der GLB-Ausgang bleibt leer (Standard: false). | BOOLEAN | Nein | true<br>false |
 | `geometry_quality` | Die Qualitätsstufe der generierten Geometrie (Standard: "standard"). | COMBO | Nein | "standard"<br>"detailed" |
 | `smart_low_poly` | Low-Poly-Mesh mit sauberer Topologie im handgefertigten Stil (500–20.000 Faces, Quad 500–10.000). Am besten für einfache Motive geeignet; komplexe können fehlschlagen (Standard: false). | BOOLEAN | Nein | true<br>false |
 | `auto_size` | Skaliert texturierte Modelle auf ihre reale Größe in Metern. Tripo speichert die Größe als Szenentransformation des Modells und backt sie ein, wenn das Modell konvertiert, geriggt oder retargetet wird; ohne Textur wird dies ignoriert (Standard: true). | BOOLEAN | Nein | true<br>false |
+| `upscale` | Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Deutlicher Gewinn bei Bildern unter etwa 256 px, darüber kaum. Nur mit `model_version` v3.5-20261108. | BOOLEAN | Nein | true<br>false |
 
 **Hinweise:**
 
@@ -40,4 +41,4 @@ Der Node Tripo: Image to Model wandelt ein einzelnes Referenzbild mithilfe des B
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `c8c069432f67a019995b9f4dedbf5ca3f7594ae4004104277068106821189c11`
+**Source fingerprint (SHA-256):** `b15e76c943fb56beab096980b610be0d6e55e7b9a886d6631ebdaa7838ac1b56`

@@ -15,7 +15,7 @@ ByteDance Seedream 4.5 & 5.0 génère des images à partir d'une invite textuell
 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
-| `size_preset` | Choisissez une taille recommandée. Sélectionnez Custom pour utiliser la largeur et la hauteur ci-dessous. Défaut : premier préréglage recommandé pour ce modèle. | COMBO | Non | Préréglages de taille recommandés propres au modèle<br>"Custom" |
+| `size_preset` | Choisissez une taille recommandée. Sélectionnez `Custom` pour utiliser la largeur et la hauteur ci-dessous. Par défaut : "(2K) Auto". `Auto` laisse le modèle choisir le rapport d’aspect : il conserve généralement la forme d’une seule image de référence, sinon il en choisit un qui correspond au prompt. | COMBO | Non | Préréglages de taille recommandés propres au modèle<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Largeur personnalisée de l'image. La valeur n'est utilisée que si `size_preset` est défini sur `Custom`. Défaut : 2048. | INT | Non | 240 à 8594 (pas 2) |
 | `height` | Hauteur personnalisée de l'image. La valeur n'est utilisée que si `size_preset` est défini sur `Custom`. Défaut : 2048. | INT | Non | 240 à 8594 (pas 2) |
 | `background` | `auto` décide d'après le prompt et renvoie surtout de la transparence pour les autocollants et les logos ; `opaque` n'en renvoie jamais ; `transparent` convient le mieux quand le prompt décrit un sujet isolé. Défaut : `"auto"`. | COMBO | Non | `"auto"`<br>`"opaque"`<br>`"transparent"` |
@@ -26,7 +26,7 @@ ByteDance Seedream 4.5 & 5.0 génère des images à partir d'une invite textuell
 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
-| `size_preset` | Choisissez une taille recommandée. Sélectionnez Custom pour utiliser la largeur et la hauteur ci-dessous. Défaut : premier préréglage recommandé pour ce modèle. | COMBO | Non | Préréglages de taille recommandés propres au modèle<br>"Custom" |
+| `size_preset` | Choisissez une taille recommandée. Sélectionnez `Custom` pour utiliser la largeur et la hauteur ci-dessous. Par défaut : "(1K) Auto". `Auto` laisse le modèle choisir le rapport d’aspect : il conserve généralement la forme d’une seule image de référence, sinon il en choisit un qui correspond au prompt. | COMBO | Non | Préréglages de taille recommandés propres au modèle<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Largeur personnalisée de l'image. La valeur n'est utilisée que si `size_preset` est défini sur `Custom`. Défaut : 2048. | INT | Non | 1024 à 4514 (pas 2) |
 | `height` | Hauteur personnalisée de l'image. La valeur n'est utilisée que si `size_preset` est défini sur `Custom`. Défaut : 2048. | INT | Non | 1024 à 4514 (pas 2) |
 | `prompt_optimization` | Mode d'optimisation de l'invite lorsque des images de référence sont fournies : 'standard' offre une qualité supérieure, 'fast' un temps de génération plus court. Défaut : "standard". | COMBO | Non | "standard"<br>"fast" |
@@ -38,7 +38,7 @@ ByteDance Seedream 4.5 & 5.0 génère des images à partir d'une invite textuell
 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
-| `size_preset` | Choisissez une taille recommandée. Sélectionnez Custom pour utiliser la largeur et la hauteur ci-dessous. Défaut : premier préréglage recommandé pour ce modèle. | COMBO | Non | Préréglages de taille recommandés propres au modèle<br>"Custom" |
+| `size_preset` | Choisissez une taille recommandée. Sélectionnez `Custom` pour utiliser la largeur et la hauteur ci-dessous. Par défaut : "(1K) Auto". `Auto` laisse le modèle choisir le rapport d’aspect : il conserve généralement la forme d’une seule image de référence, sinon il en choisit un qui correspond au prompt. | COMBO | Non | Préréglages de taille recommandés propres au modèle<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Largeur personnalisée de l'image. La valeur n'est utilisée que si `size_preset` est défini sur `Custom`. Défaut : 2048. | INT | Non | 1024 à 4514 (pas 2) |
 | `height` | Hauteur personnalisée de l'image. La valeur n'est utilisée que si `size_preset` est défini sur `Custom`. Défaut : 2048. | INT | Non | 1024 à 4514 (pas 2) |
 | `seed` | Graine à utiliser pour la génération. Défaut : 42. | INT | Non | 0 à 2147483647 |
@@ -114,4 +114,4 @@ ByteDance Seedream 4.5 & 5.0 génère des images à partir d'une invite textuell
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `4f95fbf4bd2af6044c2a4213e3c239554a6247c001d4d864135b17da31e549e1`
+**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`

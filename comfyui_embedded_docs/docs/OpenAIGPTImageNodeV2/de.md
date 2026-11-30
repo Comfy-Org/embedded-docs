@@ -1,6 +1,6 @@
 # OpenAI GPT Image 2.6
 
-Dieser Node erzeugt Bilder mithilfe der OpenAI GPT Image API. Er unterstützt sechs Modelle – `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` und `gpt-image-1.5` –, ermöglicht das Anhängen von Referenzbildern zur Bildbearbeitung und kann eine Maske verwenden, um festzulegen, welche Bildbereiche ersetzt werden sollen.
+Dieser Node erzeugt Bilder mithilfe der OpenAI GPT Image API. Er unterstützt fünf Modelle – `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` –, ermöglicht das Anhängen von Referenzbildern zur Bildbearbeitung und kann eine Maske verwenden, um festzulegen, welche Bildbereiche ersetzt werden sollen.
 
 ## Eingaben
 
@@ -10,7 +10,7 @@ Diese Eingaben sind immer sichtbar.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Das zu verwendende OpenAI GPT Image-Modell. Bei Auswahl eines Modells werden zusätzliche Parameter angezeigt, die für dieses Modell spezifisch sind. | DYNAMIC_COMBO | Ja | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"`<br>`"gpt-image-1.5"` |
+| `model` | Das zu verwendende OpenAI GPT Image-Modell. Bei Auswahl eines Modells werden zusätzliche Parameter angezeigt, die für dieses Modell spezifisch sind. | DYNAMIC_COMBO | Ja | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"` |
 | `Prompt` | Textaufforderung für GPT Image (Standard: `""`). | STRING | Ja | N/V |
 | `n` | Anzahl der zu erzeugenden Bilder (Standard: `1`). | INT | Ja | 1 bis 8 |
 | `seed` | Seed für die Reproduzierbarkeit (Standard: `0`). Im Backend noch nicht implementiert. | INT | Ja | 0 bis 2147483647 |
@@ -58,18 +58,6 @@ Diese Eingaben erscheinen, wenn `model` auf `gpt-image-2` gesetzt ist.
 | `model.images` | Optionales Referenzbild bzw. optionale Referenzbilder für die Bildbearbeitung. Bis zu 16 Bilder. Details siehe Referenzeingaben. | IMAGE | Nein | 0 bis 16 |
 | `model.mask` | Optionale Maske für Inpainting (weiße Bereiche werden ersetzt). Erfordert genau ein Referenzbild. | MASK | Nein | N/V |
 
-### gpt-image-1.5-Eingaben
-
-Diese Eingaben erscheinen, wenn `model` auf `gpt-image-1.5` gesetzt ist.
-
-| Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
-| --- | --- | --- | --- | --- |
-| `size` | Bildgröße (Standard: `"auto"`). | COMBO | Ja | `"auto"`<br>`"1024x1024"`<br>`"1024x1536"`<br>`"1536x1024"` |
-| `background` | Bild mit oder ohne Hintergrund zurückgeben (Standard: `"auto"`). | COMBO | Ja | `"auto"`<br>`"opaque"`<br>`"transparent"` |
-| `quality` | Bildqualität, beeinflusst Kosten und Generierungszeit (Standard: `"low"`). | COMBO | Ja | `"low"`<br>`"medium"`<br>`"high"` |
-| `model.images` | Optionales Referenzbild bzw. optionale Referenzbilder für die Bildbearbeitung. Bis zu 16 Bilder. Details siehe Referenzeingaben. | IMAGE | Nein | 0 bis 16 |
-| `model.mask` | Optionale Maske für Inpainting (weiße Bereiche werden ersetzt). Erfordert genau ein Referenzbild. | MASK | Nein | N/V |
-
 ### Referenzeingaben
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
@@ -97,4 +85,4 @@ Diese Eingaben erscheinen, wenn `model` auf `gpt-image-1.5` gesetzt ist.
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIGPTImageNodeV2/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `36e8dbe4e35d0473ccf16482f640769e8bc30c345bc062a6785a48d7336efa03`
+**Source fingerprint (SHA-256):** `c7cd3dae5f110060a63a8979425bc16c3c7da01e34d0ce2358699717524b3b72`

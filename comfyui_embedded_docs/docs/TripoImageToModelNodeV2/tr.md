@@ -15,11 +15,12 @@ Tripo: Image to Model düğümü, tek bir referans görüntüyü Tripo'nun görs
 | `texture_seed` | Doku üretim adımında kullanılan seed (varsayılan: 42). | INT | Hayır | 0 ile 2147483647 arası |
 | `texture_quality` | detailed = HD dokular, extreme = 8K Ultra dokular (varsayılan: "standard"). | COMBO | Hayır | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Dokuların üretilen geometri üzerinde nasıl hizalandığı (varsayılan: "original_image"). | COMBO | Hayır | "original_image"<br>"geometry" |
-| `face_limit` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.x standardında yaklaşık 1,4M yüz, detailed modunda 2M). Tripo sessizce sınırlar: quad mesh'ler için 150.000 (varsayılan: -1). | INT | Hayır | -1 ile 2000000 arası |
+| `face_limit` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.1'de yaklaşık 1.4M yüz, v3.5'te 1.9M; ayrıntılı geometri ile 2M ve 4.7M). Tripo sessizce sınırlar: quad mesh'ler için 150.000 (varsayılan: -1). | INT | Hayır | -1 ile 5000000 arası |
 | `quad` | Quad mesh çıktısı. Tripo, quad mesh'leri FBX olarak teslim eder; bu nedenle sonuç FBX çıktısına gelir ve GLB çıktısı boş kalır (varsayılan: false). | BOOLEAN | Hayır | true<br>false |
 | `geometry_quality` | Üretilen geometrinin kalite düzeyi (varsayılan: "standard"). | COMBO | Hayır | "standard"<br>"detailed" |
 | `smart_low_poly` | Temiz, el yapımı tarzda topolojiye sahip düşük poligonlu mesh (500-20.000 yüz, quad 500-10.000). Basit nesneler için en iyisidir; karmaşık olanlar başarısız olabilir (varsayılan: false). | BOOLEAN | Hayır | true<br>false |
 | `auto_size` | Dokulu modelleri metre cinsinden gerçek dünya boyutlarına ölçekler. Tripo, boyutu modelin sahne dönüşümü olarak saklar ve model dönüştürüldüğünde, riglendiğinde veya yeniden hedeflendiğinde bunu içine işler; doku olmadan yok sayılır (varsayılan: true). | BOOLEAN | Hayır | true<br>false |
+| `upscale` | Üretimden önce giriş görüntüsünü büyüt (Text to Model'de, oluşturulan konsept görüntüsü). Yaklaşık 256 px altındaki görüntülerde büyük kazanç sağlar, üstündekilerde az. Yalnızca `model_version` v3.5-20261108 ile. | BOOLEAN | Hayır | true<br>false |
 
 **Notlar:**
 
@@ -40,4 +41,4 @@ Tripo: Image to Model düğümü, tek bir referans görüntüyü Tripo'nun görs
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `c8c069432f67a019995b9f4dedbf5ca3f7594ae4004104277068106821189c11`
+**Source fingerprint (SHA-256):** `b15e76c943fb56beab096980b610be0d6e55e7b9a886d6631ebdaa7838ac1b56`

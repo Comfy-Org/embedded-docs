@@ -15,11 +15,12 @@ Génère un modèle 3D à partir d'une description textuelle en utilisant le ser
 | `model_seed` | Valeur de graine pour la génération du modèle (par défaut : 42). | INT | Non | 0 à 2147483647 |
 | `texture_seed` | Valeur de graine pour la génération de texture (par défaut : 42). | INT | Non | 0 à 2147483647 |
 | `texture_quality` | Niveau de détail des textures (par défaut : "standard"). "detailed" = textures HD, "extreme" = textures 8K Ultra. | COMBO | Non | `"standard"`<br>`"detailed"`<br>`"extreme"` |
-| `face_limit` | Nombre maximal de faces. -1 laisse Tripo choisir de manière adaptative (environ 1,4 M de faces en v3.x standard, 2 M en detailed). Tripo limite silencieusement : maillages quad à 150 000 (par défaut : -1). | INT | Non | -1 à 2000000 |
+| `face_limit` | Nombre maximal de faces. -1 laisse Tripo choisir de manière adaptative (environ 1.4M de faces sur v3.1, 1.9M sur v3.5 ; avec une géométrie détaillée 2M et 4.7M). Tripo limite silencieusement : maillages quad à 150 000 (par défaut : -1). | INT | Non | -1 à 5000000 |
 | `quad` | Sortie en maillage quad. Tripo livre les maillages quad au format FBX, le résultat arrive donc sur la sortie FBX et la sortie GLB reste vide (par défaut : False). | BOOLEAN | Non | True<br>False |
 | `geometry_quality` | Niveau de détail de la géométrie (par défaut : "standard"). | COMBO | Non | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Maillage low-poly avec une topologie propre de style artisanal (500-20 000 faces, quad 500-10 000). Idéal pour les sujets simples ; les sujets complexes peuvent échouer (par défaut : False). | BOOLEAN | Non | True<br>False |
 | `auto_size` | Met à l'échelle les modèles texturés à leur taille réelle en mètres. Tripo stocke la taille comme transformation de scène du modèle et l'intègre lors de la conversion, du rigging ou du retargeting du modèle ; ignoré sans texture (par défaut : True). | BOOLEAN | Non | True<br>False |
+| `upscale` | Suréchantillonner l’image d’entrée avant la génération (sur Text to Model, l’image de concept générée). Gain important pour les images inférieures à environ 256 px, faible au-delà. Uniquement avec `model_version` v3.5-20261108. | BOOLEAN | Non | True<br>False |
 
 ### Notes
 
@@ -39,4 +40,4 @@ Génère un modèle 3D à partir d'une description textuelle en utilisant le ser
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNodeV2/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `8af7044188c6dbb87d23298bf7b99fe826bdc7bd7ba0948db2066887274faa00`
+**Source fingerprint (SHA-256):** `785bee571e651ac791a3981d7f206c85e8a22333accbd6efc7d77b87360a784a`
