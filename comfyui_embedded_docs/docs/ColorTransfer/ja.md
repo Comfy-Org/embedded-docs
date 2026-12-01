@@ -10,7 +10,7 @@ ColorTransferノードは、ターゲット画像のカラーパレットを調�
 | --- | --- | --- | --- | --- |
 | `image_target` | カラー変換を適用する画像 | IMAGE | はい | - |
 | `image_ref` | 色を合わせるための参照画像 | IMAGE | はい | - |
-| `method` | 使用するカラー転送アルゴリズム | COMBO | はい | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | 使用するカラー転送アルゴリズム `wavelet` は参照画像から低周波成分を取り出して細部を保ちます。参照画像はターゲットと同じ画像（たとえばアップスケール前の入力）である必要があり、`source_stats` は無視されます。 | COMBO | はい | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | ソース（ターゲット）画像から色統計を計算する方法を指定します | DYNAMICCOMBO | はい | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | カラー転送効果の強度。1.0で完全な変換を適用し、0.0で元の画像を返します。デフォルト：1.0 | FLOAT | はい | 0.0 ～ 10.0 |
 
@@ -35,4 +35,4 @@ ColorTransferノードは、ターゲット画像のカラーパレットを調�
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

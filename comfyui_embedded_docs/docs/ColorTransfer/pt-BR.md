@@ -8,7 +8,7 @@ O nó ColorTransfer ajusta a paleta de cores de uma imagem alvo para corresponde
 | --- | --- | --- | --- | --- |
 | `image_target` | Imagem(ns) na(s) qual(is) aplicar a transformação de cor. | IMAGE | Sim | - |
 | `image_ref` | Imagem(ns) de referência para corresponder as cores. | IMAGE | Sim | - |
-| `method` | O algoritmo de transferência de cor a ser utilizado. | COMBO | Sim | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | O algoritmo de transferência de cor a ser utilizado. `wavelet` usa as baixas frequências da referência e mantém o detalhe fino; a referência deve ser a mesma imagem do destino (por exemplo, a entrada antes da ampliação) e `source_stats` é ignorado. | COMBO | Sim | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | Determina como as estatísticas de cor são calculadas a partir da(s) imagem(ns) de origem (alvo). | DYNAMICCOMBO | Sim | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | A intensidade do efeito de transferência de cor. Um valor de 1.0 aplica a transformação completa, enquanto 0.0 retorna a imagem original. Padrão: 1.0 | FLOAT | Sim | 0.0 a 10.0 |
 
@@ -33,4 +33,4 @@ O nó ColorTransfer ajusta a paleta de cores de uma imagem alvo para corresponde
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

@@ -10,6 +10,7 @@
 |-----------|-------------|-----------|----------|-------|
 | `bg_removal_model` | מודל להסרת רקע המשמש ליצירת המסכה | BACKGROUND_REMOVAL_MODEL | כן | N/A |
 | `image` | תמונת קלט שממנה יש להסיר את הרקע | IMAGE | כן | N/A |
+| `resolution` | גודל ריבועי שאליו התמונה מוקטנת לפני ההסקה. השתמשו בגודל שאיתו אומן המודל, למשל 1024 עבור BiRefNet ו-2048 עבור BiRefNet_HR. אפשרות מתקדמת (ברירת מחדל: 1024). | INT | לא | 256 עד 4096 (צעד 32) |
 
 ## פלטים
 
@@ -20,4 +21,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RemoveBackground/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `75b415acedaeaa1a694aeba2e4b0367524c6878e3e4a1f48b2a62898c68109f9`
+**Source fingerprint (SHA-256):** `d756a39e427266373464f98990c670891be3836ef851709574a00301f87fe0f6`

@@ -8,7 +8,7 @@ ColorTransfer 노드는 대상 이미지의 색상 팔레트를 참조 이미지
 | --- | --- | --- | --- | --- |
 | `image_target` | 색상 변환을 적용할 이미지입니다. | IMAGE | 예 | - |
 | `image_ref` | 색상을 일치시킬 참조 이미지입니다. | IMAGE | 예 | - |
-| `method` | 사용할 색상 전송 알고리즘입니다. | COMBO | 예 | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | 사용할 색상 전송 알고리즘입니다. `wavelet`은 참조 이미지에서 저주파 성분을 가져오면서 세부 정보를 유지합니다. 참조 이미지는 대상과 같은 이미지(예: 업스케일 전 입력)여야 하며 `source_stats`는 무시됩니다. | COMBO | 예 | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | 소스(대상) 이미지에서 색상 통계를 계산하는 방식을 결정합니다. | DYNAMICCOMBO | 예 | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | 색상 전송 효과의 강도입니다. 1.0 값은 전체 변환을 적용하며, 0.0은 원본 이미지를 반환합니다. 기본값: 1.0 | FLOAT | 예 | 0.0 ~ 10.0 |
 
@@ -33,4 +33,4 @@ ColorTransfer 노드는 대상 이미지의 색상 팔레트를 참조 이미지
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/ko.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

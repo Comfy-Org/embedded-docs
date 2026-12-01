@@ -8,7 +8,7 @@ The ColorTransfer node adjusts the color palette of a target image to match the 
 | --- | --- | --- | --- | --- |
 | `image_target` | Image(s) to apply the color transform to. | IMAGE | Yes | - |
 | `image_ref` | Reference image(s) to match colors to. | IMAGE | Yes | - |
-| `method` | The color transfer algorithm to use. | COMBO | Yes | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | The color transfer algorithm to use. `wavelet` takes low frequencies from the reference while keeping fine detail; the reference must be the same picture as the target (for example the input before upscaling), and `source_stats` is ignored. | COMBO | Yes | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | Determines how color statistics are calculated from the source (target) image(s). | DYNAMICCOMBO | Yes | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | The intensity of the color transfer effect. A value of 1.0 applies the full transform, while 0.0 returns the original image. Default: 1.0 | FLOAT | Yes | 0.0 to 10.0 |
 
@@ -33,4 +33,4 @@ The ColorTransfer node adjusts the color palette of a target image to match the 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `f844af34ac6129c7751953c48e2d12aa0d2c556937e610f649f3eb2725955711`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

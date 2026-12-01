@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- |
 | `image_target` | الصورة (الصور) المراد تطبيق تحويل الألوان عليها. | IMAGE | نعم | - |
 | `image_ref` | الصورة (الصور) المرجعية لمطابقة الألوان معها. | IMAGE | نعم | - |
-| `method` | خوارزمية نقل الألوان المستخدمة. | COMBO | نعم | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | خوارزمية نقل الألوان المستخدمة. تأخذ `wavelet` الترددات المنخفضة من الصورة المرجعية مع الحفاظ على التفاصيل الدقيقة؛ ويجب أن تكون الصورة المرجعية هي نفس صورة الهدف (مثل المدخل قبل التكبير)، ويتم تجاهل `source_stats`. | COMBO | نعم | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | يحدد كيفية حساب الإحصائيات اللونية من الصورة (الصور) المصدر (الهدف). | DYNAMICCOMBO | نعم | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | شدة تأثير نقل الألوان. القيمة 1.0 تطبق التحويل الكامل، بينما 0.0 تعيد الصورة الأصلية. القيمة الافتراضية: 1.0 | FLOAT | نعم | 0.0 إلى 10.0 |
 
@@ -35,4 +35,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

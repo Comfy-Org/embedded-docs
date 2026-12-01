@@ -10,7 +10,7 @@ Renk Aktarımı düğümü, hedef görüntünün renk paletini bir referans gör
 | --- | --- | --- | --- | --- |
 | `image_target` | Renk dönüşümünün uygulanacağı görüntü(ler). | IMAGE | Evet | - |
 | `image_ref` | Renklerin eşleştirileceği referans görüntü(ler). | IMAGE | Evet | - |
-| `method` | Kullanılacak renk aktarım algoritması. | COMBO | Evet | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | Kullanılacak renk aktarım algoritması. `wavelet` referanstan düşük frekansları alır ve ince ayrıntıyı korur; referans, hedefle aynı görüntü olmalıdır (örneğin büyütmeden önceki giriş) ve `source_stats` yok sayılır. | COMBO | Evet | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | Kaynak (hedef) görüntü(ler)den renk istatistiklerinin nasıl hesaplanacağını belirler. | DYNAMICCOMBO | Evet | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | Renk aktarım efektinin yoğunluğu. 1,0 değeri tam dönüşümü uygularken, 0,0 orijinal görüntüyü döndürür. Varsayılan: 1,0 | FLOAT | Evet | 0,0 ile 10,0 |
 
@@ -35,4 +35,4 @@ Renk Aktarımı düğümü, hedef görüntünün renk paletini bir referans gör
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

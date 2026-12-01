@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `image_target` | תמונה/תמונות שעליהן להחיל את טרנספורמציית הצבע. | IMAGE | כן | - |
 | `image_ref` | תמונת/תמונות עזר שאליהן יש להתאים את הצבעים. | IMAGE | כן | - |
-| `method` | אלגוריתם העברת הצבע לשימוש. | COMBO | כן | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | אלגוריתם העברת הצבע לשימוש. `wavelet` לוקחת את התדרים הנמוכים מהתמונה להשוואה ושומרת על הפרטים הדקים; התמונה להשוואה צריכה להיות אותה תמונה כמו היעד (למשל הקלט לפני ההגדלה), ו-`source_stats` מתעלמים ממנה. | COMBO | כן | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | קובע כיצד מחושבות סטטיסטיקות צבע מתמונת/תמונות המקור (היעד). | DYNAMICCOMBO | כן | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | עוצמת אפקט העברת הצבע. ערך 1.0 מחיל את הטרנספורמציה המלאה, בעוד 0.0 מחזיר את התמונה המקורית. ברירת מחדל: 1.0 | FLOAT | כן | 0.0 עד 10.0 |
 
@@ -33,4 +33,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `f844af34ac6129c7751953c48e2d12aa0d2c556937e610f649f3eb2725955711`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

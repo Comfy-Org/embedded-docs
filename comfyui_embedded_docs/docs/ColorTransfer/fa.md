@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `image_target` | تصویر(هایی) که تبدیل رنگ روی آن‌ها اعمال می‌شود. | IMAGE | بله | - |
 | `image_ref` | تصویر(های) مرجع برای تطبیق رنگ‌ها. | IMAGE | بله | - |
-| `method` | الگوریتم انتقال رنگ مورد استفاده. | COMBO | بله | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | الگوریتم انتقال رنگ مورد استفاده. `wavelet` فرکانس‌های پایین را از تصویر مرجع می‌گیرد و جزئیات ریز را حفظ می‌کند؛ تصویر مرجع باید همان تصویر هدف باشد (مثلاً ورودی پیش از بزرگ‌نمایی) و `source_stats` نادیده گرفته می‌شود. | COMBO | بله | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | نحوه محاسبه آمار رنگ از تصویر(های) منبع (هدف) را مشخص می‌کند. | DYNAMICCOMBO | بله | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | شدت اثر انتقال رنگ. مقدار 1.0 تبدیل کامل را اعمال می‌کند، در حالی که 0.0 تصویر اصلی را بازمی‌گرداند. پیش‌فرض: 1.0 | FLOAT | بله | 0.0 تا 10.0 |
 
@@ -33,4 +33,4 @@
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/fa.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

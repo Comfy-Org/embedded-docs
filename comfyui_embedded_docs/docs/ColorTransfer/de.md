@@ -8,7 +8,7 @@ Der Node ColorTransfer passt die Farbpalette eines Zielbilds an die Farben eines
 | --- | --- | --- | --- | --- |
 | `image_target` | Bild(er), auf die die Farbtransformation angewendet werden soll. | IMAGE | Ja | - |
 | `image_ref` | Referenzbild(er), deren Farben abgeglichen werden sollen. | IMAGE | Ja | - |
-| `Methode` | Der zu verwendende Farbübertragungsalgorithmus. | COMBO | Ja | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `Methode` | Der zu verwendende Farbübertragungsalgorithmus. `wavelet` übernimmt die niedrigen Frequenzen der Referenz und behält feine Details; die Referenz muss dasselbe Bild wie das Ziel sein (zum Beispiel die Eingabe vor dem Hochskalieren), und `source_stats` wird ignoriert. | COMBO | Ja | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | Legt fest, wie die Farbstatistiken aus dem Quellbild (Zielbild) berechnet werden. | DYNAMICCOMBO | Ja | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `Stärke` | Die Intensität des Farbübertragungseffekts. Ein Wert von 1.0 wendet die vollständige Transformation an, während 0.0 das Originalbild zurückgibt. Standard: 1.0 | FLOAT | Ja | 0.0 bis 10.0 |
 
@@ -33,4 +33,4 @@ Der Node ColorTransfer passt die Farbpalette eines Zielbilds an die Farben eines
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `f844af34ac6129c7751953c48e2d12aa0d2c556937e610f649f3eb2725955711`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`

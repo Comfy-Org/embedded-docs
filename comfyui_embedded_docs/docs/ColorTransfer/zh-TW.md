@@ -8,7 +8,7 @@ ColorTransfer 節點會調整目標影像的色調，使其與參考影像的色
 | --- | --- | --- | --- | --- |
 | `image_target` | 要套用色彩轉換的影像。 | IMAGE | 是 | - |
 | `image_ref` | 作為色彩比對依據的參考影像。 | IMAGE | 是 | - |
-| `method` | 要使用的色彩轉換演算法。 | COMBO | 是 | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"` |
+| `method` | 要使用的色彩轉換演算法。 `wavelet` 從參考圖取低頻成分並保留細節；參考圖必須與目標圖是同一張畫面（例如放大前的輸入），且此方法會忽略 `source_stats`。 | COMBO | 是 | `"reinhard_lab"`<br>`"mkl_lab"`<br>`"histogram"`<br>`"wavelet"` |
 | `source_stats` | 決定如何從來源（目標）影像計算色彩統計數據。 | DYNAMICCOMBO | 是 | `"per_frame"`<br>`"uniform"`<br>`"target_frame"` |
 | `strength` | 色彩轉換效果的強度。值為 1.0 時套用完整轉換，0.0 則回傳原始影像。預設值：1.0 | FLOAT | 是 | 0.0 至 10.0 |
 
@@ -32,4 +32,4 @@ ColorTransfer 節點會調整目標影像的色調，使其與參考影像的色
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ColorTransfer/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `93a8447def4d2263a8a859c0474de694e6567dc6d32377032c2ddae2420bb10c`
+**Source fingerprint (SHA-256):** `b62852a6faa08bf6f95975fe483908f9f9e7a3af4a53ca2b9161c0294a263b52`
