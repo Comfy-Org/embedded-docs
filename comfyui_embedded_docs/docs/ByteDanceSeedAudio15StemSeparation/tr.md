@@ -1,24 +1,24 @@
 # ByteDance Seed Audio 1.5 Stem Separation
 
-Sesi ByteDance Seed Audio 1.5 ile vokal, ses efektleri ve müzik parçalarına ayırın. En iyi diyaloglar, filmler ve videolar üzerinde çalışır; şarkılar genellikle ByteDance'in içerik filtresi tarafından reddedilir.
+ByteDance Seed Audio 1.5 ile sesi bir vokal parçasına, bir ses efektleri parçasına ve bir müzik parçasına ayırın. En iyi diyaloglar, filmler ve videolar üzerinde çalışır; şarkılar genellikle ByteDance'in içerik filtresi tarafından reddedilir.
 
 ## Girdiler
 
-| Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
-|-----------|----------|-----------|---------|--------|
+| Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
+|-----------|-------------|-----------|----------|-------|
 | `audio` | Ayrıştırılacak ses, 2 saniye ile 6 dakika arası. Çok kanallı bir girdinin yalnızca ilk kanalı kullanılır. | AUDIO | Evet | 2 saniye ile 6 dakika arası |
-| `seed` | Seed, düğümün yeniden çalıştırılıp çalıştırılmayacağını kontrol eder; sonuçlar tohumdan bağımsız olarak deterministik değildir. (varsayılan: 42) | INT | Evet | 0 ile 2147483647 arası |
+| `seed` | `seed`, düğümün yeniden çalıştırılıp çalıştırılmayacağını kontrol eder; sonuçlar tohum değerinden bağımsız olarak deterministik değildir. (varsayılan: 42) | INT | Evet | 0 ile 2147483647 arası |
 
 **Kısıtlamalar:**
 
-* Ses, 2 saniye ile 6 dakika arasında olmalıdır.
-* Çok kanallı ses, yüklenmeden önce ilk kanalına indirgenir.
-* Hizmet üçten az parça döndürdüğünde düğüm hatayla durur; bu, içerik filtresinin girdiyi reddetmesi durumunda, örneğin birçok şarkıda gerçekleşir.
+* Sesin uzunluğu 2 saniye ile 6 dakika arasında olmalıdır.
+* Çok kanallı ses, yüklenmeden önce ilk kanalına indirgenir; diğer kanallar yok sayılır.
+* Hizmet üçten az parça döndürdüğünde düğüm hatayla durur; bu, içerik filtresinin girdiyi reddettiği durumlarda, örneğin birçok şarkıda meydana gelir.
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
-|-----------|----------|-----------|
+|-------------|-------------|-----------|
 | `vocals` | Yalıtılmış vokal (konuşma veya şarkı söyleme) parçası. | AUDIO |
 | `effects` | Yalıtılmış ses efektleri parçası. | AUDIO |
 | `music` | Yalıtılmış arka plan müziği parçası. | AUDIO |

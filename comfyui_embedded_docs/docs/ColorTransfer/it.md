@@ -16,7 +16,7 @@ Il nodo ColorTransfer regola la palette di colori di un'immagine di destinazione
 *   **Opzioni di `source_stats`:**
     *   **`per_frame`**: Ogni fotogramma di un batch viene associato individualmente a `image_ref`.
     *   **`uniform`**: Le statistiche cromatiche vengono aggregate su tutti i fotogrammi di origine per creare un'unica base di riferimento, che viene poi associata a `image_ref`.
-    *   **`target_frame`**: Utilizza un fotogramma scelto dal batch di destinazione come base per calcolare la trasformazione verso `image_ref`. Questa trasformazione viene quindi applicata uniformemente a tutti i fotogrammi, preservando le differenze cromatiche relative tra essi. Quando questa opzione è selezionata, diventa disponibile un parametro aggiuntivo `target_index`.
+    *   **`target_frame`**: Utilizza un fotogramma scelto dal batch di destinazione come base per calcolare la trasformazione verso `image_ref`. Questa trasformazione viene quindi applicata uniformemente a tutti i fotogrammi, preservando le differenze cromatiche relative tra essi. Quando questa opzione è selezionata, diventa disponibile un parametro aggiuntivo `target_index`. Non viene usato quando `method` è `"wavelet"`.
 *   **`target_index`** (compare quando `source_stats` è `"target_frame"`): L'indice del fotogramma (a partire da 0) utilizzato come base di origine per calcolare la trasformazione. Valore predefinito: 0. Deve essere compreso tra 0 e 10000.
 
 **Vincoli:**

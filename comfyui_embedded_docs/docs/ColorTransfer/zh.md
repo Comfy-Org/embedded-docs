@@ -16,7 +16,7 @@ ColorTransfer 节点用于调整目标图像的调色板，使其与参考图像
 *   **`source_stats` 选项：**
     *   **`per_frame`**：批次中的每一帧分别与 `image_ref` 进行匹配。
     *   **`uniform`**：将所有源帧的色彩统计信息合并，创建单一基线，然后与 `image_ref` 进行匹配。
-    *   **`target_frame`**：从目标批次中选择一帧作为计算到 `image_ref` 变换的基线。此变换将统一应用于所有帧，从而保留帧之间的相对色彩差异。选择此选项时，将出现额外的 `target_index` 参数。
+    *   **`target_frame`**：从目标批次中选择一帧作为计算到 `image_ref` 变换的基线。此变换将统一应用于所有帧，从而保留帧之间的相对色彩差异。选择此选项时，将出现额外的 `target_index` 参数。当 `method` 为 `"wavelet"` 时不使用该设置。
 *   **`target_index`**（当 `source_stats` 为 `"target_frame"` 时出现）：用作计算变换的源基线的帧索引（从 0 开始）。默认值：0。必须介于 0 和 10000 之间。
 
 **约束条件：**

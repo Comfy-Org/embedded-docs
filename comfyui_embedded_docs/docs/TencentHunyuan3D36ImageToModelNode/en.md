@@ -28,10 +28,9 @@ These inputs appear when `generate_type` is set to `"Normal"`.
 
 **Constraints:**
 
-* Every connected image must be at least 128 pixels on each side.
-* Images are downscaled to at most 4900 pixels on the long side before upload.
+* Each image is downscaled to at most 4900 pixels on the long side before upload, and must still be at least 128 pixels on each side afterwards.
 * Connecting any of `image_left`, `image_right` or `image_back` switches the request to multi-view mode.
-* `face_count` is an approximate target only; the service may return a mesh with a different count.
+* `face_count` is an approximate target only; the returned mesh can have a different face count.
 * With `generate_type` set to `"Geometry"`, only the GLB output is filled; the OBJ and texture outputs stay empty.
 
 ## Outputs
@@ -41,9 +40,9 @@ These inputs appear when `generate_type` is set to `"Normal"`.
 | `GLB` | The generated model in GLB format. | FILE3DGLB |
 | `OBJ` | The generated model in OBJ format, with its textures. Empty for geometry-only runs. | FILE3DOBJ |
 | `texture_image` | The base color texture. | IMAGE |
-| `metallic` | The metallic map. | IMAGE |
-| `normal` | The normal map. | IMAGE |
-| `roughness` | The roughness map. | IMAGE |
+| `metallic` | The metallic map. A black 1x1 image when the result has none. | IMAGE |
+| `normal` | The normal map. A black 1x1 image when the result has none. | IMAGE |
+| `roughness` | The roughness map. A black 1x1 image when the result has none. | IMAGE |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36ImageToModelNode/en.md)
 

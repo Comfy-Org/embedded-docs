@@ -1,25 +1,25 @@
 # ByteDance Seed Audio 1.5 Stem Separation
 
-Teilen Sie Audio mit ByteDance Seed Audio 1.5 in eine Gesangsspur, eine Soundeffektspur und eine Musikspur auf. Am besten funktioniert es bei Dialogen, Filmen und Videos; Lieder werden vom Inhaltsfilter von ByteDance häufig abgelehnt.
+Teilen Sie Audio mit ByteDance Seed Audio 1.5 in eine Gesangsspur, eine Soundeffektspur und eine Musikspur auf. Am besten funktioniert es bei Dialogen, Filmen und Videos; Lieder werden von ByteDances Inhaltsfilter häufig abgelehnt.
 
 ## Eingaben
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
-|-----------|-------------|-----------|----------|-------|
-| `audio` | Zu trennendes Audio, 2 Sekunden bis 6 Minuten. Bei einer Mehrkanal-Eingabe wird nur der erste Kanal verwendet. | AUDIO | Ja | 2 Sekunden bis 6 Minuten |
+|-----------|--------------|----------|--------------|---------|
+| `audio` | Zu trennendes Audio, 2 Sekunden bis 6 Minuten. Es wird nur der erste Kanal einer Mehrkanal-Eingabe verwendet. | AUDIO | Ja | 2 Sekunden bis 6 Minuten |
 | `seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 42) | INT | Ja | 0 bis 2147483647 |
 
 **Einschränkungen:**
 
 * Das Audio muss zwischen 2 Sekunden und 6 Minuten lang sein.
-* Mehrkanal-Audio wird vor dem Hochladen auf seinen ersten Kanal heruntergemischt.
-* Der Node bricht mit einem Fehler ab, wenn der Dienst weniger als drei Spuren zurückgibt; dies geschieht, wenn der Inhaltsfilter die Eingabe ablehnt, beispielsweise bei vielen Liedern.
+* Mehrkanal-Audio wird vor dem Hochladen auf seinen ersten Kanal reduziert; die übrigen Kanäle werden ignoriert.
+* Der Node bricht mit einem Fehler ab, wenn der Dienst weniger als drei Spuren zurückgibt. Das passiert, wenn der Inhaltsfilter die Eingabe ablehnt, zum Beispiel bei vielen Liedern.
 
 ## Ausgaben
 
 | Ausgabenname | Beschreibung | Datentyp |
-|-------------|-------------|-----------|
-| `vocals` | Die isolierte Vocal-Spur (Sprache oder Gesang). | AUDIO |
+|--------------|--------------|----------|
+| `vocals` | Die isolierte Gesangsspur (Sprache oder Gesang). | AUDIO |
 | `effects` | Die isolierte Soundeffektspur. | AUDIO |
 | `music` | Die isolierte Hintergrundmusikspur. | AUDIO |
 

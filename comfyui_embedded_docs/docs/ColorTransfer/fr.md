@@ -16,7 +16,7 @@ Le nœud ColorTransfer ajuste la palette de couleurs d'une image cible pour corr
 *   **Options de `source_stats` :**
     *   **`per_frame`** : Chaque image d'un lot est mise en correspondance individuellement avec `image_ref`.
     *   **`uniform`** : Les statistiques de couleurs sont regroupées sur toutes les images sources pour créer une base de référence unique, qui est ensuite mise en correspondance avec `image_ref`.
-    *   **`target_frame`** : Utilise une image choisie du lot cible comme base de référence pour calculer la transformation vers `image_ref`. Cette transformation est ensuite appliquée uniformément à toutes les images, ce qui préserve les différences de couleurs relatives entre elles. Lorsque cette option est sélectionnée, un paramètre supplémentaire `target_index` devient disponible.
+    *   **`target_frame`** : Utilise une image choisie du lot cible comme base de référence pour calculer la transformation vers `image_ref`. Cette transformation est ensuite appliquée uniformément à toutes les images, ce qui préserve les différences de couleurs relatives entre elles. Lorsque cette option est sélectionnée, un paramètre supplémentaire `target_index` devient disponible. Non utilisé lorsque `method` vaut `"wavelet"`.
 *   **`target_index`** (apparaît lorsque `source_stats` est `"target_frame"`) : L'indice de l'image (à partir de 0) utilisé comme base de référence source pour calculer la transformation. Par défaut : 0. Doit être compris entre 0 et 10000.
 
 **Contraintes :**

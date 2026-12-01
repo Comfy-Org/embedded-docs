@@ -16,7 +16,7 @@ Der Node ColorTransfer passt die Farbpalette eines Zielbilds an die Farben eines
 *   **`source_stats` Optionen:**
     *   **`per_frame`**: Jedes Frame in einem Batch wird einzeln mit dem `image_ref` abgeglichen.
     *   **`uniform`**: Farbstatistiken werden über alle Quellframes zusammengefasst, um eine einzelne Basis zu erstellen, die dann mit dem `image_ref` abgeglichen wird.
-    *   **`target_frame`**: Verwendet einen ausgewählten Frame aus dem Ziel-Batch als Basis für die Berechnung der Transformation zum `image_ref`. Diese Transformation wird dann einheitlich auf alle Frames angewendet, wodurch die relativen Farbunterschiede zwischen ihnen erhalten bleiben. Wenn diese Option ausgewählt ist, wird ein zusätzlicher Parameter `target_index` verfügbar.
+    *   **`target_frame`**: Verwendet einen ausgewählten Frame aus dem Ziel-Batch als Basis für die Berechnung der Transformation zum `image_ref`. Diese Transformation wird dann einheitlich auf alle Frames angewendet, wodurch die relativen Farbunterschiede zwischen ihnen erhalten bleiben. Wenn diese Option ausgewählt ist, wird ein zusätzlicher Parameter `target_index` verfügbar. Wird nicht verwendet, wenn `method` auf `"wavelet"` steht.
 *   **`target_index`** (erscheint, wenn `source_stats` auf `"target_frame"` gesetzt ist): Der Frame-Index (beginnend bei 0), der als Quellbasis für die Berechnung der Transformation verwendet wird. Standard: 0. Muss zwischen 0 und 10000 liegen.
 
 **Einschränkungen:**

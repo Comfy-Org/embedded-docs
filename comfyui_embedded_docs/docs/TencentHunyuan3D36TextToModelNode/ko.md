@@ -1,6 +1,6 @@
 # Hy3D 3.6: Text to Model
 
-텍스트 프롬프트로 Hunyuan3D 3.6(Hy3D 3.6)을 사용하여 텍스처가 있는 3D 모델을 생성합니다. 스타일과 면 수 예산을 선택하고, 선택적으로 텍스처가 없는 형상 전용 메시를 반환할 수 있습니다.
+Hunyuan3D 3.6(Hy3D 3.6)을 사용하여 텍스트 프롬프트로 텍스처가 적용된 3D 모델을 생성합니다. 스타일과 면 수 예산을 선택하고, 선택적으로 텍스처가 없는 지오메트리 전용 메시를 반환할 수 있습니다.
 
 ## 입력
 
@@ -8,38 +8,38 @@
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | 생성할 모델에 대한 텍스트 설명입니다. 최대 1024자까지 가능합니다. | STRING | 예 | 1~1024자 |
-| `style` | 생성된 모델의 스타일입니다. `qinghuaci`는 청화백자입니다. (기본값: `"none"`) | COMBO | 예 | `"none"`<br>`"cartoon"`<br>`"china_style"`<br>`"cyberpunk"`<br>`"qinghuaci"`<br>`"sculpture"` |
-| `face_count` | 대략적인 목표 면 수입니다. 결과는 달라질 수 있습니다. (기본값: 500000) | INT | 예 | 1000~2000000 |
-| `generate_type` | 노드가 생성하는 대상입니다. `"Geometry"`는 텍스처가 없는 메시를 GLB로만 반환합니다. | DYNAMIC_COMBO | 예 | `"Normal"`<br>`"Geometry"` |
-| `seed` | 시드는 노드를 다시 실행할지 여부를 제어합니다. 시드와 관계없이 결과는 비결정적입니다. (기본값: 42) | INT | 예 | 0~2147483647 |
+| `prompt` | 생성할 모델에 대한 텍스트 설명입니다. 최대 1024자까지 가능합니다. | STRING | 예 | 1 ~ 1024자 |
+| `style` | 생성되는 모델의 스타일입니다. `qinghuaci`는 청화백자입니다. (기본값: `"none"`) | COMBO | 예 | `"none"`<br>`"cartoon"`<br>`"china_style"`<br>`"cyberpunk"`<br>`"qinghuaci"`<br>`"sculpture"` |
+| `face_count` | 대략적인 목표 면 수입니다. 결과는 다를 수 있습니다. (기본값: 500000) | INT | 예 | 1000 ~ 2000000 |
+| `generate_type` | 노드가 생성하는 항목입니다. `"Geometry"`는 텍스처가 없는 메시를 GLB로만 반환합니다. | DYNAMIC_COMBO | 예 | `"Normal"`<br>`"Geometry"` |
+| `seed` | 시드는 노드의 재실행 여부를 제어합니다. 시드와 관계없이 결과는 비결정적입니다. (기본값: 42) | INT | 예 | 0 ~ 2147483647 |
 
 ### "Normal" 입력
 
-이 입력은 `generate_type`이 `"Normal"`로 설정된 경우 표시됩니다.
+이 입력은 `generate_type`이 `"Normal"`로 설정된 경우 나타납니다.
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
 | `texture_resolution` | 생성되는 텍스처의 해상도입니다. (기본값: `"4k"`) | COMBO | 예 | `"2k"`<br>`"4k"`<br>`"8k"` |
-| `pbr` | 물리 기반 렌더링(PBR) 재질 맵을 생성합니다. (기본값: False) | BOOLEAN | 예 | True<br>False |
-| `bake_lighting` | 조명과 그림자를 텍스처에 베이크합니다. 끄면 3D 앱에서 올바르게 재조명되는 평면 기본 색상이 유지됩니다. (기본값: False) | BOOLEAN | 예 | True<br>False |
+| `pbr` | 물리 기반 렌더링(PBR) 머티리얼 맵을 생성합니다. (기본값: False) | BOOLEAN | 예 | True<br>False |
+| `bake_lighting` | 조명과 그림자를 텍스처에 베이크합니다. 끄면 3D 앱에서 올바르게 재조명되는 평면 기본 색상을 유지합니다. (기본값: False) | BOOLEAN | 예 | True<br>False |
 
 **제약 사항:**
 
-* 프롬프트는 최소 1자에서 최대 1024자까지 포함해야 합니다.
-* `face_count`는 대략적인 목표일 뿐이며, 서비스는 다른 면 수의 메시를 반환할 수 있습니다.
-* `generate_type`이 `"Geometry"`로 설정된 경우 GLB 출력만 채워지며, OBJ 및 텍스처 출력은 비어 있습니다.
+* 프롬프트는 최소 1자, 최대 1024자를 포함해야 합니다.
+* `face_count`는 대략적인 목표일 뿐이며, 반환된 메시의 면 수는 다를 수 있습니다.
+* `generate_type`이 `"Geometry"`로 설정된 경우 GLB 출력만 채워지고, OBJ와 텍스처 출력은 비어 있습니다.
 
 ## 출력
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `GLB` | GLB 형식으로 생성된 모델입니다. | FILE3DGLB |
-| `OBJ` | 텍스처가 포함된 OBJ 형식의 생성된 모델입니다. 형상 전용 실행에서는 비어 있습니다. | FILE3DOBJ |
+| `GLB` | GLB 형식의 생성된 모델입니다. | FILE3DGLB |
+| `OBJ` | OBJ 형식의 생성된 모델입니다. 텍스처는 별도의 텍스처 출력을 통해 제공되며, 지오메트리 전용 실행에서는 출력이 비어 있습니다. | FILE3DOBJ |
 | `texture_image` | 기본 색상 텍스처입니다. | IMAGE |
-| `metallic` | 메탈릭 맵입니다. | IMAGE |
-| `normal` | 노멀 맵입니다. | IMAGE |
-| `roughness` | 러프니스 맵입니다. | IMAGE |
+| `metallic` | 메탈릭 맵입니다. 결과에 없는 경우 검은색 1x1 이미지입니다. | IMAGE |
+| `normal` | 노멀 맵입니다. 결과에 없는 경우 검은색 1x1 이미지입니다. | IMAGE |
+| `roughness` | 러프니스 맵입니다. 결과에 없는 경우 검은색 1x1 이미지입니다. | IMAGE |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36TextToModelNode/ko.md)
 

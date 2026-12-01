@@ -7,8 +7,8 @@ Upscale an image up to 4x with Bria Upscale Exact, which keeps the original deta
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `image` | The image to upscale. Exactly one image per run; a batch is rejected. | IMAGE | Yes | Single image |
-| `upscale_factor` | Factor to multiply the image width and height by. The output is limited to 70 megapixels. (default: 2.0) | FLOAT | Yes | 1.0 to 4.0 (step 0.1) |
-| `seed` | Seed controls the fine details the model adds; the same seed and image give the same result. (default: 42) | INT | Yes | 1 to 4294967295 |
+| `upscale_factor` | Factor by which the image width and height are each multiplied. The output is limited to 70 megapixels. (default: 2.0) | FLOAT | Yes | 1.0 to 4.0 (step 0.1) |
+| `seed` | Seed controls the fine details the model adds; the same seed, image and settings give the same result. (default: 42) | INT | Yes | 1 to 4294967295 |
 | `auto_downscale` | Lower the factor when the output would exceed 70 megapixels, and downscale images over 16.8 megapixels first. (default: False) | BOOLEAN | Yes | True<br>False |
 | `moderation` | Moderation settings. Setting it to `"true"` reveals `visual_input_moderation` and `visual_output_moderation`, both off by default. | DYNAMIC_COMBO | Yes | `"false"`<br>`"true"` |
 
@@ -16,7 +16,7 @@ When `moderation` is set to `"true"`, two sub-options appear:
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `visual_input_moderation` | Moderate the uploaded image before it is sent to Bria. (default: False) | BOOLEAN | Yes | True<br>False |
+| `visual_input_moderation` | Enable Bria moderation of the uploaded image; blocked images are rejected during processing. (default: False) | BOOLEAN | Yes | True<br>False |
 | `visual_output_moderation` | Moderate the upscaled image before it is returned. (default: False) | BOOLEAN | Yes | True<br>False |
 
 **Constraints:**

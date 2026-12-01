@@ -9,7 +9,7 @@ Voice a video with ByteDance Seed Audio 1.5: speech timed to the picture, with m
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `video` | Video to voice, 4 seconds to 6 minutes. Videos larger than 1920x1080 are scaled down, and the output video keeps that size. | VIDEO | Yes | 4 seconds to 6 minutes |
-| `prompt` | Write the exact words to speak in quotes; the model refuses prompts without spoken words. Describe voices, emotion and sounds outside the quotes, and refer to voice clips as `@Audio1`, `@Audio2`, ... in socket order. On a video where someone talks, write what that person says; that person keeps their own voice. The audio is as long as the video. | STRING | Yes | 1 to 6 minutes |
+| `prompt` | Write the exact words to speak in quotes; the model refuses prompts without spoken words. Describe voices, emotion and sounds outside the quotes, and refer to voice clips as `@Audio1`, `@Audio2`, ... in socket order. On a video where someone talks, write what that person says; that person keeps their own voice. The audio is as long as the video. | STRING | Yes | - |
 | `reference_mode` | How the voice is conditioned: `"text only"` describes everything in the prompt, `"voice clips"` clones up to 6 clips, and `"preset voice"` uses a built-in voice. | DYNAMIC_COMBO | Yes | `"text only"`<br>`"voice clips"`<br>`"preset voice"` |
 | `pitch_rate` | Pitch shift in semitones. (default: 0) | INT | Yes | -12 to 12 |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. (default: 42) | INT | Yes | 0 to 2147483647 |

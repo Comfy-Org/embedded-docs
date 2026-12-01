@@ -18,7 +18,7 @@ Renk Aktarımı düğümü, hedef görüntünün renk paletini bir referans gör
 *   **`source_stats` Seçenekleri:**
     *   **`per_frame`**: Bir topluluktaki her kare, `image_ref` ile ayrı ayrı eşleştirilir.
     *   **`uniform`**: Renk istatistikleri, tüm kaynak kareler arasında birleştirilerek tek bir temel çizgi oluşturulur ve bu temel çizgi daha sonra `image_ref` ile eşleştirilir.
-    *   **`target_frame`**: `image_ref`'e dönüşümü hesaplamak için temel çizgi olarak hedef topluluktan seçilen bir kare kullanılır. Bu dönüşüm daha sonra tüm karelere tek tip olarak uygulanır, bu da aralarındaki göreceli renk farklılıklarını korur. Bu seçenek seçildiğinde, ek bir `target_index` parametresi kullanılabilir hale gelir.
+    *   **`target_frame`**: `image_ref`'e dönüşümü hesaplamak için temel çizgi olarak hedef topluluktan seçilen bir kare kullanılır. Bu dönüşüm daha sonra tüm karelere tek tip olarak uygulanır, bu da aralarındaki göreceli renk farklılıklarını korur. Bu seçenek seçildiğinde, ek bir `target_index` parametresi kullanılabilir hale gelir. `method` `"wavelet"` olduğunda kullanılmaz.
 *   **`target_index`** (`source_stats` `"target_frame"` olduğunda görünür): Dönüşümü hesaplamak için kaynak temel çizgi olarak kullanılan kare indeksi (0'dan başlar). Varsayılan: 0. 0 ile 10000 arasında olmalıdır.
 
 **Kısıtlamalar:**

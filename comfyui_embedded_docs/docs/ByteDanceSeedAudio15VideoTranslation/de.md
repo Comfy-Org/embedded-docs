@@ -34,7 +34,7 @@ Diese Eingaben erscheinen, wenn `translation` auf `"custom subtitles"` gesetzt i
 
 * Das Video muss zwischen 4 Sekunden und 6 Minuten lang sein, hörbare Sprache enthalten und praktisch 1920x1080 oder kleiner sein: Größere Videos werden vor dem Hochladen herunterskaliert, und das Ergebnis behält diese kleinere Größe bei.
 * Jede Glossarzeile muss wie `source = target` aussehen; Zeilen ohne Quelle oder Ziel führen zu einem Fehler, und mehr als 20 Zeilen werden abgelehnt.
-* Benutzerdefinierte Untertitel müssen nicht leerer SRT-Text sein, und jeder Cue kann bis zu 15 Sekunden lang sein.
+* Benutzerdefinierte Untertitel müssen SRT-Text enthalten und dürfen nicht leer sein; jeder Cue kann bis zu 15 Sekunden lang sein.
 
 ## Ausgaben
 

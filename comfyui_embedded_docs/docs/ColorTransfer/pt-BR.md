@@ -16,7 +16,7 @@ O nó ColorTransfer ajusta a paleta de cores de uma imagem alvo para corresponde
 *   **Opções de `source_stats`:**
     *   **`per_frame`**: Cada quadro em um lote é correspondido ao `image_ref` individualmente.
     *   **`uniform`**: As estatísticas de cor são agrupadas em todos os quadros de origem para criar uma única linha de base, que é então correspondida ao `image_ref`.
-    *   **`target_frame`**: Utiliza um quadro escolhido do lote alvo como linha de base para calcular a transformação para o `image_ref`. Essa transformação é então aplicada uniformemente a todos os quadros, o que preserva as diferenças relativas de cor entre eles. Quando esta opção é selecionada, um parâmetro adicional `target_index` fica disponível.
+    *   **`target_frame`**: Utiliza um quadro escolhido do lote alvo como linha de base para calcular a transformação para o `image_ref`. Essa transformação é então aplicada uniformemente a todos os quadros, o que preserva as diferenças relativas de cor entre eles. Quando esta opção é selecionada, um parâmetro adicional `target_index` fica disponível. Não é usado quando `method` é `"wavelet"`.
 *   **`target_index`** (aparece quando `source_stats` é `"target_frame"`): O índice do quadro (começando em 0) usado como linha de base de origem para calcular a transformação. Padrão: 0. Deve estar entre 0 e 10000.
 
 **Restrições:**

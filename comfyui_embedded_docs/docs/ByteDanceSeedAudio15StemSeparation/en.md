@@ -12,7 +12,7 @@ Split audio into a vocals track, a sound effects track and a music track with By
 **Constraints:**
 
 * The audio must be between 2 seconds and 6 minutes long.
-* Multi-channel audio is mixed down to its first channel before upload.
+* Multi-channel audio is reduced to its first channel before upload; the other channels are ignored.
 * The node stops with an error when the service returns fewer than three tracks, which happens when the content filter refuses the input, for example on many songs.
 
 ## Outputs

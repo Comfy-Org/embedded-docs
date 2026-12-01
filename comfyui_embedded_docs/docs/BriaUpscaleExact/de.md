@@ -1,35 +1,35 @@
 # Bria Upscale Exact
 
-Skalieren Sie ein Bild mit Bria Upscale Exact um bis zu 4x hoch; dabei bleiben die ursprünglichen Details erhalten, statt dass neue Textur erfunden wird. Eingaben mit bis zu 16,8 Megapixeln werden akzeptiert, und das Ergebnis kann 70 Megapixel erreichen.
+Skalieren Sie ein Bild mit Bria Upscale Exact um bis zu 4x hoch, wobei die ursprünglichen Details erhalten bleiben, anstatt neue Textur zu erfinden. Eingaben mit bis zu 16,8 Megapixeln werden akzeptiert und das Ergebnis kann 70 Megapixel erreichen.
 
 ## Eingaben
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
-|-----------|-------------|-----------|----------|-------|
-| `image` | Das hochzuskalierende Bild. Genau ein Bild pro Durchlauf; ein Batch wird abgelehnt. | IMAGE | Ja | Einzelbild |
-| `upscale_factor` | Faktor, mit dem die Breite und Höhe des Bildes multipliziert werden. Die Ausgabe ist auf 70 Megapixel begrenzt. (Standard: 2.0) | FLOAT | Ja | 1.0 bis 4.0 (Schritt: 0.1) |
-| `seed` | Der Seed steuert die feinen Details, die das Modell hinzufügt; derselbe Seed und dasselbe Bild ergeben dasselbe Ergebnis. (Standard: 42) | INT | Ja | 1 bis 4294967295 |
-| `auto_downscale` | Verringert den Faktor, wenn die Ausgabe 70 Megapixel überschreiten würde, und skaliert Bilder mit mehr als 16,8 Megapixeln vorher herunter. (Standard: False) | BOOLEAN | Ja | True<br>False |
-| `moderation` | Moderationseinstellungen. Bei Einstellung auf `"true"` werden `visual_input_moderation` und `visual_output_moderation` eingeblendet, die beide standardmäßig deaktiviert sind. | DYNAMIC_COMBO | Ja | `"false"`<br>`"true"` |
+|-----------|--------------|----------|--------------|---------|
+| `image` | Das hochzuskalierende Bild. Genau ein Bild pro Ausführung; ein Batch wird abgelehnt. | IMAGE | Ja | Einzelbild |
+| `upscale_factor` | Faktor, mit dem die Bildbreite und -höhe jeweils multipliziert werden. Die Ausgabe ist auf 70 Megapixel begrenzt. (Standard: 2.0) | FLOAT | Ja | 1.0 bis 4.0 (Schritt: 0.1) |
+| `seed` | Der Seed steuert die feinen Details, die das Modell hinzufügt; derselbe Seed, dasselbe Bild und dieselben Einstellungen ergeben dasselbe Ergebnis. (Standard: 42) | INT | Ja | 1 bis 4294967295 |
+| `auto_downscale` | Verringert den Faktor, wenn die Ausgabe 70 Megapixel überschreiten würde, und skaliert Bilder über 16,8 Megapixel zuerst herunter. (Standard: False) | BOOLEAN | Ja | True<br>False |
+| `moderation` | Moderationseinstellungen. Wenn sie auf `"true"` gesetzt wird, werden `visual_input_moderation` und `visual_output_moderation` eingeblendet, die beide standardmäßig deaktiviert sind. | DYNAMIC_COMBO | Ja | `"false"`<br>`"true"` |
 
 Wenn `moderation` auf `"true"` gesetzt ist, erscheinen zwei Unteroptionen:
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
-|-----------|-------------|-----------|----------|-------|
-| `visual_input_moderation` | Moderiert das hochgeladene Bild, bevor es an Bria gesendet wird. (Standard: False) | BOOLEAN | Ja | True<br>False |
+|-----------|--------------|----------|--------------|---------|
+| `visual_input_moderation` | Aktiviert die Bria-Moderation des hochgeladenen Bildes; blockierte Bilder werden während der Verarbeitung abgelehnt. (Standard: False) | BOOLEAN | Ja | True<br>False |
 | `visual_output_moderation` | Moderiert das hochskalierte Bild, bevor es zurückgegeben wird. (Standard: False) | BOOLEAN | Ja | True<br>False |
 
 **Einschränkungen:**
 
-* Der Bild-Eingang muss genau ein Bild enthalten. Verbinden Sie ein einzelnes Bild, keinen Batch.
-* Die kurze Seite des Bildes muss mindestens 256 Pixel betragen, und das Seitenverhältnis darf höchstens 15.9:1 betragen. Schneiden Sie extrem langgestreckte Bilder vorher zu, da der Node sonst mit einem Fehler abbricht.
-* Bilder mit mehr als 16,8 Megapixeln (4096x4096) lösen einen Fehler aus, es sei denn, `auto_downscale` ist aktiviert; in diesem Fall wird das Bild vor dem Hochskalieren herunterskaliert.
-* Ein Ergebnis mit mehr als 70 Megapixeln löst einen Fehler aus, es sei denn, `auto_downscale` ist aktiviert; in diesem Fall wird der Faktor automatisch verringert.
+* Die Bild-Eingabe muss genau ein Bild enthalten. Verbinden Sie ein einzelnes Bild, keinen Batch.
+* Die kurze Seite des Bildes muss mindestens 256 Pixel betragen, und das Seitenverhältnis darf höchstens 15,9:1 betragen. Schneiden Sie extrem langgestreckte Bilder zuerst zu, andernfalls bricht der Node mit einem Fehler ab.
+* Bilder, die größer als 16,8 Megapixel (4096x4096) sind, lösen einen Fehler aus, es sei denn `auto_downscale` ist aktiviert; in diesem Fall wird das Bild vor dem Hochskalieren herunterskaliert.
+* Ein Ergebnis, das größer als 70 Megapixel ist, löst einen Fehler aus, es sei denn `auto_downscale` ist aktiviert; in diesem Fall wird der Faktor automatisch verringert.
 
 ## Ausgaben
 
 | Ausgabenname | Beschreibung | Datentyp |
-|-------------|-------------|-----------|
+|--------------|--------------|----------|
 | `IMAGE` | Das hochskalierte Bild. | IMAGE |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BriaUpscaleExact/de.md)

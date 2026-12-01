@@ -8,7 +8,7 @@ Generate speech, multi-speaker dialogue and songs with lyrics with ByteDance See
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | Write the exact words to speak or sing in quotes; the model refuses prompts without spoken words, so prompts with only sound effects or music fail. Describe voices, emotion and sounds outside the quotes, and refer to voice clips as `@Audio1`, `@Audio2`, ... in socket order. For a set length use timestamps like `[0.0s:5.0s]` or say what fills the rest, otherwise the model may babble. Up to 6 minutes. | STRING | Yes | 1 to 6 minutes |
+| `prompt` | Write the exact words to speak or sing in quotes; the model refuses prompts without spoken words, so prompts with only sound effects or music fail. Describe voices, emotion and sounds outside the quotes, and refer to voice clips as `@Audio1`, `@Audio2`, ... in socket order. For a set length use timestamps like `[0.0s:5.0s]` or say what fills the rest, otherwise the model may babble. Up to 6 minutes. | STRING | Yes | Up to 6 minutes of audio |
 | `reference_mode` | How the voice is conditioned: `"text only"` describes everything in the prompt, `"voice clips"` clones up to 6 clips, `"preset voice"` uses a built-in voice, and `"character image"` lets the model pick a voice that fits one image. | DYNAMIC_COMBO | Yes | `"text only"`<br>`"voice clips"`<br>`"preset voice"`<br>`"character image"` |
 | `speech_rate` | Speeds up (positive) or slows down (negative) the finished speech. (default: 0) | INT | Yes | -50 to 100 |
 | `pitch_rate` | Pitch shift in semitones. (default: 0) | INT | Yes | -12 to 12 |
@@ -28,7 +28,7 @@ These inputs appear when `reference_mode` is set to `"preset voice"`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `preset_voice` | Built-in voice that reads the prompt. The whole prompt is spoken in this voice and `@AudioN` tags are not used as references. | COMBO | Yes | Built-in preset voices (first option selected by default) |
+| `preset_voice` | Built-in voice that reads the quoted lines in the prompt. `@AudioN` tags are not used as references in this mode. | COMBO | Yes | Built-in preset voices (first option selected by default) |
 
 ### "character image" Inputs
 
