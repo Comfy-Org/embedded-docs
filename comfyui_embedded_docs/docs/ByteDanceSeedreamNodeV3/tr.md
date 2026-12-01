@@ -15,7 +15,7 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için Custom seçin. Varsayılan: bu model için ilk önerilen ön ayar. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"Custom" |
+| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(2K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 8594 (adım 2) |
 | `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 8594 (adım 2) |
 | `background` | `auto` isteme göre karar verir ve şeffaflığı çoğunlukla çıkartma ve logolarda döndürür; `opaque` hiç şeffaflık döndürmez; `transparent` istem yalıtılmış bir özne tanımladığında en iyi sonucu verir. Varsayılan: `"auto"`. | COMBO | Hayır | `"auto"`<br>`"opaque"`<br>`"transparent"` |
@@ -26,7 +26,7 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için Custom seçin. Varsayılan: bu model için ilk önerilen ön ayar. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"Custom" |
+| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(1K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `prompt_optimization` | Referans görüntüler sağlandığında istem optimizasyonu modu: 'standard' daha yüksek kalite, 'fast' daha kısa üretim süresi verir. Varsayılan: "standard". | COMBO | Hayır | "standard"<br>"fast" |
@@ -38,7 +38,7 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için Custom seçin. Varsayılan: bu model için ilk önerilen ön ayar. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"Custom" |
+| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(1K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `seed` | Üretim için kullanılacak seed. Varsayılan: 42. | INT | Hayır | 0 - 2147483647 |
@@ -114,4 +114,4 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `4f95fbf4bd2af6044c2a4213e3c239554a6247c001d4d864135b17da31e549e1`
+**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`

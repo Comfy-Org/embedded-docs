@@ -18,11 +18,12 @@ Dieser Node generiert 3D-Modelle synchron mithilfe der Tripo-API, indem er bis z
 | `texture_seed` | Zufälliger Seed für die Texturgenerierung (Standard: 42). | INT | Nein | 0 bis 2,147,483,647 |
 | `texture_quality` | Qualitätsstufe für die Texturgenerierung (Standard: `"standard"`). `"detailed"` = HD-Texturen, `"extreme"` = 8K-Ultra-Texturen. | COMBO | Nein | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `texture_alignment` | Methode zur Ausrichtung der Texturen am Modell (Standard: `"original_image"`). | COMBO | Nein | `"original_image"`<br>`"geometry"` |
-| `face_limit` | Maximale Anzahl an Flächen. -1 lässt Tripo adaptiv wählen (etwa 1,4 Mio. Flächen bei v3.x-Standard, 2 Mio. bei detailed). Tripo begrenzt stillschweigend: Quad-Meshes bei 150.000. (Standard: -1) | INT | Nein | -1 bis 2,000,000 |
+| `face_limit` | Maximale Anzahl an Flächen. -1 lässt Tripo adaptiv wählen (ca. 1.4M Flächen bei v3.1, 1.9M bei v3.5; mit detaillierter Geometrie 2M und 4.7M). Tripo begrenzt stillschweigend: Quad-Meshes bei 150.000. (Standard: -1) | INT | Nein | -1 bis 5,000,000 |
 | `quad` | Quad-Mesh-Ausgabe. Tripo liefert Quad-Meshes als FBX, sodass das Ergebnis am FBX-Ausgang ankommt und der GLB-Ausgang leer bleibt. (Standard: False) | BOOLEAN | Nein | - |
 | `geometry_quality` | Qualitätsstufe für die Geometriegenerierung (Standard: `"standard"`). | COMBO | Nein | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Low-Poly-Mesh mit sauberer Topologie im handgefertigten Stil (500–20.000 Flächen, Quad 500–10.000). Am besten für einfache Motive geeignet; komplexe können fehlschlagen. (Standard: False) | BOOLEAN | Nein | - |
 | `auto_size` | Skaliert texturierte Modelle auf ihre reale Größe in Metern. Tripo speichert die Größe als Szenentransformation des Modells und integriert sie, wenn das Modell konvertiert, geriggt oder retargetet wird; ohne Textur wird sie ignoriert. (Standard: False) | BOOLEAN | Nein | - |
+| `upscale` | Skaliert das Eingabebild vor der Generierung hoch (bei Text to Model das generierte Konzeptbild). Deutlicher Gewinn bei Bildern unter etwa 256 px, darüber kaum. Nur mit `model_version` v3.5-20261108. | BOOLEAN | Nein | - |
 
 **Hinweis:** Das Frontbild (`image`) ist immer erforderlich, und mindestens eines von `image_left`, `image_back` oder `image_right` muss ebenfalls angegeben werden. Wenn `texture` deaktiviert wird, wird `pbr` automatisch ebenfalls deaktiviert, da `pbr` Textur erfordert. Wenn `smart_low_poly` aktiviert ist und `face_limit` nicht auf -1 belassen wird, muss `face_limit` zwischen 500 und 20.000 für Dreiecks-Meshes oder zwischen 500 und 10.000 für Quad-Meshes liegen.
 
@@ -38,4 +39,4 @@ Dieser Node generiert 3D-Modelle synchron mithilfe der Tripo-API, indem er bis z
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoMultiviewToModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `b66df4cad6167fa27edf1fe21b96cb47af90027b3fbe0a3c9c14101506281ed7`
+**Source fingerprint (SHA-256):** `af8229e009cd175c8d4b49d5aca51c5e097ec5a5e8b68d044939332aa4aed43b`

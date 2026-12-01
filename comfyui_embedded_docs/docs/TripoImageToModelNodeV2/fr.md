@@ -15,11 +15,12 @@ Le nœud Tripo: Image to Model transforme une seule image de référence en mod�
 | `texture_seed` | Graine utilisée pour l’étape de génération de texture (par défaut : 42). | INT | Non | 0 à 2147483647 |
 | `texture_quality` | detailed = textures HD, extreme = textures 8K Ultra (par défaut : "standard"). | COMBO | Non | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Comment les textures sont alignées sur la géométrie générée (par défaut : "original_image"). | COMBO | Non | "original_image"<br>"geometry" |
-| `face_limit` | Nombre maximal de faces. -1 laisse Tripo choisir de manière adaptative (environ 1,4 M de faces sur v3.x standard, 2 M sur detailed). Tripo limite silencieusement : les maillages quad à 150 000 (par défaut : -1). | INT | Non | -1 à 2000000 |
+| `face_limit` | Nombre maximal de faces. -1 laisse Tripo choisir de manière adaptative (environ 1.4M de faces sur v3.1, 1.9M sur v3.5 ; avec une géométrie détaillée 2M et 4.7M). Tripo limite silencieusement : les maillages quad à 150 000 (par défaut : -1). | INT | Non | -1 à 5000000 |
 | `quad` | Sortie de maillage quad. Tripo livre les maillages quad au format FBX, donc le résultat arrive sur la sortie FBX et la sortie GLB reste vide (par défaut : false). | BOOLEAN | Non | true<br>false |
 | `geometry_quality` | Niveau de qualité de la géométrie générée (par défaut : "standard"). | COMBO | Non | "standard"<br>"detailed" |
 | `smart_low_poly` | Maillage low-poly avec une topologie propre de style fait main (500-20 000 faces, quad 500-10 000). Idéal pour les sujets simples ; les sujets complexes peuvent échouer (par défaut : false). | BOOLEAN | Non | true<br>false |
 | `auto_size` | Met à l’échelle les modèles texturés à leur taille réelle en mètres. Tripo stocke la taille comme transformation de scène du modèle et l’intègre lors de la conversion, du rigging ou du retargeting ; ignoré sans texture (par défaut : true). | BOOLEAN | Non | true<br>false |
+| `upscale` | Suréchantillonner l’image d’entrée avant la génération (sur Text to Model, l’image de concept générée). Gain important pour les images inférieures à environ 256 px, faible au-delà. Uniquement avec `model_version` v3.5-20261108. | BOOLEAN | Non | true<br>false |
 
 **Remarques :**
 
@@ -40,4 +41,4 @@ Le nœud Tripo: Image to Model transforme une seule image de référence en mod�
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `c8c069432f67a019995b9f4dedbf5ca3f7594ae4004104277068106821189c11`
+**Source fingerprint (SHA-256):** `b15e76c943fb56beab096980b610be0d6e55e7b9a886d6631ebdaa7838ac1b56`

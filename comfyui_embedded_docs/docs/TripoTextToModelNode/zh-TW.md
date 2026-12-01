@@ -16,11 +16,12 @@
 | `模型種子` | 用於模型生成階段的種子（預設：42）。 | INT | 否 | 0 至 2147483647 |
 | `紋理種子` | 用於紋理生成階段的種子（預設：42）。 | INT | 否 | 0 至 2147483647 |
 | `紋理品質` | 生成紋理的品質。detailed = HD 紋理，extreme = 8K Ultra 紋理（預設：standard）。 | COMBO | 否 | "standard"<br>"detailed"<br>"extreme" |
-| `面數限制` | 最大面數。-1 讓 Tripo 自適應選擇（v3.x standard 約 1.4M 面，detailed 約 2M 面）。Tripo 會默默限制：四邊形網格為 150,000。（預設：-1） | INT | 否 | -1 至 2000000 |
+| `面數限制` | 最大面數。-1 讓 Tripo 自適應選擇（v3.1 約 1.4M 面，v3.5 約 1.9M 面；搭配精細幾何時則為 2M 與 4.7M 面）。Tripo 會默默限制：四邊形網格為 150,000。（預設：-1） | INT | 否 | -1 至 5000000 |
 | `四邊形` | 四邊形網格輸出。Tripo 會以 FBX 格式提供四邊形網格，因此結果會出現在 FBX 輸出，而 GLB 輸出會保持空白。（預設：False） | BOOLEAN | 否 | true / false |
 | `幾何品質` | 生成幾何的品質（預設：standard）。 | COMBO | 否 | "standard"<br>"detailed" |
 | `smart_low_poly` | 具有乾淨、手工風格拓撲的低多邊形網格（500-20,000 面，四邊形 500-10,000）。最適合簡單主體；複雜主體可能會失敗。（預設：False） | BOOLEAN | 否 | true / false |
 | `auto_size` | 將帶有紋理的模型縮放到其以公尺為單位的真實世界尺寸。Tripo 會將尺寸儲存為模型的場景變換，並在模型轉換、綁定骨架或重定向時將其烘焙進去；沒有 `texture` 時會被忽略。（預設：True） | BOOLEAN | 否 | true / false |
+| `upscale` | 生成前先放大輸入影像（在 Text to Model 中，則是所產生的概念影像）。對約 256 px 以下的影像提升幅度大，超過則提升幅度小。僅適用於 `model_version` v3.5-20261108。 | BOOLEAN | 否 | true / false |
 
 **備註：**
 - 此節點已棄用，並標記為舊版節點。保留它是為了與較舊的工作流程維持向後相容性。
@@ -42,4 +43,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `c26c8437ea66d08f7f39865fedeaaf4cf8583ca64b368f3b767ea18918dd6c08`
+**Source fingerprint (SHA-256):** `ea96758fc0da24fa20f539ebdac543c55742e9601024957da9abc127116c5ba8`

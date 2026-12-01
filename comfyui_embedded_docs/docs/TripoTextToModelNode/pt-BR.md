@@ -16,11 +16,12 @@ Este nó legado gera modelos 3D finalizados a partir de uma descrição textual 
 | `semente_do_modelo` | Semente usada para o estágio de geração do modelo (padrão: 42). | INT | Não | 0 a 2147483647 |
 | `semente_da_textura` | Semente usada para o estágio de geração de textura (padrão: 42). | INT | Não | 0 a 2147483647 |
 | `qualidade_da_textura` | Qualidade das texturas geradas. detailed = texturas HD, extreme = texturas 8K Ultra (padrão: standard). | COMBO | Não | "standard"<br>"detailed"<br>"extreme" |
-| `limite_de_faces` | Contagem máxima de faces. -1 permite que a Tripo escolha de forma adaptativa (cerca de 1,4M de faces em v3.x standard, 2M em detailed). A Tripo limita silenciosamente: malhas quad em 150.000. (padrão: -1) | INT | Não | -1 a 2000000 |
+| `limite_de_faces` | Contagem máxima de faces. -1 permite que a Tripo escolha de forma adaptativa (cerca de 1.4M de faces na v3.1, 1.9M na v3.5; com geometria detalhada, 2M e 4.7M). A Tripo limita silenciosamente: malhas quad em 150.000. (padrão: -1) | INT | Não | -1 a 5000000 |
 | `quad` | Saída de malha quad. A Tripo entrega malhas quad como FBX, então o resultado chega na saída FBX e a saída GLB permanece vazia. (padrão: False) | BOOLEAN | Não | true / false |
 | `qualidade_da_geometria` | Qualidade da geometria gerada (padrão: standard). | COMBO | Não | "standard"<br>"detailed" |
 | `smart_low_poly` | Malha low-poly com topologia limpa, no estilo feito à mão (500-20.000 faces, quad 500-10.000). Melhor para objetos simples; objetos complexos podem falhar. (padrão: False) | BOOLEAN | Não | true / false |
 | `auto_size` | Escala modelos texturizados para seu tamanho real em metros. A Tripo armazena o tamanho como a transformação de cena do modelo e o incorpora quando o modelo é convertido, rigado ou retargetado; ignorado sem textura. (padrão: True) | BOOLEAN | Não | true / false |
+| `upscale` | Aumenta a escala da imagem de entrada antes da geração (no Text to Model, a imagem de conceito gerada). Ganho grande para imagens abaixo de cerca de 256 px, pequeno acima disso. Somente com `model_version` v3.5-20261108. | BOOLEAN | Não | true / false |
 
 **Notas:**
 - Este nó está obsoleto e marcado como nó legado. Ele é mantido para compatibilidade retroativa com fluxos de trabalho mais antigos.
@@ -42,4 +43,4 @@ Este nó legado gera modelos 3D finalizados a partir de uma descrição textual 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `c26c8437ea66d08f7f39865fedeaaf4cf8583ca64b368f3b767ea18918dd6c08`
+**Source fingerprint (SHA-256):** `ea96758fc0da24fa20f539ebdac543c55742e9601024957da9abc127116c5ba8`

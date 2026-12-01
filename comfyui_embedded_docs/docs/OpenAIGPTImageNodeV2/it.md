@@ -1,6 +1,6 @@
 # OpenAI GPT Image 2.6
 
-Questo nodo genera immagini usando l'API GPT Image di OpenAI. Supporta sei modelli — `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` e `gpt-image-1.5` — consente di allegare immagini di riferimento per la modifica delle immagini e può usare una maschera per specificare quali parti di un'immagine sostituire.
+Questo nodo genera immagini usando l'API GPT Image di OpenAI. Supporta cinque modelli — `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` — consente di allegare immagini di riferimento per la modifica delle immagini e può usare una maschera per specificare quali parti di un'immagine sostituire.
 
 ## Input
 
@@ -10,7 +10,7 @@ Questi input sono sempre visibili.
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `modello` | Il modello OpenAI GPT Image da usare. Selezionando un modello vengono mostrati parametri aggiuntivi specifici per quel modello. | DYNAMIC_COMBO | Sì | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"`<br>`"gpt-image-1.5"` |
+| `modello` | Il modello OpenAI GPT Image da usare. Selezionando un modello vengono mostrati parametri aggiuntivi specifici per quel modello. | DYNAMIC_COMBO | Sì | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"` |
 | `prompt` | Prompt testuale per GPT Image (predefinito: `""`). | STRING | Sì | N/D |
 | `n` | Quante immagini generare (predefinito: `1`). | INT | Sì | 1 a 8 |
 | `seed` | Seed per la riproducibilità (predefinito: `0`). Non ancora implementato nel backend. | INT | Sì | 0 a 2147483647 |
@@ -58,18 +58,6 @@ Questi input compaiono quando `model` è impostato su `gpt-image-2`.
 | `model.images` | Immagini di riferimento opzionali per la modifica delle immagini. Fino a 16 immagini. Vedi Input di riferimento per i dettagli. | IMAGE | No | 0 a 16 |
 | `model.mask` | Maschera opzionale per inpainting (le aree bianche verranno sostituite). Richiede esattamente un'immagine di riferimento. | MASK | No | N/D |
 
-### Input di gpt-image-1.5
-
-Questi input compaiono quando `model` è impostato su `gpt-image-1.5`.
-
-| Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
-| --- | --- | --- | --- | --- |
-| `dimensione` | Dimensione dell'immagine (predefinito: `"auto"`). | COMBO | Sì | `"auto"`<br>`"1024x1024"`<br>`"1024x1536"`<br>`"1536x1024"` |
-| `sfondo` | Restituisce l'immagine con o senza sfondo (predefinito: `"auto"`). | COMBO | Sì | `"auto"`<br>`"opaque"`<br>`"transparent"` |
-| `qualità` | Qualità dell'immagine, influisce sul costo e sul tempo di generazione (predefinito: `"low"`). | COMBO | Sì | `"low"`<br>`"medium"`<br>`"high"` |
-| `model.images` | Immagini di riferimento opzionali per la modifica delle immagini. Fino a 16 immagini. Vedi Input di riferimento per i dettagli. | IMAGE | No | 0 a 16 |
-| `model.mask` | Maschera opzionale per inpainting (le aree bianche verranno sostituite). Richiede esattamente un'immagine di riferimento. | MASK | No | N/D |
-
 ### Input di riferimento
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
@@ -97,4 +85,4 @@ Questi input compaiono quando `model` è impostato su `gpt-image-1.5`.
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIGPTImageNodeV2/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `36e8dbe4e35d0473ccf16482f640769e8bc30c345bc062a6785a48d7336efa03`
+**Source fingerprint (SHA-256):** `c7cd3dae5f110060a63a8979425bc16c3c7da01e34d0ce2358699717524b3b72`

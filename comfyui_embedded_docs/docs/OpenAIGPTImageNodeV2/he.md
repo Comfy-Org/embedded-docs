@@ -1,6 +1,6 @@
 # OpenAI GPT Image 2.6
 
-צומת זה מייצר תמונות באמצעות OpenAI GPT Image API. הוא תומך בשישה מודלים — `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` ו-`gpt-image-1.5` — מאפשר לצרף תמונות עזר לעריכת תמונות, ויכול להשתמש במסכה כדי לציין אילו חלקים בתמונה להחליף.
+צומת זה מייצר תמונות באמצעות OpenAI GPT Image API. הוא תומך בחמישה מודלים — `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` — מאפשר לצרף תמונות עזר לעריכת תמונות, ויכול להשתמש במסכה כדי לציין אילו חלקים בתמונה להחליף.
 
 ## קלטים
 
@@ -10,7 +10,7 @@
 
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
 | --- | --- | --- | --- | --- |
-| `model` | מודל ה-OpenAI GPT Image לשימוש. בחירת מודל חושפת פרמטרים נוספים הספציפיים לאותו מודל. | DYNAMIC_COMBO | כן | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"`<br>`"gpt-image-1.5"` |
+| `model` | מודל ה-OpenAI GPT Image לשימוש. בחירת מודל חושפת פרמטרים נוספים הספציפיים לאותו מודל. | DYNAMIC_COMBO | כן | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"` |
 | `prompt` | פרומפט טקסטואלי עבור GPT Image (ברירת מחדל: `""`). | STRING | כן | N/A |
 | `n` | כמה תמונות לייצר (ברירת מחדל: `1`). | INT | כן | 1 עד 8 |
 | `seed` | Seed לשחזור תוצאות (ברירת מחדל: `0`). טרם מומש בצד השרת. | INT | כן | 0 עד 2147483647 |
@@ -58,18 +58,6 @@
 | `model.images` | תמונות עזר אופציונליות לעריכת תמונה. עד 16 תמונות. ראו קלטי עזר לפרטים. | IMAGE | לא | 0 עד 16 |
 | `model.mask` | מסכה אופציונלית ל-inpainting (אזורים לבנים יוחלפו). דורשת תמונת עזר אחת בדיוק. | MASK | לא | N/A |
 
-### קלטים של gpt-image-1.5
-
-קלטים אלה מופיעים כאשר `model` מוגדר ל-`gpt-image-1.5`.
-
-| פרמטר | תיאור | סוג נתונים | חובה | טווח |
-| --- | --- | --- | --- | --- |
-| `size` | גודל התמונה (ברירת מחדל: `"auto"`). | COMBO | כן | `"auto"`<br>`"1024x1024"`<br>`"1024x1536"`<br>`"1536x1024"` |
-| `background` | החזרת תמונה עם או בלי רקע (ברירת מחדל: `"auto"`). | COMBO | כן | `"auto"`<br>`"opaque"`<br>`"transparent"` |
-| `quality` | איכות התמונה, משפיעה על העלות וזמן הייצור (ברירת מחדל: `"low"`). | COMBO | כן | `"low"`<br>`"medium"`<br>`"high"` |
-| `model.images` | תמונות עזר אופציונליות לעריכת תמונה. עד 16 תמונות. ראו קלטי עזר לפרטים. | IMAGE | לא | 0 עד 16 |
-| `model.mask` | מסכה אופציונלית ל-inpainting (אזורים לבנים יוחלפו). דורשת תמונת עזר אחת בדיוק. | MASK | לא | N/A |
-
 ### קלטי עזר
 
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
@@ -97,4 +85,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIGPTImageNodeV2/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `36e8dbe4e35d0473ccf16482f640769e8bc30c345bc062a6785a48d7336efa03`
+**Source fingerprint (SHA-256):** `c7cd3dae5f110060a63a8979425bc16c3c7da01e34d0ce2358699717524b3b72`

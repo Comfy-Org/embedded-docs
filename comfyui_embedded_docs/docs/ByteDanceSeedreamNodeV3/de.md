@@ -15,7 +15,7 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|--------------|----------|--------------|---------|
-| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie Custom, um die unten angegebene Breite und Höhe zu verwenden. Standard: erste empfohlene Voreinstellung für dieses Modell. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"Custom" |
+| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie `Custom`, um die Breite und Höhe unten zu verwenden. Standard: "(2K) Auto". `Auto` lässt das Modell das Seitenverhältnis wählen: Es behält normalerweise die Form eines einzelnen Referenzbilds bei, andernfalls wählt es eines, das zum Prompt passt. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Benutzerdefinierte Breite für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 240 bis 8594 (Schrittweite 2) |
 | `height` | Benutzerdefinierte Höhe für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 240 bis 8594 (Schrittweite 2) |
 | `background` | `auto` entscheidet anhand des Prompts und liefert Transparenz vor allem für Sticker und Logos; `opaque` liefert nie Transparenz; `transparent` passt am besten, wenn der Prompt ein freigestelltes Motiv beschreibt. Standard: `"auto"`. | COMBO | Nein | `"auto"`<br>`"opaque"`<br>`"transparent"` |
@@ -26,7 +26,7 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|--------------|----------|--------------|---------|
-| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie Custom, um die unten angegebene Breite und Höhe zu verwenden. Standard: erste empfohlene Voreinstellung für dieses Modell. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"Custom" |
+| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie `Custom`, um die Breite und Höhe unten zu verwenden. Standard: "(1K) Auto". `Auto` lässt das Modell das Seitenverhältnis wählen: Es behält normalerweise die Form eines einzelnen Referenzbilds bei, andernfalls wählt es eines, das zum Prompt passt. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Benutzerdefinierte Breite für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `height` | Benutzerdefinierte Höhe für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `prompt_optimization` | Prompt-Optimierungsmodus, wenn Referenzbilder bereitgestellt werden: 'standard' liefert höhere Qualität, 'fast' eine kürzere Generierungszeit. Standard: "standard". | COMBO | Nein | "standard"<br>"fast" |
@@ -38,7 +38,7 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|--------------|----------|--------------|---------|
-| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie Custom, um die unten angegebene Breite und Höhe zu verwenden. Standard: erste empfohlene Voreinstellung für dieses Modell. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"Custom" |
+| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie `Custom`, um die Breite und Höhe unten zu verwenden. Standard: "(1K) Auto". `Auto` lässt das Modell das Seitenverhältnis wählen: Es behält normalerweise die Form eines einzelnen Referenzbilds bei, andernfalls wählt es eines, das zum Prompt passt. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Benutzerdefinierte Breite für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `height` | Benutzerdefinierte Höhe für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `seed` | Seed für die Generierung. Standard: 42. | INT | Nein | 0 bis 2147483647 |
@@ -114,4 +114,4 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `4f95fbf4bd2af6044c2a4213e3c239554a6247c001d4d864135b17da31e549e1`
+**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`

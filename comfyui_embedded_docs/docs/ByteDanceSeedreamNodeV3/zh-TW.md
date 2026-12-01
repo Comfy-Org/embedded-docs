@@ -15,7 +15,7 @@ ByteDance Seedream 4.5 與 5.0 可根據文字提示詞生成影像（文字轉�
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | 選擇推薦尺寸。選擇 Custom 以使用下方的寬度與高度。預設：此模型的第一個推薦預設。 | COMBO | 否 | 模型專屬的推薦尺寸預設<br>"Custom" |
+| `size_preset` | 選擇建議尺寸。選擇 `Custom` 以使用下方的寬度與高度。預設："(2K) Auto"。`Auto` 讓模型選擇長寬比：通常會保留單一參考影像的形狀，否則會選擇符合提示詞的長寬比。 | COMBO | 否 | 模型專屬的推薦尺寸預設<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | 影像的自訂寬度。僅當 `size_preset` 設為 `Custom` 時此值才有效。預設：2048。 | INT | 否 | 240 至 8594 （步進值：2） |
 | `height` | 影像的自訂高度。僅當 `size_preset` 設為 `Custom` 時此值才有效。預設：2048。 | INT | 否 | 240 至 8594 （步進值：2） |
 | `background` | `auto` 依提示詞判斷，主要為貼紙與標誌回傳透明；`opaque` 從不回傳透明；`transparent` 適合提示詞描述孤立主體的情況。預設：`"auto"`。 | COMBO | 否 | `"auto"`<br>`"opaque"`<br>`"transparent"` |
@@ -26,7 +26,7 @@ ByteDance Seedream 4.5 與 5.0 可根據文字提示詞生成影像（文字轉�
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | 選擇推薦尺寸。選擇 Custom 以使用下方的寬度與高度。預設：此模型的第一個推薦預設。 | COMBO | 否 | 模型專屬的推薦尺寸預設<br>"Custom" |
+| `size_preset` | 選擇建議尺寸。選擇 `Custom` 以使用下方的寬度與高度。預設："(1K) Auto"。`Auto` 讓模型選擇長寬比：通常會保留單一參考影像的形狀，否則會選擇符合提示詞的長寬比。 | COMBO | 否 | 模型專屬的推薦尺寸預設<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | 影像的自訂寬度。僅當 `size_preset` 設為 `Custom` 時此值才有效。預設：2048。 | INT | 否 | 1024 至 4514 （步進值：2） |
 | `height` | 影像的自訂高度。僅當 `size_preset` 設為 `Custom` 時此值才有效。預設：2048。 | INT | 否 | 1024 至 4514 （步進值：2） |
 | `prompt_optimization` | 提供參考影像時的提示詞優化模式：'standard' 可獲得更高品質，'fast' 可縮短生成時間。預設："standard"。 | COMBO | 否 | "standard"<br>"fast" |
@@ -38,7 +38,7 @@ ByteDance Seedream 4.5 與 5.0 可根據文字提示詞生成影像（文字轉�
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | 選擇推薦尺寸。選擇 Custom 以使用下方的寬度與高度。預設：此模型的第一個推薦預設。 | COMBO | 否 | 模型專屬的推薦尺寸預設<br>"Custom" |
+| `size_preset` | 選擇建議尺寸。選擇 `Custom` 以使用下方的寬度與高度。預設："(1K) Auto"。`Auto` 讓模型選擇長寬比：通常會保留單一參考影像的形狀，否則會選擇符合提示詞的長寬比。 | COMBO | 否 | 模型專屬的推薦尺寸預設<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | 影像的自訂寬度。僅當 `size_preset` 設為 `Custom` 時此值才有效。預設：2048。 | INT | 否 | 1024 至 4514 （步進值：2） |
 | `height` | 影像的自訂高度。僅當 `size_preset` 設為 `Custom` 時此值才有效。預設：2048。 | INT | 否 | 1024 至 4514 （步進值：2） |
 | `seed` | 用於生成的種子。預設：42。 | INT | 否 | 0 至 2147483647 |
@@ -114,4 +114,4 @@ ByteDance Seedream 4.5 與 5.0 可根據文字提示詞生成影像（文字轉�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `4f95fbf4bd2af6044c2a4213e3c239554a6247c001d4d864135b17da31e549e1`
+**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`

@@ -16,11 +16,12 @@ Ce nœud hérité génère des modèles 3D finis à partir d'une description tex
 | `modèle_graine` | Graine utilisée pour l'étape de génération de modèle (par défaut : 42). | INT | Non | 0 à 2147483647 |
 | `texture_graine` | Graine utilisée pour l'étape de génération de texture (par défaut : 42). | INT | Non | 0 à 2147483647 |
 | `qualité_texture` | Qualité des textures générées. detailed = textures HD, extreme = textures Ultra 8K (par défaut : standard). | COMBO | Non | "standard"<br>"detailed"<br>"extreme" |
-| `limite_visage` | Nombre maximal de faces. -1 laisse Tripo choisir de manière adaptative (environ 1,4 M de faces sur v3.x standard, 2 M sur detailed). Tripo plafonne silencieusement : les maillages quad à 150 000. (par défaut : -1) | INT | Non | -1 à 2000000 |
+| `limite_visage` | Nombre maximal de faces. -1 laisse Tripo choisir de manière adaptative (environ 1.4M de faces sur v3.1, 1.9M sur v3.5 ; avec une géométrie détaillée 2M et 4.7M). Tripo plafonne silencieusement : les maillages quad à 150 000. (par défaut : -1) | INT | Non | -1 à 5000000 |
 | `quad` | Sortie de maillage quad. Tripo livre les maillages quad au format FBX, donc le résultat arrive sur la sortie FBX et la sortie GLB reste vide. (par défaut : False) | BOOLEAN | Non | true / false |
 | `geometry_quality` | Qualité de la géométrie générée (par défaut : standard). | COMBO | Non | "standard"<br>"detailed" |
 | `smart_low_poly` | Maillage low-poly avec une topologie propre et de style artisanal (500 à 20 000 faces, quad 500 à 10 000). Idéal pour les sujets simples ; les sujets complexes peuvent échouer. (par défaut : False) | BOOLEAN | Non | true / false |
 | `auto_size` | Met à l'échelle les modèles texturés à leur taille réelle en mètres. Tripo stocke la taille sous forme de transformation de scène du modèle et l'intègre lorsque le modèle est converti, riggé ou retargeté ; ignoré sans texture. (par défaut : True) | BOOLEAN | Non | true / false |
+| `upscale` | Suréchantillonner l’image d’entrée avant la génération (sur Text to Model, l’image de concept générée). Gain important pour les images inférieures à environ 256 px, faible au-delà. Uniquement avec `model_version` v3.5-20261108. | BOOLEAN | Non | true / false |
 
 **Remarques :**
 - Ce nœud est obsolète et marqué comme nœud hérité. Il est conservé pour la rétrocompatibilité avec les anciens workflows.
@@ -42,4 +43,4 @@ Ce nœud hérité génère des modèles 3D finis à partir d'une description tex
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `c26c8437ea66d08f7f39865fedeaaf4cf8583ca64b368f3b767ea18918dd6c08`
+**Source fingerprint (SHA-256):** `ea96758fc0da24fa20f539ebdac543c55742e9601024957da9abc127116c5ba8`

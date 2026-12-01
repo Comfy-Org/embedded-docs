@@ -1,6 +1,6 @@
 # OpenAI GPT Image 2.6
 
-Bu düğüm, OpenAI'nin GPT Image API'sini kullanarak görüntüler üretir. Altı modeli destekler — `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` ve `gpt-image-1.5` — görüntü düzenleme için referans görüntüler eklemenize olanak tanır ve bir görüntünün hangi kısımlarının değiştirileceğini belirtmek için maske kullanabilir.
+Bu düğüm, OpenAI'nin GPT Image API'sini kullanarak görüntüler üretir. Beş modeli destekler — `gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2.5-sunburst`, `gpt-image-2` — görüntü düzenleme için referans görüntüler eklemenize olanak tanır ve bir görüntünün hangi kısımlarının değiştirileceğini belirtmek için maske kullanabilir.
 
 ## Girdiler
 
@@ -10,7 +10,7 @@ Bu girdiler her zaman görünür.
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 | --- | --- | --- | --- | --- |
-| `model` | Kullanılacak OpenAI GPT Image modeli. Bir model seçmek, o modele özgü ek parametreleri gösterir. | DYNAMIC_COMBO | Evet | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"`<br>`"gpt-image-1.5"` |
+| `model` | Kullanılacak OpenAI GPT Image modeli. Bir model seçmek, o modele özgü ek parametreleri gösterir. | DYNAMIC_COMBO | Evet | `"gpt-image-2.6-flare"`<br>`"gpt-image-2.6-sunburst"`<br>`"gpt-image-2.5-flare"`<br>`"gpt-image-2.5-sunburst"`<br>`"gpt-image-2"` |
 | `istem` | GPT Image için metin istemi (varsayılan: `""`). | STRING | Evet | Yok |
 | `n` | Kaç görüntü üretileceği (varsayılan: `1`). | INT | Evet | 1 ile 8 arası |
 | `tohum` | Yeniden üretilebilirlik için tohum (varsayılan: `0`). Arka uçta henüz uygulanmadı. | INT | Evet | 0 ile 2147483647 arası |
@@ -58,18 +58,6 @@ Bu girdiler, `model` değeri `gpt-image-2` olarak ayarlandığında görünür.
 | `model.images` | Görüntü düzenleme için isteğe bağlı referans görüntü(ler). En fazla 16 görüntü. Ayrıntılar için Referans Girdileri bölümüne bakın. | IMAGE | Hayır | 0 ile 16 arası |
 | `model.mask` | İç boyama (inpainting) için isteğe bağlı maske (beyaz alanlar değiştirilecektir). Tam olarak bir referans görüntü gerektirir. | MASK | Hayır | Yok |
 
-### gpt-image-1.5 Girdileri
-
-Bu girdiler, `model` değeri `gpt-image-1.5` olarak ayarlandığında görünür.
-
-| Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
-| --- | --- | --- | --- | --- |
-| `boyut` | Görüntü boyutu (varsayılan: `"auto"`). | COMBO | Evet | `"auto"`<br>`"1024x1024"`<br>`"1024x1536"`<br>`"1536x1024"` |
-| `arka_plan` | Görüntüyü arka planlı veya arka plansız döndürür (varsayılan: `"auto"`). | COMBO | Evet | `"auto"`<br>`"opaque"`<br>`"transparent"` |
-| `kalite` | Görüntü kalitesi; maliyeti ve üretim süresini etkiler (varsayılan: `"low"`). | COMBO | Evet | `"low"`<br>`"medium"`<br>`"high"` |
-| `model.images` | Görüntü düzenleme için isteğe bağlı referans görüntü(ler). En fazla 16 görüntü. Ayrıntılar için Referans Girdileri bölümüne bakın. | IMAGE | Hayır | 0 ile 16 arası |
-| `model.mask` | İç boyama (inpainting) için isteğe bağlı maske (beyaz alanlar değiştirilecektir). Tam olarak bir referans görüntü gerektirir. | MASK | Hayır | Yok |
-
 ### Referans Girdileri
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
@@ -97,4 +85,4 @@ Bu girdiler, `model` değeri `gpt-image-1.5` olarak ayarlandığında görünür
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIGPTImageNodeV2/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `36e8dbe4e35d0473ccf16482f640769e8bc30c345bc062a6785a48d7336efa03`
+**Source fingerprint (SHA-256):** `c7cd3dae5f110060a63a8979425bc16c3c7da01e34d0ce2358699717524b3b72`
