@@ -1,0 +1,51 @@
+# Hy3D 3.6: Image(s) to Model
+
+Generate a textured 3D model from one or more images with Hunyuan3D 3.6 (Hy3D 3.6). A front view is required and up to three more views can be connected to improve the result.
+
+## Inputs
+
+### Common Inputs
+
+| Parameter | Description | Data Type | Required | Range |
+|-----------|-------------|-----------|----------|-------|
+| `image` | Front view of the subject. | IMAGE | Yes | - |
+| `image_left` | Left view of the subject. Optional. | IMAGE | No | - |
+| `image_right` | Right view of the subject. Optional. | IMAGE | No | - |
+| `image_back` | Back view of the subject. Optional. | IMAGE | No | - |
+| `face_count` | Approximate target face count; the result can differ. (default: 500000) | INT | Yes | 1000 to 2000000 |
+| `generate_type` | What the node generates. `"Geometry"` returns an untextured mesh as GLB only. | DYNAMIC_COMBO | Yes | `"Normal"`<br>`"Geometry"` |
+| `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. (default: 42) | INT | Yes | 0 to 2147483647 |
+
+### "Normal" Inputs
+
+These inputs appear when `generate_type` is set to `"Normal"`.
+
+| Parameter | Description | Data Type | Required | Range |
+|-----------|-------------|-----------|----------|-------|
+| `texture_resolution` | Resolution of the generated textures. (default: `"4k"`) | COMBO | Yes | `"2k"`<br>`"4k"`<br>`"8k"` |
+| `pbr` | Generate physically based rendering material maps. (default: False) | BOOLEAN | Yes | True<br>False |
+| `bake_lighting` | Bake lighting and shadows into the texture. Off keeps flat base colors that relight correctly in 3D apps. (default: False) | BOOLEAN | Yes | True<br>False |
+
+**Constraints:**
+
+* Every connected image must be at least 128 pixels on each side.
+* Images are downscaled to at most 4900 pixels on the long side before upload.
+* Connecting any of `image_left`, `image_right` or `image_back` switches the request to multi-view mode.
+* `face_count` is an approximate target only; the service may return a mesh with a different count.
+* With `generate_type` set to `"Geometry"`, only the GLB output is filled; the OBJ and texture outputs stay empty.
+
+## Outputs
+
+| Output Name | Description | Data Type |
+|-------------|-------------|-----------|
+| `GLB` | The generated model in GLB format. | FILE3DGLB |
+| `OBJ` | The generated model in OBJ format, with its textures. Empty for geometry-only runs. | FILE3DOBJ |
+| `texture_image` | The base color texture. | IMAGE |
+| `metallic` | The metallic map. | IMAGE |
+| `normal` | The normal map. | IMAGE |
+| `roughness` | The roughness map. | IMAGE |
+
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36ImageToModelNode/en.md)
+
+---
+**Source fingerprint (SHA-256):** `0e256e70748dd22eeae7c89c2d9b3cfaf391631301d31d011913b27a5f5f2407`
