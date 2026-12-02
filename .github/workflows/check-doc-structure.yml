@@ -27,6 +27,8 @@ jobs:
           persist-credentials: false  # the checker runs on PR-controlled content
       - name: Set up Python
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+      - name: Install pipeline dependencies
+        run: pip install -r docs-generation/requirements.txt
       - name: Fetch base ref for changed-files scope
         if: github.event_name == 'pull_request'
         run: git fetch --no-tags origin main:refs/remotes/origin/main

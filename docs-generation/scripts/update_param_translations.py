@@ -299,18 +299,72 @@ def update_doc_with_translations(doc_file, node_name, lang, frontend_translation
     
     return False, []
 
+def validate_param_names(content, node_name, lang, frontend_translations):
+    """Check the Inputs column against the frontend table, independently of renames.
+
+    ``update_doc_with_translations`` only reports a row it can rewrite, i.e. one
+    that still shows the raw schema key. A row showing a stale display name
+    (``Puissance`` where the frontend now says ``Intensité``) is invisible to
+    that path, so validate the rendered names directly.
+
+    Returns (errors, warnings):
+      errors   a row shows a raw schema key that the frontend translates
+      warnings a row shows a name the frontend table does not know - allowed
+               (some pages carry hand-localized names for keys the frontend has
+               no entry for, e.g. ``model_file``), reported for visibility
+    """
+    node_trans = (frontend_translations.get(lang) or {}).get(node_name) or {}
+    inputs = node_trans.get('inputs') or {}
+    translated = {k: v['name'] for k, v in inputs.items()
+                  if isinstance(v, dict) and v.get('name') and v['name'] != k}
+    if not translated:
+        return [], []
+    known = set(translated.values()) | {k for k in inputs if k not in translated}
+
+    errors, warnings = [], []
+    in_inputs = False
+    for line in content.split('\n'):
+        if INPUTS_SECTION_RE.match(line):
+            in_inputs = True
+            continue
+        if H2_ONLY_RE.match(line):
+            in_inputs = False
+            continue
+        if not (in_inputs and line.strip().startswith('|')):
+            continue
+        cells = [c.strip() for c in line.split('|')[1:-1]]
+        if not cells or not re.fullmatch(r'`[^`]+`', cells[0]):
+            continue
+        name = cells[0].strip('`')
+        if name in translated:
+            errors.append(f"{name} should display as {translated[name]}")
+        elif name not in known and not any(name == n for n in translated.values()):
+            warnings.append(f"'{name}' is not a current frontend name")
+    return errors, warnings
+
+
 def _changed_doc_pairs(base):
-    """{(node_name, lang)} for docs changed against *base* (three-dot diff)."""
+    """{(node_name, lang)} for docs changed against *base* (three-dot diff).
+
+    A git failure is fatal: silently returning an empty set would make the CI
+    gate pass without checking anything.
+    """
     import subprocess
     try:
-        out = subprocess.run(
+        result = subprocess.run(
             ["git", "diff", "--name-only", f"{base}...HEAD", "--",
              "comfyui_embedded_docs/docs/"],
-            capture_output=True, text=True, check=True,
+            capture_output=True, text=True,
             cwd=str(DOCS_ROOT.parents[1]),   # repo root: the pathspec is root-relative
-        ).stdout
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return set()
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        print(f"❌ git diff against {base} could not run: {exc}", file=sys.stderr)
+        sys.exit(2)
+    if result.returncode != 0:
+        print(f"❌ git diff against {base} failed (exit {result.returncode}): "
+              f"{result.stderr.strip()}", file=sys.stderr)
+        sys.exit(2)
+    out = result.stdout
     pairs = set()
     for line in out.splitlines():
         parts = line.strip().split("/")
@@ -396,13 +450,22 @@ def main():
     # Process each node
     total_updated = 0
     total_skipped = 0
+    total_invalid = 0
     
+    changed_pairs = _changed_doc_pairs(args.base) if args.changed_only else set()
+
     for node_dir in sorted(node_dirs):
         node_name = node_dir.name
         
-        # Determine which languages to process
-        if args.changed_only and not target_lang:
-            langs_to_process = sorted({l for n, l in _changed_doc_pairs(args.base) if n == node_name})
+        # Determine which languages to process. With --changed-only the language
+        # set is the intersection with the PR's own files, so ``--lang fr`` on a
+        # PR that only touched ja.md processes nothing instead of rewriting fr.md.
+        if args.changed_only:
+            changed_langs = {l for n, l in changed_pairs if n == node_name}
+            if target_lang:
+                langs_to_process = [target_lang] if target_lang in changed_langs else []
+            else:
+                langs_to_process = sorted(changed_langs)
         else:
             langs_to_process = [target_lang] if target_lang else SUPPORTED_LANGS
         
@@ -414,16 +477,26 @@ def main():
             if not doc_file.exists():
                 continue
             
+            content = doc_file.read_text(encoding="utf-8")
+            name_errors, name_warnings = validate_param_names(
+                content, node_name, lang, frontend_trans
+            )
+            for warning in name_warnings:
+                print(f"⚠️  {node_name} ({lang}): {warning}")
+
             # Update document (update_doc_with_translations honors dry_run internally)
             updated, changes = update_doc_with_translations(
                 doc_file, node_name, lang, frontend_trans, dry_run=dry_run
             )
 
+            if name_errors:
+                print(f"❌ {node_name} ({lang}): {'; '.join(name_errors)}")
+                total_invalid += 1
             if updated:
                 prefix = "🔍 Would update" if dry_run else "✅ Updated"
                 print(f"{prefix} {node_name} ({lang}): {', '.join(changes)}")
                 total_updated += 1
-            else:
+            elif not name_errors:
                 total_skipped += 1
     
     print("\n" + "=" * 80)
@@ -434,10 +507,16 @@ def main():
     else:
         print(f"✅ Updated: {total_updated}")
     print(f"⏭️  Skipped: {total_skipped}")
+    if total_invalid:
+        print(f"❌ Invalid: {total_invalid}")
     if dry_run:
         print("\n💡 Run without --dry-run to apply changes")
     print("=" * 80)
 
+    if args.check_only and total_invalid:
+        print(f"\n❌ {total_invalid} file(s) show an Inputs name the frontend translates "
+              f"differently - see the per-file lines above.")
+        sys.exit(1)
     if args.check_only and total_updated:
         print(f"\n❌ {total_updated} file(s) carry an Inputs parameter name that differs "
               f"from the ComfyUI frontend.\n   Fix with: python "
