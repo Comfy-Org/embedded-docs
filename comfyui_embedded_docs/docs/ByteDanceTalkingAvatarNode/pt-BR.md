@@ -8,7 +8,7 @@ Anime um retrato em um vídeo com sincronia labial da pessoa falando ou cantando
 | --- | --- | --- | --- | --- |
 | `model` | Modelo a usar. Selecionar um modelo revela suas entradas abaixo. | DYNAMIC_COMBO | Sim | `"OmniHuman 2.0"` |
 | `image` | Retrato da pessoa ou personagem a ser animado. Pelo menos 300 px em cada lado, proporção entre 1:2.5 e 2.5:1. | IMAGE | Sim | - |
-| `audio` | Fala ou canto que conduz o vídeo, de 4 a 300 segundos. O vídeo tem a mesma duração do áudio, arredondada para segundos inteiros. | AUDIO | Sim | 4 a 300 segundos |
+| `audio` | Fala ou canto que conduz o vídeo, de 4 a 300 segundos. O vídeo tem a mesma duração do áudio, arredondada para cima para segundos inteiros. | AUDIO | Sim | 4 a 300 segundos |
 | `prompt` | Direção opcional para movimento, emoção e câmera. Com várias pessoas na imagem, diga quem fala, por exemplo, "Apenas a mulher à direita está falando." Um diálogo com duas vozes é dividido entre duas pessoas automaticamente. (padrão: string vazia) | STRING | Não | Qualquer texto |
 | `seed` | A seed controla se o nó deve ser executado novamente; os resultados são não determinísticos independentemente da seed. (padrão: 42) | INT | Sim | 0 a 2147483647 |
 
