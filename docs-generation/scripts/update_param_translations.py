@@ -336,7 +336,8 @@ def validate_param_names(content, node_name, lang, frontend_translations):
         cells = [c.strip() for c in line.split('|')[1:-1]]
         if not cells:
             continue
-        if all(not c or re.fullmatch(r':?-{2,}:?', c) for c in cells):
+        dashes = [bool(c) and bool(re.fullmatch(r':?-{2,}:?', c)) for c in cells]
+        if any(dashes) and all(d or not c for d, c in zip(dashes, cells)):
             # separator row: the row above it is the table header, drop it
             if rows:
                 rows.pop()
