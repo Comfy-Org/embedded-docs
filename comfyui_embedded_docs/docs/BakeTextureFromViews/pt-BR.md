@@ -18,7 +18,7 @@ Projeta imagens renderizadas de volta no layout UV da malha. Renderize a malha c
 
 | Nome da saída | Descrição | Tipo de dados |
 | --- | --- | --- |
-| `base_color` | A textura resultante do bake, para Apply Texture to Mesh. | IMAGE |
+| `image` | A textura resultante do bake, para Apply Texture to Mesh. | IMAGE |
 | `confidence` | Para cada texel, o quão frontal foi a melhor vista que o viu; 0 significa não visto. | MASK |
 
 Nota: Renderizações feitas com uma transformação de modelo do visualizador não se alinham com o bake, e apenas a primeira malha de um lote é usada.
@@ -26,4 +26,4 @@ Nota: Renderizações feitas com uma transformação de modelo do visualizador n
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`
