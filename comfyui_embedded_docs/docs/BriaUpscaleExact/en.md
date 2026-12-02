@@ -1,6 +1,6 @@
 # Bria Upscale Exact
 
-Upscale an image up to 4x with Bria Upscale Exact, which keeps the original detail instead of inventing new texture. Inputs up to 16.8 megapixels are accepted and the result can reach 70 megapixels.
+Upscale an image up to 4x with Bria Upscale Exact, which keeps the original detail instead of inventing new texture. Inputs up to 16,777,216 pixels (4096x4096) are accepted and the result can reach 70 megapixels.
 
 ## Inputs
 
@@ -23,7 +23,7 @@ When `moderation` is set to `"true"`, two sub-options appear:
 
 * The image input must contain exactly one image. Connect a single image, not a batch.
 * The short side of the image must be at least 256 pixels, and the aspect ratio can be at most 15.9:1. Crop extremely elongated images first, otherwise the node stops with an error.
-* Images larger than 16.8 megapixels (4096x4096) raise an error unless `auto_downscale` is enabled, in which case the image is downscaled before upscaling.
+* Images larger than 16,777,216 pixels (4096x4096) raise an error unless `auto_downscale` is enabled, in which case the image is downscaled before upscaling.
 * A result larger than 70 megapixels raises an error unless `auto_downscale` is enabled, in which case the factor is lowered automatically.
 
 ## Outputs

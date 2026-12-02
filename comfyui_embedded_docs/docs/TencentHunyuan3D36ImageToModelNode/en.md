@@ -40,9 +40,9 @@ These inputs appear when `generate_type` is set to `"Normal"`.
 | `GLB` | The generated model in GLB format. | FILE3DGLB |
 | `OBJ` | The generated model in OBJ format, with its textures. Empty for geometry-only runs. | FILE3DOBJ |
 | `texture_image` | The base color texture. | IMAGE |
-| `metallic` | The metallic map. A black 1x1 image when the result has none. | IMAGE |
-| `normal` | The normal map. A black 1x1 image when the result has none. | IMAGE |
-| `roughness` | The roughness map. A black 1x1 image when the result has none. | IMAGE |
+| `metallic` | The metallic map. Empty for geometry-only runs; a black 1x1 image when an OBJ result has no metallic map. | IMAGE |
+| `normal` | The normal map. Empty for geometry-only runs; a black 1x1 image when an OBJ result has no normal map. | IMAGE |
+| `roughness` | The roughness map. Empty for geometry-only runs; a black 1x1 image when an OBJ result has no roughness map. | IMAGE |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36ImageToModelNode/en.md)
 

@@ -1,6 +1,6 @@
 # ByteDance Seed Audio 1.5 Video to Audio
 
-Pon voz a un video con ByteDance Seed Audio 1.5: habla sincronizada con la imagen, con ambiente, efectos de sonido y música que coincidan. Clona hasta 6 voces a partir de clips o usa una voz predefinida. El nodo devuelve el video con su nueva banda sonora, la banda sonora sola y los subtítulos.
+Pon voz a un video con ByteDance Seed Audio 1.5: habla sincronizada con la imagen, con ambiente, efectos de sonido y música acordes. Clona hasta 6 voces a partir de clips o usa una voz preestablecida. El nodo devuelve el video con su nueva banda sonora, la banda sonora por sí sola y los subtítulos.
 
 ## Entradas
 
@@ -8,8 +8,8 @@ Pon voz a un video con ByteDance Seed Audio 1.5: habla sincronizada con la image
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `video` | Video al que se le pondrá voz, de 4 segundos a 6 minutos. Los videos mayores de 1920x1080 se reducen, y el video de salida conserva ese tamaño. | VIDEO | Sí | 4 segundos a 6 minutos |
-| `prompt` | Escribe entre comillas las palabras exactas que se van a pronunciar; el modelo rechaza los prompts sin palabras habladas. Describe las voces, la emoción y los sonidos fuera de las comillas, y haz referencia a los clips de voz como `@Audio1`, `@Audio2`, ... en el orden de los sockets. En un video en el que alguien habla, escribe lo que dice esa persona; esa persona conserva su propia voz. El audio tiene la misma duración que el video. | STRING | Sí | - |
+| `video` | Video al que se le dará voz, de 4 segundos a 6 minutos. Los videos mayores de 1920x1080 se reducen, y el video de salida conserva ese tamaño. | VIDEO | Sí | 4 segundos a 6 minutos |
+| `prompt` | Escribe entre comillas las palabras exactas que se pronunciarán; el modelo rechaza las indicaciones que no contienen palabras habladas. Describe las voces, la emoción y los sonidos fuera de las comillas, y haz referencia a los clips de voz como `@Audio1`, `@Audio2`, ... en el orden de los sockets. En un video donde alguien habla, escribe lo que dice esa persona: `"text only"` conserva la voz de esa persona cuando el video tiene habla audible, `"voice clips"` clona las voces que conectas, y `"preset voice"` lee las líneas con la voz seleccionada. El audio tiene la misma duración que el video. | STRING | Sí | - |
 | `reference_mode` | Cómo se condiciona la voz: `"text only"` describe todo en el prompt, `"voice clips"` clona hasta 6 clips y `"preset voice"` usa una voz integrada. | DYNAMIC_COMBO | Sí | `"text only"`<br>`"voice clips"`<br>`"preset voice"` |
 | `pitch_rate` | Desplazamiento de tono en semitonos. (predeterminado: 0) | INT | Sí | -12 a 12 |
 | `seed` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. (predeterminado: 42) | INT | Sí | 0 a 2147483647 |
@@ -20,7 +20,7 @@ Estas entradas aparecen cuando `reference_mode` se establece en `"voice clips"`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `voices` | Voces que se van a clonar, a las que se hace referencia como `@Audio1`, `@Audio2`, ... en el prompt, en el orden de los sockets. Se usan los primeros 30 segundos de cada clip. | AUTOGROW | Sí | 1 a 6 clips |
+| `voices` | Voces que se clonarán, a las que se hace referencia como `@Audio1`, `@Audio2`, ... en el prompt, en el orden de los sockets. Solo se usan el primer canal y los primeros 30 segundos de cada clip; un clip de menos de 2 segundos se rellena hasta 2 segundos. | AUTOGROW | Sí | 1 a 6 clips |
 
 ### Entradas de "preset voice"
 
@@ -28,12 +28,12 @@ Estas entradas aparecen cuando `reference_mode` se establece en `"preset voice"`
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `preset_voice` | Voz integrada que lee el prompt. Las etiquetas `@AudioN` no se usan como referencias en este modo. | COMBO | Sí | Voces predefinidas integradas (primera opción seleccionada de forma predeterminada) |
+| `preset_voice` | Voz integrada que lee el prompt. Las etiquetas `@AudioN` no se usan como referencias en este modo. | COMBO | Sí | Voces preestablecidas integradas (la primera opción se selecciona de forma predeterminada) |
 
 **Restricciones:**
 
-* El video debe durar entre 4 segundos y 6 minutos. Los videos mayores de 1920x1080 se reducen antes de la carga, y el video devuelto conserva ese tamaño menor.
-* El prompt debe contener las palabras que se van a pronunciar; de lo contrario, el modelo informa que no se encontró habla.
+* El video debe durar entre 4 segundos y 6 minutos. Los videos mayores de 1920x1080 se reducen antes de subirse, y el video devuelto conserva ese tamaño menor.
+* El prompt debe contener las palabras que se pronunciarán; de lo contrario, el modelo informa que no se encontró habla.
 * En el modo `"voice clips"`, se pueden conectar hasta 6 clips y solo se usan los primeros 30 segundos de cada clip.
 
 ## Salidas

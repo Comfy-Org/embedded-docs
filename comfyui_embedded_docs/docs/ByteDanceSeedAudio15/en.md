@@ -20,7 +20,7 @@ These inputs appear when `reference_mode` is set to `"voice clips"`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Voices to clone, referred to as `@Audio1`, `@Audio2`, ... in the prompt, in socket order. The first 30 seconds of each clip are used. | AUTOGROW | Yes | 1 to 6 clips |
+| `voices` | Voices to clone, referred to as `@Audio1`, `@Audio2`, ... in the prompt, in socket order. Only the first channel and the first 30 seconds of each clip are used; a clip shorter than 2 seconds is padded to 2 seconds. | AUTOGROW | Yes | 1 to 6 clips |
 
 ### "preset voice" Inputs
 
