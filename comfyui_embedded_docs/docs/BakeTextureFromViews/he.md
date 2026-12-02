@@ -18,7 +18,7 @@
 
 | שם פלט | תיאור | סוג נתונים |
 | --- | --- | --- |
-| `base_color` | הטקסטורה שנאפתה, עבור Apply Texture to Mesh. | IMAGE |
+| `image` | הטקסטורה שנאפתה, עבור Apply Texture to Mesh. | IMAGE |
 | `confidence` | לכל טקסל, עד כמה המבט הטוב ביותר ראה אותו חזיתית; 0 פירושו שלא נראה. | MASK |
 
 הערה: רינדורים שנוצרו עם טרנספורמציית מודל של מציג לא מתיישרים עם האפייה, ורק הרשת הראשונה באצווה משמשת.
@@ -26,4 +26,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`

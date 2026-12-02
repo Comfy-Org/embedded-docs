@@ -18,7 +18,7 @@ Render edilmiş görüntüleri mesh'in UV düzenine geri yansıtır. Mesh'i Rend
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `base_color` | Bake edilmiş doku; Apply Texture to Mesh için. | IMAGE |
+| `image` | Bake edilmiş doku; Apply Texture to Mesh için. | IMAGE |
 | `confidence` | Texel başına, en iyi görünümün onu ne kadar doğrudan gördüğü; 0 görülmedi anlamına gelir. | MASK |
 
 Not: Görüntüleyici model dönüşümüyle yapılan render'lar bake ile hizalanmaz ve bir batch'in yalnızca ilk mesh'i kullanılır.
@@ -26,4 +26,4 @@ Not: Görüntüleyici model dönüşümüyle yapılan render'lar bake ile hizala
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`
