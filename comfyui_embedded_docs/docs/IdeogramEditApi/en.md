@@ -4,7 +4,7 @@ Edit or combine up to 5 images guided by a text prompt with Ideogram 4.6 or 4.5.
 
 ## Inputs
 
-Selecting a `model` determines which inputs appear. Ideogram 4.6 adds `background`, `(4K)` sizes and custom sizes up to 8192 pixels per side; 4.5 keeps the `(1K)` and `(2K)` presets with at most 4608 pixels per side. Both models offer the `very_low`, `low`, `medium` and `high` quality tiers here.
+Selecting a `model` determines which inputs appear. Ideogram 4.6 adds `background`, `(4K)` sizes and custom sizes up to 8192 pixels per side; 4.5 keeps the `(1K)` and `(2K)` presets with at most 4608 pixels per side. Both models offer the `very_low`, `low`, `medium` and `high` quality tiers here. On 4.6 the `very_low` tier is capped at 4,194,304 pixels (2048x2048): the 4K presets and any custom size above that are rejected with a request error, so pick a smaller size or a higher tier.
 
 ### Common Inputs
 

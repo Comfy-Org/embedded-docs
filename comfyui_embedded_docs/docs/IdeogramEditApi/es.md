@@ -4,7 +4,7 @@ Edita o combina hasta 5 imágenes guiado por un prompt de texto con Ideogram 4.6
 
 ## Entradas
 
-Seleccionar un `model` determina qué entradas aparecen. Ideogram 4.6 añade `background`, tamaños `(4K)` y tamaños personalizados de hasta 8192 píxeles por lado; 4.5 conserva los preajustes `(1K)` y `(2K)` con un máximo de 4608 píxeles por lado. Ambos modelos ofrecen aquí los niveles de calidad `very_low`, `low`, `medium` y `high`.
+Seleccionar un `model` determina qué entradas aparecen. Ideogram 4.6 añade `background`, tamaños `(4K)` y tamaños personalizados de hasta 8192 píxeles por lado; 4.5 conserva los preajustes `(1K)` y `(2K)` con un máximo de 4608 píxeles por lado. Ambos modelos ofrecen aquí los niveles de calidad `very_low`, `low`, `medium` y `high`. En 4.6 el nivel `very_low` está limitado a 4.194.304 píxeles (2048x2048): los ajustes 4K y cualquier tamaño personalizado superior se rechazan con un error de petición, así que elige un tamaño menor o un nivel superior.
 
 ### Entradas comunes
 

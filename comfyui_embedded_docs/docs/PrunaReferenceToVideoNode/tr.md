@@ -18,7 +18,7 @@ Pruna P-Video-2 Pro Reference to Video ile referans görüntüler, videolar ve s
 | `istem` | Videoyu açıklar. Referanslara `@Image1`, `@Video1` veya `@Audio1` olarak atıfta bulunun (varsayılan: boş). En fazla 5000 karakter. | STRING | Evet | 1 ile 5000 karakter arası |
 | `model.first_frame` | Videonun başladığı görüntü. 9 görüntü sınırına dahil edilir. | IMAGE | Hayır | - |
 | `model.last_frame` | Videonun bittiği görüntü. 9 görüntü sınırına dahil edilir. | IMAGE | Hayır | - |
-| `keep_audio` | Bağlı sesi film müziği olarak kullanın ve videoyu buna uyacak şekilde oluşturun (varsayılan: False). Tam olarak bir ses gerektirir: daha kısa sesin ardından oluşturulan ses gelir; daha uzun ses ise süreye göre kesilir. | BOOLEAN | Evet | `True`<br>`False` |
+| `keep_audio` | Bağlı sesi fon müziği olarak kullanır ve ona uygun bir video üretir (varsayılan: False). Tam olarak bir ses gerektirir: kısa ses üretilmiş sesle devam eder, uzun ses video süresine kırpılır ve bu süreye 1 saniyeden yakın olan ses videonun uzunluğunu belirler. | BOOLEAN | Evet | `True`<br>`False` |
 | `süre` | Videonun saniye cinsinden uzunluğu (varsayılan: `"5"`). | COMBO | Evet | `"5"`<br>`"6"`<br>`"7"`<br>`"8"`<br>`"9"`<br>`"10"`<br>`"11"`<br>`"12"`<br>`"13"`<br>`"14"` |
 | `çözünürlük` | Çıktı çözünürlüğü (varsayılan: `"768p"`). 1080p, 2k ve 4k, oluşturulan 768p videoyu üst ölçekler. | COMBO | Evet | `"480p"`<br>`"768p"`<br>`"1080p"`<br>`"2k"`<br>`"4k"` |
 | `kip` | `"cost"` daha ucuzdur, `"speed"` daha hızlı oluşturur (varsayılan: `"speed"`). | COMBO | Evet | `"cost"`<br>`"speed"` |

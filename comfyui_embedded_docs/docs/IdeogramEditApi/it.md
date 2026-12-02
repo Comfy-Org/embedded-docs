@@ -4,7 +4,7 @@ Modifica o combina fino a 5 immagini guidate da un prompt testuale con Ideogram 
 
 ## Input
 
-La selezione di un `model` determina quali input vengono visualizzati. Ideogram 4.6 aggiunge il parametro `background`, le dimensioni `(4K)` e dimensioni personalizzate fino a 8192 pixel per lato; 4.5 mantiene i preset `(1K)` e `(2K)` con al massimo 4608 pixel per lato. Entrambi i modelli offrono qui i livelli di qualità `very_low`, `low`, `medium` e `high`.
+La selezione di un `model` determina quali input vengono visualizzati. Ideogram 4.6 aggiunge il parametro `background`, le dimensioni `(4K)` e dimensioni personalizzate fino a 8192 pixel per lato; 4.5 mantiene i preset `(1K)` e `(2K)` con al massimo 4608 pixel per lato. Entrambi i modelli offrono qui i livelli di qualità `very_low`, `low`, `medium` e `high`. Su 4.6 il livello `very_low` è limitato a 4.194.304 pixel (2048x2048): i preset 4K e qualsiasi dimensione personalizzata superiore vengono rifiutati con un errore di richiesta, quindi scegli una dimensione minore o un livello superiore.
 
 ### Input comuni
 

@@ -2,13 +2,13 @@
 
 Tripo: Smart UV riesegue l'unwrap delle UV di un modello e rimappa le sue texture, rig e animazione sul nuovo layout. Usalo quando il layout UV originale di un modello non è utilizzabile, ad esempio dopo una retopologia o quando è necessario rifare le cuciture delle texture. Il modello di input non deve superare gli 80.000 triangoli (un quad conta come due), quindi riduci prima i modelli più grandi con Tripo: Retopology o un `face_limit`.
 
-> **Nota:** Tripo conserva i record delle attività sui propri server per 7 giorni (con decorrenza dal 1° dicembre 2026). Un ID attività più vecchio di tale periodo non può più essere risolto, quindi, se si riesegue un workflow salvato dopo la scadenza, il nodo restituisce un errore. Riesegui i nodi Tripo a monte che hanno prodotto l'attività oppure reimporta un modello scaricato con **Tripo: Import Model**. Scarica il modello prima della chiusura della finestra: un asset scaduto non può essere recuperato dal record dell'attività.
+> **Nota:** Tripo conserva i record delle attività sui propri server per un massimo di 7 giorni (con decorrenza dal 1° dicembre 2026). Un ID attività più vecchio di tale periodo non può più essere risolto, quindi, se si riesegue un workflow salvato dopo la scadenza, il nodo restituisce un errore. Riesegui i nodi Tripo a monte che hanno prodotto l'attività oppure reimporta un modello scaricato con **Tripo: Import Model**. Scarica il modello prima della chiusura della finestra: un asset scaduto non può essere recuperato dal record dell'attività.
 
 ## Input
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | ID attività del modello di cui eseguire nuovamente l'unwrap. Accetta un ID attività modello da un nodo di generazione Tripo oppure un ID attività di rig, retarget o segmentazione. | MODEL_TASK_ID | Sì | ID attività Tripo |
+| `model_task_id` | ID attività del modello da srotolare di nuovo. Usa un ID attività di modello da un nodo di generazione Tripo (`text_to_model`, `image_to_model` o `multiview_to_model`). L'input accetta anche ID attività rig, retarget e segment, ma l'endpoint Smart UV può rifiutarli. | MODEL_TASK_ID | Sì | ID attività Tripo |
 | `bake` | Esegue il bake delle texture esistenti sul nuovo layout UV. Se disattivato, salta il bake e restituisce il modello senza le texture di colore (predefinito: True). | BOOLEAN | Sì | `True`<br>`False` |
 
 ## Output

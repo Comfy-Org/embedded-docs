@@ -4,7 +4,7 @@ Bearbeiten oder kombinieren Sie bis zu 5 Bilder anhand einer Textaufforderung mi
 
 ## Eingaben
 
-Die Auswahl von `model` bestimmt, welche Eingaben angezeigt werden. Ideogram 4.6 fügt `background`, `(4K)`-Größen und benutzerdefinierte Größen bis zu 8192 Pixeln pro Seite hinzu; 4.5 behält die Voreinstellungen `(1K)` und `(2K)` mit höchstens 4608 Pixeln pro Seite. Beide Modelle bieten hier die Qualitätsstufen `very_low`, `low`, `medium` und `high`.
+Die Auswahl von `model` bestimmt, welche Eingaben angezeigt werden. Ideogram 4.6 fügt `background`, `(4K)`-Größen und benutzerdefinierte Größen bis zu 8192 Pixeln pro Seite hinzu; 4.5 behält die Voreinstellungen `(1K)` und `(2K)` mit höchstens 4608 Pixeln pro Seite. Beide Modelle bieten hier die Qualitätsstufen `very_low`, `low`, `medium` und `high`. In 4.6 ist die Stufe `very_low` auf 4.194.304 Pixel (2048x2048) begrenzt: Die 4K-Voreinstellungen und jede größere benutzerdefinierte Größe werden mit einem Anfragefehler abgelehnt; wähle eine kleinere Größe oder eine höhere Stufe.
 
 ### Gemeinsame Eingaben
 

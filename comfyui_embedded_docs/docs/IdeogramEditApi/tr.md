@@ -4,7 +4,7 @@ Ideogram 4.6 veya 4.5 ile bir metin istemi rehberliğinde en fazla 5 görseli d�
 
 ## Girdiler
 
-Bir `model` seçmek hangi girdilerin görüneceğini belirler. Ideogram 4.6, `background`, `(4K)` boyutları ve kenar başına 8192 piksele kadar özel boyutlar ekler; 4.5, kenar başına en fazla 4608 piksel olacak şekilde `(1K)` ve `(2K)` ön ayarlarını korur. Her iki model de burada `very_low`, `low`, `medium` ve `high` kalite kademelerini sunar.
+Bir `model` seçmek hangi girdilerin görüneceğini belirler. Ideogram 4.6, `background`, `(4K)` boyutları ve kenar başına 8192 piksele kadar özel boyutlar ekler; 4.5, kenar başına en fazla 4608 piksel olacak şekilde `(1K)` ve `(2K)` ön ayarlarını korur. Her iki model de burada `very_low`, `low`, `medium` ve `high` kalite kademelerini sunar. 4.6'da `very_low` kademesi 4.194.304 piksel (2048x2048) ile sınırlıdır: 4K ön ayarları ve bundan büyük özel boyutlar istek hatasıyla reddedilir; daha küçük bir boyut veya daha yüksek bir kademe seçin.
 
 ### Ortak Girdiler
 

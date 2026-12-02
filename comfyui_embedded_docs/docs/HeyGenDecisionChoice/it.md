@@ -8,7 +8,7 @@ Scegli una delle opzioni che hai definito per il testo, le immagini, l'audio o i
 |-----------|-------------|--------------|--------------|------------|
 | `modello` | Modello da utilizzare. `heygen-decision-1-turbo` è più veloce e costa meno di `heygen-decision-1` (predefinito: `"heygen-decision-1"`). | COMBO | Sì | `"heygen-decision-1"`<br>`"heygen-decision-1-turbo"` |
 | `domanda` | La domanda a cui rispondono le opzioni, fino a 5000 caratteri (predefinito: "What style is the image?"). | STRING | Sì | 1 a 5000 caratteri |
-| `opzioni` | Un'opzione per riga, usata esattamente come digitata, fino a 128 caratteri ciascuna. Aggiungi un'opzione come `other` per gli input che non rientrano in nessuna di esse (predefinito: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Sì | 2 a 255 opzioni |
+| `opzioni` | Un'opzione per riga, massimo 128 caratteri ciascuna. Gli spazi iniziali e finali di ogni riga vengono rimossi, quindi usa negli input di Branch i nomi già ripuliti. Aggiungi un'opzione come `other` per gli input che non rientrano in nessuna (predefinito: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Sì | 2 a 255 opzioni |
 | `immagini` | Immagini da classificare, fino a 4 in totale, contando ogni frame di un batch. Sono numerate da `image_1` a `image_4` in ordine attraverso i socket. | IMAGE | No | Fino a 4 immagini |
 | `audio_1` | Audio da classificare, fino a 30 minuti. | AUDIO | No | Fino a 30 minuti |
 | `video_1` | Video da classificare, fino a 60 secondi. | VIDEO | No | Fino a 60 secondi |

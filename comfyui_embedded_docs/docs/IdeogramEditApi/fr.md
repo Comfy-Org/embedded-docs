@@ -4,7 +4,7 @@ Modifiez ou combinez jusqu’à 5 images guidées par un prompt textuel avec Ide
 
 ## Entrées
 
-La sélection d’un `model` détermine les entrées qui apparaissent. Ideogram 4.6 ajoute `background`, les tailles `(4K)` et des tailles personnalisées jusqu’à 8192 pixels par côté ; 4.5 conserve les préréglages `(1K)` et `(2K)` avec au plus 4608 pixels par côté. Les deux modèles proposent ici les niveaux de qualité `very_low`, `low`, `medium` et `high`.
+La sélection d’un `model` détermine les entrées qui apparaissent. Ideogram 4.6 ajoute `background`, les tailles `(4K)` et des tailles personnalisées jusqu’à 8192 pixels par côté ; 4.5 conserve les préréglages `(1K)` et `(2K)` avec au plus 4608 pixels par côté. Les deux modèles proposent ici les niveaux de qualité `very_low`, `low`, `medium` et `high`. En 4.6, le niveau `very_low` est plafonné à 4 194 304 pixels (2048x2048) : les préréglages 4K et toute taille personnalisée supérieure sont refusés avec une erreur de requête, choisissez donc une taille plus petite ou un niveau supérieur.
 
 ### Entrées communes
 
