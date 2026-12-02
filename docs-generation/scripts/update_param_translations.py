@@ -336,8 +336,7 @@ def validate_param_names(content, node_name, lang, frontend_translations):
         cells = [c.strip() for c in line.split('|')[1:-1]]
         if not cells:
             continue
-        dashes = [bool(c) and bool(re.fullmatch(r':?-{2,}:?', c)) for c in cells]
-        if any(dashes) and all(d or not c for d, c in zip(dashes, cells)):
+        if all(c and re.fullmatch(r':?-{2,}:?', c) for c in cells):
             # separator row: the row above it is the table header, drop it
             if rows:
                 rows.pop()
@@ -351,8 +350,21 @@ def validate_param_names(content, node_name, lang, frontend_translations):
         # Names are backticked in our pages, but a plain first cell still has to be
         # checked: otherwise a page that lost the backticks also skips this gate.
         name = first.strip('`') if re.fullmatch(r'`[^`]+`', first) else first
-        if name in translated:
-            errors.append(f"{name} should display as {translated[name]}")
+        # DynamicCombo rows use dotted names (model.aspect_ratio) while the
+        # frontend table keys the sub-input as model_aspect_ratio, so try the
+        # underscore variants too: otherwise a dotted raw key only warns.
+        lookup = name
+        if name not in translated and '.' in name:
+            head, _, tail = name.partition('.')
+            # Only a real sub-input of a known parent key qualifies: legacy pages
+            # also carry names like 'double_layers.0.' whose dot is part of the label.
+            if tail and head in known:
+                for variant in (name.replace('.', '_'), f'{head}_{tail.replace(".", "_")}'):
+                    if variant in translated:
+                        lookup = variant
+                        break
+        if lookup in translated and translated[lookup] != name:
+            errors.append(f"{name} should display as {translated[lookup]}")
         elif name not in known and not any(name == n for n in translated.values()):
             warnings.append(f"'{name}' is not a current frontend name")
     return errors, warnings
