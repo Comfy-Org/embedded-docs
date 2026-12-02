@@ -10,6 +10,7 @@ Le nœud Remove Background génère un masque de premier plan qui sépare le suj
 |-----------|-------------|-----------------|--------|-------|
 | `modèle_de_suppression_arrière-plan` | Modèle de suppression d'arrière-plan utilisé pour générer le masque | BACKGROUND_REMOVAL_MODEL | Oui | N/A |
 | `image` | Image d'entrée dont il faut supprimer l'arrière-plan | IMAGE | Oui | N/A |
+| `resolution` | Taille carrée à laquelle l'image est redimensionnée avant l'inférence. Utilisez la taille d'entraînement du modèle, par exemple 1024 pour BiRefNet et 2048 pour BiRefNet_HR. Option avancée (valeur par défaut : 1024). | INT | Non | 256 à 4096 (pas 32) |
 
 ## Sorties
 
@@ -20,4 +21,4 @@ Le nœud Remove Background génère un masque de premier plan qui sépare le suj
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RemoveBackground/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `75b415acedaeaa1a694aeba2e4b0367524c6878e3e4a1f48b2a62898c68109f9`
+**Source fingerprint (SHA-256):** `d756a39e427266373464f98990c670891be3836ef851709574a00301f87fe0f6`
