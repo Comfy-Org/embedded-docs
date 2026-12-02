@@ -18,6 +18,14 @@
 |-------------|-------------|-----------|
 | `VIDEO` | 연결된 비디오입니다. | VIDEO |
 
+## 워크플로 예시
+
+아래 워크플로는 두 클립을 입력 순서대로 이어 붙이고 저장합니다. 디코딩이 필요한 클립은 첫 번째 클립의 프레임 레이트에 맞춰지고, 오디오는 첫 번째 클립의 샘플 레이트와 채널 수로 리샘플링됩니다. 호환되는 인코딩된 클립은 디코딩 없이 그대로 먹싱되므로 각자의 프레임 레이트를 유지합니다. 프레임 크기는 같아야 합니다. 오디오가 있는 클립과 없는 클립을 섞으려면 `complete_audio` 로 사운드트랙을 제공해야 이어집니다.
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/concatenatevideo.mp4" type="video/mp4">
+</video>
+
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ConcatenateVideo/ko.md)
 
 ---

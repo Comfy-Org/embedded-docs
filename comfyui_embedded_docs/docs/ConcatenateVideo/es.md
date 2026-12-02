@@ -18,6 +18,14 @@ Concatena varios segmentos de video en un solo video, preservando el orden en qu
 |------------------|-------------|---------------|
 | `VIDEO` | El video concatenado. | VIDEO |
 
+## Ejemplo de Flujo de Trabajo
+
+El flujo de trabajo siguiente une dos clips en el orden de entrada y guarda el resultado. Los clips que hay que decodificar se adaptan a la frecuencia de fotogramas del primero, y su audio se remuestrea a la frecuencia de muestreo y los canales del primero. Los clips codificados compatibles se multiplexan sin decodificar, así que conservan su propia frecuencia de fotogramas. El tamaño de fotograma debe coincidir, y un conjunto que mezcla clips con y sin audio solo se une si `complete_audio` aporta la pista de sonido.
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/concatenatevideo.mp4" type="video/mp4">
+</video>
+
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ConcatenateVideo/es.md)
 
 ---

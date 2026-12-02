@@ -18,6 +18,14 @@ Concatenates multiple video segments into a single video, preserving the order i
 |-------------|-------------|-----------|
 | `VIDEO` | The concatenated video. | VIDEO |
 
+## Workflow Example
+
+The workflow below joins two clips in input order and saves the result. Clips that have to be decoded are conformed to the first clip's frame rate, and their audio is resampled to the first clip's sample rate and channel count. Compatible encoded clips are muxed without decoding, so they keep their own frame rate. The frame size must match, and clips with and without audio only join when `complete_audio` supplies the soundtrack.
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/concatenatevideo.mp4" type="video/mp4">
+</video>
+
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ConcatenateVideo/en.md)
 
 ---

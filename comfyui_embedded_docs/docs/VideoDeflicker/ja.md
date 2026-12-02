@@ -24,6 +24,14 @@
 | --- | --- | --- |
 | `IMAGE` | ちらつきが除去されたフレーム。サイズとフレーム数は `images` と同じです。 | IMAGE |
 
+## ワークフロー例
+
+以下のワークフローでは、フレームごとにアップスケールしたクリップを元のクリップを基準にデフリッカーします。`Load Optical Flow Model` が RAFT モデルを供給し、`Get Video Components` がちらつく `images` を供給し、元のクリップを `guide` に接続します。`guide` は解像度を問いません。動きに沿って平滑化し、ガイドとの動き補償済みの差分が平滑化の強さを決めますが、ガイドの画素が出力に混ざることはありません。
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/videodeflicker.mp4" type="video/mp4">
+</video>
+
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/VideoDeflicker/ja.md)
 
 ---

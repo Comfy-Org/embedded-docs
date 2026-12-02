@@ -17,6 +17,14 @@
 | `blue` | 青チャンネルです。3 チャンネルのグレースケール画像として出力されます。 | IMAGE |
 | `alpha` | マスクとしてのアルファです。Load Image と同じ方法で反転されるため、1 は完全に透明なピクセルを示します。アルファチャンネルを持たない画像では、すべてゼロのマスクが返されます。 | MASK |
 
+## ワークフロー例
+
+以下のワークフローは画像を読み込み、赤・緑・青の 3 枚に分割して各チャンネルをプレビューします。`alpha` 出力はマスクで、ここでは接続していません。各色の出力は 3 チャンネルのグレースケール画像です。1 チャンネルのファイルとして保存するには、チャンネルを `Save Image (Advanced)` に接続し、`channels` を grayscale に設定します。RGB は 3 プレーンを保ち、RGBA はアルファを追加します。
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/splitimagechannels.mp4" type="video/mp4">
+</video>
+
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SplitImageChannels/ja.md)
 
 ---

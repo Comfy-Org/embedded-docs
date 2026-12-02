@@ -24,6 +24,14 @@ Elimina el parpadeo temporal de un vídeo procesado, de modo que cada fotograma 
 | --- | --- | --- |
 | `IMAGE` | Fotogramas sin parpadeo, con el mismo tamaño y número de fotogramas que `images`. | IMAGE |
 
+## Ejemplo de Flujo de Trabajo
+
+En el flujo de trabajo siguiente, un clip ampliado fotograma a fotograma se deflickea tomando como referencia el original. `Load Optical Flow Model` aporta el modelo RAFT, `Get Video Components` aporta los `images` con parpadeo y el clip original se conecta a `guide`. La guía puede tener cualquier resolución: su movimiento guía el suavizado y las diferencias compensadas por movimiento respecto a ella ponderan cuánto se suaviza cada cambio, pero sus píxeles no se mezclan en el resultado.
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/videodeflicker.mp4" type="video/mp4">
+</video>
+
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/VideoDeflicker/es.md)
 
 ---

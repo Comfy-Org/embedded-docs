@@ -24,6 +24,14 @@
 | --- | --- | --- |
 | `IMAGE` | 플리커가 제거된 프레임이며, `images`와 동일한 크기와 프레임 수를 가집니다. | IMAGE |
 
+## 워크플로 예시
+
+아래 워크플로는 프레임 단위로 업스케일한 클립을 원본 클립 기준으로 디플리커합니다. `Load Optical Flow Model` 이 RAFT 모델을 제공하고, `Get Video Components` 가 깜박이는 `images` 를 제공하며, 원본 클립을 `guide` 에 연결합니다. `guide` 는 해상도가 달라도 됩니다. 가이드의 움직임을 따라 평활화하고, 가이드와의 움직임 보상 차이가 평활화 강도를 결정하지만, 가이드의 픽셀은 출력에 섞이지 않습니다.
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/videodeflicker.mp4" type="video/mp4">
+</video>
+
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/VideoDeflicker/ko.md)
 
 ---

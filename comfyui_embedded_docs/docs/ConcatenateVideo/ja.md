@@ -18,6 +18,14 @@
 |-------------|-------------|-----------|
 | `VIDEO` | 連結された動画。 | VIDEO |
 
+## ワークフロー例
+
+以下のワークフローは 2 つのクリップを入力順に連結して保存します。デコードが必要なクリップは 1 つ目のクリップのフレームレートに合わせられ、音声は 1 つ目のクリップのサンプルレートとチャンネル数にリサンプリングされます。互換性のあるエンコード済みクリップはデコードせずにそのまま多重化されるため、それぞれのフレームレートが保たれます。フレームサイズは揃っている必要があります。音声のあるクリップと音声のないクリップを混ぜる場合は、`complete_audio` で音声トラックを供給しないと連結できません。
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/concatenatevideo.mp4" type="video/mp4">
+</video>
+
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ConcatenateVideo/ja.md)
 
 ---

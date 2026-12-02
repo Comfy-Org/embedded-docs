@@ -18,6 +18,14 @@
 |-------------|-------------|-----------|
 | `VIDEO` | 拼接后的视频。 | VIDEO |
 
+## 工作流示例
+
+下面的工作流按输入顺序连接两个片段并保存结果。需要解码的片段会对齐到第一个片段的帧率，音频会重采样到第一个片段的采样率和声道数。兼容的已编码片段直接封装而不解码，因此会保留各自的帧率。帧尺寸必须一致；有音频和没有音频的片段混在一起时，需要由 `complete_audio` 提供整条音轨才能连接。
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/concatenatevideo.mp4" type="video/mp4">
+</video>
+
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ConcatenateVideo/zh.md)
 
 ---

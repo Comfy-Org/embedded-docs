@@ -24,6 +24,14 @@
 | --- | --- | --- |
 | `IMAGE` | 去闪烁后的帧，其尺寸和帧数与 `images` 相同。 | IMAGE |
 
+## 工作流示例
+
+下面的工作流用原始片段为逐帧放大后的视频去除闪烁。`Load Optical Flow Model` 提供 RAFT 模型，`Get Video Components` 提供闪烁的 `images`，原始片段接入 `guide`。`guide` 可以是任意分辨率：平滑跟随它的运动，与它做运动补偿后的差异决定各处的平滑强度，但它的像素不会混入输出。
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/videodeflicker.mp4" type="video/mp4">
+</video>
+
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/VideoDeflicker/zh.md)
 
 ---

@@ -24,6 +24,14 @@ Removes temporal flicker from a processed video, so each frame keeps its own det
 | --- | --- | --- |
 | `IMAGE` | Deflickered frames, with the same size and frame count as `images`. | IMAGE |
 
+## Workflow Example
+
+In the workflow below, a clip that was upscaled frame by frame is deflickered against the original. `Load Optical Flow Model` supplies the RAFT model, `Get Video Components` supplies the flickering `images`, and the original clip feeds `guide`. The guide can be at any resolution: its motion drives the smoothing and motion-compensated differences against it weight how much a change is smoothed, but its pixels are not blended into the output.
+
+<video controls loop muted autoplay width="720">
+  <source src="./asset/videodeflicker.mp4" type="video/mp4">
+</video>
+
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/VideoDeflicker/en.md)
 
 ---
