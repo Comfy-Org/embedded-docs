@@ -18,7 +18,7 @@ Gere um vídeo a partir de um prompt guiado por imagens, vídeos e áudio de ref
 | `prompt` | Descreve o vídeo. Refira-se às referências como `@Image1`, `@Video1` ou `@Audio1` (padrão: vazio). Até 5000 caracteres. | STRING | Sim | 1 a 5000 caracteres |
 | `model.first_frame` | Imagem a partir da qual o vídeo começa. Conta para o limite de 9 imagens. | IMAGE | Não | - |
 | `model.last_frame` | Imagem em que o vídeo termina. Conta para o limite de 9 imagens. | IMAGE | Não | - |
-| `keep_audio` | Usa o áudio conectado como trilha sonora e gera um vídeo no mesmo compasso (padrão: False). Requer exatamente um áudio: o mais curto é seguido por som gerado, o mais longo é cortado para a duração do vídeo, exceto um áudio a 1 segundo ou menos dessa duração, que define o comprimento do vídeo. | BOOLEAN | Sim | `True`<br>`False` |
+| `keep_audio` | Usa o áudio conectado como trilha sonora e gera um vídeo no mesmo compasso (padrão: False). Requer exatamente um áudio: se o áudio estiver a 1 segundo ou menos da duração escolhida, o vídeo passa a ter o comprimento do áudio; caso contrário, o áudio mais curto é seguido por som gerado e o mais longo é cortado para a duração escolhida. |
 | `duração` | Duração do vídeo em segundos (padrão: `"5"`). | COMBO | Sim | `"5"`<br>`"6"`<br>`"7"`<br>`"8"`<br>`"9"`<br>`"10"`<br>`"11"`<br>`"12"`<br>`"13"`<br>`"14"` |
 | `resolução` | Resolução de saída (padrão: `"768p"`). 1080p, 2k e 4k aumentam a resolução do vídeo gerado em 768p. | COMBO | Sim | `"480p"`<br>`"768p"`<br>`"1080p"`<br>`"2k"`<br>`"4k"` |
 | `modo` | `"cost"` é mais barato, `"speed"` renderiza mais rápido (padrão: `"speed"`). | COMBO | Sim | `"cost"`<br>`"speed"` |
