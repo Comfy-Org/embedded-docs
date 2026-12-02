@@ -8,7 +8,7 @@ Tripo: Smart UV re-unwraps the UVs of a model and remaps its textures, rig and a
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | Task ID of the model to re-unwrap. Use a model task ID from a Tripo generation node (`text_to_model`, `image_to_model` or `multiview_to_model`). The socket also accepts rig, retarget and segment task IDs, but the Smart UV endpoint can reject them. | MODEL_TASK_ID | Yes | Tripo task ID |
+| `model_task_id` | Task ID of the model to re-unwrap. Use a model task ID from a Tripo generation node (`text_to_model`, `image_to_model` or `multiview_to_model`), or from Tripo: Retopology or Tripo: Import Model, which return a model task ID too. The socket also accepts rig, retarget and segment task IDs, but the Smart UV endpoint can reject them. | MODEL_TASK_ID | Yes | Tripo task ID |
 | `bake` | Bake the existing textures onto the new UV layout. Off skips the bake and returns the model without its colour textures (default: True). | BOOLEAN | Yes | `True`<br>`False` |
 
 ## Outputs

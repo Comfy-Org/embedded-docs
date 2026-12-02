@@ -8,7 +8,7 @@ Tripo: Smart UV refaz o unwrap das UVs de um modelo e remapeia suas texturas, ri
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | ID de tarefa do modelo que será desdobrado novamente. Use um ID de tarefa de modelo de um nó de geração do Tripo (`text_to_model`, `image_to_model` ou `multiview_to_model`). A entrada também aceita IDs de tarefa rig, retarget e segment, mas o endpoint Smart UV pode rejeitá-los. | MODEL_TASK_ID | Sim | ID de tarefa do Tripo |
+| `model_task_id` | ID de tarefa do modelo que será desdobrado novamente. Use um ID de tarefa de modelo de um nó de geração do Tripo (`text_to_model`, `image_to_model` ou `multiview_to_model`), ou de Tripo: Retopology ou Tripo: Import Model, que também retornam um ID de tarefa de modelo. A entrada também aceita IDs de tarefa rig, retarget e segment, mas o endpoint Smart UV pode rejeitá-los. | MODEL_TASK_ID | Sim | ID de tarefa do Tripo |
 | `bake` | Grava (bake) as texturas existentes no novo layout de UV. Desativado, ignora o bake e retorna o modelo sem suas texturas de cor (padrão: True). | BOOLEAN | Sim | `True`<br>`False` |
 
 ## Saídas

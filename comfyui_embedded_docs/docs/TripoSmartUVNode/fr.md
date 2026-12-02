@@ -8,7 +8,7 @@ Tripo: Smart UV redéploie les UV d'un modèle et remappe ses textures, son rig 
 
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
-| `model_task_id` | ID de tâche du modèle à dérouler à nouveau. Utilisez un ID de tâche de modèle issu d'un nœud de génération Tripo (`text_to_model`, `image_to_model` ou `multiview_to_model`). L'entrée accepte aussi les ID de tâche rig, retarget et segment, mais le point de terminaison Smart UV peut les refuser. | MODEL_TASK_ID | Oui | ID de tâche Tripo |
+| `model_task_id` | ID de tâche du modèle à dérouler à nouveau. Utilisez un ID de tâche de modèle issu d'un nœud de génération Tripo (`text_to_model`, `image_to_model` ou `multiview_to_model`), ou de Tripo: Retopology ou Tripo: Import Model, qui renvoient aussi un ID de tâche de modèle. L'entrée accepte aussi les ID de tâche rig, retarget et segment, mais le point de terminaison Smart UV peut les refuser. | MODEL_TASK_ID | Oui | ID de tâche Tripo |
 | `Cuisson` | Cuire les textures existantes sur la nouvelle disposition UV. Désactivé, la cuisson est ignorée et renvoie le modèle sans ses textures de couleur (par défaut : True). | BOOLEAN | Oui | `True`<br>`False` |
 
 ## Sorties

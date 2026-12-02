@@ -8,7 +8,7 @@
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | معرّف مهمة النموذج المراد إعادة فرده. استخدم معرّف مهمة نموذج من عقدة توليد في Tripo (`text_to_model` أو `image_to_model` أو `multiview_to_model`). يقبل المدخل أيضًا معرّفات مهام rig وretarget وsegment، لكن واجهة Smart UV قد ترفضها. | MODEL_TASK_ID | نعم | معرّف مهمة Tripo |
+| `model_task_id` | معرّف مهمة النموذج المراد إعادة فرده. استخدم معرّف مهمة نموذج من عقدة توليد في Tripo (`text_to_model` أو `image_to_model` أو `multiview_to_model`)، أو من Tripo: Retopology أو Tripo: Import Model، وكلاهما يعيد معرّف مهمة نموذج أيضًا. يقبل المدخل أيضًا معرّفات مهام rig وretarget وsegment، لكن واجهة Smart UV قد ترفضها. | MODEL_TASK_ID | نعم | معرّف مهمة Tripo |
 | `bake` | خبز الخرائط النسيجية الموجودة على تخطيط UV الجديد. عند الإيقاف، يتم تخطي الخبز وإرجاع الطراز دون خرائطه النسيجية الملونة (افتراضي: True). | BOOLEAN | نعم | `True`<br>`False` |
 
 ## المخرجات

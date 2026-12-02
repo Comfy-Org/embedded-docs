@@ -8,7 +8,7 @@ Tripo: Smart UV 会重新展开模型的 UV，并将其纹理、绑定和动画�
 
 | 参数 | 描述 | 数据类型 | 必需 | 范围 |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | 要重新展开的模型的模型任务 ID。请使用 Tripo 生成节点（`text_to_model`、`image_to_model` 或 `multiview_to_model`）的模型任务 ID。输入类型也接受绑定、重定向和分割任务 ID，但 Smart UV 接口可能会拒绝。 | MODEL_TASK_ID | 是 | Tripo 任务 ID |
+| `model_task_id` | 要重新展开的模型的模型任务 ID。请使用 Tripo 生成节点（`text_to_model`、`image_to_model` 或 `multiview_to_model`）的模型任务 ID，也可以使用 Tripo: Retopology 或 Tripo: Import Model 返回的模型任务 ID。输入类型也接受绑定、重定向和分割任务 ID，但 Smart UV 接口可能会拒绝。 | MODEL_TASK_ID | 是 | Tripo 任务 ID |
 | `烘焙` | 将现有纹理烘焙到新的 UV 布局上。关闭时会跳过烘焙并返回不带颜色纹理的模型（默认：True）。 | BOOLEAN | 是 | `True`<br>`False` |
 
 ## 输出

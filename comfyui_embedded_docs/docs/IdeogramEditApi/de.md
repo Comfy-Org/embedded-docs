@@ -39,7 +39,7 @@ Die Auswahl von `model` bestimmt, welche Eingaben angezeigt werden. Ideogram 4.6
 - **Bildanzahl:** mindestens 1 und höchstens 5 Bilder; eine gebündelte Eingabe zählt einmal pro Bild. Bild 1 ist das zu bearbeitende Bild, die übrigen sind Referenzen.
 - **Bildseitenverhältnis:** Jedes Bild darf nicht mehr als 6-mal so breit wie hoch und nicht mehr als 6-mal so hoch wie breit sein (zwischen 1:6 und 6:1).
 - **Prompt-Tags:** `@ImageN` wird ohne Beachtung der Groß-/Kleinschreibung abgeglichen und darf die Anzahl der verbundenen Bilder nicht überschreiten; der Prompt darf nicht nur aus Leerzeichen bestehen und höchstens 10000 Zeichen lang sein.
-- **Benutzerdefinierte Größe:** Breite mal Höhe darf auf 4.6 nicht mehr als 16,7 MP (4096x4096) und auf 4.5 nicht mehr als 4194304 Pixel (2048x2048) betragen, und die längere Seite darf höchstens 6-mal so lang wie die kürzere sein. Breite und Höhe werden auf Vielfache von 32 gerundet.
+- **Benutzerdefinierte Größe:** Breite mal Höhe darf auf 4.6 nicht mehr als 16,7 MP (4096x4096) und auf 4.5 nicht mehr als 4194304 Pixel (2048x2048) betragen, und die längere Seite darf höchstens 6-mal so lang wie die kürzere sein. Bei der Qualität `very_low` sinkt die Flächengrenze auf 4194304 Pixel (2048x2048) und keine Seite darf 4608 Pixel überschreiten. Breite und Höhe werden auf Vielfache von 32 gerundet.
 - **Upload-Skalierung:** 4.6 sendet Bild 1 mit bis zu 16,7 MP und 8192 Pixeln pro Seite und kodiert es als JPEG neu, wenn dies das Hochladelimit einhält; 4.5 skaliert Bild 1 über etwa 4 MP oder 4608 Pixeln pro Seite herunter.
 - **Inhaltssicherheit:** Wenn der Inhaltssicherheitsfilter von Ideogram das Ergebnis blockiert, löst der Node einen Fehler aus, anstatt ein Bild zurückzugeben.
 

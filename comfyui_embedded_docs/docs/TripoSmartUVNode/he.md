@@ -8,7 +8,7 @@ Tripo: Smart UV מבצע פריסת UV מחדש של מודל וממפה מחד�
 
 | פרמטר | תיאור | סוג נתון | חובה | טווח |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | מזהה המשימה של המודל שיש לפרוס מחדש. השתמשו במזהה משימת מודל מצומת יצירה של Tripo (`text_to_model`, `image_to_model` או `multiview_to_model`). הקלט מקבל גם מזהי משימת rig, retarget ו-segment, אך נקודת הקצה של Smart UV עשויה לדחות אותם. | MODEL_TASK_ID | כן | מזהה משימה של Tripo |
+| `model_task_id` | מזהה המשימה של המודל שיש לפרוס מחדש. השתמשו במזהה משימת מודל מצומת יצירה של Tripo (`text_to_model`, `image_to_model` או `multiview_to_model`), או מ-Tripo: Retopology או Tripo: Import Model, שגם הם מחזירים מזהה משימת מודל. הקלט מקבל גם מזהי משימת rig, retarget ו-segment, אך נקודת הקצה של Smart UV עשויה לדחות אותם. | MODEL_TASK_ID | כן | מזהה משימה של Tripo |
 | `bake` | בצע אפייה של הטקסטורות הקיימות על פריסת ה-UV החדשה. מצב כבוי מדלג על האפייה ומחזיר את המודל ללא טקסטורות הצבע שלו (ברירת מחדל: True). | BOOLEAN | כן | `True`<br>`False` |
 
 ## פלטים

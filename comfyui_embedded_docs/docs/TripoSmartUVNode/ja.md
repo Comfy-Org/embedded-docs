@@ -8,7 +8,7 @@ Tripo: Smart UV は、モデルの UV を再展開し、そのテクスチャ、
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | 展開し直すモデルのモデルタスク ID です。Tripo の生成ノード（`text_to_model`、`image_to_model`、`multiview_to_model`）のモデルタスク ID を使用してください。ソケットはリグ・リターゲット・セグメントのタスク ID も受け付けますが、Smart UV エンドポイントでは拒否される場合があります。 | MODEL_TASK_ID | はい | Tripo タスク ID |
+| `model_task_id` | 展開し直すモデルのモデルタスク ID です。Tripo の生成ノード（`text_to_model`、`image_to_model`、`multiview_to_model`）、または Tripo: Retopology や Tripo: Import Model が返すモデルタスク ID を使用してください。ソケットはリグ・リターゲット・セグメントのタスク ID も受け付けますが、Smart UV エンドポイントでは拒否される場合があります。 | MODEL_TASK_ID | はい | Tripo タスク ID |
 | `bake` | 既存のテクスチャを新しい UV レイアウトにベイクします。オフにするとベイクをスキップし、カラーテクスチャを含まないモデルを返します（デフォルト: True）。 | BOOLEAN | はい | `True`<br>`False` |
 
 ## 出力

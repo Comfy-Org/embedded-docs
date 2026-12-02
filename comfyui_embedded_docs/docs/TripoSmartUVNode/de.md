@@ -8,7 +8,7 @@ Tripo: Smart UV entpackt die UVs eines Modells neu und ordnet seine Texturen, se
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | Task-ID des Modells, das neu entfaltet wird. Verwende eine Modell-Task-ID aus einem Tripo-Generierungsknoten (`text_to_model`, `image_to_model` oder `multiview_to_model`). Der Eingang akzeptiert auch Rig-, Retarget- und Segment-Task-IDs, der Smart-UV-Endpunkt kann sie jedoch ablehnen. | MODEL_TASK_ID | Ja | Tripo-Aufgaben-ID |
+| `model_task_id` | Task-ID des Modells, das neu entfaltet wird. Verwende eine Modell-Task-ID aus einem Tripo-Generierungsknoten (`text_to_model`, `image_to_model` oder `multiview_to_model`) oder aus Tripo: Retopology bzw. Tripo: Import Model, die ebenfalls eine Modell-Task-ID liefern. Der Eingang akzeptiert auch Rig-, Retarget- und Segment-Task-IDs, der Smart-UV-Endpunkt kann sie jedoch ablehnen. | MODEL_TASK_ID | Ja | Tripo-Aufgaben-ID |
 | `bake` | Backt die vorhandenen Texturen auf das neue UV-Layout. Bei Aus wird das Backen übersprungen und das Modell ohne seine Farbtexturen zurückgegeben (Standard: True). | BOOLEAN | Ja | `True`<br>`False` |
 
 ## Ausgaben

@@ -8,7 +8,7 @@ Tripo: Smart UV vuelve a desplegar las UV de un modelo y reasigna sus texturas, 
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | ID de tarea del modelo que se vuelve a desplegar. Usa un ID de tarea de modelo de un nodo de generación de Tripo (`text_to_model`, `image_to_model` o `multiview_to_model`). La entrada también acepta ID de tarea de rig, retarget y segment, pero el endpoint de Smart UV puede rechazarlos. | MODEL_TASK_ID | Sí | ID de tarea de Tripo |
+| `model_task_id` | ID de tarea del modelo que se vuelve a desplegar. Usa un ID de tarea de modelo de un nodo de generación de Tripo (`text_to_model`, `image_to_model` o `multiview_to_model`), o de Tripo: Retopology o Tripo: Import Model, que también devuelven un ID de tarea de modelo. La entrada también acepta ID de tarea de rig, retarget y segment, pero el endpoint de Smart UV puede rechazarlos. | MODEL_TASK_ID | Sí | ID de tarea de Tripo |
 | `hornear` | Hornea las texturas existentes en la nueva disposición UV. Desactivado omite el horneado y devuelve el modelo sin sus texturas de color (predeterminado: True). | BOOLEAN | Sí | `True`<br>`False` |
 
 ## Salidas

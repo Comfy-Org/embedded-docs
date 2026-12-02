@@ -39,7 +39,7 @@ Bir `model` seçmek hangi girdilerin görüneceğini belirler. Ideogram 4.6, `ba
 - **Görsel sayısı:** en az 1 ve en fazla 5 görsel; toplu bir girdi her görsel için bir kez sayılır. Görsel 1 düzenlenecek görseldir, geri kalanlar referanstır.
 - **Görsel en-boy oranı:** her görselin genişliği yüksekliğinin 6 katını, yüksekliği de genişliğinin 6 katını aşmamalıdır (1:6 ile 6:1 arası).
 - **İstem etiketleri:** `@ImageN` büyük/küçük harfe duyarsız olarak eşleştirilir ve bağlı görsel sayısını aşmamalıdır; istem yalnızca boşluklardan oluşmamalı ve en fazla 10000 karakter olmalıdır.
-- **Özel boyut:** genişlik çarpı yükseklik, 4.6'da 16,7 MP'yi (4096x4096) ve 4.5'te 4194304 pikseli (2048x2048) aşmamalıdır; uzun kenar, kısa kenarın 6 katını aşmamalıdır. Genişlik ve yükseklik 32'nin katlarına yuvarlanır.
+- **Özel boyut:** genişlik çarpı yükseklik, 4.6'da 16,7 MP'yi (4096x4096) ve 4.5'te 4194304 pikseli (2048x2048) aşmamalıdır; uzun kenar, kısa kenarın 6 katını aşmamalıdır. `very_low` kalitesinde alan sınırı 4194304 piksele (2048x2048) düşer ve hiçbir kenar 4608 pikseli aşamaz. Genişlik ve yükseklik 32'nin katlarına yuvarlanır.
 - **Yükleme ölçekleme:** 4.6, görsel 1'i 16,7 MP'ye ve kenar başına 8192 piksele kadar gönderir ve bu, onu yükleme sınırının altında tuttuğunda JPEG olarak yeniden kodlar; 4.5, görsel 1'i yaklaşık 4 MP veya kenar başına 4608 piksel üzerinde ölçekleyerek küçültür.
 - **İçerik güvenliği:** Ideogram'ın içerik güvenliği filtresi sonucu engellerse, düğüm görüntü döndürmek yerine hata verir.
 

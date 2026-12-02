@@ -8,7 +8,7 @@ Tripo: Smart UV는 모델의 UV를 다시 펼치고, 텍스처, 리그, 애니�
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | 다시 펼칠 모델의 모델 태스크 ID입니다. Tripo 생성 노드(`text_to_model`, `image_to_model`, `multiview_to_model`)의 모델 태스크 ID를 사용하세요. 소켓은 리그·리타깃·세그먼트 태스크 ID도 받지만 Smart UV 엔드포인트에서는 거부될 수 있습니다. | MODEL_TASK_ID | 예 | Tripo 작업 ID |
+| `model_task_id` | 다시 펼칠 모델의 모델 태스크 ID입니다. Tripo 생성 노드(`text_to_model`, `image_to_model`, `multiview_to_model`) 또는 Tripo: Retopology나 Tripo: Import Model이 반환하는 모델 태스크 ID를 사용하세요. 소켓은 리그·리타깃·세그먼트 태스크 ID도 받지만 Smart UV 엔드포인트에서는 거부될 수 있습니다. | MODEL_TASK_ID | 예 | Tripo 작업 ID |
 | `bake` | 기존 텍스처를 새 UV 레이아웃에 베이크합니다. 끄면 베이크를 건너뛰고 색상 텍스처가 없는 모델을 반환합니다(기본값: True). | BOOLEAN | 예 | `True`<br>`False` |
 
 ## 출력
