@@ -323,6 +323,7 @@ def validate_param_names(content, node_name, lang, frontend_translations):
 
     errors, warnings = [], []
     in_inputs = False
+    rows = []
     for line in content.split('\n'):
         if INPUTS_SECTION_RE.match(line):
             in_inputs = True
@@ -333,9 +334,22 @@ def validate_param_names(content, node_name, lang, frontend_translations):
         if not (in_inputs and line.strip().startswith('|')):
             continue
         cells = [c.strip() for c in line.split('|')[1:-1]]
-        if not cells or not re.fullmatch(r'`[^`]+`', cells[0]):
+        if not cells:
             continue
-        name = cells[0].strip('`')
+        if all(not c or re.fullmatch(r':?-{2,}:?', c) for c in cells):
+            # separator row: the row above it is the table header, drop it
+            if rows:
+                rows.pop()
+            continue
+        rows.append(cells)
+
+    for cells in rows:
+        first = cells[0]
+        if not first:
+            continue
+        # Names are backticked in our pages, but a plain first cell still has to be
+        # checked: otherwise a page that lost the backticks also skips this gate.
+        name = first.strip('`') if re.fullmatch(r'`[^`]+`', first) else first
         if name in translated:
             errors.append(f"{name} should display as {translated[name]}")
         elif name not in known and not any(name == n for n in translated.values()):
