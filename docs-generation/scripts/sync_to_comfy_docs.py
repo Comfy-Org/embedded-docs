@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sync embedded-docs (en.md / zh.md / ja.md / ko.md / es.md + assets) to comfy/docs as NodeName.mdx.
+Sync embedded-docs (en.md / zh.md / ja.md / ko.md / es.md / ru.md + assets) to comfy/docs as NodeName.mdx.
 Copies images to docs/images/built-in-nodes/<NodeName>/ and updates docs.json nav.
 
 Env:
@@ -59,6 +59,7 @@ BUILTIN_ZH = TARGET_DOCS / "zh" / "built-in-nodes"
 BUILTIN_JA = TARGET_DOCS / "ja" / "built-in-nodes"
 BUILTIN_KO = TARGET_DOCS / "ko" / "built-in-nodes"
 BUILTIN_ES = TARGET_DOCS / "es" / "built-in-nodes"
+BUILTIN_RU = TARGET_DOCS / "ru" / "built-in-nodes"
 IMAGES_TARGET = TARGET_DOCS / "images" / "built-in-nodes"
 DOCS_JSON = TARGET_DOCS / "docs.json"
 
@@ -114,6 +115,16 @@ LOCALE_CONFIGS: list[dict[str, Any]] = [
         "default_group": "Avanzado",
         "lang_idx": 4,
     },
+    {
+        "code": "ru",
+        "md_file": "ru.md",
+        "builtin_dir": BUILTIN_RU,
+        "page_prefix": "ru/built-in-nodes",
+        "tab": "Встроенные узлы",
+        "wrapper": "Узлы",
+        "default_group": "расширенный",
+        "lang_idx": 5,
+    },
 ]
 
 SCAN_PATHS = [
@@ -125,40 +136,41 @@ SCAN_PATHS = [
 # ComfyUI category (first segment) -> (EN, zh, ja, ko, es group labels) for docs.json
 # If a category is not in this map, a new group is created with the category name (EN); other locales use EN when no translation.
 CATEGORY_TO_GROUP = {
-    "conditioning": ("Conditioning", "条件", "条件付け", "컨디셔닝", "Acondicionamiento"),
-    "loaders": ("Loader", "加载器", "ローダー", "로더", "Cargadores"),
-    "image": ("Image", "图像", "画像", "이미지", "Imagen"),
-    "latent": ("Latent", "潜变量", "潜在変数", "잠재 변수", "Latente"),
-    "sampling": ("Sampling", "采样", "サンプリング", "샘플링", "Muestreo"),
-    "3d": ("3D", "3D", "3D", "3D", "3D"),
-    "3D": ("3D", "3D", "3D", "3D", "3D"),
-    "advanced": ("Advanced", "高级", "上級", "고급", "Avanzado"),
-    "utils": ("Utils", "实用工具", "ユーティリティ", "유틸리티", "Utilidades"),
-    "utility": ("Utils", "实用工具", "ユーティリティ", "유틸리티", "Utilidades"),
-    "util": ("Utils", "实用工具", "ユーティリティ", "유틸리티", "Utilidades"),
-    "_for_testing": ("Advanced", "高级", "上級", "고급", "Avanzado"),
-    "api": ("API", "API", "API", "API", "API"),
-    "api node": ("API Node", "API Node", "API Node", "API Node", "Nodo API"),
-    "model_patches": ("Model Patches", "模型补丁", "モデルパッチ", "모델 패치", "Parches de modelo"),
-    "dataset": ("Image", "图像", "画像", "이미지", "Imagen"),
-    "audio": ("Audio", "Audio", "Audio", "Audio", "Audio"),
-    "basics": ("Basics", "Basics", "Basics", "Basics", "Básicos"),
-    "camera": ("Camera", "Camera", "Camera", "Camera", "Cámara"),
-    "context": ("Context", "Context", "Context", "Context", "Contexto"),
-    "image generation": ("Image", "图像", "画像", "이미지", "Imagen"),
-    "image tools": ("Image", "图像", "画像", "이미지", "Imagen"),
-    "logic": ("Logic", "Logic", "Logic", "Logic", "Lógica"),
-    "mask": ("Mask", "Mask", "Mask", "Mask", "Máscara"),
-    "textgen": ("Textgen", "Textgen", "Textgen", "Textgen", "Texto"),
-    "training": ("Training", "Training", "Training", "Training", "Entrenamiento"),
-    "transform": ("Transform", "Transform", "Transform", "Transform", "Transformación"),
-    "guidance": ("Sampling", "采样", "サンプリング", "샘플링", "Muestreo"),
+    "conditioning": ("Conditioning", "条件", "条件付け", "컨디셔닝", "Acondicionamiento", "условие"),
+    "loaders": ("Loader", "加载器", "ローダー", "로더", "Cargadores", "загрузчики"),
+    "image": ("Image", "图像", "画像", "이미지", "Imagen", "изображение"),
+    "latent": ("Latent", "潜变量", "潜在変数", "잠재 변수", "Latente", "латентный"),
+    "sampling": ("Sampling", "采样", "サンプリング", "샘플링", "Muestreo", "выборка"),
+    "3d": ("3D", "3D", "3D", "3D", "3D", "3d"),
+    "3D": ("3D", "3D", "3D", "3D", "3D", "3d"),
+    "advanced": ("Advanced", "高级", "上級", "고급", "Avanzado", "расширенный"),
+    "utils": ("Utils", "实用工具", "ユーティリティ", "유틸리티", "Utilidades", "утилиты"),
+    "utility": ("Utils", "实用工具", "ユーティリティ", "유틸리티", "Utilidades", "утилиты"),
+    "util": ("Utils", "实用工具", "ユーティリティ", "유틸리티", "Utilidades", "утилиты"),
+    "_for_testing": ("Advanced", "高级", "上級", "고급", "Avanzado", "для тестирования"),
+    "api": ("API", "API", "API", "API", "API", "API"),
+    "api node": ("API Node", "API Node", "API Node", "API Node", "Nodo API", "Узел API"),
+    "model_patches": ("Model Patches", "模型补丁", "モデルパッチ", "모델 패치", "Parches de modelo", "model_patches"),
+    "dataset": ("Image", "图像", "画像", "이미지", "Imagen", "dataset"),
+    "audio": ("Audio", "Audio", "Audio", "Audio", "Audio", "аудио"),
+    "basics": ("Basics", "Basics", "Basics", "Basics", "Básicos", "основы"),
+    "camera": ("Camera", "Camera", "Camera", "Camera", "Cámara", "камера"),
+    "context": ("Context", "Context", "Context", "Context", "Contexto", "контекст"),
+    "image generation": ("Image", "图像", "画像", "이미지", "Imagen", "генерация изображений"),
+    "image tools": ("Image", "图像", "画像", "이미지", "Imagen", "инструменты изображений"),
+    "logic": ("Logic", "Logic", "Logic", "Logic", "Lógica", "логика"),
+    "mask": ("Mask", "Mask", "Mask", "Mask", "Máscara", "маска"),
+    "textgen": ("Textgen", "Textgen", "Textgen", "Textgen", "Texto", "генерация текста"),
+    "training": ("Training", "Training", "Training", "Training", "Entrenamiento", "обучение"),
+    "transform": ("Transform", "Transform", "Transform", "Transform", "Transformación", "преобразование"),
+    "guidance": ("Sampling", "采样", "サンプリング", "샘플링", "Muestreo", "направление"),
 }
 DEFAULT_GROUP_EN = "Advanced"
 DEFAULT_GROUP_ZH = "高级"
 DEFAULT_GROUP_JA = "上級"
 DEFAULT_GROUP_KO = "고급"
 DEFAULT_GROUP_ES = "Avanzado"
+DEFAULT_GROUP_RU = "расширенный"
 
 # Hardcoded category fallback for nodes that the scanner cannot resolve:
 # - replacement nodes in nodes_replacements.py (no category field)
@@ -244,6 +256,7 @@ def _default_group_for_lang(lang_idx: int) -> str:
         DEFAULT_GROUP_JA,
         DEFAULT_GROUP_KO,
         DEFAULT_GROUP_ES,
+        DEFAULT_GROUP_RU,
     )[lang_idx]
 
 
@@ -266,6 +279,32 @@ def _find_tab_pages(lang_entry: dict[str, Any], tab_name: str) -> Optional[list[
         if tab.get("tab") == tab_name and "pages" in tab:
             return tab["pages"]
     return None
+
+
+def _ensure_tab_pages(lang_entry: dict[str, Any], locale: dict[str, Any]) -> Optional[list[Any]]:
+    """Return the locale's tab pages, creating the tab when the locale has none yet.
+
+    A locale can exist in docs.json before its built-in-nodes tab does (the Russian
+    locale shipped without one). _find_tab_pages() would then return None and every
+    nav placement for that locale was silently skipped, publishing pages that no
+    navigation linked to. Create the tab once, but never duplicate one: if any tab
+    already holds a page under this locale's page prefix, that tab is the real home
+    even when its label differs from the configured one.
+    """
+    tab_pages = _find_tab_pages(lang_entry, locale["tab"])
+    if tab_pages is not None:
+        return tab_pages
+
+    prefix = locale["page_prefix"] + "/"
+    for tab in lang_entry.get("tabs", []):
+        pages = tab.get("pages")
+        if pages and any(isinstance(p, str) and p.startswith(prefix) for p in pages):
+            return pages
+
+    tabs = lang_entry.setdefault("tabs", [])
+    tabs.append({"tab": locale["tab"], "pages": []})
+    print(f"  + created the '{locale['tab']}' tab for locale {locale['code']}")
+    return tabs[-1]["pages"]
 
 
 def _seg_to_label(seg: str) -> str:
@@ -1447,7 +1486,7 @@ def main():
                     lang_entry = _find_lang_entry(nav, locale["code"])
                     if lang_entry is None:
                         continue
-                    tab_pages = _find_tab_pages(lang_entry, locale["tab"])
+                    tab_pages = _ensure_tab_pages(lang_entry, locale)
                     if tab_pages is None:
                         continue
                     for alias in node_name_nav_aliases(scanner_name):
@@ -1459,7 +1498,7 @@ def main():
                 lang_entry = _find_lang_entry(nav, locale["code"])
                 if lang_entry is None:
                     continue
-                tab_pages = _find_tab_pages(lang_entry, locale["tab"])
+                tab_pages = _ensure_tab_pages(lang_entry, locale)
                 if tab_pages is not None:
                     _purge_noncanonical_nav_pages(tab_pages)
                     _migrate_toplevel_groups_to_wrapper(tab_pages, locale["wrapper"])
@@ -1472,7 +1511,7 @@ def main():
                 lang_entry = _find_lang_entry(nav, locale["code"])
                 if lang_entry is None:
                     continue
-                tab_pages = _find_tab_pages(lang_entry, locale["tab"])
+                tab_pages = _ensure_tab_pages(lang_entry, locale)
                 if tab_pages is None:
                     continue
                 wrapper = find_group_in_pages(tab_pages, locale["wrapper"])
@@ -1483,7 +1522,7 @@ def main():
                 lang_entry = _find_lang_entry(nav, locale["code"])
                 if lang_entry is None:
                     continue
-                tab_pages = _find_tab_pages(lang_entry, locale["tab"])
+                tab_pages = _ensure_tab_pages(lang_entry, locale)
                 if tab_pages is None:
                     continue
                 _purge_noncanonical_nav_pages(tab_pages)
