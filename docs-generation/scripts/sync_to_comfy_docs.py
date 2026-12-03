@@ -298,7 +298,13 @@ def _ensure_tab_pages(lang_entry: dict[str, Any], locale: dict[str, Any]) -> Opt
     prefix = locale["page_prefix"] + "/"
     for tab in lang_entry.get("tabs", []):
         pages = tab.get("pages")
-        if pages and any(isinstance(p, str) and p.startswith(prefix) for p in pages):
+        if not pages:
+            continue
+        # Pages sit either directly in the tab or inside the wrapper/sub-groups that
+        # _place_page_in_nav() builds, so match recursively: a top-level str scan
+        # misses a differently named tab that already holds this locale's pages and
+        # would create a second tab linking the same pages twice.
+        if any(key.startswith(prefix) for key in collect_page_keys(pages)):
             return pages
 
     tabs = lang_entry.setdefault("tabs", [])
