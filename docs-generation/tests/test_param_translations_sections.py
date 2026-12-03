@@ -129,5 +129,50 @@ class InputsSectionDetectionTests(unittest.TestCase):
         self.assertIn("`modelo`", final)
 
 
+class ValidateParamNamesTests(unittest.TestCase):
+    """validate_param_names must resolve dotted sub-inputs of translated parents."""
+
+    def _run(self, rows, inputs, lang="es", node="TestNode"):
+        content = (
+            "## Entradas\n\n"
+            "| Parámetro | Descripción | Tipo | Obligatorio | Rango |\n"
+            "|---|---|---|---|---|\n" + "".join(f"| {r} | desc | COMBO | Sí | - |\n" for r in rows)
+        )
+        translations = {lang: {node: {"inputs": inputs, "outputs": {}}}}
+        return upt.validate_param_names(content, node, lang, translations)
+
+    def test_dotted_row_errors_when_parent_and_child_are_translated(self):
+        """model -> modelo and model_aspect_ratio -> relación both translated."""
+        errors, warnings = self._run(
+            ["`modelo`", "`model.aspect_ratio`"],
+            {
+                "model": {"name": "modelo"},
+                "model_aspect_ratio": {"name": "relación"},
+            },
+        )
+        self.assertEqual(errors, ["model.aspect_ratio should display as relación"])
+        self.assertEqual(warnings, [])
+
+    def test_localized_dotted_row_passes(self):
+        errors, warnings = self._run(
+            ["`modelo`", "`relación`"],
+            {
+                "model": {"name": "modelo"},
+                "model_aspect_ratio": {"name": "relación"},
+            },
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+
+    def test_dot_in_legacy_label_is_only_a_warning(self):
+        """A dot that is part of the label (not a sub-input) must not become an error."""
+        errors, warnings = self._run(
+            ["`double_layers.0.`"],
+            {"model": {"name": "modelo"}},
+        )
+        self.assertEqual(errors, [])
+        self.assertEqual(len(warnings), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
