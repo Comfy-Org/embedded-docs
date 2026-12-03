@@ -26,7 +26,7 @@ Transforme um retrato em um vídeo de pessoa falando com o Pruna P-Video-2 Pro A
 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 | --- | --- | --- | --- | --- |
-| `speech.audio` | Fala com a qual a pessoa sincroniza os lábios. O vídeo acompanha a duração do áudio. | AUDIO | Sim | Pelo menos 1 segundo |
+| `speech.audio` | Fala que a pessoa sincroniza com os lábios. O vídeo acompanha a duração dela, mas a duração do áudio é limitada pela resolução: até 150 segundos em 2k e 60 segundos em 4k. Áudio mais longo gera erro, então use um áudio mais curto ou uma resolução menor. | AUDIO | Sim | De 1 segundo a 150 (2k) ou 60 (4k) segundos |
 
 **Notas:**
 

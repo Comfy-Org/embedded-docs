@@ -26,7 +26,7 @@ Trasforma un ritratto in un video parlante con Pruna P-Video-2 Pro Avatar. Fai p
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `speech.audio` | Parlato su cui la persona esegue il lip-sync. La durata del video corrisponde a quella dell'audio. | AUDIO | Sì | Almeno 1 secondo |
+| `speech.audio` | Voce che la persona sincronizza con le labbra. Il video ne riprende la durata, ma la durata dell'audio è limitata dalla risoluzione: fino a 150 secondi con 2k e 60 secondi con 4k. Un audio più lungo genera un errore, quindi usa un audio più corto o una risoluzione inferiore. | AUDIO | Sì | Da 1 secondo a 150 (2k) o 60 (4k) secondi |
 
 **Note:**
 

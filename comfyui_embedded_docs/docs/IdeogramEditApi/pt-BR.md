@@ -4,7 +4,7 @@ Edite ou combine até 5 imagens guiado por um prompt de texto com o Ideogram 4.6
 
 ## Entradas
 
-A seleção de um `model` determina quais entradas aparecem. O Ideogram 4.6 adiciona `background`, tamanhos `(4K)` e tamanhos personalizados de até 8192 pixels por lado; o 4.5 mantém as predefinições `(1K)` e `(2K)` com no máximo 4608 pixels por lado. Ambos os modelos oferecem aqui os níveis de qualidade `very_low`, `low`, `medium` e `high`.
+A seleção de um `model` determina quais entradas aparecem. O Ideogram 4.6 adiciona `background`, tamanhos `(4K)` e tamanhos personalizados de até 8192 pixels por lado; o 4.5 mantém as predefinições `(1K)` e `(2K)` com no máximo 4608 pixels por lado. Ambos os modelos oferecem aqui os níveis de qualidade `very_low`, `low`, `medium` e `high`. No 4.6 o nível `very_low` é limitado a 4.194.304 pixels (2048x2048): os presets 4K e qualquer tamanho personalizado maior são rejeitados com erro de requisição, então escolha um tamanho menor ou um nível superior.
 
 ### Entradas comuns
 
@@ -39,7 +39,7 @@ A seleção de um `model` determina quais entradas aparecem. O Ideogram 4.6 adic
 - **Contagem de imagens:** pelo menos 1 e no máximo 5 imagens; uma entrada em lote conta uma vez por imagem. A imagem 1 é a imagem a ser editada; as demais são referências.
 - **Proporção das imagens:** cada imagem não pode ser mais larga que 6x sua altura nem mais alta que 6x sua largura (entre 1:6 e 6:1).
 - **Tags do prompt:** `@ImageN` é correspondido sem diferenciar maiúsculas de minúsculas e não deve exceder o número de imagens conectadas; o prompt não pode conter apenas espaços em branco e deve ter no máximo 10000 caracteres.
-- **Tamanho personalizado:** a largura vezes a altura não deve exceder 16,7 MP (4096x4096) no 4.6 e 4194304 pixels (2048x2048) no 4.5, e o lado mais longo não deve exceder 6x o lado mais curto. A largura e a altura são ajustadas para múltiplos de 32.
+- **Tamanho personalizado:** a largura vezes a altura não deve exceder 16,7 MP (4096x4096) no 4.6 e 4194304 pixels (2048x2048) no 4.5, e o lado mais longo não deve exceder 6x o lado mais curto. Na qualidade `very_low`, o limite de área cai para 4194304 pixels (2048x2048) e nenhum lado pode exceder 4608 pixels. A largura e a altura são ajustadas para múltiplos de 32.
 - **Dimensionamento no upload:** o 4.6 envia a imagem 1 com até 16,7 MP e 8192 pixels por lado, recodificando-a como JPEG quando isso a mantém abaixo do limite de upload; o 4.5 reduz a imagem 1 acima de cerca de 4 MP ou 4608 pixels por lado.
 - **Segurança de conteúdo:** se o filtro de segurança de conteúdo do Ideogram bloquear o resultado, o nó gera um erro em vez de retornar uma imagem.
 

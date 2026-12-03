@@ -18,7 +18,7 @@ Générez une vidéo à partir d’un prompt guidé par des images, des vidéos 
 | `prompt` | Décrit la vidéo. Faites référence aux éléments de référence sous la forme `@Image1`, `@Video1` ou `@Audio1` (par défaut : vide). Jusqu’à 5000 caractères. | STRING | Oui | 1 à 5000 caractères |
 | `model.first_frame` | Image à partir de laquelle la vidéo commence. Compte dans la limite de 9 images. | IMAGE | Non | - |
 | `model.last_frame` | Image sur laquelle la vidéo se termine. Compte dans la limite de 9 images. | IMAGE | Non | - |
-| `keep_audio` | Utilise l’audio connecté comme bande-son et génère la vidéo pour qu’elle corresponde (par défaut : False). Nécessite exactement un audio : un audio plus court est suivi d’un son généré, un audio plus long est coupé à la durée. | BOOLEAN | Oui | `True`<br>`False` |
+| `keep_audio` | Utilise l'audio connecté comme bande-son et génère une vidéo à sa mesure (par défaut : False). Nécessite exactement un audio : si l’audio est à une seconde ou moins de la durée sélectionnée, la vidéo prend la longueur de l’audio ; sinon, un audio plus court est suivi d’un son généré et un audio plus long est coupé à la durée sélectionnée. | BOOLEAN | Oui | `True`<br>`False` |
 | `durée` | Durée de la vidéo en secondes (par défaut : `"5"`). | COMBO | Oui | `"5"`<br>`"6"`<br>`"7"`<br>`"8"`<br>`"9"`<br>`"10"`<br>`"11"`<br>`"12"`<br>`"13"`<br>`"14"` |
 | `résolution` | Résolution de sortie (par défaut : `"768p"`). Les résolutions 1080p, 2k et 4k effectuent une mise à l’échelle supérieure de la vidéo 768p générée. | COMBO | Oui | `"480p"`<br>`"768p"`<br>`"1080p"`<br>`"2k"`<br>`"4k"` |
 | `mode` | `"cost"` est moins coûteux, `"speed"` effectue le rendu plus rapidement (par défaut : `"speed"`). | COMBO | Oui | `"cost"`<br>`"speed"` |
