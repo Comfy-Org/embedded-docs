@@ -356,9 +356,12 @@ def validate_param_names(content, node_name, lang, frontend_translations):
         lookup = name
         if name not in translated and '.' in name:
             head, _, tail = name.partition('.')
-            # Only a real sub-input of a known parent key qualifies: legacy pages
+            # Only a real sub-input of a schema input key qualifies: legacy pages
             # also carry names like 'double_layers.0.' whose dot is part of the label.
-            if tail and head in known:
+            # Test the raw inputs keys, not `known`: a parent whose own name the
+            # frontend translates (model -> modelo) is absent from `known`, so a
+            # `model.aspect_ratio` row would otherwise slip through as a warning.
+            if tail and head in inputs:
                 for variant in (name.replace('.', '_'), f'{head}_{tail.replace(".", "_")}'):
                     if variant in translated:
                         lookup = variant
