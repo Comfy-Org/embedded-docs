@@ -21,7 +21,7 @@ Bu girdiler her hareketsiz görüntü için bir kez görünür ve seçilen sayı
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
 | `image_N` | Düzenlemenin boyanmış olduğu videonun bir karesi. Her düzenlemeyi her hareketsiz görüntüde gösterin. Her hareketsiz görüntü için tam olarak bir görüntü bağlayın; bir görüntü grubu reddedilir. | IMAGE | Evet | — |
-| `frame_N` | Bu hareketsiz görüntünün yapıldığı video karesi, 0'dan başlayarak sayılır, Get Image from Batch düğümünün `batch_index` çıktısındaki gibi. Videoda var olmalıdır. (varsayılan: 0) | INT | Evet | 0 ile 240 arası |
+| `frame_N` | Bu hareketsiz görüntünün yapıldığı video karesi, 0'dan başlayarak sayılır, Get Image from Batch düğümünün `batch_index` girdisindeki gibi. Videoda var olmalıdır. (varsayılan: 0) | INT | Evet | 0 ile 240 arası |
 
 **Not:** Her kare, videonun gerçekte içerdiği bir kare olmalıdır ve iki hareketsiz görüntü aynı kareyi kullanamaz. En-boy oranı videodan yaklaşık %1'den fazla farklı olan hareketsiz görüntüler, yüklenmeden önce video boyutuna yeniden ölçeklenir, bu nedenle mümkünse düzenlemeyi zaten klibin çerçevelemesiyle eşleşen bir hareketsiz görüntü üzerine boyayın.
 
@@ -29,7 +29,7 @@ Bu girdiler her hareketsiz görüntü için bir kez görünür ve seçilen sayı
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `video` | LTX API tarafından döndürülen düzenlenmiş video. Girişin boyutu, kare hızı ve kare sayısıyla eşleşir ve giriş sesini korur. | VIDEO |
+| `video` | LTX API tarafından döndürülen düzenlenmiş video. Kare hızı ve kare sayısı girişle eşleşir ve giriş sesi korunur; genişlik veya yükseklik tek sayıysa API bir piksel ekleyerek çift sayıya tamamlar. | VIDEO |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/tr.md)
 

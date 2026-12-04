@@ -10,13 +10,13 @@ LTX Video Compositing is an API node that blends an element pasted over footage 
 | `prompt` | Describe the finished shot: the pasted element and where it sits, where the light comes from, and the shadows or reflections you want. Naming another object or position makes LTX add one. Leave empty to let LTX keep the composite close to the input. (default: empty) | STRING | Yes | Up to 5000 characters |
 | `seed` | Seed determines whether the node should re-run; results are non-deterministic regardless of seed. (default: 42) | INT | Yes | 0 to 4294967295 |
 
-**Note:** The frame count limit depends on the resolution of the input video: up to 1689 frames at 1280x720 or smaller, 761 frames at 1080p, 417 frames at 1440p, and 185 frames at 4K. Re-time or trim longer clips before connecting them. The `prompt` may be left empty; LTX then relies on the composite alone.
+**Note:** The frame limit depends on the pixel area of the input video: up to 921,600 pixels (1280x720) allows 1689 frames, up to 2,073,600 pixels (1920x1080) 761 frames, up to 3,686,400 pixels (2560x1440) 417 frames, and anything larger 185 frames. Re-time or trim longer clips before connecting them. The `prompt` may be left empty; LTX then relies on the composite alone.
 
 ## Outputs
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
-| `video` | The composited video returned by the LTX API. It matches the size, frame rate and frame count of the input, and keeps the input audio. | VIDEO |
+| `video` | The composited video returned by the LTX API. It matches the frame rate and frame count of the input and keeps the input audio; an odd width or height is padded by the API to an even number. | VIDEO |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoCompositing/en.md)
 

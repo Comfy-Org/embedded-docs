@@ -21,7 +21,7 @@ Questi input compaiono una volta per ogni immagine fissa, con nomi da `image_1` 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
 | `image_N` | Un fotogramma del video con la modifica applicata. Mostra ogni modifica in ciascuna immagine fissa. Collega esattamente un'immagine per ogni immagine fissa; un batch di immagini viene rifiutato. | IMAGE | Sì | — |
-| `frame_N` | Il fotogramma del video da cui è stata ricavata questa immagine fissa, contato da 0, come nell'output `batch_index` di Get Image from Batch. Deve esistere nel video. (predefinito: 0) | INT | Sì | 0 a 240 |
+| `frame_N` | Il fotogramma del video da cui è stata ricavata questa immagine fissa, contato da 0, come nell'input `batch_index` di Get Image from Batch. Deve esistere nel video. (predefinito: 0) | INT | Sì | 0 a 240 |
 
 **Nota:** Ogni fotogramma deve essere un fotogramma realmente contenuto nel video e due immagini fisse non possono usare lo stesso fotogramma. Le immagini fisse il cui rapporto d'aspetto differisce da quello del video per più di circa l'1% vengono ridimensionate alle dimensioni del video prima del caricamento, quindi applica la modifica su un'immagine fissa che già corrisponda all'inquadratura della clip quando possibile.
 
@@ -29,7 +29,7 @@ Questi input compaiono una volta per ogni immagine fissa, con nomi da `image_1` 
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `video` | Il video modificato restituito dall'API LTX. Corrisponde per dimensioni, frequenza dei fotogrammi e numero di fotogrammi all'input e mantiene l'audio di input. | VIDEO |
+| `video` | Il video modificato restituito dall'API LTX. La frequenza e il numero di fotogrammi corrispondono all'input e l'audio viene mantenuto; se la larghezza o l'altezza è dispari, l'API aggiunge un pixel per renderla pari. | VIDEO |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/it.md)
 

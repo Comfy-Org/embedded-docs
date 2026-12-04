@@ -21,7 +21,7 @@ Diese Eingaben erscheinen einmal pro Standbild, benannt von `image_1` / `frame_1
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
 | `image_N` | Ein Frame des Videos mit der eingemalten Bearbeitung. Zeigen Sie jede Bearbeitung in jedem Standbild. Verbinden Sie genau ein Bild pro Standbild; ein Stapel von Bildern wird abgelehnt. | IMAGE | Ja | — |
-| `frame_N` | Der Videoframe, aus dem dieses Standbild erstellt wurde, gezählt ab 0, wie in der Ausgabe `batch_index` von Get Image from Batch. Muss im Video vorhanden sein. (Standard: 0) | INT | Ja | 0 bis 240 |
+| `frame_N` | Der Videoframe, aus dem dieses Standbild erstellt wurde, gezählt ab 0, wie im Eingang `batch_index` von Get Image from Batch. Muss im Video vorhanden sein. (Standard: 0) | INT | Ja | 0 bis 240 |
 
 **Hinweis:** Jeder Frame muss ein Frame sein, den das Video tatsächlich enthält, und keine zwei Standbilder dürfen denselben Frame verwenden. Standbilder, deren Seitenverhältnis um mehr als etwa 1 % vom Video abweicht, werden vor dem Hochladen auf die Videogröße skaliert; malen Sie die Bearbeitung daher nach Möglichkeit in ein Standbild, das bereits der Bildkomposition des Clips entspricht.
 
@@ -29,7 +29,7 @@ Diese Eingaben erscheinen einmal pro Standbild, benannt von `image_1` / `frame_1
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `video` | Das von der LTX API zurückgegebene bearbeitete Video. Es entspricht in Größe, Bildrate und Frameanzahl der Eingabe und behält das Audio der Eingabe bei. | VIDEO |
+| `video` | Das bearbeitete Video, das die LTX API zurückgibt. Bildrate und Bildanzahl entsprechen der Eingabe, deren Audio erhalten bleibt; ist die Breite oder Höhe ungerade, ergänzt die API ein Pixel zu einer geraden Zahl. | VIDEO |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/de.md)
 

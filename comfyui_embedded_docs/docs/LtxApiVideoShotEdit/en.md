@@ -21,7 +21,7 @@ These inputs appear once per still, named `image_1` / `frame_1` through `image_N
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `image_N` | A frame of the video with the edit painted in. Show every edit in every still. Connect exactly one image per still; a batch of images is rejected. | IMAGE | Yes | — |
-| `frame_N` | The video frame this still was made from, counted from 0, as in the `batch_index` output of Get Image from Batch. Must exist in the video. (default: 0) | INT | Yes | 0 to 240 |
+| `frame_N` | The video frame this still was made from, counted from 0, as in the `batch_index` input of Get Image from Batch. Must exist in the video. (default: 0) | INT | Yes | 0 to 240 |
 
 **Note:** Every frame must be a frame the video actually contains, and no two stills may use the same frame. Stills whose aspect ratio differs from the video by more than about 1% are rescaled to the video size before they are uploaded, so paint the edit on a still that already matches the clip's framing when possible.
 
@@ -29,7 +29,7 @@ These inputs appear once per still, named `image_1` / `frame_1` through `image_N
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
-| `video` | The edited video returned by the LTX API. It matches the size, frame rate and frame count of the input, and keeps the input audio. | VIDEO |
+| `video` | The edited video returned by the LTX API. It matches the frame rate and frame count of the input and keeps the input audio; an odd width or height is padded by the API to an even number. | VIDEO |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/en.md)
 

@@ -21,7 +21,7 @@ Ces entrées apparaissent une fois par image fixe, nommées `image_1` / `frame_1
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
 | `image_N` | Une image de la vidéo sur laquelle la modification a été peinte. Montrez chaque modification dans chaque image fixe. Connectez exactement une image par image fixe ; un lot d’images est rejeté. | IMAGE | Oui | — |
-| `frame_N` | L’image vidéo à partir de laquelle cette image fixe a été créée, comptée à partir de 0, comme dans la sortie `batch_index` de Get Image from Batch. Doit exister dans la vidéo. (par défaut : 0) | INT | Oui | 0 à 240 |
+| `frame_N` | L’image vidéo à partir de laquelle cette image fixe a été créée, comptée à partir de 0, comme dans l’entrée `batch_index` de Get Image from Batch. Doit exister dans la vidéo. (par défaut : 0) | INT | Oui | 0 à 240 |
 
 **Remarque :** Chaque image doit être une image réellement contenue dans la vidéo, et deux images fixes ne peuvent pas utiliser la même image. Les images fixes dont le rapport d’aspect diffère de celui de la vidéo de plus d’environ 1 % sont redimensionnées à la taille de la vidéo avant leur téléversement ; lorsque c’est possible, peignez donc la modification sur une image fixe dont le cadrage correspond déjà à celui du clip.
 
@@ -29,7 +29,7 @@ Ces entrées apparaissent une fois par image fixe, nommées `image_1` / `frame_1
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `video` | La vidéo modifiée renvoyée par l’API LTX. Elle correspond à la taille, à la fréquence d’images et au nombre d’images de l’entrée, et conserve l’audio de l’entrée. | VIDEO |
+| `video` | La vidéo modifiée renvoyée par l'API LTX. Sa cadence et son nombre d'images correspondent à l'entrée et son audio est conservé ; si la largeur ou la hauteur est impaire, l'API ajoute un pixel pour obtenir un nombre pair. | VIDEO |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/fr.md)
 

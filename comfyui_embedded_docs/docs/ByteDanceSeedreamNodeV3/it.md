@@ -100,8 +100,8 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 - `prompt_optimization` è disponibile solo su Seedream 5.0 Pro.
 - `max_images` e `fail_on_partial` sono disponibili solo su Seedream 5.0 Lite, Seedream 4.5 e Seedream 4.0; Seedream 5.0 Pro e Seedream 5.0 Flash richiedono sempre una singola immagine.
 - Requisiti di risoluzione (larghezza x altezza):
-  - Seedream 5.0 Pro e Seedream 5.0 Flash: tra 0.92MP (921,600 pixel) e 4.62MP (4,624,220 pixel).
-  - Seedream 5.5: tra 0.92MP (921,600 pixel) e 8.29MP (8,294,400 pixel).
+  - Seedream 5.0 Pro e Seedream 5.0 Flash: tra 0,92 MP (921.600 pixel) e 4,62 MP (4.624.220 pixel).
+  - Seedream 5.5: tra 0,92 MP (921.600 pixel) e 8,29 MP (8.294.400 pixel).
   - Seedream 5.0 Lite e Seedream 4.5: almeno 3.68MP (3,686,400 pixel).
   - Seedream 4.0: almeno 0.92MP (921,600 pixel).
   - Seedream 5.0 Lite, Seedream 4.5 e Seedream 4.0: al massimo 16.78MP (16,777,216 pixel).

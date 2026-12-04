@@ -10,13 +10,13 @@ LTX Video Compositing ist ein API-Node, der ein über Filmmaterial eingefügtes 
 | `prompt` | Beschreiben Sie die fertige Aufnahme: das eingefügte Element und wo es sich befindet, woher das Licht kommt und welche Schatten oder Reflexionen Sie wünschen. Wenn Sie ein weiteres Objekt oder eine Position nennen, fügt LTX eines hinzu. Leer lassen, damit LTX das Komposit nah an der Eingabe hält. (Standard: leer) | STRING | Ja | Bis zu 5000 Zeichen |
 | `seed` | Der Seed bestimmt, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 42) | INT | Ja | 0 bis 4294967295 |
 
-**Hinweis:** Das Limit für die Bildanzahl hängt von der Auflösung des Eingabevideos ab: bis zu 1689 Bilder bei 1280x720 oder kleiner, 761 Bilder bei 1080p, 417 Bilder bei 1440p und 185 Bilder bei 4K. Ändern Sie die Zeitbasis oder kürzen Sie längere Clips, bevor Sie sie verbinden. Der `prompt` kann leer gelassen werden; LTX verlässt sich dann allein auf das Komposit.
+**Hinweis:** Das Bildlimit hängt von der Pixelfläche des Eingabevideos ab: bis 921.600 Pixel (1280x720) sind 1689 Bilder möglich, bis 2.073.600 Pixel (1920x1080) 761 Bilder, bis 3.686.400 Pixel (2560x1440) 417 Bilder, darüber 185 Bilder. Kürzen Sie längere Clips oder ändern Sie ihre Zeitbasis, bevor Sie sie verbinden. Der `prompt` darf leer bleiben; LTX stützt sich dann allein auf das Komposit.
 
 ## Ausgaben
 
 | Ausgabenamen | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `video` | Das von der LTX API zurückgegebene kompositierte Video. Es entspricht in Größe, Bildrate und Bildanzahl der Eingabe und behält das Audio der Eingabe bei. | VIDEO |
+| `video` | Das kompositierte Video, das die LTX API zurückgibt. Bildrate und Bildanzahl entsprechen der Eingabe, deren Audio erhalten bleibt; ist die Breite oder Höhe ungerade, ergänzt die API ein Pixel zu einer geraden Zahl. | VIDEO |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoCompositing/de.md)
 

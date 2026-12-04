@@ -21,7 +21,7 @@ Estas entradas aparecem uma vez por imagem fixa, nomeadas `image_1` / `frame_1` 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
 | `image_N` | Um quadro do vídeo com a edição aplicada. Mostre todas as edições em cada imagem fixa. Conecte exatamente uma imagem por imagem fixa; um lote de imagens é rejeitado. | IMAGE | Sim | — |
-| `frame_N` | O quadro do vídeo a partir do qual esta imagem fixa foi criada, contado a partir de 0, como na saída `batch_index` de Get Image from Batch. Deve existir no vídeo. (padrão: 0) | INT | Sim | 0 a 240 |
+| `frame_N` | O quadro do vídeo a partir do qual esta imagem fixa foi criada, contado a partir de 0, como na entrada `batch_index` de Get Image from Batch. Deve existir no vídeo. (padrão: 0) | INT | Sim | 0 a 240 |
 
 **Nota:** Cada quadro deve ser um quadro que o vídeo realmente contém, e duas imagens fixas não podem usar o mesmo quadro. Imagens fixas cuja proporção difere do vídeo em mais de cerca de 1% são redimensionadas para o tamanho do vídeo antes de serem enviadas; portanto, quando possível, aplique a edição em uma imagem fixa que já corresponda ao enquadramento do clipe.
 
@@ -29,7 +29,7 @@ Estas entradas aparecem uma vez por imagem fixa, nomeadas `image_1` / `frame_1` 
 
 | Nome da saída | Descrição | Tipo de dados |
 |-------------|-------------|-----------|
-| `video` | O vídeo editado retornado pela API LTX. Ele corresponde ao tamanho, à taxa de quadros e à contagem de quadros da entrada, e mantém o áudio de entrada. | VIDEO |
+| `video` | O vídeo editado retornado pela API do LTX. A taxa e a contagem de quadros coincidem com a entrada e o áudio dela é mantido; se a largura ou a altura for ímpar, a API acrescenta um pixel para torná-la par. | VIDEO |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/pt-BR.md)
 

@@ -100,8 +100,8 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 - `prompt_optimization` yalnızca Seedream 5.0 Pro'da kullanılabilir.
 - `max_images` ve `fail_on_partial` yalnızca Seedream 5.0 Lite, Seedream 4.5 ve Seedream 4.0'da kullanılabilir; Seedream 5.0 Pro ve Seedream 5.0 Flash her zaman tek bir görüntü ister.
 - Çözünürlük gereksinimleri (genişlik x yükseklik):
-  - Seedream 5.0 Pro ve Seedream 5.0 Flash: 0.92MP (921,600 piksel) ile 4.62MP (4,624,220 piksel) arasında.
-  - Seedream 5.5: 0.92MP (921,600 piksel) ile 8.29MP (8,294,400 piksel) arasında.
+  - Seedream 5.0 Pro ve Seedream 5.0 Flash: 0,92 MP (921.600 piksel) ile 4,62 MP (4.624.220 piksel) arasında.
+  - Seedream 5.5: 0,92 MP (921.600 piksel) ile 8,29 MP (8.294.400 piksel) arasında.
   - Seedream 5.0 Lite ve Seedream 4.5: en az 3.68MP (3,686,400 piksel).
   - Seedream 4.0: en az 0.92MP (921,600 piksel).
   - Seedream 5.0 Lite, Seedream 4.5 ve Seedream 4.0: en fazla 16.78MP (16,777,216 piksel).
