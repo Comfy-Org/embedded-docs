@@ -1,0 +1,37 @@
+# LTX Video Shot Edit
+
+LTX Video Shot Edit ist ein API-Node, der eine Einstellung (Shot) anhand bearbeiteter Frames überarbeitet. Sie verbinden einen Clip und ein oder mehrere daraus entnommene Standbilder, in die die Änderung bereits eingemalt ist, und LTX überträgt diese Änderung auf den gesamten Clip: Umfärben, Entfernen, Ersetzen, Hinzufügen, Neu-Beleuchten oder Umgestalten. Die Ausgabe behält Größe, Bildrate, Frameanzahl und Audio des Eingabevideos bei.
+
+## Eingaben
+
+### Gemeinsame Eingaben
+
+| Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
+|-----------|-------------|-----------|----------|-------|
+| `video` | Der zu bearbeitende Clip. Muss mit 20 bis 30 Bildern pro Sekunde laufen, höchstens 241 Frames enthalten und in jeder Ausrichtung höchstens 1920x1080 groß sein. | VIDEO | Ja | — |
+| `stills` | Wie viele bearbeitete Standbilder an den Clip angeheftet werden. Ein Standbild bei Frame 0 reicht für eine durchgehende Einstellung; fügen Sie eines direkt nach jedem Schnitt und eines dort hinzu, wo eine Schwenkbewegung neue Inhalte zeigt. Bei Auswahl einer Anzahl werden entsprechend viele `image_N` / `frame_N`-Paare darunter eingeblendet. | DYNAMIC_COMBO | Ja | `"1"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"6"`<br>`"7"`<br>`"8"`<br>`"9"`<br>`"10"` |
+| `prompt` | Beschreiben Sie die Bearbeitung. Die Standbilder bestimmen das Ergebnis, daher funktioniert der Standardwert, wenn sie die Bearbeitung zeigen. Darf nicht leer sein. (Standard: "Apply the edit.") | STRING | Ja | 1 bis 5000 Zeichen |
+| `edit_strength` | Wie stark die Bearbeitung über den Clip hinweg erhalten bleibt. Unter etwa 0.85 verblasst die Bearbeitung wieder in Richtung des Ausgangsmaterials; erhöhen Sie den Wert, wenn ein Relight oder ein Restyle verblasst. (Standard: 1.0) | FLOAT | Ja | 0.5 bis 1.5 (Schritt 0.05) |
+| `seed` | Der Seed bestimmt, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 42) | INT | Ja | 0 bis 4294967295 |
+
+### Standbild-Eingaben
+
+Diese Eingaben erscheinen einmal pro Standbild, benannt von `image_1` / `frame_1` bis `image_N` / `frame_N` für die ausgewählte Anzahl.
+
+| Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
+|-----------|-------------|-----------|----------|-------|
+| `image_N` | Ein Frame des Videos mit der eingemalten Bearbeitung. Zeigen Sie jede Bearbeitung in jedem Standbild. Verbinden Sie genau ein Bild pro Standbild; ein Stapel von Bildern wird abgelehnt. | IMAGE | Ja | — |
+| `frame_N` | Der Videoframe, aus dem dieses Standbild erstellt wurde, gezählt ab 0, wie in der Ausgabe `batch_index` von Get Image from Batch. Muss im Video vorhanden sein. (Standard: 0) | INT | Ja | 0 bis 240 |
+
+**Hinweis:** Jeder Frame muss ein Frame sein, den das Video tatsächlich enthält, und keine zwei Standbilder dürfen denselben Frame verwenden. Standbilder, deren Seitenverhältnis um mehr als etwa 1 % vom Video abweicht, werden vor dem Hochladen auf die Videogröße skaliert; malen Sie die Bearbeitung daher nach Möglichkeit in ein Standbild, das bereits der Bildkomposition des Clips entspricht.
+
+## Ausgaben
+
+| Ausgabenname | Beschreibung | Datentyp |
+|-------------|-------------|-----------|
+| `video` | Das von der LTX API zurückgegebene bearbeitete Video. Es entspricht in Größe, Bildrate und Frameanzahl der Eingabe und behält das Audio der Eingabe bei. | VIDEO |
+
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoShotEdit/de.md)
+
+---
+**Source fingerprint (SHA-256):** `723d5114488a99fb27db37f52b3a702b76c582fd50dad69d92b1c8e3532f5275`
