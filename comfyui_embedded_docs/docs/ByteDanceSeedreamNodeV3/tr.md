@@ -16,8 +16,8 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
 | `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(2K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
-| `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 8594 (adım 2) |
-| `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 8594 (adım 2) |
+| `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 11520 (adım 2) |
+| `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 11520 (adım 2) |
 | `background` | `auto` isteme göre karar verir ve şeffaflığı çoğunlukla çıkartma ve logolarda döndürür; `opaque` hiç şeffaflık döndürmez; `transparent` istem yalıtılmış bir özne tanımladığında en iyi sonucu verir. Varsayılan: `"auto"`. | COMBO | Hayır | `"auto"`<br>`"opaque"`<br>`"transparent"` |
 | `seed` | Üretim için kullanılacak seed. Varsayılan: 42. | INT | Hayır | 0 - 2147483647 |
 | `watermark` | Görüntüye "AI generated" filigranı eklenip eklenmeyeceği. Varsayılan: false. | BOOLEAN | Hayır | true / false |
@@ -101,6 +101,7 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 - `max_images` ve `fail_on_partial` yalnızca Seedream 5.0 Lite, Seedream 4.5 ve Seedream 4.0'da kullanılabilir; Seedream 5.0 Pro ve Seedream 5.0 Flash her zaman tek bir görüntü ister.
 - Çözünürlük gereksinimleri (genişlik x yükseklik):
   - Seedream 5.0 Pro ve Seedream 5.0 Flash: 0.92MP (921,600 piksel) ile 4.62MP (4,624,220 piksel) arasında.
+  - Seedream 5.5: 0.92MP (921,600 piksel) ile 8.29MP (8,294,400 piksel) arasında.
   - Seedream 5.0 Lite ve Seedream 4.5: en az 3.68MP (3,686,400 piksel).
   - Seedream 4.0: en az 0.92MP (921,600 piksel).
   - Seedream 5.0 Lite, Seedream 4.5 ve Seedream 4.0: en fazla 16.78MP (16,777,216 piksel).
@@ -114,4 +115,4 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`
