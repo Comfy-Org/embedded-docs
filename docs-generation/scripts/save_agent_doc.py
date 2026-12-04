@@ -98,6 +98,10 @@ VALID_TYPES = {
     # File handle emitted by OpenAI ChatGPT Input Files (IO.Custom("OPENAI_INPUT_FILES")),
     # consumed by the `files` input of the OpenAI ChatGPT nodes.
     "OPENAI_INPUT_FILES",
+    # Model state handle (io.ModelState -> io_type MODEL_STATE): a writable
+    # conversation state such as an LLM's KV cache, carried by Generate Text
+    # and the Load / Save Model State nodes.
+    "MODEL_STATE",
 }
 
 ROW_RE = re.compile(r"^\|")
