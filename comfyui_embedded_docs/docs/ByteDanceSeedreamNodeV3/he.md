@@ -16,8 +16,8 @@ ByteDance Seedream 4.5 & 5.0 יוצר תמונות מפרומפט טקסט (טק
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
 |-----------|-------------|-----------|----------|-------|
 | `size_preset` | בחרו גודל מומלץ. בחרו `Custom` כדי להשתמש ברוחב ובגובה שלמטה. ברירת מחדל: "(2K) Auto". `Auto` מאפשר למודל לבחור את יחס הרוחב-גובה: בדרך כלל הוא שומר על הצורה של תמונת ייחוס בודדת, אחרת הוא בוחר יחס שמתאים לפרומפט. | COMBO | לא | ערכי גדלים מומלצים הספציפיים למודל<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
-| `width` | רוחב מותאם אישית לתמונה. הערך פועל רק אם `size_preset` מוגדר ל-`Custom`. ברירת מחדל: 2048. | INT | לא | 240 עד 8594 (צעד 2) |
-| `height` | גובה מותאם אישית לתמונה. הערך פועל רק אם `size_preset` מוגדר ל-`Custom`. ברירת מחדל: 2048. | INT | לא | 240 עד 8594 (צעד 2) |
+| `width` | רוחב מותאם אישית לתמונה. הערך פועל רק אם `size_preset` מוגדר ל-`Custom`. ברירת מחדל: 2048. | INT | לא | 240 עד 11520 (צעד 2) |
+| `height` | גובה מותאם אישית לתמונה. הערך פועל רק אם `size_preset` מוגדר ל-`Custom`. ברירת מחדל: 2048. | INT | לא | 240 עד 11520 (צעד 2) |
 | `background` | `auto` מחליט לפי הפרומפט ומחזיר שקיפות בעיקר למדבקות וללוגואים; `opaque` לא מחזיר שקיפות; `transparent` מתאים ביותר כשהפרומפט מתאר אובייקט מבודד. ברירת מחדל: `"auto"`. | COMBO | לא | `"auto"`<br>`"opaque"`<br>`"transparent"` |
 | `seed` | Seed לשימוש ביצירה. ברירת מחדל: 42. | INT | לא | 0 עד 2147483647 |
 | `watermark` | האם להוסיף סימן מים "AI generated" לתמונה. ברירת מחדל: false. | BOOLEAN | לא | true / false |
@@ -101,6 +101,7 @@ ByteDance Seedream 4.5 & 5.0 יוצר תמונות מפרומפט טקסט (טק
 - `max_images` ו-`fail_on_partial` זמינים רק ב-Seedream 5.0 Lite, Seedream 4.5 ו-Seedream 4.0; Seedream 5.0 Pro ו-Seedream 5.0 Flash תמיד מבקשים תמונה אחת.
 - דרישות רזולוציה (רוחב x גובה):
   - Seedream 5.0 Pro ו-Seedream 5.0 Flash: בין 0.92MP (921,600 פיקסלים) ל-4.62MP (4,624,220 פיקסלים).
+  - Seedream 5.5: בין 0.92MP (921,600 פיקסלים) ל-8.29MP (8,294,400 פיקסלים).
   - Seedream 5.0 Lite ו-Seedream 4.5: לפחות 3.68MP (3,686,400 פיקסלים).
   - Seedream 4.0: לפחות 0.92MP (921,600 פיקסלים).
   - Seedream 5.0 Lite, Seedream 4.5 ו-Seedream 4.0: לכל היותר 16.78MP (16,777,216 פיקסלים).
@@ -114,4 +115,4 @@ ByteDance Seedream 4.5 & 5.0 יוצר תמונות מפרומפט טקסט (טק
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`
