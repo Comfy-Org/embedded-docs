@@ -11,7 +11,7 @@
 | `precise_timestamps` | 単語単位のタイムスタンプ付きセグメントを返します。デフォルト：false。 | BOOLEAN | いいえ | true または false |
 | `model` | 音声テキスト変換に使用するモデル。（デフォルト："transcribe-2-pro"） | COMBO | いいえ | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-注：`language` パラメータはヒントにすぎません — 言語は常に音声から自動検出されます。`precise_timestamps` が false（デフォルト）の場合、単語単位のタイムスタンプは返されません。true の場合、出力セグメントには単語単位のタイムスタンプが含まれます。
+注：`language` パラメータはヒントにすぎません — 言語は常に音声から自動検出されます。`precise_timestamps` が false（デフォルト）の場合、単語単位のタイムスタンプは返されません。true の場合、出力セグメントには単語単位のタイムスタンプが含まれます。`model` ウィジェットの既定値は `"transcribe-2-pro"` です。API プロンプトで `model` を省略した場合は `"transcribe-1-pro"` が使われます。
 
 ## 出力
 

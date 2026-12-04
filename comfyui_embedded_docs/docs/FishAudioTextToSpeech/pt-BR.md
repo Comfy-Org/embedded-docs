@@ -18,7 +18,7 @@ Estas entradas aparecem quando o modelo s3-pro é selecionado.
 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Slot expansível: conecte 0 a 5 itens de voz (`voice_1`, `voice_2`, ...). Vozes para síntese. Deixe vazio para a voz padrão. Com duas ou mais vozes, marque as mudanças de locutor no texto com @Voice1, @Voice2 etc. | FISHAUDIO_VOICE | Não | 0 a 5 vozes |
+| `voices` | Slot expansível: conecte 0 a 5 itens de voz (`voice0`, `voice1`, ...). Vozes para síntese. Deixe vazio para a voz padrão. Com duas ou mais vozes, marque as mudanças de locutor no texto com @Voice1, @Voice2 etc. | FISHAUDIO_VOICE | Não | 0 a 5 vozes |
 | `speed` | Taxa de fala. 1.0 é normal, <1.0 é mais lento, >1.0 é mais rápido. (padrão: 1.0) | FLOAT | Sim | 0.5 a 2.0 |
 | `volume` | Ajuste de volume em decibéis. 0 significa sem alteração. (padrão: 0.0) | FLOAT | Sim | -10.0 a 10.0 |
 | `normalize` | Normaliza números e texto para inglês e chinês, melhorando a estabilidade para números e datas. (padrão: true) | BOOLEAN | Sim | true / false |
@@ -29,7 +29,7 @@ Estas entradas aparecem quando o modelo `drama-3` ou `s2.1-pro` é selecionado. 
 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Slot expansível: conecte 0 a 5 itens de voz (`voice_1`, `voice_2`, ...). Vozes para síntese. Deixe vazio para uma voz aleatória. Com duas ou mais vozes, marque as mudanças de locutor no texto com @Voice1, @Voice2 etc. | FISHAUDIO_VOICE | Não | 0 a 5 vozes |
+| `voices` | Slot expansível: conecte 0 a 5 itens de voz (`voice0`, `voice1`, ...). Vozes para síntese. Deixe vazio para uma voz aleatória. Com duas ou mais vozes, marque as mudanças de locutor no texto com @Voice1, @Voice2 etc. | FISHAUDIO_VOICE | Não | 0 a 5 vozes |
 | `temperature` | Expressividade. Valores mais altos são mais variados; valores mais baixos são mais consistentes. (padrão: 0.7) | FLOAT | Sim | 0.0 a 1.0 |
 | `top_p` | Diversidade via amostragem de núcleo. (padrão: 0.7) | FLOAT | Sim | 0.01 a 1.0 |
 | `speed` | Taxa de fala. 1.0 é normal, <1.0 é mais lento, >1.0 é mais rápido. (padrão: 1.0) | FLOAT | Sim | 0.5 a 2.0 |
@@ -49,7 +49,7 @@ Estas entradas aparecem quando o modelo s1 é selecionado.
 | `volume` | Ajuste de volume em decibéis. 0 significa sem alteração. (padrão: 0.0) | FLOAT | Sim | -10.0 a 10.0 |
 | `normalize` | Normaliza números e texto para inglês e chinês, melhorando a estabilidade para números e datas. (padrão: true) | BOOLEAN | Sim | true / false |
 
-**Nota:** A entrada `text` não deve ficar vazia. As tags de locutor (@Voice1, @Voice2 etc.) não diferenciam maiúsculas de minúsculas e devem se referir a uma voz conectada; marcar uma voz que não está conectada gera um erro. Quando duas ou mais vozes estiverem conectadas, o texto deve referenciar cada voz conectada pelo menos uma vez, ou o nó informa as tags ausentes. No s3-pro, deixar as vozes vazias usa a voz padrão, 1 voz usa apenas essa voz, e 2 ou mais vozes habilitam o diálogo com vários locutores. No drama-3 e no s2.1-pro, conectar 0 vozes usa uma voz aleatória, 1 voz usa apenas essa voz, e 2 ou mais vozes habilitam o diálogo com vários locutores. No s1, uma única voz opcional é usada e deixá-la sem conexão usa uma voz aleatória. As indicações podem ser colocadas no texto: [happy] e [whispering] no s2.1-pro, (happy) no s1, e instruções em linguagem natural [directions] e tags de palavra `<whisper>...</whisper>` no s3-pro e no drama-3.
+**Nota:** A entrada `text` não deve ficar vazia. As tags de locutor (@Voice1, @Voice2 etc.) não diferenciam maiúsculas de minúsculas e devem se referir a uma voz conectada; marcar uma voz que não está conectada gera um erro. Quando duas ou mais vozes estiverem conectadas, o texto deve referenciar cada voz conectada pelo menos uma vez, ou o nó informa as tags ausentes. No s3-pro, deixar as vozes vazias usa a voz padrão, 1 voz usa apenas essa voz, e 2 ou mais vozes habilitam o diálogo com vários locutores. No drama-3 e no s2.1-pro, conectar 0 vozes usa uma voz aleatória, 1 voz usa apenas essa voz, e 2 ou mais vozes habilitam o diálogo com vários locutores. No s1, uma única voz opcional é usada e deixá-la sem conexão usa uma voz aleatória. As indicações podem ser colocadas no texto: [happy] e [whispering] no s2.1-pro, (happy) no s1, e instruções em linguagem natural [directions] e tags de palavra `<whisper>...</whisper>` no s3-pro e no drama-3. Cada tag de locutor deve iniciar o texto ou vir depois de um espaço.
 
 ## Saídas
 

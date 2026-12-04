@@ -18,7 +18,7 @@ Diese Eingaben erscheinen, wenn das Modell s3-pro ausgewählt ist.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Erweiterbarer Slot: Verbinden Sie 0 bis 5 Voice-Elemente (`voice_1`, `voice_2`, ...). Stimmen für die Synthese. Leer lassen für die Standardstimme. Bei zwei oder mehr Stimmen markieren Sie Sprecherwechsel im Text mit @Voice1, @Voice2 usw. | FISHAUDIO_VOICE | Nein | 0 bis 5 Stimmen |
+| `voices` | Erweiterbarer Slot: Verbinden Sie 0 bis 5 Voice-Elemente (`voice0`, `voice1`, ...). Stimmen für die Synthese. Leer lassen für die Standardstimme. Bei zwei oder mehr Stimmen markieren Sie Sprecherwechsel im Text mit @Voice1, @Voice2 usw. | FISHAUDIO_VOICE | Nein | 0 bis 5 Stimmen |
 | `speed` | Sprechgeschwindigkeit. 1.0 ist normal, <1.0 langsamer, >1.0 schneller. (Standard: 1.0) | FLOAT | Ja | 0.5 bis 2.0 |
 | `volume` | Lautstärkeanpassung in Dezibel. 0 bedeutet keine Änderung. (Standard: 0.0) | FLOAT | Ja | -10.0 bis 10.0 |
 | `normalize` | Normalisiert Zahlen und Text für Englisch und Chinesisch und verbessert die Stabilität für Zahlen und Datumsangaben. (Standard: true) | BOOLEAN | Ja | true / false |
@@ -29,7 +29,7 @@ Diese Eingaben erscheinen, wenn das Modell `drama-3` oder `s2.1-pro` ausgewählt
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Erweiterbarer Slot: Verbinden Sie 0 bis 5 Voice-Elemente (`voice_1`, `voice_2`, ...). Stimmen für die Synthese. Leer lassen für eine zufällige Stimme. Bei zwei oder mehr Stimmen markieren Sie Sprecherwechsel im Text mit @Voice1, @Voice2 usw. | FISHAUDIO_VOICE | Nein | 0 bis 5 Stimmen |
+| `voices` | Erweiterbarer Slot: Verbinden Sie 0 bis 5 Voice-Elemente (`voice0`, `voice1`, ...). Stimmen für die Synthese. Leer lassen für eine zufällige Stimme. Bei zwei oder mehr Stimmen markieren Sie Sprecherwechsel im Text mit @Voice1, @Voice2 usw. | FISHAUDIO_VOICE | Nein | 0 bis 5 Stimmen |
 | `temperature` | Ausdrucksstärke. Höhere Werte sind abwechslungsreicher, niedrigere Werte konsistenter. (Standard: 0.7) | FLOAT | Ja | 0.0 bis 1.0 |
 | `top_p` | Vielfalt durch Nucleus-Sampling. (Standard: 0.7) | FLOAT | Ja | 0.01 bis 1.0 |
 | `speed` | Sprechgeschwindigkeit. 1.0 ist normal, <1.0 langsamer, >1.0 schneller. (Standard: 1.0) | FLOAT | Ja | 0.5 bis 2.0 |
@@ -49,7 +49,7 @@ Diese Eingaben erscheinen, wenn das Modell s1 ausgewählt ist.
 | `volume` | Lautstärkeanpassung in Dezibel. 0 bedeutet keine Änderung. (Standard: 0.0) | FLOAT | Ja | -10.0 bis 10.0 |
 | `normalize` | Normalisiert Zahlen und Text für Englisch und Chinesisch und verbessert die Stabilität für Zahlen und Datumsangaben. (Standard: true) | BOOLEAN | Ja | true / false |
 
-**Hinweis:** Die Eingabe `text` darf nicht leer sein. Sprecher-Tags (@Voice1, @Voice2 usw.) sind nicht groß-/kleinschreibungssensitiv und müssen auf eine verbundene Stimme verweisen; das Taggen einer nicht verbundenen Stimme löst einen Fehler aus. Wenn zwei oder mehr Stimmen verbunden sind, muss der Text jede verbundene Stimme mindestens einmal referenzieren, andernfalls meldet der Node die fehlenden Tags. Bei s3-pro wird bei leeren Stimmen die Standardstimme verwendet, 1 Stimme verwendet diese Stimme allein, und 2 oder mehr Stimmen aktivieren Mehrsprecher-Dialoge. Bei drama-3 und s2.1-pro verwendet das Verbinden von 0 Stimmen eine zufällige Stimme, 1 Stimme verwendet diese Stimme allein, und 2 oder mehr Stimmen aktivieren Mehrsprecher-Dialoge. Bei s1 wird eine einzelne optionale Stimme verwendet, und wenn sie nicht verbunden ist, wird eine zufällige Stimme verwendet. Hinweise können im Text platziert werden: [happy] und [whispering] bei s2.1-pro, (happy) bei s1 sowie umgangssprachliche [directions] und `<whisper>...</whisper>`-Wort-Tags bei s3-pro und drama-3.
+**Hinweis:** Die Eingabe `text` darf nicht leer sein. Sprecher-Tags (@Voice1, @Voice2 usw.) sind nicht groß-/kleinschreibungssensitiv und müssen auf eine verbundene Stimme verweisen; das Taggen einer nicht verbundenen Stimme löst einen Fehler aus. Wenn zwei oder mehr Stimmen verbunden sind, muss der Text jede verbundene Stimme mindestens einmal referenzieren, andernfalls meldet der Node die fehlenden Tags. Bei s3-pro wird bei leeren Stimmen die Standardstimme verwendet, 1 Stimme verwendet diese Stimme allein, und 2 oder mehr Stimmen aktivieren Mehrsprecher-Dialoge. Bei drama-3 und s2.1-pro verwendet das Verbinden von 0 Stimmen eine zufällige Stimme, 1 Stimme verwendet diese Stimme allein, und 2 oder mehr Stimmen aktivieren Mehrsprecher-Dialoge. Bei s1 wird eine einzelne optionale Stimme verwendet, und wenn sie nicht verbunden ist, wird eine zufällige Stimme verwendet. Hinweise können im Text platziert werden: [happy] und [whispering] bei s2.1-pro, (happy) bei s1 sowie umgangssprachliche [directions] und `<whisper>...</whisper>`-Wort-Tags bei s3-pro und drama-3. Jedes Sprecher-Tag muss am Textanfang oder nach einem Leerzeichen stehen.
 
 ## Ausgaben
 

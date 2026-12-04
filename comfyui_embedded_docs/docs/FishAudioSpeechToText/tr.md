@@ -11,7 +11,7 @@ Bu düğüm, Fish Audio konuşmadan metne dönüştürme hizmetini kullanarak se
 | `precise_timestamps` | Kelime düzeyinde zaman damgalı segmentler döndürür. Varsayılan: false. | BOOLEAN | Hayır | True veya False |
 | `model` | Konuşmadan metne dönüştürme için kullanılacak model. (varsayılan: "transcribe-2-pro") | COMBO | Hayır | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Not: `language` parametresi yalnızca bir ipucudur — dil her zaman ses dosyasından otomatik olarak algılanır. `precise_timestamps` false olduğunda (varsayılan), kelime düzeyinde zaman damgaları döndürülmez; true olduğunda çıktı segmentleri kelime düzeyinde zaman damgaları içerir.
+Not: `language` parametresi yalnızca bir ipucudur — dil her zaman ses dosyasından otomatik olarak algılanır. `precise_timestamps` false olduğunda (varsayılan), kelime düzeyinde zaman damgaları döndürülmez; true olduğunda çıktı segmentleri kelime düzeyinde zaman damgaları içerir. `model` bileşeninin varsayılan değeri `"transcribe-2-pro"`; bir API isteminde `model` belirtilmezse `"transcribe-1-pro"` kullanılır.
 
 ## Çıktılar
 

@@ -11,7 +11,7 @@
 | `precise_timestamps` | 단어 단위 타임스탬프가 포함된 세그먼트를 반환합니다. 기본값: false. | BOOLEAN | 아니오 | true 또는 false |
 | `model` | 음성-텍스트 변환에 사용할 모델입니다. (기본값: "transcribe-2-pro") | COMBO | 아니오 | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-참고: `language` 매개변수는 힌트일 뿐이며, 언어는 항상 오디오에서 자동으로 감지됩니다. `precise_timestamps`가 false(기본값)이면 단어 단위 타임스탬프가 반환되지 않고, true이면 출력 세그먼트에 단어 단위 타임스탬프가 포함됩니다.
+참고: `language` 매개변수는 힌트일 뿐이며, 언어는 항상 오디오에서 자동으로 감지됩니다. `precise_timestamps`가 false(기본값)이면 단어 단위 타임스탬프가 반환되지 않고, true이면 출력 세그먼트에 단어 단위 타임스탬프가 포함됩니다. `model` 위젯의 기본값은 `"transcribe-2-pro"`이며, API 프롬프트에서 `model`을 생략하면 `"transcribe-1-pro"`가 사용됩니다.
 
 ## 출력
 

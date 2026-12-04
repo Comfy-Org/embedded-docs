@@ -18,7 +18,7 @@ Ces entrées apparaissent lorsque le modèle s3-pro est sélectionné.
 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
-| `voices` | Emplacement extensible : connectez 0 à 5 éléments de voix (`voice_1`, `voice_2`, ...). Voix pour la synthèse. Laissez vide pour utiliser la voix par défaut. Avec deux voix ou plus, indiquez les changements d'interlocuteur dans le texte avec @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | Non | 0 à 5 voix |
+| `voices` | Emplacement extensible : connectez 0 à 5 éléments de voix (`voice0`, `voice1`, ...). Voix pour la synthèse. Laissez vide pour utiliser la voix par défaut. Avec deux voix ou plus, indiquez les changements d'interlocuteur dans le texte avec @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | Non | 0 à 5 voix |
 | `speed` | Débit de parole. 1.0 correspond à la normale, <1.0 est plus lent, >1.0 est plus rapide. (par défaut : 1.0) | FLOAT | Oui | 0.5 à 2.0 |
 | `volume` | Réglage du volume en décibels. 0 signifie aucun changement. (par défaut : 0.0) | FLOAT | Oui | -10.0 à 10.0 |
 | `normalize` | Normalise les nombres et le texte pour l'anglais et le chinois, ce qui améliore la stabilité des nombres et des dates. (par défaut : true) | BOOLEAN | Oui | true / false |
@@ -29,7 +29,7 @@ Ces entrées apparaissent lorsque le modèle `drama-3` ou `s2.1-pro` est sélect
 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
-| `voices` | Emplacement extensible : connectez 0 à 5 éléments de voix (`voice_1`, `voice_2`, ...). Voix pour la synthèse. Laissez vide pour une voix aléatoire. Avec deux voix ou plus, indiquez les changements d'interlocuteur dans le texte avec @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | Non | 0 à 5 voix |
+| `voices` | Emplacement extensible : connectez 0 à 5 éléments de voix (`voice0`, `voice1`, ...). Voix pour la synthèse. Laissez vide pour une voix aléatoire. Avec deux voix ou plus, indiquez les changements d'interlocuteur dans le texte avec @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | Non | 0 à 5 voix |
 | `temperature` | Expressivité. Des valeurs plus élevées sont plus variées, des valeurs plus faibles sont plus cohérentes. (par défaut : 0.7) | FLOAT | Oui | 0.0 à 1.0 |
 | `top_p` | Diversité via l'échantillonnage nucleus. (par défaut : 0.7) | FLOAT | Oui | 0.01 à 1.0 |
 | `speed` | Débit de parole. 1.0 correspond à la normale, <1.0 est plus lent, >1.0 est plus rapide. (par défaut : 1.0) | FLOAT | Oui | 0.5 à 2.0 |
@@ -49,7 +49,7 @@ Ces entrées apparaissent lorsque le modèle s1 est sélectionné.
 | `volume` | Réglage du volume en décibels. 0 signifie aucun changement. (par défaut : 0.0) | FLOAT | Oui | -10.0 à 10.0 |
 | `normalize` | Normalise les nombres et le texte pour l'anglais et le chinois, ce qui améliore la stabilité des nombres et des dates. (par défaut : true) | BOOLEAN | Oui | true / false |
 
-**Remarque :** L'entrée `text` ne doit pas être vide. Les balises d'interlocuteur (@Voice1, @Voice2, etc.) ne sont pas sensibles à la casse et doivent désigner une voix connectée ; étiqueter une voix qui n'est pas connectée génère une erreur. Lorsque deux voix ou plus sont connectées, le texte doit référencer chaque voix connectée au moins une fois, sinon le nœud signale les balises manquantes. Sur s3-pro, laisser les voix vides utilise la voix par défaut, 1 voix utilise cette voix seule, et 2 voix ou plus activent le dialogue multi-interlocuteurs. Sur drama-3 et s2.1-pro, connecter 0 voix utilise une voix aléatoire, 1 voix utilise cette voix seule, et 2 voix ou plus activent le dialogue multi-interlocuteurs. Sur s1, une voix unique facultative est utilisée et la laisser non connectée utilise une voix aléatoire. Les repères peuvent être placés dans le texte : [happy] et [whispering] sur s2.1-pro, (happy) sur s1, ainsi que des [indications] en langage naturel et des balises de mot `<whisper>...</whisper>` sur s3-pro et drama-3.
+**Remarque :** L'entrée `text` ne doit pas être vide. Les balises d'interlocuteur (@Voice1, @Voice2, etc.) ne sont pas sensibles à la casse et doivent désigner une voix connectée ; étiqueter une voix qui n'est pas connectée génère une erreur. Lorsque deux voix ou plus sont connectées, le texte doit référencer chaque voix connectée au moins une fois, sinon le nœud signale les balises manquantes. Sur s3-pro, laisser les voix vides utilise la voix par défaut, 1 voix utilise cette voix seule, et 2 voix ou plus activent le dialogue multi-interlocuteurs. Sur drama-3 et s2.1-pro, connecter 0 voix utilise une voix aléatoire, 1 voix utilise cette voix seule, et 2 voix ou plus activent le dialogue multi-interlocuteurs. Sur s1, une voix unique facultative est utilisée et la laisser non connectée utilise une voix aléatoire. Les repères peuvent être placés dans le texte : [happy] et [whispering] sur s2.1-pro, (happy) sur s1, ainsi que des [indications] en langage naturel et des balises de mot `<whisper>...</whisper>` sur s3-pro et drama-3. Chaque balise d'interlocuteur doit se trouver au début du texte ou après un espace.
 
 ## Sorties
 

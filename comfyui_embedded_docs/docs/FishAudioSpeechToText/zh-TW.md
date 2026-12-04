@@ -11,7 +11,7 @@
 | `precise_timestamps` | 回傳詞級時間戳記的片段。預設值：false。 | BOOLEAN | 否 | true 或 false |
 | `model` | 用於語音轉文字的模型。（預設值："transcribe-2-pro"） | COMBO | 否 | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-注意：`language` 參數僅為提示 — 語言一律會從音訊中自動偵測。當 `precise_timestamps` 為 false（預設值）時，不會回傳詞級時間戳記；當其為 true 時，輸出的片段會包含詞級時間戳記。
+注意：`language` 參數僅為提示 — 語言一律會從音訊中自動偵測。當 `precise_timestamps` 為 false（預設值）時，不會回傳詞級時間戳記；當其為 true 時，輸出的片段會包含詞級時間戳記。`model` 控制項預設值為 `"transcribe-2-pro"`；若 API 提示中省略 `model`，則回退為 `"transcribe-1-pro"`。
 
 ## 輸出
 

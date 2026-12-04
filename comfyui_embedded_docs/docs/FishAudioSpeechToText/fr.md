@@ -11,7 +11,7 @@ Ce nœud transcrit l'audio en texte à l'aide du service de transcription parole
 | `precise_timestamps` | Renvoie des segments horodatés au niveau des mots. Par défaut : false. | BOOLEAN | Non | True ou False |
 | `model` | Modèle à utiliser pour la transcription parole-texte. (par défaut : "transcribe-2-pro") | COMBO | Non | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Remarque : le paramètre `language` n'est qu'une indication — la langue est toujours détectée automatiquement à partir de l'audio. Lorsque `precise_timestamps` est false (la valeur par défaut), les horodatages au niveau des mots ne sont pas renvoyés ; lorsque la valeur est true, les segments de sortie incluent des horodatages au niveau des mots.
+Remarque : le paramètre `language` n'est qu'une indication — la langue est toujours détectée automatiquement à partir de l'audio. Lorsque `precise_timestamps` est false (la valeur par défaut), les horodatages au niveau des mots ne sont pas renvoyés ; lorsque la valeur est true, les segments de sortie incluent des horodatages au niveau des mots. Le widget `model` vaut `"transcribe-2-pro"` par défaut ; si un prompt API omet `model`, c'est `"transcribe-1-pro"` qui est utilisé.
 
 ## Sorties
 

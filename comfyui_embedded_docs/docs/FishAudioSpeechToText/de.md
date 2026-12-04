@@ -11,7 +11,7 @@ Dieser Node transkribiert Audio mit dem Fish Audio-Sprach-zu-Text-Dienst in Text
 | `precise_timestamps` | Zeitgestempelte Segmente auf Wortebene zurückgeben. Standard: false. | BOOLEAN | Nein | true oder false |
 | `model` | Modell für die Sprach-zu-Text-Transkription. (Standard: "transcribe-2-pro") | COMBO | Nein | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Hinweis: Der Parameter `language` ist nur ein Hinweis – die Sprache wird immer automatisch aus dem Audio erkannt. Wenn `precise_timestamps` false ist (der Standard), werden keine Zeitstempel auf Wortebene zurückgegeben; wenn true, enthalten die Ausgabesegmente Zeitstempel auf Wortebene.
+Hinweis: Der Parameter `language` ist nur ein Hinweis – die Sprache wird immer automatisch aus dem Audio erkannt. Wenn `precise_timestamps` false ist (der Standard), werden keine Zeitstempel auf Wortebene zurückgegeben; wenn true, enthalten die Ausgabesegmente Zeitstempel auf Wortebene. Das Widget `model` hat den Standardwert `"transcribe-2-pro"`; fehlt `model` in einem API-Prompt, wird `"transcribe-1-pro"` verwendet.
 
 ## Ausgaben
 

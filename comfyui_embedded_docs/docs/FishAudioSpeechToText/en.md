@@ -11,7 +11,7 @@ This node transcribes audio into text using the Fish Audio speech-to-text servic
 | `precise_timestamps` | Return word-level timestamped segments. Default: false. | BOOLEAN | No | true or false |
 | `model` | Model to use for speech-to-text. (default: "transcribe-2-pro") | COMBO | No | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Note: The `language` parameter is only a hint — the language is always auto-detected from the audio. When `precise_timestamps` is false (the default), word-level timestamps are not returned; when true, the output segments include word-level timestamps.
+Note: The `language` parameter is only a hint — the language is always auto-detected from the audio. When `precise_timestamps` is false (the default), word-level timestamps are not returned; when true, the output segments include word-level timestamps. The `model` widget defaults to `"transcribe-2-pro"`; an API prompt that omits `model` falls back to `"transcribe-1-pro"`.
 
 ## Outputs
 

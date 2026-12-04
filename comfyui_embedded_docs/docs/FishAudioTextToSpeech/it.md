@@ -18,7 +18,7 @@ Questi input compaiono quando è selezionato il modello s3-pro.
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `voices` | Slot espandibile: collega da 0 a 5 elementi voce (`voice_1`, `voice_2`, ...). Voci per la sintesi. Lascia vuoto per la voce predefinita. Con due o più voci, contrassegna i cambi di interlocutore nel testo con @Voice1, @Voice2, ecc. | FISHAUDIO_VOICE | No | 0 a 5 voci |
+| `voices` | Slot espandibile: collega da 0 a 5 elementi voce (`voice0`, `voice1`, ...). Voci per la sintesi. Lascia vuoto per la voce predefinita. Con due o più voci, contrassegna i cambi di interlocutore nel testo con @Voice1, @Voice2, ecc. | FISHAUDIO_VOICE | No | 0 a 5 voci |
 | `speed` | Velocità di eloquio. 1.0 è normale, <1.0 più lenta, >1.0 più veloce. (predefinito: 1.0) | FLOAT | Sì | 0.5 a 2.0 |
 | `volume` | Regolazione del volume in decibel. 0 non apporta modifiche. (predefinito: 0.0) | FLOAT | Sì | -10.0 a 10.0 |
 | `normalize` | Normalizza numeri e testo per inglese e cinese, migliorando la stabilità per numeri e date. (predefinito: true) | BOOLEAN | Sì | true / false |
@@ -29,7 +29,7 @@ Questi input compaiono quando è selezionato il modello `drama-3` o `s2.1-pro`. 
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `voices` | Slot espandibile: collega da 0 a 5 elementi voce (`voice_1`, `voice_2`, ...). Voci per la sintesi. Lascia vuoto per una voce casuale. Con due o più voci, contrassegna i cambi di interlocutore nel testo con @Voice1, @Voice2, ecc. | FISHAUDIO_VOICE | No | 0 a 5 voci |
+| `voices` | Slot espandibile: collega da 0 a 5 elementi voce (`voice0`, `voice1`, ...). Voci per la sintesi. Lascia vuoto per una voce casuale. Con due o più voci, contrassegna i cambi di interlocutore nel testo con @Voice1, @Voice2, ecc. | FISHAUDIO_VOICE | No | 0 a 5 voci |
 | `temperature` | Espressività. Valori più alti sono più vari, valori più bassi sono più coerenti. (predefinito: 0.7) | FLOAT | Sì | 0.0 a 1.0 |
 | `top_p` | Diversità tramite campionamento nucleus. (predefinito: 0.7) | FLOAT | Sì | 0.01 a 1.0 |
 | `speed` | Velocità di eloquio. 1.0 è normale, <1.0 più lenta, >1.0 più veloce. (predefinito: 1.0) | FLOAT | Sì | 0.5 a 2.0 |
@@ -49,7 +49,7 @@ Questi input compaiono quando è selezionato il modello s1.
 | `volume` | Regolazione del volume in decibel. 0 non apporta modifiche. (predefinito: 0.0) | FLOAT | Sì | -10.0 a 10.0 |
 | `normalize` | Normalizza numeri e testo per inglese e cinese, migliorando la stabilità per numeri e date. (predefinito: true) | BOOLEAN | Sì | true / false |
 
-**Nota:** L'input `text` non deve essere vuoto. I tag degli interlocutori (@Voice1, @Voice2, ecc.) non distinguono maiuscole e minuscole e devono fare riferimento a una voce collegata; contrassegnare una voce non collegata genera un errore. Quando sono collegate due o più voci, il testo deve fare riferimento a ogni voce collegata almeno una volta, altrimenti il nodo segnala i tag mancanti. Su s3-pro, lasciare vuote le voci usa la voce predefinita, 1 voce usa solo quella voce, e 2 o più voci abilitano il dialogo multi-interlocutore. Su drama-3 e s2.1-pro, collegare 0 voci usa una voce casuale, 1 voce usa solo quella voce, e 2 o più voci abilitano il dialogo multi-interlocutore. Su s1, viene usata una singola voce opzionale e lasciarla non collegata usa una voce casuale. Le indicazioni possono essere inserite nel testo: [happy] e [whispering] su s2.1-pro, (happy) su s1, e [directions] in linguaggio naturale e tag di parola `<whisper>...</whisper>` su s3-pro e drama-3.
+**Nota:** L'input `text` non deve essere vuoto. I tag degli interlocutori (@Voice1, @Voice2, ecc.) non distinguono maiuscole e minuscole e devono fare riferimento a una voce collegata; contrassegnare una voce non collegata genera un errore. Quando sono collegate due o più voci, il testo deve fare riferimento a ogni voce collegata almeno una volta, altrimenti il nodo segnala i tag mancanti. Su s3-pro, lasciare vuote le voci usa la voce predefinita, 1 voce usa solo quella voce, e 2 o più voci abilitano il dialogo multi-interlocutore. Su drama-3 e s2.1-pro, collegare 0 voci usa una voce casuale, 1 voce usa solo quella voce, e 2 o più voci abilitano il dialogo multi-interlocutore. Su s1, viene usata una singola voce opzionale e lasciarla non collegata usa una voce casuale. Le indicazioni possono essere inserite nel testo: [happy] e [whispering] su s2.1-pro, (happy) su s1, e [directions] in linguaggio naturale e tag di parola `<whisper>...</whisper>` su s3-pro e drama-3. Ogni tag di interlocutore deve trovarsi all'inizio del testo o dopo uno spazio.
 
 ## Output
 

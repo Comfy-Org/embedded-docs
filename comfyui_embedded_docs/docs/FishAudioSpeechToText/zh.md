@@ -11,7 +11,7 @@
 | `precise_timestamps` | 返回词级时间戳分段。默认值：false。 | BOOLEAN | 否 | true 或 false |
 | `model` | 用于语音转文本的模型。（默认值："transcribe-2-pro"） | COMBO | 否 | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-注意：`language` 参数只是一个提示——语言始终会根据音频自动检测。当 `precise_timestamps` 为 false（默认值）时，不会返回词级时间戳；当为 true 时，输出分段会包含词级时间戳。
+注意：`language` 参数只是一个提示——语言始终会根据音频自动检测。当 `precise_timestamps` 为 false（默认值）时，不会返回词级时间戳；当为 true 时，输出分段会包含词级时间戳。`model` 控件默认值为 `"transcribe-2-pro"`；若 API 提示中省略 `model`，则回退到 `"transcribe-1-pro"`。
 
 ## 输出
 

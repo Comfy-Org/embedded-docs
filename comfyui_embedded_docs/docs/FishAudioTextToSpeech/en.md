@@ -18,7 +18,7 @@ These inputs appear when the s3-pro model is selected.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Growable slot: connect 0 to 5 voice items (`voice_1`, `voice_2`, ...). Voices for synthesis. Leave empty for the default voice. With two or more voices, mark speaker changes in the text with @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 to 5 voices |
+| `voices` | Growable slot: connect 0 to 5 voice items (`voice0`, `voice1`, ...). Voices for synthesis. Leave empty for the default voice. With two or more voices, mark speaker changes in the text with @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 to 5 voices |
 | `speed` | Speaking rate. 1.0 is normal, <1.0 slower, >1.0 faster. (default: 1.0) | FLOAT | Yes | 0.5 to 2.0 |
 | `volume` | Volume adjustment in decibels. 0 is no change. (default: 0.0) | FLOAT | Yes | -10.0 to 10.0 |
 | `normalize` | Normalize numbers and text for English and Chinese, improving stability for numbers and dates. (default: true) | BOOLEAN | Yes | true / false |
@@ -29,7 +29,7 @@ These inputs appear when the `drama-3` or `s2.1-pro` model is selected. The para
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Growable slot: connect 0 to 5 voice items (`voice_1`, `voice_2`, ...). Voices for synthesis. Leave empty for a random voice. With two or more voices, mark speaker changes in the text with @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 to 5 voices |
+| `voices` | Growable slot: connect 0 to 5 voice items (`voice0`, `voice1`, ...). Voices for synthesis. Leave empty for a random voice. With two or more voices, mark speaker changes in the text with @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 to 5 voices |
 | `temperature` | Expressiveness. Higher values are more varied, lower values are more consistent. (default: 0.7) | FLOAT | Yes | 0.0 to 1.0 |
 | `top_p` | Diversity via nucleus sampling. (default: 0.7) | FLOAT | Yes | 0.01 to 1.0 |
 | `speed` | Speaking rate. 1.0 is normal, <1.0 slower, >1.0 faster. (default: 1.0) | FLOAT | Yes | 0.5 to 2.0 |
@@ -49,7 +49,7 @@ These inputs appear when the s1 model is selected.
 | `volume` | Volume adjustment in decibels. 0 is no change. (default: 0.0) | FLOAT | Yes | -10.0 to 10.0 |
 | `normalize` | Normalize numbers and text for English and Chinese, improving stability for numbers and dates. (default: true) | BOOLEAN | Yes | true / false |
 
-**Note:** The `text` input must not be empty. Speaker tags (@Voice1, @Voice2, etc.) are case-insensitive and must refer to a connected voice; tagging a voice that is not connected raises an error. When two or more voices are connected, the text must reference every connected voice at least once, or the node reports the missing tags. On s3-pro, leaving the voices empty uses the default voice, 1 voice uses that voice alone, and 2 or more voices enable multi-speaker dialogue. On drama-3 and s2.1-pro, connecting 0 voices uses a random voice, 1 voice uses that voice alone, and 2 or more voices enable multi-speaker dialogue. On s1, a single optional voice is used and leaving it unconnected uses a random voice. Cues can be placed in the text: [happy] and [whispering] on s2.1-pro, (happy) on s1, and plain-language [directions] and `<whisper>...</whisper>` word tags on s3-pro and drama-3.
+**Note:** The `text` input must not be empty. Speaker tags (@Voice1, @Voice2, etc.) are case-insensitive and must refer to a connected voice; tagging a voice that is not connected raises an error. When two or more voices are connected, the text must reference every connected voice at least once, or the node reports the missing tags. On s3-pro, leaving the voices empty uses the default voice, 1 voice uses that voice alone, and 2 or more voices enable multi-speaker dialogue. On drama-3 and s2.1-pro, connecting 0 voices uses a random voice, 1 voice uses that voice alone, and 2 or more voices enable multi-speaker dialogue. On s1, a single optional voice is used and leaving it unconnected uses a random voice. Cues can be placed in the text: [happy] and [whispering] on s2.1-pro, (happy) on s1, and plain-language [directions] and `<whisper>...</whisper>` word tags on s3-pro and drama-3. Each speaker tag must start the text or follow a space.
 
 ## Outputs
 

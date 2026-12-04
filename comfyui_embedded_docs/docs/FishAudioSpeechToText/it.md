@@ -11,7 +11,7 @@ Questo nodo trascrive l'audio in testo usando il servizio di trascrizione vocale
 | `precise_timestamps` | Restituisce segmenti con timestamp a livello di parola. Predefinito: false. | BOOLEAN | No | true o false |
 | `model` | Modello da utilizzare per la trascrizione vocale. (predefinito: "transcribe-2-pro") | COMBO | No | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Nota: il parametro `language` è solo un suggerimento — la lingua viene sempre rilevata automaticamente dall'audio. Quando `precise_timestamps` è false (il valore predefinito), i timestamp a livello di parola non vengono restituiti; quando è true, i segmenti di output includono timestamp a livello di parola.
+Nota: il parametro `language` è solo un suggerimento — la lingua viene sempre rilevata automaticamente dall'audio. Quando `precise_timestamps` è false (il valore predefinito), i timestamp a livello di parola non vengono restituiti; quando è true, i segmenti di output includono timestamp a livello di parola. Il widget `model` usa `"transcribe-2-pro"` per impostazione predefinita; se un prompt API omette `model`, viene usato `"transcribe-1-pro"`.
 
 ## Output
 

@@ -18,7 +18,7 @@ Estas entradas aparecen cuando se selecciona el modelo s3-pro.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `voices` | Ranura ampliable: conecte de 0 a 5 elementos de voz (`voice_1`, `voice_2`, ...). Voces para la síntesis. Déjelo vacío para usar la voz predeterminada. Con dos o más voces, marque los cambios de hablante en el texto con @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 a 5 voces |
+| `voices` | Ranura ampliable: conecte de 0 a 5 elementos de voz (`voice0`, `voice1`, ...). Voces para la síntesis. Déjelo vacío para usar la voz predeterminada. Con dos o más voces, marque los cambios de hablante en el texto con @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 a 5 voces |
 | `speed` | Velocidad del habla. 1.0 es normal, <1.0 más lento, >1.0 más rápido. (predeterminado: 1.0) | FLOAT | Sí | 0.5 a 2.0 |
 | `volume` | Ajuste de volumen en decibelios. 0 no implica cambio. (predeterminado: 0.0) | FLOAT | Sí | -10.0 a 10.0 |
 | `normalize` | Normaliza números y texto para inglés y chino, lo que mejora la estabilidad de números y fechas. (predeterminado: true) | BOOLEAN | Sí | true / false |
@@ -29,7 +29,7 @@ Estas entradas aparecen cuando se selecciona el modelo `drama-3` o `s2.1-pro`. L
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `voices` | Ranura ampliable: conecte de 0 a 5 elementos de voz (`voice_1`, `voice_2`, ...). Voces para la síntesis. Déjelo vacío para usar una voz aleatoria. Con dos o más voces, marque los cambios de hablante en el texto con @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 a 5 voces |
+| `voices` | Ranura ampliable: conecte de 0 a 5 elementos de voz (`voice0`, `voice1`, ...). Voces para la síntesis. Déjelo vacío para usar una voz aleatoria. Con dos o más voces, marque los cambios de hablante en el texto con @Voice1, @Voice2, etc. | FISHAUDIO_VOICE | No | 0 a 5 voces |
 | `temperature` | Expresividad. Los valores más altos son más variados; los valores más bajos, más consistentes. (predeterminado: 0.7) | FLOAT | Sí | 0.0 a 1.0 |
 | `top_p` | Diversidad mediante muestreo de núcleo. (predeterminado: 0.7) | FLOAT | Sí | 0.01 a 1.0 |
 | `speed` | Velocidad del habla. 1.0 es normal, <1.0 más lento, >1.0 más rápido. (predeterminado: 1.0) | FLOAT | Sí | 0.5 a 2.0 |
@@ -49,7 +49,7 @@ Estas entradas aparecen cuando se selecciona el modelo s1.
 | `volume` | Ajuste de volumen en decibelios. 0 no implica cambio. (predeterminado: 0.0) | FLOAT | Sí | -10.0 a 10.0 |
 | `normalize` | Normaliza números y texto para inglés y chino, lo que mejora la estabilidad de números y fechas. (predeterminado: true) | BOOLEAN | Sí | true / false |
 
-**Nota:** La entrada `text` no debe estar vacía. Las etiquetas de hablante (@Voice1, @Voice2, etc.) no distinguen entre mayúsculas y minúsculas y deben hacer referencia a una voz conectada; etiquetar una voz que no está conectada genera un error. Cuando hay dos o más voces conectadas, el texto debe hacer referencia a cada voz conectada al menos una vez, o el nodo informará las etiquetas faltantes. En s3-pro, dejar `voices` vacío usa la voz predeterminada, 1 voz usa esa voz sola y 2 o más voces habilitan el diálogo con varios hablantes. En drama-3 y s2.1-pro, conectar 0 voces usa una voz aleatoria, 1 voz usa esa voz sola y 2 o más voces habilitan el diálogo con varios hablantes. En s1, se usa una única voz opcional y, si se deja sin conectar, se usa una voz aleatoria. Se pueden colocar indicaciones en el texto: [happy] y [whispering] en s2.1-pro, (happy) en s1, e indicaciones en lenguaje natural [directions] y etiquetas de palabra `<whisper>...</whisper>` en s3-pro y drama-3.
+**Nota:** La entrada `text` no debe estar vacía. Las etiquetas de hablante (@Voice1, @Voice2, etc.) no distinguen entre mayúsculas y minúsculas y deben hacer referencia a una voz conectada; etiquetar una voz que no está conectada genera un error. Cuando hay dos o más voces conectadas, el texto debe hacer referencia a cada voz conectada al menos una vez, o el nodo informará las etiquetas faltantes. En s3-pro, dejar `voices` vacío usa la voz predeterminada, 1 voz usa esa voz sola y 2 o más voces habilitan el diálogo con varios hablantes. En drama-3 y s2.1-pro, conectar 0 voces usa una voz aleatoria, 1 voz usa esa voz sola y 2 o más voces habilitan el diálogo con varios hablantes. En s1, se usa una única voz opcional y, si se deja sin conectar, se usa una voz aleatoria. Se pueden colocar indicaciones en el texto: [happy] y [whispering] en s2.1-pro, (happy) en s1, e indicaciones en lenguaje natural [directions] y etiquetas de palabra `<whisper>...</whisper>` en s3-pro y drama-3. Cada etiqueta de hablante debe ir al inicio del texto o después de un espacio.
 
 ## Salidas
 

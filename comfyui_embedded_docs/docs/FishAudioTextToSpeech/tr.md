@@ -18,7 +18,7 @@ Bu girdiler s3-pro modeli seçildiğinde görünür.
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Büyütülebilir yuva: 0 ile 5 arasında ses öğesi (`voice_1`, `voice_2`, ...) bağlayın. Sentez için sesler. Varsayılan ses için boş bırakın. İki veya daha fazla sesle, metindeki konuşmacı değişikliklerini @Voice1, @Voice2 vb. ile işaretleyin. | FISHAUDIO_VOICE | Hayır | 0 ile 5 ses arası |
+| `voices` | Büyütülebilir yuva: 0 ile 5 arasında ses öğesi (`voice0`, `voice1`, ...) bağlayın. Sentez için sesler. Varsayılan ses için boş bırakın. İki veya daha fazla sesle, metindeki konuşmacı değişikliklerini @Voice1, @Voice2 vb. ile işaretleyin. | FISHAUDIO_VOICE | Hayır | 0 ile 5 ses arası |
 | `speed` | Konuşma hızı. 1.0 normal, <1.0 daha yavaş, >1.0 daha hızlıdır. (varsayılan: 1.0) | FLOAT | Evet | 0.5 ile 2.0 arası |
 | `volume` | Desibel cinsinden ses düzeyi ayarı. 0 değişiklik yok. (varsayılan: 0.0) | FLOAT | Evet | -10.0 ile 10.0 arası |
 | `normalize` | İngilizce ve Çince için sayıları ve metni normalleştirir; sayılar ve tarihler için kararlılığı artırır. (varsayılan: true) | BOOLEAN | Evet | true / false |
@@ -29,7 +29,7 @@ Bu girdiler `drama-3` veya `s2.1-pro` modeli seçildiğinde görünür. Parametr
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `voices` | Büyütülebilir yuva: 0 ile 5 arasında ses öğesi (`voice_1`, `voice_2`, ...) bağlayın. Sentez için sesler. Rastgele bir ses için boş bırakın. İki veya daha fazla sesle, metindeki konuşmacı değişikliklerini @Voice1, @Voice2 vb. ile işaretleyin. | FISHAUDIO_VOICE | Hayır | 0 ile 5 ses arası |
+| `voices` | Büyütülebilir yuva: 0 ile 5 arasında ses öğesi (`voice0`, `voice1`, ...) bağlayın. Sentez için sesler. Rastgele bir ses için boş bırakın. İki veya daha fazla sesle, metindeki konuşmacı değişikliklerini @Voice1, @Voice2 vb. ile işaretleyin. | FISHAUDIO_VOICE | Hayır | 0 ile 5 ses arası |
 | `temperature` | İfade gücü. Daha yüksek değerler daha çeşitli, daha düşük değerler daha tutarlıdır. (varsayılan: 0.7) | FLOAT | Evet | 0.0 ile 1.0 arası |
 | `top_p` | Nucleus örneklemesiyle çeşitlilik. (varsayılan: 0.7) | FLOAT | Evet | 0.01 ile 1.0 arası |
 | `speed` | Konuşma hızı. 1.0 normal, <1.0 daha yavaş, >1.0 daha hızlıdır. (varsayılan: 1.0) | FLOAT | Evet | 0.5 ile 2.0 arası |
@@ -49,7 +49,7 @@ Bu girdiler s1 modeli seçildiğinde görünür.
 | `volume` | Desibel cinsinden ses düzeyi ayarı. 0 değişiklik yok. (varsayılan: 0.0) | FLOAT | Evet | -10.0 ile 10.0 arası |
 | `normalize` | İngilizce ve Çince için sayıları ve metni normalleştirir; sayılar ve tarihler için kararlılığı artırır. (varsayılan: true) | BOOLEAN | Evet | true / false |
 
-**Not:** `text` girdisi boş olmamalıdır. Konuşmacı etiketleri (@Voice1, @Voice2 vb.) büyük/küçük harfe duyarsızdır ve bağlı bir sesi belirtmelidir; bağlı olmayan bir sesi etiketlemek hata oluşturur. İki veya daha fazla ses bağlandığında metin, bağlı her sesi en az bir kez belirtmelidir; aksi halde düğüm eksik etiketleri bildirir. s3-pro üzerinde sesleri boş bırakmak varsayılan sesi kullanır, 1 ses yalnızca o sesi kullanır ve 2 veya daha fazla ses çok konuşmacılı diyaloğu etkinleştirir. drama-3 ve s2.1-pro üzerinde 0 ses bağlamak rastgele bir ses kullanır, 1 ses yalnızca o sesi kullanır ve 2 veya daha fazla ses çok konuşmacılı diyaloğu etkinleştirir. s1 üzerinde isteğe bağlı tek ses kullanılır ve bağlantısız bırakıldığında rastgele bir ses kullanılır. Metne ipuçları yerleştirilebilir: s2.1-pro üzerinde [happy] ve [whispering], s1 üzerinde (happy) ve s3-pro ile drama-3 üzerinde düz dille [directions] ve `<whisper>...</whisper>` sözcük etiketleri.
+**Not:** `text` girdisi boş olmamalıdır. Konuşmacı etiketleri (@Voice1, @Voice2 vb.) büyük/küçük harfe duyarsızdır ve bağlı bir sesi belirtmelidir; bağlı olmayan bir sesi etiketlemek hata oluşturur. İki veya daha fazla ses bağlandığında metin, bağlı her sesi en az bir kez belirtmelidir; aksi halde düğüm eksik etiketleri bildirir. s3-pro üzerinde sesleri boş bırakmak varsayılan sesi kullanır, 1 ses yalnızca o sesi kullanır ve 2 veya daha fazla ses çok konuşmacılı diyaloğu etkinleştirir. drama-3 ve s2.1-pro üzerinde 0 ses bağlamak rastgele bir ses kullanır, 1 ses yalnızca o sesi kullanır ve 2 veya daha fazla ses çok konuşmacılı diyaloğu etkinleştirir. s1 üzerinde isteğe bağlı tek ses kullanılır ve bağlantısız bırakıldığında rastgele bir ses kullanılır. Metne ipuçları yerleştirilebilir: s2.1-pro üzerinde [happy] ve [whispering], s1 üzerinde (happy) ve s3-pro ile drama-3 üzerinde düz dille [directions] ve `<whisper>...</whisper>` sözcük etiketleri. Her konuşmacı etiketi metnin başında ya da bir boşluktan sonra yer almalıdır.
 
 ## Çıktılar
 

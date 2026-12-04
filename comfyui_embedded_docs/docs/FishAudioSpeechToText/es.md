@@ -11,7 +11,7 @@ Este nodo transcribe audio a texto mediante el servicio de conversión de voz a 
 | `precise_timestamps` | Devuelve segmentos con marcas de tiempo a nivel de palabra. Predeterminado: false. | BOOLEAN | No | true o false |
 | `model` | Modelo que se utilizará para la conversión de voz a texto. (predeterminado: "transcribe-2-pro") | COMBO | No | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Nota: El parámetro `language` solo es una sugerencia; el idioma siempre se detecta automáticamente a partir del audio. Cuando `precise_timestamps` es false (el valor predeterminado), no se devuelven marcas de tiempo a nivel de palabra; cuando es true, los segmentos de salida incluyen marcas de tiempo a nivel de palabra.
+Nota: El parámetro `language` solo es una sugerencia; el idioma siempre se detecta automáticamente a partir del audio. Cuando `precise_timestamps` es false (el valor predeterminado), no se devuelven marcas de tiempo a nivel de palabra; cuando es true, los segmentos de salida incluyen marcas de tiempo a nivel de palabra. El widget `model` usa `"transcribe-2-pro"` por defecto; si un prompt de API omite `model`, se usa `"transcribe-1-pro"`.
 
 ## Salidas
 

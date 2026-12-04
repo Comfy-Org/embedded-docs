@@ -11,7 +11,7 @@ Este nó transcreve áudio em texto usando o serviço de conversão de fala em t
 | `precise_timestamps` | Retorna segmentos com timestamps no nível de palavra. Padrão: false. | BOOLEAN | Não | true ou false |
 | `model` | Modelo a usar para conversão de fala em texto. (padrão: "transcribe-2-pro") | COMBO | Não | `"transcribe-2-pro"`<br>`"transcribe-1-pro"` |
 
-Observação: o parâmetro `language` é apenas uma dica — o idioma é sempre detectado automaticamente a partir do áudio. Quando `precise_timestamps` é false (o padrão), timestamps no nível de palavra não são retornados; quando é true, os segmentos de saída incluem timestamps no nível de palavra.
+Observação: o parâmetro `language` é apenas uma dica — o idioma é sempre detectado automaticamente a partir do áudio. Quando `precise_timestamps` é false (o padrão), timestamps no nível de palavra não são retornados; quando é true, os segmentos de saída incluem timestamps no nível de palavra. O widget `model` usa `"transcribe-2-pro"` por padrão; se um prompt de API omitir `model`, será usado `"transcribe-1-pro"`.
 
 ## Saídas
 
