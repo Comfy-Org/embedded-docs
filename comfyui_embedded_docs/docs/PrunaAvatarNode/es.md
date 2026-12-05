@@ -26,7 +26,7 @@ Convierte un retrato en un vídeo con la persona hablando usando Pruna P-Video-2
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 | --- | --- | --- | --- | --- |
-| `speech.audio` | Voz que la persona sincroniza con los labios. El vídeo iguala su duración, pero la duración del audio está limitada por la resolución: hasta 150 segundos en 2k y 60 segundos en 4k. Un audio más largo provoca un error, así que usa audio más corto o una resolución menor. | AUDIO | Sí | De 1 segundo a 150 (2k) o 60 (4k) segundos |
+| `speech.audio` | Voz que la persona sincroniza con los labios. El vídeo iguala su duración, pero la duración del audio está limitada por la resolución: hasta 150 segundos en 2k y 60 segundos en 4k. Un audio más largo provoca un error, así que usa audio más corto o una resolución menor. | AUDIO | Sí | Al menos 1 segundo; como máximo 150 segundos en 2k y 60 segundos en 4k |
 
 **Notas:**
 
