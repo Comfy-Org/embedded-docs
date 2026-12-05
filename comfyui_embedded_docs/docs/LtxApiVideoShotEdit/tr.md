@@ -1,6 +1,6 @@
 # LTX Video Shot Edit
 
-LTX Video Shot Edit, düzenlenmiş karelerden bir çekimi düzenleyen bir API düğümüdür. Bir klibi ve ondan alınan, değişikliğin zaten boyanmış olduğu bir veya daha fazla hareketsiz görüntüyü bağlarsınız ve LTX bu değişikliği tüm klip boyunca taşır: yeniden renklendirme, kaldırma, değiştirme, ekleme, yeniden aydınlatma veya yeniden stil verme. Çıktı, giriş videosunun boyutunu, kare hızını, kare sayısını ve sesini korur.
+LTX Video Shot Edit, düzenlenmiş karelerden bir çekimi düzenleyen bir API düğümüdür. Bir klibi ve ondan alınan, değişikliğin zaten boyanmış olduğu bir veya daha fazla hareketsiz görüntüyü bağlarsınız ve LTX bu değişikliği tüm klip boyunca taşır: yeniden renklendirme, kaldırma, değiştirme, ekleme, yeniden aydınlatma veya yeniden stil verme. Çıktı, giriş videosunun kare hızını, kare sayısını ve sesini korur; boyutu da girişle aynıdır, ancak tek sayılı bir genişlik veya yükseklik bir piksel doldurularak tamamlanır.
 
 ## Girdiler
 

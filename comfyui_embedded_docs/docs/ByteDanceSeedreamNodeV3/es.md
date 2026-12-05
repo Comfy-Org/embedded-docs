@@ -102,9 +102,9 @@ ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (t
 - Requisitos de resolución (ancho x alto):
   - Seedream 5.0 Pro y Seedream 5.0 Flash: entre 0,92 MP (921 600 píxeles) y 4,62 MP (4 624 220 píxeles).
   - Seedream 5.5: entre 0,92 MP (921 600 píxeles) y 8,29 MP (8 294 400 píxeles).
-  - Seedream 5.0 Lite y Seedream 4.5: al menos 3.68MP (3,686,400 píxeles).
-  - Seedream 4.0: al menos 0.92MP (921,600 píxeles).
-  - Seedream 5.0 Lite, Seedream 4.5 y Seedream 4.0: como máximo 16.78MP (16,777,216 píxeles).
+  - Seedream 5.0 Lite y Seedream 4.5: al menos 3,68 MP (3 686 400 píxeles).
+  - Seedream 4.0: al menos 0,92 MP (921 600 píxeles).
+  - Seedream 5.0 Lite, Seedream 4.5 y Seedream 4.0: como máximo 16,78 MP (16 777 216 píxeles).
 
 ## Salidas
 

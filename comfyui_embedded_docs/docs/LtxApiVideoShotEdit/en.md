@@ -1,6 +1,6 @@
 # LTX Video Shot Edit
 
-LTX Video Shot Edit is an API node that edits a shot from edited frames. You connect a clip and one or more stills taken from it with the change already painted in, and LTX carries that change through the whole clip: recolor, remove, replace, add, relight or restyle. The output keeps the size, frame rate, frame count and audio of the input video.
+LTX Video Shot Edit is an API node that edits a shot from edited frames. You connect a clip and one or more stills taken from it with the change already painted in, and LTX carries that change through the whole clip: recolor, remove, replace, add, relight or restyle. The output keeps the frame rate, frame count and audio of the input video, and matches its size except that an odd width or height is padded by one pixel.
 
 ## Inputs
 

@@ -1,6 +1,6 @@
 # LTX Video Shot Edit
 
-LTX Video Shot Edit est un nœud API qui modifie un plan à partir d’images modifiées. Vous connectez un clip et une ou plusieurs images fixes qui en sont issues, avec la modification déjà peinte, et LTX applique cette modification à l’ensemble du clip : recolorer, supprimer, remplacer, ajouter, rééclairer ou restyler. La sortie conserve la taille, la fréquence d’images, le nombre d’images et l’audio de la vidéo d’entrée.
+LTX Video Shot Edit est un nœud API qui modifie un plan à partir d’images modifiées. Vous connectez un clip et une ou plusieurs images fixes qui en sont issues, avec la modification déjà peinte, et LTX applique cette modification à l’ensemble du clip : recolorer, supprimer, remplacer, ajouter, rééclairer ou restyler. La sortie conserve la fréquence d’images, le nombre d’images et l’audio de la vidéo d’entrée, et sa taille reste celle de l’entrée, sauf qu’une largeur ou une hauteur impaire est complétée d’un pixel.
 
 ## Entrées
 

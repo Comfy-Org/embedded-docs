@@ -1,6 +1,6 @@
 # LTX Video Compositing
 
-LTX Video Compositing, çekim görüntüsünün üzerine yerleştirilmiş bir öğeyi çekime harmanlayan bir API düğümüdür. Öğenin hâlihazırda temel çekim görüntüsünün üzerinde yer aldığı kaba kompoziti bağlarsınız; LTX öğenin ışığını ve rengini çekimle eşleştirir, kenarları yumuşatır ve temas gölgeleri ile yansımalar ekler. Çıktı, giriş videosunun boyutunu, kare hızını, kare sayısını ve sesini korur.
+LTX Video Compositing, çekim görüntüsünün üzerine yerleştirilmiş bir öğeyi çekime harmanlayan bir API düğümüdür. Öğenin hâlihazırda temel çekim görüntüsünün üzerinde yer aldığı kaba kompoziti bağlarsınız; LTX öğenin ışığını ve rengini çekimle eşleştirir, kenarları yumuşatır ve temas gölgeleri ile yansımalar ekler. Çıktı, giriş videosunun kare hızını, kare sayısını ve sesini korur; boyutu da girişle aynıdır, ancak tek sayılı bir genişlik veya yükseklik bir piksel doldurularak tamamlanır.
 
 ## Girdiler
 

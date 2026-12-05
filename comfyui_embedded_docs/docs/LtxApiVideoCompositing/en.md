@@ -1,6 +1,6 @@
 # LTX Video Compositing
 
-LTX Video Compositing is an API node that blends an element pasted over footage into the shot. You connect the rough composite, where the element already sits over the plate, and LTX matches the element's light and color to the shot, softens the edges and adds contact shadows and reflections. The output keeps the size, frame rate, frame count and audio of the input video.
+LTX Video Compositing is an API node that blends an element pasted over footage into the shot. You connect the rough composite, where the element already sits over the plate, and LTX matches the element's light and color to the shot, softens the edges and adds contact shadows and reflections. The output keeps the frame rate, frame count and audio of the input video, and matches its size except that an odd width or height is padded by one pixel.
 
 ## Inputs
 

@@ -1,6 +1,6 @@
 # LTX Video Shot Edit
 
-LTX Video Shot Edit ist ein API-Node, der eine Einstellung (Shot) anhand bearbeiteter Frames überarbeitet. Sie verbinden einen Clip und ein oder mehrere daraus entnommene Standbilder, in die die Änderung bereits eingemalt ist, und LTX überträgt diese Änderung auf den gesamten Clip: Umfärben, Entfernen, Ersetzen, Hinzufügen, Neu-Beleuchten oder Umgestalten. Die Ausgabe behält Größe, Bildrate, Frameanzahl und Audio des Eingabevideos bei.
+LTX Video Shot Edit ist ein API-Node, der eine Einstellung (Shot) anhand bearbeiteter Frames überarbeitet. Sie verbinden einen Clip und ein oder mehrere daraus entnommene Standbilder, in die die Änderung bereits eingemalt ist, und LTX überträgt diese Änderung auf den gesamten Clip: Umfärben, Entfernen, Ersetzen, Hinzufügen, Neu-Beleuchten oder Umgestalten. Die Ausgabe behält Bildrate, Frameanzahl und Audio des Eingabevideos bei; ihre Größe entspricht der Eingabe, außer dass eine ungerade Breite oder Höhe um ein Pixel aufgefüllt wird.
 
 ## Eingaben
 

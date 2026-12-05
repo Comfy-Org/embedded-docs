@@ -1,6 +1,6 @@
 # LTX Video Compositing
 
-LTX Video Compositing est un nœud API qui intègre un élément collé sur un métrage dans le plan. Vous connectez le composite brut, où l’élément se trouve déjà sur le plan de tournage, et LTX adapte la lumière et la couleur de l’élément au plan, adoucit les bords et ajoute des ombres de contact et des reflets. La sortie conserve la taille, la fréquence d’images, le nombre d’images et l’audio de la vidéo d’entrée.
+LTX Video Compositing est un nœud API qui intègre un élément collé sur un métrage dans le plan. Vous connectez le composite brut, où l’élément se trouve déjà sur le plan de tournage, et LTX adapte la lumière et la couleur de l’élément au plan, adoucit les bords et ajoute des ombres de contact et des reflets. La sortie conserve la fréquence d’images, le nombre d’images et l’audio de la vidéo d’entrée, et sa taille reste celle de l’entrée, sauf qu’une largeur ou une hauteur impaire est complétée d’un pixel.
 
 ## Entrées
 
@@ -10,7 +10,7 @@ LTX Video Compositing est un nœud API qui intègre un élément collé sur un m
 | `prompt` | Décrivez le plan final : l’élément collé et l’endroit où il se trouve, la provenance de la lumière et les ombres ou reflets souhaités. Mentionner un autre objet ou une autre position conduit LTX à en ajouter un. Laissez vide pour que LTX garde le composite proche de l’entrée. (par défaut : vide) | STRING | Oui | Jusqu’à 5000 caractères |
 | `seed` | La graine (`seed`) détermine si le nœud doit être réexécuté ; les résultats sont non déterministes quelle que soit la graine. (par défaut : 42) | INT | Oui | 0 à 4294967295 |
 
-**Remarque :** La limite de frames dépend de la surface en pixels de la vidéo d'entrée : jusqu'à 921 600 pixels (1280x720), 1689 images ; jusqu'à 2 073 600 pixels (1920x1080), 761 images ; jusqu'à 3 686 400 pixels (2560x1440), 417 images ; au-delà, 185 images. Recadrez ou réajustez la cadence des clips plus longs avant de les connecter. Le `prompt` peut rester vide ; LTX s'appuie alors uniquement sur le composite.
+**Remarque :** La limite de frames dépend de la surface en pixels de la vidéo d'entrée : jusqu'à 921 600 pixels (1280x720), 1689 images ; jusqu'à 2 073 600 pixels (1920x1080), 761 images ; jusqu'à 3 686 400 pixels (2560x1440), 417 images ; au-delà, 185 images. Raccourcissez ou réajustez la cadence des clips plus longs avant de les connecter. Le `prompt` peut rester vide ; LTX s'appuie alors uniquement sur le composite.
 
 ## Sorties
 

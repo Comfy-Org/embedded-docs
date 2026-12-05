@@ -1,6 +1,6 @@
 # LTX Video Compositing
 
-LTX Video Compositing è un nodo API che integra nella ripresa un elemento incollato sopra il girato. Colleghi il composito approssimativo, in cui l'elemento è già posizionato sopra il girato, e LTX adatta luce e colore dell'elemento alla ripresa, ammorbidisce i bordi e aggiunge ombre di contatto e riflessi. L'output conserva dimensioni, frequenza dei fotogrammi, numero di fotogrammi e audio del video di input.
+LTX Video Compositing è un nodo API che integra nella ripresa un elemento incollato sopra il girato. Colleghi il composito approssimativo, in cui l'elemento è già posizionato sopra il girato, e LTX adatta luce e colore dell'elemento alla ripresa, ammorbidisce i bordi e aggiunge ombre di contatto e riflessi. L'output conserva frequenza dei fotogrammi, numero di fotogrammi e audio del video di input; le dimensioni restano quelle dell'input, tranne che una larghezza o un'altezza dispari viene completata di un pixel.
 
 ## Input
 
