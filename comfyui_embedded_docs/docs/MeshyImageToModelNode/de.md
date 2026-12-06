@@ -6,7 +6,7 @@ Der Node Meshy: Image to Model verwendet die Meshy-API, um aus einem einzelnen E
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Gibt die für die Generierung zu verwendende KI-Modellversion an. | COMBO | Ja | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Gibt die für die Generierung zu verwendende KI-Modellversion an. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | Das Eingabebild, das in ein 3D-Modell umgewandelt werden soll. | IMAGE | Ja | - |
 | `should_remesh` | Bei Einstellung auf `"false"` wird ein unverarbeitetes Dreiecksnetz zurückgegeben. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
 | `topology` | Die Ziel-Polygontopologie für das neu vernetzte Modell. Diese Eingabe ist nur verfügbar, wenn `should_remesh` auf `"true"` gesetzt ist. | COMBO | Nein* | `"triangle"`<br>`"quad"` |
@@ -20,7 +20,7 @@ Der Node Meshy: Image to Model verwendet die Meshy-API, um aus einem einzelnen E
 | `pose_mode` | Gibt den Pose-Modus für das generierte Modell an. Dies ist ein erweiterter Parameter. | COMBO | Ja | `""` (leer)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. Standard: 0. | INT | Ja | 0 - 2147483647 |
 | `ultra_mode` | Führt einen zusätzlichen Verfeinerungsdurchlauf für Geometrie mit höherer Wiedergabetreue und feinerem Oberflächendetail aus. Standard: `False`. | BOOLEAN | Ja | - |
-| `ultra_resolution` | Auflösung des Ultra-Durchlaufs: `"2k"` führt ihn mit 2048³ aus, `"4k"` mit 4096³ für das feinste Oberflächendetail. 4k erfordert das Modell `"meshy-7.1"` oder `"latest"`. Wird nur verwendet, wenn `ultra_mode` aktiviert ist (Standard: `"2k"`). | COMBO | Nein | `"2k"`<br>`"4k"` |
+| `ultra_resolution` | Auflösung des Ultra-Durchlaufs: `"2k"` führt ihn mit 2048³ aus, `"4k"` mit 4096³ für das feinste Oberflächendetail. 4k erfordert das Modell `"meshy-7.5"`, `"meshy-7.1"` oder `"latest"`. Wird nur verwendet, wenn `ultra_mode` aktiviert ist (Standard: `"2k"`). | COMBO | Nein | `"2k"`<br>`"4k"` |
 
 **Hinweis zu Parameterbeschränkungen:**
 
@@ -28,7 +28,7 @@ Der Node Meshy: Image to Model verwendet die Meshy-API, um aus einem einzelnen E
 * Die Eingaben `enable_pbr`, `texture_prompt`, `texture_image` und `texture_resolution` sind nur verfügbar, wenn `should_texture` auf `"true"` gesetzt ist.
 * Wenn `should_texture` auf `"true"` gesetzt ist, können `texture_prompt` und `texture_image` nicht gleichzeitig verwendet werden. Wenn beide angegeben werden, löst der Node einen Fehler aus.
 * `texture_prompt` hat eine maximale Länge von 600 Zeichen.
-* Wenn `ultra_mode` aktiviert ist, muss der Parameter `model` auf `"meshy-7.1"`, `"meshy-7"` oder `"latest"` gesetzt sein; jedes andere Modell löst einen Fehler aus. Bei `"meshy-7"` läuft der Ultra-Durchlauf immer mit 2048³, und die Ultra-Auflösung `"4k"` erfordert `"meshy-7.1"` oder `"latest"`.
+* Wenn `ultra_mode` aktiviert ist, muss der Parameter `model` auf `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` oder `"latest"` gesetzt sein; jedes andere Modell löst einen Fehler aus. Bei `"meshy-7"` läuft der Ultra-Durchlauf immer mit 2048³, und die Ultra-Auflösung `"4k"` erfordert `"meshy-7.1"` oder `"latest"`.
 
 ## Ausgaben
 
@@ -42,4 +42,4 @@ Der Node Meshy: Image to Model verwendet die Meshy-API, um aus einem einzelnen E
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `084118fd44d003e35b9ef531654be8ffbbd4845126d93101a07a7bcacfa8738e`
+**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`

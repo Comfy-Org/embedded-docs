@@ -6,7 +6,7 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `modello` | Specifica la versione del modello AI da utilizzare per la generazione. | COMBO | Sì | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modello` | Specifica la versione del modello AI da utilizzare per la generazione. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `immagine` | L'immagine di input da convertire in un modello 3D. | IMAGE | Sì | - |
 | `rimodellare` | Se impostato su `"false"`, restituisce una mesh triangolare non elaborata. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `topology` | La topologia poligonale di destinazione per il modello rimagliato. Questo input è disponibile solo quando `should_remesh` è impostato su `"true"`. | COMBO | No* | `"triangle"`<br>`"quad"` |
@@ -20,7 +20,7 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 | `modalità_pose` | Specifica la modalità posa per il modello generato. Questo è un parametro avanzato. | COMBO | Sì | `""` (vuoto)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed. Predefinito: 0. | INT | Sì | 0 - 2147483647 |
 | `ultra_mode` | Esegue un passaggio di rifinitura extra per una geometria a fedeltà più elevata con dettaglio superficiale più fine. Predefinito: `False`. | BOOLEAN | Sì | - |
-| `ultra_resolution` | Risoluzione del passaggio ultra: `"2k"` lo esegue a 2048³, `"4k"` a 4096³ per il massimo dettaglio superficiale. 4k richiede il modello `"meshy-7.1"` o `"latest"`. Usato solo quando `ultra_mode` è abilitato (predefinito: `"2k"`). | COMBO | No | `"2k"`<br>`"4k"` |
+| `ultra_resolution` | Risoluzione del passaggio ultra: `"2k"` lo esegue a 2048³, `"4k"` a 4096³ per il massimo dettaglio superficiale. 4k richiede il modello `"meshy-7.5"`, `"meshy-7.1"` o `"latest"`. Usato solo quando `ultra_mode` è abilitato (predefinito: `"2k"`). | COMBO | No | `"2k"`<br>`"4k"` |
 
 **Nota sui vincoli dei parametri:**
 
@@ -28,7 +28,7 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 * Gli input `enable_pbr`, `texture_prompt`, `texture_image` e `texture_resolution` sono disponibili solo quando `should_texture` è impostato su `"true"`.
 * Quando `should_texture` è impostato su `"true"`, `texture_prompt` e `texture_image` non possono essere usati contemporaneamente. Se vengono forniti entrambi, il nodo genera un errore.
 * `texture_prompt` ha una lunghezza massima di 600 caratteri.
-* Quando `ultra_mode` è abilitato, il parametro `model` deve essere impostato su `"meshy-7.1"`, `"meshy-7"` o `"latest"`; qualsiasi altro modello genera un errore. Con `"meshy-7"` il passaggio ultra viene sempre eseguito a 2048³, e la risoluzione ultra `"4k"` richiede `"meshy-7.1"` o `"latest"`.
+* Quando `ultra_mode` è abilitato, il parametro `model` deve essere impostato su `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` o `"latest"`; qualsiasi altro modello genera un errore. Con `"meshy-7"` il passaggio ultra viene sempre eseguito a 2048³, e la risoluzione ultra `"4k"` richiede `"meshy-7.1"` o `"latest"`.
 
 ## Output
 
@@ -42,4 +42,4 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `084118fd44d003e35b9ef531654be8ffbbd4845126d93101a07a7bcacfa8738e`
+**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`

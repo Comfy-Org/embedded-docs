@@ -6,7 +6,7 @@ Meshy: Refine Draft Model düğümü, önceki bir Meshy görevinden alınan 3D t
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Taslak modeli iyileştirmek için kullanılan AI modeli. | COMBO | Evet | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Taslak modeli iyileştirmek için kullanılan AI modeli. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | İyileştirmek istediğiniz taslak modelin benzersiz görev kimliği. | MESHY_TASK_ID, STRING | Evet | - |
 | `enable_pbr` | Temel renge ek olarak PBR Haritaları (metalik, pürüzlülük, normal) oluşturur. Not: Heykel stili kullanılırken bu değer false olarak ayarlanmalıdır; çünkü Heykel stili kendi PBR haritalarını üretir. (varsayılan: False) | BOOLEAN | Evet | - |
 | `texture_prompt` | Dokulandırma sürecini yönlendirmek için bir metin istemi sağlar. En fazla 600 karakter. `texture_image` ile aynı anda kullanılamaz. (varsayılan: boş dize) | STRING | Evet | - |
@@ -27,4 +27,4 @@ Meshy: Refine Draft Model düğümü, önceki bir Meshy görevinden alınan 3D t
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRefineNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `fa15faa0d5bada54579c310c96451db0ed06a803d2cd2e1eeb949a5e5f556145`
+**Source fingerprint (SHA-256):** `60537b146d0c7abbde737ec51bfde80f152ef94036ec6e3401fb4b8868f2ab43`

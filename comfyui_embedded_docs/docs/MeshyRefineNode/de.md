@@ -6,7 +6,7 @@ Der Node Meshy: Refine Draft Model nimmt ein 3D-Entwurfsmodell aus einer vorheri
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Das KI-Modell, das zum Verfeinern des Entwurfsmodells verwendet wird. | COMBO | Ja | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Das KI-Modell, das zum Verfeinern des Entwurfsmodells verwendet wird. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | Die eindeutige Aufgaben-ID des Entwurfsmodells, das Sie verfeinern möchten. | MESHY_TASK_ID, STRING | Ja | - |
 | `enable_pbr` | PBR-Maps (Metallic, Roughness, Normal) zusätzlich zur Grundfarbe generieren. Hinweis: Dies sollte auf false gesetzt werden, wenn der Sculpture-Stil verwendet wird, da der Sculpture-Stil einen eigenen Satz von PBR-Maps generiert. (Standard: False) | BOOLEAN | Ja | - |
 | `texture_prompt` | Geben Sie einen Text-Prompt an, um den Texturierungsprozess zu steuern. Maximal 600 Zeichen. Kann nicht gleichzeitig mit `texture_image` verwendet werden. (Standard: leere Zeichenkette) | STRING | Ja | Maximal 600 Zeichen |
@@ -27,4 +27,4 @@ Der Node Meshy: Refine Draft Model nimmt ein 3D-Entwurfsmodell aus einer vorheri
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRefineNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `fa15faa0d5bada54579c310c96451db0ed06a803d2cd2e1eeb949a5e5f556145`
+**Source fingerprint (SHA-256):** `60537b146d0c7abbde737ec51bfde80f152ef94036ec6e3401fb4b8868f2ab43`
