@@ -30,6 +30,8 @@ Quando "opus" é selecionado como formato, a seguinte configuração fica dispon
 
 Nota: A configuração `quality` está disponível somente quando o formato correspondente é selecionado. Quando "flac" é selecionado, nenhuma configuração adicional de qualidade está disponível.
 
+**Nota:** O prefixo pode conter marcadores de posição, que são substituídos por valores: `%date:yyyy-MM-dd%` pela data, `%Empty Latent Image.width%` pelo valor de um widget de outro nó, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` pelo tamanho da imagem e valores de tempo. Os marcadores de data e de valor de nó são preenchidos pela interface do ComfyUI no momento da fila, então só se expandem quando o prefixo é digitado neste campo; um prefixo que chega de outro nó por um link permanece literal, porque apenas o valor do próprio campo é reescrito.
+
 ## Saídas
 
 | Nome da Saída | Descrição | Tipo de Dados |

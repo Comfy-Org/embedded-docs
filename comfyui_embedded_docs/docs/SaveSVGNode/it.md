@@ -9,6 +9,8 @@ Salva i file SVG su disco. Questo nodo prende in input dati SVG e li scrive nell
 | `svg` | I dati SVG da salvare su disco | SVG | Sì | - |
 | `prefisso_nome_file` | Il prefisso per il file da salvare. Può includere informazioni di formattazione come %date:yyyy-MM-dd% o %Empty Latent Image.width% per includere valori dai nodi. (predefinito: "svg/ComfyUI") | STRING | Sì | - |
 
+**Nota:** Il prefisso può contenere segnaposto, che vengono sostituiti con dei valori: `%date:yyyy-MM-dd%` con la data, `%Empty Latent Image.width%` con il valore di un widget di un altro nodo, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` con le dimensioni dell'immagine e i valori di tempo. I segnaposto della data e del valore del nodo vengono compilati dall'interfaccia di ComfyUI al momento dell'accodamento, quindi si espandono solo quando il prefisso viene digitato in questo campo; un prefisso che arriva da un altro nodo tramite un collegamento resta letterale, perché viene riscritto solo il valore del campo stesso.
+
 ## Output
 
 | Nome output | Descrizione | Tipo di dati |

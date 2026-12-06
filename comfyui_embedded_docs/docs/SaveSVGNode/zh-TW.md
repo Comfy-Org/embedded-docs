@@ -9,6 +9,8 @@
 | `svg` | 要儲存到磁碟的 SVG 資料 | SVG | 是 | - |
 | `檔案名稱前綴` | 要儲存的檔案前綴。這可能包含格式化資訊，例如 %date:yyyy-MM-dd% 或 %Empty Latent Image.width%，以包含來自節點的值。（預設值："svg/ComfyUI"） | STRING | 是 | - |
 
+**注意：** 前綴可以包含佔位符，它們會被替換成對應的值：`%date:yyyy-MM-dd%` 替換為日期，`%Empty Latent Image.width%` 替換為另一個節點的元件值，`%width%`、`%height%`、`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%` 替換為影像尺寸和時間值。日期與節點值佔位符由 ComfyUI 介面在加入佇列時填寫，因此只有直接把前綴輸入該欄位時才會展開；透過連線傳入的前綴會維持原樣，因為只有該欄位本身的值會被改寫。
+
 ## 輸出
 
 | 輸出名稱 | 描述 | 資料類型 |

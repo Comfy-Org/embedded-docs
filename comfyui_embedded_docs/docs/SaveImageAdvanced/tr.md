@@ -59,6 +59,8 @@ Bu seçenekler `save_mode` değeri `"animated"` olarak ayarlandığında görün
 - PNG ve EXR görüntüleri 1 (gri tonlama), 3 (RGB) veya 4 (RGBA) kanala sahip olmalıdır; diğer kanal sayıları desteklenmez ve hata verir.
 - AVIF yalnızca 1 kanallı gri tonlama ve 3 kanallı RGB görüntüleri destekler; RGBA (alfa) görüntüler desteklenmez ve hata verir.
 
+**Not:** Ön ek yer tutucular içerebilir ve bunlar değerlerle değiştirilir: `%date:yyyy-MM-dd%` tarihle, `%Empty Latent Image.width%` başka bir düğümün widget değeriyle, `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` ise görüntü boyutu ve zaman değerleriyle değiştirilir. Tarih ve düğüm değeri yer tutucuları kuyruğa alınırken ComfyUI arayüzü tarafından doldurulur, bu yüzden yalnızca bu alana doğrudan yazılan ön ekte genişletilir; başka bir düğümden bağlantıyla gelen ön ek, yalnızca alanın kendi değeri yeniden yazıldığı için olduğu gibi kalır.
+
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |

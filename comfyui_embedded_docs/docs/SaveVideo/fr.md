@@ -33,6 +33,8 @@ Ces entrées apparaissent lorsque `codec` vaut `"av1"` et sont disponibles avec 
 
 Remarque : lorsque `format` vaut `"auto"`, le conteneur enregistré est choisi automatiquement : `av1` produit WebM, `prores` produit MOV, tandis que `auto` et `h264` produisent MP4. Le format `webm` n'autorise que les codecs `auto` et `av1`, et le format `mov` n'autorise que `prores`. Lorsque `codec` vaut `"auto"`, le flux vidéo source est préservé plutôt que réencodé. Le fichier enregistré utilise un suffixe de compteur pour éviter d'écraser les fichiers existants. L'extension de fichier est déterminée par le conteneur résolu. Les métadonnées du workflow (le prompt et les informations supplémentaires des nœuds) sont intégrées dans le fichier enregistré, sauf si l'enregistrement des métadonnées est désactivé au démarrage.
 
+**Remarque :** Le préfixe peut contenir des espaces réservés, remplacés par des valeurs : `%date:yyyy-MM-dd%` par la date, `%Empty Latent Image.width%` par la valeur d'un widget d'un autre nœud, et `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` par la taille de l'image et des valeurs de temps. Les espaces réservés de date et de valeur de nœud sont remplis par l'interface ComfyUI au moment de la mise en file, ils ne sont donc développés que lorsque le préfixe est saisi dans ce champ ; un préfixe qui arrive d'un autre nœud par un lien reste littéral, car seule la valeur du champ lui-même est réécrite.
+
 ## Sorties
 
 | Nom de sortie | Description | Type de données |

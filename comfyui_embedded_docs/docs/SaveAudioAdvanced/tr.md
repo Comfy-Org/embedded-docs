@@ -30,6 +30,8 @@ Biçim olarak "opus" seçildiğinde aşağıdaki ayar kullanılabilir hale gelir
 
 Not: `quality` ayarı yalnızca ilgili biçim seçildiğinde kullanılabilir. "flac" seçildiğinde ek bir kalite ayarı bulunmaz.
 
+**Not:** Ön ek yer tutucular içerebilir ve bunlar değerlerle değiştirilir: `%date:yyyy-MM-dd%` tarihle, `%Empty Latent Image.width%` başka bir düğümün widget değeriyle, `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` ise görüntü boyutu ve zaman değerleriyle değiştirilir. Tarih ve düğüm değeri yer tutucuları kuyruğa alınırken ComfyUI arayüzü tarafından doldurulur, bu yüzden yalnızca bu alana doğrudan yazılan ön ekte genişletilir; başka bir düğümden bağlantıyla gelen ön ek, yalnızca alanın kendi değeri yeniden yazıldığı için olduğu gibi kalır.
+
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |

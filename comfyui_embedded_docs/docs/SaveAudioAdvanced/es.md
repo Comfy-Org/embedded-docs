@@ -30,6 +30,8 @@ Cuando se selecciona "opus" como formato, el siguiente ajuste está disponible.
 
 Nota: El ajuste `quality` solo está disponible cuando se selecciona el formato correspondiente. Cuando se selecciona "flac", no hay ningún ajuste de calidad adicional disponible.
 
+**Nota:** El prefijo puede contener marcadores de posición, que se sustituyen por valores: `%date:yyyy-MM-dd%` por la fecha, `%Empty Latent Image.width%` por el valor de un widget de otro nodo, y `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` por el tamaño de la imagen y valores de tiempo. Los marcadores de fecha y de valor de nodo los rellena la interfaz de ComfyUI al poner en cola, así que solo se expanden cuando el prefijo se escribe en este campo; un prefijo que llega desde otro nodo por un enlace se queda literal, porque solo se reescribe el valor del propio campo.
+
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |

@@ -13,6 +13,8 @@ El nodo también recibe dos entradas ocultas, `prompt` y `extra_pnginfo`, que Co
 
 El nombre de archivo de cada imagen guardada se construye a partir de `filename_prefix`, un marcador de posición opcional `%batch_num%` que se reemplaza con la posición de la imagen en el lote, y un contador de cinco dígitos, por ejemplo `ComfyUI_00001_.png`. Las imágenes se escriben con nivel de compresión PNG 4.
 
+**Nota:** El prefijo puede contener marcadores de posición, que se sustituyen por valores: `%date:yyyy-MM-dd%` por la fecha, `%Empty Latent Image.width%` por el valor de un widget de otro nodo, y `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` por el tamaño de la imagen y valores de tiempo. Los marcadores de fecha y de valor de nodo los rellena la interfaz de ComfyUI al poner en cola, así que solo se expanden cuando el prefijo se escribe en este campo; un prefijo que llega desde otro nodo por un enlace se queda literal, porque solo se reescribe el valor del propio campo.
+
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |

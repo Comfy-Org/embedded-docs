@@ -59,6 +59,8 @@ Queste opzioni compaiono quando `save_mode` è impostato su `"animated"`.
 - Le immagini PNG ed EXR devono avere 1 (scala di grigi), 3 (RGB) o 4 (RGBA) canali; altri numeri di canali non sono supportati e generano un errore.
 - AVIF supporta solo immagini in scala di grigi a 1 canale e RGB a 3 canali; le immagini RGBA (alfa) non sono supportate e generano un errore.
 
+**Nota:** Il prefisso può contenere segnaposto, che vengono sostituiti con dei valori: `%date:yyyy-MM-dd%` con la data, `%Empty Latent Image.width%` con il valore di un widget di un altro nodo, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` con le dimensioni dell'immagine e i valori di tempo. I segnaposto della data e del valore del nodo vengono compilati dall'interfaccia di ComfyUI al momento dell'accodamento, quindi si espandono solo quando il prefisso viene digitato in questo campo; un prefisso che arriva da un altro nodo tramite un collegamento resta letterale, perché viene riscritto solo il valore del campo stesso.
+
 ## Output
 
 | Nome output | Descrizione | Tipo di dato |

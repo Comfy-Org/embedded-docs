@@ -13,6 +13,8 @@ Le nœud reçoit également deux entrées masquées, `prompt` et `extra_pnginfo`
 
 Le nom de fichier de chaque image enregistrée est construit à partir de `filename_prefix`, d'un emplacement optionnel `%batch_num%` qui est remplacé par la position de l'image dans le lot, et d'un compteur à cinq chiffres, par exemple `ComfyUI_00001_.png`. Les images sont écrites avec un niveau de compression PNG de 4.
 
+**Remarque :** Le préfixe peut contenir des espaces réservés, remplacés par des valeurs : `%date:yyyy-MM-dd%` par la date, `%Empty Latent Image.width%` par la valeur d'un widget d'un autre nœud, et `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` par la taille de l'image et des valeurs de temps. Les espaces réservés de date et de valeur de nœud sont remplis par l'interface ComfyUI au moment de la mise en file, ils ne sont donc développés que lorsque le préfixe est saisi dans ce champ ; un préfixe qui arrive d'un autre nœud par un lien reste littéral, car seule la valeur du champ lui-même est réécrite.
+
 ## Sorties
 
 | Nom de sortie | Description | Type de données |
