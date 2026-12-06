@@ -21,6 +21,7 @@ TextGenerate düğümü, kullanıcının istemine dayalı metin oluşturmak içi
 | `use_default_template` | Modelde varsa yerleşik sistem istemini/şablonunu kullanır. Varsayılan değer True'dur. Bu gelişmiş bir parametredir. | BOOLEAN | Hayır | True veya False |
 | `mtp` | Checkpoint'in çoklu token tahmini başlığıyla spekülatif kod çözme. MTP ağırlıkları olmadan etkisi yoktur. `"auto"` taslak derinliğini ve genişliğini gözlenen token eşleşmelerine ve yürütme maliyetine göre uyarlar, `"2"` ile `"5"` arası sabit bir derinlik uygular, `tree` modları ise hem genişliği hem derinliği sabitler. Örneklenen çıktı doğru dağılımda kalır ancak aynı `seed` için MTP olmayan çıktıdan farklıdır (varsayılan: `"auto"`). | COMBO | Hayır | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Modelin sohbet şablonundaki sistem istemini değiştirir. Varsayılan şablon kullanılmadığında yok sayılır. Düğümde yazmak yerine bir STRING girdisi bağlayın (varsayılan: boş). | STRING | Hayır | N/A |
+| `model_state` | Bu model durumunda tutulan sohbeti sürdürür ve bu turla genişletir. İstem tek bir metin turu olmalıdır. | MODEL_STATE | Hayır | N/A |
 
 ### Örnekleme Parametreleri (`sampling_mode` "on" olduğunda)
 
@@ -44,8 +45,9 @@ TextGenerate düğümü, kullanıcının istemine dayalı metin oluşturmak içi
 | --- | --- | --- |
 | `generated_text` | Model tarafından giriş istemine ve isteğe bağlı görsel, video veya sese dayalı olarak oluşturulan metin; akıl yürütme bloğu `thinking` çıktısına ayrılır. | STRING |
 | `thinking` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi çıkarılmıştır. Model akıl yürütme bloğu üretmediyse boştur. | STRING |
+| `model_state` | Bu turla genişletilmiş giriş durumunun bir kopyası; giriş olduğu gibi kalır. | MODEL_STATE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `2ac2ffc673f152cc285e256440239de32fcb2a6c86d13374aedd5dacce7a69ee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`
