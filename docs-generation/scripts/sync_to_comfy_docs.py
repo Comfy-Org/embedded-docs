@@ -298,15 +298,20 @@ def _ensure_tab_pages(
     lang_entry: dict[str, Any],
     locale: dict[str, Any],
     tab_index: Optional[int] = None,
+    create: bool = True,
 ) -> Optional[list[Any]]:
     """Return the locale's tab pages, creating the tab when the locale has none yet.
 
     A locale can exist in docs.json before its built-in-nodes tab does (the Russian
     locale shipped without one). _find_tab_pages() would then return None and every
     nav placement for that locale was silently skipped, publishing pages that no
-    navigation linked to. Create the tab once, but never duplicate one: if any tab
-    already holds a page under this locale's page prefix, that tab is the real home
-    even when its label differs from the configured one.
+    navigation linked to. Create the tab once, but never duplicate one: if a tab
+    already holds pages under this locale's page prefix and nothing else, that tab
+    is the real home even when its label differs from the configured one.
+
+    create=False only reports an existing tab. The navigation passes call it for
+    every configured locale, and a run that publishes no page for one locale must
+    not leave an empty tab behind.
     """
     tab_pages = _find_tab_pages(lang_entry, locale["tab"])
     if tab_pages is not None:
@@ -320,9 +325,16 @@ def _ensure_tab_pages(
         # Pages sit either directly in the tab or inside the wrapper/sub-groups that
         # _place_page_in_nav() builds, so match recursively: a top-level str scan
         # misses a differently named tab that already holds this locale's pages and
-        # would create a second tab linking the same pages twice.
-        if any(key.startswith(prefix) for key in collect_page_keys(pages)):
+        # would create a second tab linking the same pages twice. Only reuse a tab
+        # that holds nothing but this locale's pages: the callers purge, re-group and
+        # rebuild everything they get back, so claiming a mixed tab would relabel
+        # unrelated groups (a Tutorials group would end up under the nodes wrapper).
+        keys = collect_page_keys(pages)
+        if keys and all(key.startswith(prefix) for key in keys):
             return pages
+
+    if not create:
+        return None
 
     tabs = lang_entry.setdefault("tabs", [])
     new_tab: dict[str, Any] = {"tab": locale["tab"], "pages": []}
@@ -1515,6 +1527,12 @@ def main():
                 ),
                 None,
             )
+            # Only a locale that actually published a page may have its tab created
+            # in this run; the normalization passes below still normalize tabs that
+            # already exist for the other locales.
+            published_codes = {
+                code for _name, _cat, synced_locales in synced for code in synced_locales
+            }
             added: dict[str, list[str]] = {cfg["code"]: [] for cfg in LOCALE_CONFIGS}
             for node_name, full_category, synced_locales in synced:
                 scanner_name = canonical_node_name(node_name)
@@ -1538,7 +1556,7 @@ def main():
                 lang_entry = _find_lang_entry(nav, locale["code"])
                 if lang_entry is None:
                     continue
-                tab_pages = _ensure_tab_pages(lang_entry, locale, ref_tab_index)
+                tab_pages = _ensure_tab_pages(lang_entry, locale, ref_tab_index, create=locale["code"] in published_codes)
                 if tab_pages is not None:
                     _purge_noncanonical_nav_pages(tab_pages)
                     _migrate_toplevel_groups_to_wrapper(tab_pages, locale["wrapper"])
@@ -1551,7 +1569,7 @@ def main():
                 lang_entry = _find_lang_entry(nav, locale["code"])
                 if lang_entry is None:
                     continue
-                tab_pages = _ensure_tab_pages(lang_entry, locale, ref_tab_index)
+                tab_pages = _ensure_tab_pages(lang_entry, locale, ref_tab_index, create=locale["code"] in published_codes)
                 if tab_pages is None:
                     continue
                 wrapper = find_group_in_pages(tab_pages, locale["wrapper"])
@@ -1562,7 +1580,7 @@ def main():
                 lang_entry = _find_lang_entry(nav, locale["code"])
                 if lang_entry is None:
                     continue
-                tab_pages = _ensure_tab_pages(lang_entry, locale, ref_tab_index)
+                tab_pages = _ensure_tab_pages(lang_entry, locale, ref_tab_index, create=locale["code"] in published_codes)
                 if tab_pages is None:
                     continue
                 _purge_noncanonical_nav_pages(tab_pages)
