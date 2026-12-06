@@ -20,7 +20,7 @@ Meshy: Text to Model düğümü, bir metin açıklamasından 3B model oluşturma
 
 *Not: `topology` ve `target_polycount` parametreleri koşullu olarak kullanılabilir. Yalnızca `should_remesh` parametresi "true" olarak ayarlandığında görünürler.
 
-`ultra_mode` etkinleştirildiğinde, `model` parametresi `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` veya `"latest"` olarak ayarlanmalıdır; başka bir model seçilirse hata verilir. `"meshy-7"` ile ultra geçiş her zaman 2048³'te çalışır ve `"4k"` ultra çözünürlüğü `"meshy-7.1"` veya `"latest"` gerektirir.
+`ultra_mode` etkinleştirildiğinde, `model` parametresi `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` veya `"latest"` olarak ayarlanmalıdır; başka bir model seçilirse hata verilir. `"meshy-7"` ile ultra geçiş her zaman 2048³'te çalışır ve `"4k"` ultra çözünürlüğü `"meshy-7.5"`, `"meshy-7.1"` veya `"latest"` gerektirir.
 
 ## Çıktılar
 

@@ -20,7 +20,7 @@ Le nœud Meshy: Text to Model utilise l'API Meshy pour générer un modèle 3D �
 
 *Remarque : Les paramètres `topology` et `target_polycount` sont disponibles conditionnellement. Ils n'apparaissent que lorsque le paramètre `should_remesh` est défini sur "true".
 
-Lorsque `ultra_mode` est activé, le paramètre `model` doit être défini sur `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` ou `"latest"` ; tout autre modèle génère une erreur. Avec `"meshy-7"`, la passe ultra s'exécute toujours en 2048³, et la résolution ultra `"4k"` nécessite `"meshy-7.1"` ou `"latest"`.
+Lorsque `ultra_mode` est activé, le paramètre `model` doit être défini sur `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` ou `"latest"` ; tout autre modèle génère une erreur. Avec `"meshy-7"`, la passe ultra s'exécute toujours en 2048³, et la résolution ultra `"4k"` nécessite `"meshy-7.5"`, `"meshy-7.1"` ou `"latest"`.
 
 ## Sorties
 

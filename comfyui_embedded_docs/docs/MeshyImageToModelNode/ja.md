@@ -28,7 +28,7 @@ Meshy: Image to Model ノードは、Meshy API を使用して、1枚の入力�
 * `enable_pbr`、`texture_prompt`、`texture_image`、`texture_resolution` の入力は、`should_texture` が `"true"` に設定されている場合にのみ使用できます。
 * `should_texture` が `"true"` に設定されている場合、`texture_prompt` と `texture_image` を同時に使用することはできません。両方が指定された場合、ノードはエラーを発生させます。
 * `texture_prompt` は最大600文字です。
-* `ultra_mode` が有効な場合、`model` パラメータは `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"`、`"latest"` のいずれかに設定する必要があります。それ以外のモデルを選択するとエラーになります。`"meshy-7"` ではウルトラパスは常に 2048³ で実行され、`"4k"` の解像度には `"meshy-7.1"` または `"latest"` が必要です。
+* `ultra_mode` が有効な場合、`model` パラメータは `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"`、`"latest"` のいずれかに設定する必要があります。それ以外のモデルを選択するとエラーになります。`"meshy-7"` ではウルトラパスは常に 2048³ で実行され、`"4k"` の解像度には `"meshy-7.5"`、`"meshy-7.1"` または `"latest"` が必要です。
 
 ## 出力
 

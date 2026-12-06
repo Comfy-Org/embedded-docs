@@ -28,7 +28,7 @@ Le nœud Meshy: Image to Model utilise l'API Meshy pour générer un modèle 3D 
 * Les entrées `enable_pbr`, `texture_prompt`, `texture_image` et `texture_resolution` ne sont disponibles que lorsque `should_texture` est défini sur `"true"`.
 * Lorsque `should_texture` est défini sur `"true"`, `texture_prompt` et `texture_image` ne peuvent pas être utilisés en même temps. Si les deux sont fournis, le nœud génère une erreur.
 * `texture_prompt` a une longueur maximale de 600 caractères.
-* Lorsque `ultra_mode` est activé, le paramètre `model` doit être défini sur `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` ou `"latest"` ; tout autre modèle génère une erreur. Avec `"meshy-7"`, la passe ultra s'exécute toujours en 2048³, et la résolution ultra `"4k"` nécessite `"meshy-7.1"` ou `"latest"`.
+* Lorsque `ultra_mode` est activé, le paramètre `model` doit être défini sur `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` ou `"latest"` ; tout autre modèle génère une erreur. Avec `"meshy-7"`, la passe ultra s'exécute toujours en 2048³, et la résolution ultra `"4k"` nécessite `"meshy-7.5"`, `"meshy-7.1"` ou `"latest"`.
 
 ## Sorties
 

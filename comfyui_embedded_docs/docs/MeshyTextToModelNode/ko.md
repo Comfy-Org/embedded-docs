@@ -20,7 +20,7 @@ The Meshy: Text to Model 노드는 Meshy API를 사용하여 텍스트 설명으
 
 *참고: `topology` 및 `target_polycount` 매개변수는 조건부로 사용할 수 있습니다. 이 매개변수들은 `should_remesh` 매개변수가 "true"로 설정된 경우에만 표시됩니다.
 
-`ultra_mode`가 활성화된 경우 `model` 매개변수를 `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"`, `"latest"` 중 하나로 설정해야 합니다. 다른 모델을 선택하면 오류가 발생합니다. `"meshy-7"`에서는 울트라 패스가 항상 2048³으로 실행되며, `"4k"` 해상도에는 `"meshy-7.1"` 또는 `"latest"`가 필요합니다.
+`ultra_mode`가 활성화된 경우 `model` 매개변수를 `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"`, `"latest"` 중 하나로 설정해야 합니다. 다른 모델을 선택하면 오류가 발생합니다. `"meshy-7"`에서는 울트라 패스가 항상 2048³으로 실행되며, `"4k"` 해상도에는 `"meshy-7.5"`, `"meshy-7.1"` 또는 `"latest"`가 필요합니다.
 
 ## 출력
 

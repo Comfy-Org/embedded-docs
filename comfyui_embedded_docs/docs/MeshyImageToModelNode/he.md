@@ -28,7 +28,7 @@
 * קלטי `enable_pbr`, `texture_prompt`, `texture_image`, ו-`texture_resolution` זמינים רק כאשר `should_texture` מוגדר ל-`"true"`.
 * כאשר `should_texture` מוגדר ל-`"true"`, לא ניתן להשתמש ב-`texture_prompt` וב-`texture_image` בו-זמנית. אם שניהם מסופקים, הצומת מעלה שגיאה.
 * ל-`texture_prompt` אורך מקסימלי של 600 תווים.
-* כאשר `ultra_mode` מופעל, יש להגדיר את הפרמטר `model` ל-`"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` או `"latest"`; כל מודל אחר מעלה שגיאה. עם `"meshy-7"` מעבר האולטרה תמיד רץ ב-2048³, ורזולוציית האולטרה `"4k"` דורשת `"meshy-7.1"` או `"latest"`.
+* כאשר `ultra_mode` מופעל, יש להגדיר את הפרמטר `model` ל-`"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` או `"latest"`; כל מודל אחר מעלה שגיאה. עם `"meshy-7"` מעבר האולטרה תמיד רץ ב-2048³, ורזולוציית האולטרה `"4k"` דורשת `"meshy-7.5"`, `"meshy-7.1"` או `"latest"`.
 
 ## פלטים
 

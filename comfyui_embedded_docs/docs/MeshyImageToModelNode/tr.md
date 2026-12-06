@@ -28,7 +28,7 @@ Meshy: Image to Model düğümü, tek bir girdi görüntüsünden 3D model oluş
 * `enable_pbr`, `texture_prompt`, `texture_image` ve `texture_resolution` girdileri yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir.
 * `should_texture` `"true"` olarak ayarlandığında, `texture_prompt` ve `texture_image` aynı anda kullanılamaz. Her ikisi de sağlanırsa düğüm bir hata verir.
 * `texture_prompt` maksimum 600 karakter uzunluğundadır.
-* `ultra_mode` etkinleştirildiğinde, `model` parametresi `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` veya `"latest"` olarak ayarlanmalıdır; başka bir model seçilirse hata verilir. `"meshy-7"` ile ultra geçiş her zaman 2048³'te çalışır ve `"4k"` ultra çözünürlüğü `"meshy-7.1"` veya `"latest"` gerektirir.
+* `ultra_mode` etkinleştirildiğinde, `model` parametresi `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` veya `"latest"` olarak ayarlanmalıdır; başka bir model seçilirse hata verilir. `"meshy-7"` ile ultra geçiş her zaman 2048³'te çalışır ve `"4k"` ultra çözünürlüğü `"meshy-7.5"`, `"meshy-7.1"` veya `"latest"` gerektirir.
 
 ## Çıktılar
 

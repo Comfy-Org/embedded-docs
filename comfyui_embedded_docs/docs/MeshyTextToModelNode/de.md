@@ -20,7 +20,7 @@ Der Node Meshy: Text to Model verwendet die Meshy-API, um aus einer Textbeschrei
 
 *Hinweis: Die Parameter `topology` und `target_polycount` sind bedingt verfügbar. Sie erscheinen nur, wenn der Parameter `should_remesh` auf "true" gesetzt ist.
 
-Wenn `ultra_mode` aktiviert ist, muss der Parameter `model` auf `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` oder `"latest"` gesetzt werden; jedes andere Modell führt zu einem Fehler. Bei `"meshy-7"` läuft der Ultra-Durchlauf immer mit 2048³, und die Ultra-Auflösung `"4k"` erfordert `"meshy-7.1"` oder `"latest"`.
+Wenn `ultra_mode` aktiviert ist, muss der Parameter `model` auf `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` oder `"latest"` gesetzt werden; jedes andere Modell führt zu einem Fehler. Bei `"meshy-7"` läuft der Ultra-Durchlauf immer mit 2048³, und die Ultra-Auflösung `"4k"` erfordert `"meshy-7.5"`, `"meshy-7.1"` oder `"latest"`.
 
 ## Ausgaben
 

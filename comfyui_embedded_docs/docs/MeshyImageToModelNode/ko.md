@@ -28,7 +28,7 @@ Meshy: Image to Model 노드는 Meshy API를 사용하여 단일 입력 이미�
 * `enable_pbr`, `texture_prompt`, `texture_image`, `texture_resolution` 입력은 `should_texture` 값이 `"true"`로 설정된 경우에만 사용할 수 있습니다.
 * `should_texture` 값이 `"true"`로 설정된 경우 `texture_prompt`와 `texture_image`는 동시에 사용할 수 없습니다. 둘 다 제공되면 노드에서 오류가 발생합니다.
 * `texture_prompt`의 최대 길이는 600자입니다.
-* `ultra_mode`가 활성화된 경우 `model` 매개변수를 `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"`, `"latest"` 중 하나로 설정해야 합니다. 다른 모델을 선택하면 오류가 발생합니다. `"meshy-7"`에서는 울트라 패스가 항상 2048³으로 실행되며, `"4k"` 해상도에는 `"meshy-7.1"` 또는 `"latest"`가 필요합니다.
+* `ultra_mode`가 활성화된 경우 `model` 매개변수를 `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"`, `"latest"` 중 하나로 설정해야 합니다. 다른 모델을 선택하면 오류가 발생합니다. `"meshy-7"`에서는 울트라 패스가 항상 2048³으로 실행되며, `"4k"` 해상도에는 `"meshy-7.5"`, `"meshy-7.1"` 또는 `"latest"`가 필요합니다.
 
 ## 출력
 

@@ -28,7 +28,7 @@ Meshy: Image to Model 節點使用 Meshy API 從單一輸入圖像生成 3D 模�
 * `enable_pbr`、`texture_prompt`、`texture_image` 和 `texture_resolution` 輸入僅在 `should_texture` 設定為 `"true"` 時可用。
 * 當 `should_texture` 設定為 `"true"` 時，`texture_prompt` 和 `texture_image` 不能同時使用。如果同時提供，節點會拋出錯誤。
 * `texture_prompt` 最大長度為 600 個字元。
-* 啟用 `ultra_mode` 時，`model` 參數必須設為 `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"` 或 `"latest"`；選取任何其他模型都會引發錯誤。使用 `"meshy-7"` 時，超高模式一律以 2048³ 執行，而 `"4k"` 的超高解析度需要 `"meshy-7.1"` 或 `"latest"`。
+* 啟用 `ultra_mode` 時，`model` 參數必須設為 `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"` 或 `"latest"`；選取任何其他模型都會引發錯誤。使用 `"meshy-7"` 時，超高模式一律以 2048³ 執行，而 `"4k"` 的超高解析度需要 `"meshy-7.5"`、`"meshy-7.1"` 或 `"latest"`。
 
 ## 輸出
 

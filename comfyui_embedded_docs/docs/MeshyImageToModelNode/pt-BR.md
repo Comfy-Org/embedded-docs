@@ -28,7 +28,7 @@ O nó Meshy: Image to Model usa a API Meshy para gerar um modelo 3D a partir de 
 * As entradas `enable_pbr`, `texture_prompt`, `texture_image` e `texture_resolution` estão disponíveis somente quando `should_texture` está definido como `"true"`.
 * Quando `should_texture` está definido como `"true"`, `texture_prompt` e `texture_image` não podem ser usados ao mesmo tempo. Se ambos forem fornecidos, o nó gera um erro.
 * `texture_prompt` tem comprimento máximo de 600 caracteres.
-* Quando `ultra_mode` está habilitado, o parâmetro `model` deve ser definido como `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` ou `"latest"`; qualquer outro modelo gera um erro. Com `"meshy-7"` a passagem ultra sempre é executada em 2048³, e a resolução ultra `"4k"` requer `"meshy-7.1"` ou `"latest"`.
+* Quando `ultra_mode` está habilitado, o parâmetro `model` deve ser definido como `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` ou `"latest"`; qualquer outro modelo gera um erro. Com `"meshy-7"` a passagem ultra sempre é executada em 2048³, e a resolução ultra `"4k"` requer `"meshy-7.5"`, `"meshy-7.1"` ou `"latest"`.
 
 ## Saídas
 

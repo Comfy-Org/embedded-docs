@@ -28,7 +28,7 @@
 * المدخلات `enable_pbr` و`texture_prompt` و`texture_image` و`texture_resolution` متاحة فقط عندما يكون `should_texture` مضبوطًا على `"true"`.
 * عندما يكون `should_texture` مضبوطًا على `"true"`، لا يمكن استخدام `texture_prompt` و`texture_image` في نفس الوقت. إذا تم توفير كلاهما، ترفع العقدة خطأً.
 * الحد الأقصى لطول `texture_prompt` هو 600 حرف.
-* عند تمكين `ultra_mode`، يجب ضبط المعامل `model` على `"meshy-7.5"`، `"meshy-7.1"` أو `"meshy-7"` أو `"latest"`؛ أي طراز آخر يؤدي إلى خطأ. مع `"meshy-7"` تُنفَّذ تمريرة ultra دائمًا عند 2048³، وتتطلب دقة ultra `"4k"` طراز `"meshy-7.1"` أو `"latest"`.
+* عند تمكين `ultra_mode`، يجب ضبط المعامل `model` على `"meshy-7.5"`، `"meshy-7.1"` أو `"meshy-7"` أو `"latest"`؛ أي طراز آخر يؤدي إلى خطأ. مع `"meshy-7"` تُنفَّذ تمريرة ultra دائمًا عند 2048³، وتتطلب دقة ultra `"4k"` طراز `"meshy-7.5"`، `"meshy-7.1"` أو `"latest"`.
 
 ## المخرجات
 

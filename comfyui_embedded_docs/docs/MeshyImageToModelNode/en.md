@@ -28,7 +28,7 @@ The Meshy: Image to Model node uses the Meshy API to generate a 3D model from a 
 * The `enable_pbr`, `texture_prompt`, `texture_image`, and `texture_resolution` inputs are only available when `should_texture` is set to `"true"`.
 * When `should_texture` is set to `"true"`, `texture_prompt` and `texture_image` cannot be used at the same time. If both are provided, the node raises an error.
 * `texture_prompt` has a maximum length of 600 characters.
-* When `ultra_mode` is enabled, the `model` parameter must be set to `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` or `"latest"`; any other model raises an error. With `"meshy-7"` the ultra pass always runs at 2048³, and the `"4k"` ultra resolution requires `"meshy-7.1"` or `"latest"`.
+* When `ultra_mode` is enabled, the `model` parameter must be set to `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` or `"latest"`; any other model raises an error. With `"meshy-7"` the ultra pass always runs at 2048³, and the `"4k"` ultra resolution requires `"meshy-7.5"`, `"meshy-7.1"` or `"latest"`.
 
 ## Outputs
 

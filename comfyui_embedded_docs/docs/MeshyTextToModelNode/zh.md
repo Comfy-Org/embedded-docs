@@ -20,7 +20,7 @@ Meshy: Text to Model 节点使用 Meshy API 根据文本描述生成 3D 模型�
 
 *注意：`topology` 和 `target_polycount` 参数为条件可用。仅当 `should_remesh` 参数设置为 "true" 时才会出现。
 
-当启用 `ultra_mode` 时，`model` 参数必须设置为 `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"` 或 `"latest"`；选择任何其他模型都会引发错误。使用 `"meshy-7"` 时，超精细处理始终以 2048³ 运行，而 `"4k"` 的超精细分辨率需要 `"meshy-7.1"` 或 `"latest"`。
+当启用 `ultra_mode` 时，`model` 参数必须设置为 `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"` 或 `"latest"`；选择任何其他模型都会引发错误。使用 `"meshy-7"` 时，超精细处理始终以 2048³ 运行，而 `"4k"` 的超精细分辨率需要 `"meshy-7.5"`、`"meshy-7.1"` 或 `"latest"`。
 
 ## 输出
 

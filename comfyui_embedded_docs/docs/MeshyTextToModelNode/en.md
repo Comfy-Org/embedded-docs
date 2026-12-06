@@ -20,7 +20,7 @@ The Meshy: Text to Model node uses the Meshy API to generate a 3D model from a t
 
 *Note: The `topology` and `target_polycount` parameters are conditionally available. They only appear when the `should_remesh` parameter is set to "true".
 
-When `ultra_mode` is enabled, the `model` parameter must be set to `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` or `"latest"`; any other model raises an error. With `"meshy-7"` the ultra pass always runs at 2048³, and the `"4k"` ultra resolution requires `"meshy-7.1"` or `"latest"`.
+When `ultra_mode` is enabled, the `model` parameter must be set to `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` or `"latest"`; any other model raises an error. With `"meshy-7"` the ultra pass always runs at 2048³, and the `"4k"` ultra resolution requires `"meshy-7.5"`, `"meshy-7.1"` or `"latest"`.
 
 ## Outputs
 

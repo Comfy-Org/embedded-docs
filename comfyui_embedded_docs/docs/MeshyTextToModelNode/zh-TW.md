@@ -20,7 +20,7 @@ Meshy: Text to Model 節點使用 Meshy API 根據文字描述生成 3D 模型�
 
 *注意：`topology` 與 `target_polycount` 參數為有條件可用。它們僅在 `should_remesh` 參數設為 "true" 時出現。
 
-啟用 `ultra_mode` 時，`model` 參數必須設為 `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"` 或 `"latest"`；選取任何其他模型都會引發錯誤。使用 `"meshy-7"` 時，超高模式一律以 2048³ 執行，而 `"4k"` 的超高解析度需要 `"meshy-7.1"` 或 `"latest"`。
+啟用 `ultra_mode` 時，`model` 參數必須設為 `"meshy-7.5"`、`"meshy-7.1"`、`"meshy-7"` 或 `"latest"`；選取任何其他模型都會引發錯誤。使用 `"meshy-7"` 時，超高模式一律以 2048³ 執行，而 `"4k"` 的超高解析度需要 `"meshy-7.5"`、`"meshy-7.1"` 或 `"latest"`。
 
 ## 輸出
 

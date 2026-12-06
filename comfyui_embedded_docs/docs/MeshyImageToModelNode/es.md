@@ -28,7 +28,7 @@ El nodo **Meshy: Image to Model** utiliza la API de Meshy para generar un modelo
 * Las entradas `enable_pbr`, `texture_prompt`, `texture_image` y `texture_resolution` solo están disponibles cuando `should_texture` está establecido en `"true"`.
 * Cuando `should_texture` está establecido en `"true"`, `texture_prompt` y `texture_image` no pueden usarse al mismo tiempo. Si se proporcionan ambos, el nodo genera un error.
 * `texture_prompt` tiene una longitud máxima de 600 caracteres.
-* Cuando `ultra_mode` está habilitado, el parámetro `model` debe establecerse en `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` o `"latest"`; cualquier otro modelo lanza un error. Con `"meshy-7"` la pasada ultra siempre se ejecuta a 2048³, y la resolución ultra `"4k"` requiere `"meshy-7.1"` o `"latest"`.
+* Cuando `ultra_mode` está habilitado, el parámetro `model` debe establecerse en `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` o `"latest"`; cualquier otro modelo lanza un error. Con `"meshy-7"` la pasada ultra siempre se ejecuta a 2048³, y la resolución ultra `"4k"` requiere `"meshy-7.5"`, `"meshy-7.1"` o `"latest"`.
 
 ## Salidas
 
