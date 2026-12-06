@@ -13,6 +13,8 @@ The node also receives two hidden inputs, `prompt` and `extra_pnginfo`, which ar
 
 The file name for each saved image is built from `filename_prefix`, an optional `%batch_num%` placeholder that is replaced with the image's position in the batch, and a five-digit counter, for example `ComfyUI_00001_.png`. Images are written with PNG compression level 4.
 
+**Note:** The prefix can contain placeholders, which are replaced with values: `%date:yyyy-MM-dd%` with the date, `%Empty Latent Image.width%` with a widget value from another node, and `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` with image size and time values. The date and node-value placeholders are filled in by the ComfyUI interface at queue time, so they expand when the prefix is typed into this field; a prefix that arrives from another node over a link stays literal, because only the field's own value is rewritten.
+
 ## Outputs
 
 | Output Name | Description | Data Type |

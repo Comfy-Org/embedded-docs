@@ -30,6 +30,8 @@ When "opus" is selected as the format, the following setting becomes available.
 
 Note: The `quality` setting is only available when the matching format is selected. When "flac" is selected, no additional quality setting is available.
 
+**Note:** The prefix can contain placeholders, which are replaced with values: `%date:yyyy-MM-dd%` with the date, `%Empty Latent Image.width%` with a widget value from another node, and `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` with image size and time values. The date and node-value placeholders are filled in by the ComfyUI interface at queue time, so they expand when the prefix is typed into this field; a prefix that arrives from another node over a link stays literal, because only the field's own value is rewritten.
+
 ## Outputs
 
 | Output Name | Description | Data Type |
