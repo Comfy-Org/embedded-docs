@@ -9,7 +9,7 @@
 | `svg` | 要保存到磁盘的 SVG 数据 | SVG | 是 | - |
 | `文件名前缀` | 要保存的文件前缀。其中可包含格式化信息，例如 %date:yyyy-MM-dd% 或 %Empty Latent Image.width%，以包含来自节点的值。（默认值："svg/ComfyUI"） | STRING | 是 | - |
 
-**注意：** 前缀可以包含占位符，它们会被替换为对应的值：`%date:yyyy-MM-dd%` 替换为日期，`%Empty Latent Image.width%` 替换为另一个节点的组件值，`%width%`、`%height%`、`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%` 替换为图像尺寸和时间值。日期与节点值占位符由 ComfyUI 界面在加入队列时填充，因此只有直接把前缀输入该字段时才会展开；通过连线传入的前缀会保持原样，因为只有该字段自身的值会被改写。
+**注意：** 前缀可以包含占位符，它们会被替换为对应的值：`%date:yyyy-MM-dd%` 替换为日期，`%Empty Latent Image.width%` 替换为另一个节点的组件值，`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%` 替换为时间值。日期与节点值占位符由 ComfyUI 界面在加入队列时填充，因此只有直接把前缀输入该字段时才会展开；通过连线传入的前缀会保持原样，因为只有该字段自身的值会被改写。
 
 ## 输出
 

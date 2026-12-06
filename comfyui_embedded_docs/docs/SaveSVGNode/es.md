@@ -9,7 +9,7 @@ Guarda archivos SVG en disco. Este nodo toma datos SVG como entrada y los escrib
 | `svg` | Los datos SVG que se guardarán en disco | SVG | Sí | - |
 | `prefijo_nombre_archivo` | El prefijo del archivo que se guardará. Puede incluir información de formato, como %date:yyyy-MM-dd% o %Empty Latent Image.width%, para incluir valores de los nodos. (predeterminado: "svg/ComfyUI") | STRING | Sí | - |
 
-**Nota:** El prefijo puede contener marcadores de posición, que se sustituyen por valores: `%date:yyyy-MM-dd%` por la fecha, `%Empty Latent Image.width%` por el valor de un widget de otro nodo, y `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` por el tamaño de la imagen y valores de tiempo. Los marcadores de fecha y de valor de nodo los rellena la interfaz de ComfyUI al poner en cola, así que solo se expanden cuando el prefijo se escribe en este campo; un prefijo que llega desde otro nodo por un enlace se queda literal, porque solo se reescribe el valor del propio campo.
+**Nota:** El prefijo puede contener marcadores de posición, que se sustituyen por valores: `%date:yyyy-MM-dd%` por la fecha, `%Empty Latent Image.width%` por el valor de un widget de otro nodo, y `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` por valores de tiempo. Los marcadores de fecha y de valor de nodo los rellena la interfaz de ComfyUI al poner en cola, así que solo se expanden cuando el prefijo se escribe en este campo; un prefijo que llega desde otro nodo por un enlace se queda literal, porque solo se reescribe el valor del propio campo.
 
 ## Salidas
 

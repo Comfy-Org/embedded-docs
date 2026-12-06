@@ -30,7 +30,7 @@ Wenn "opus" als Format ausgewählt wird, wird die folgende Einstellung verfügba
 
 Hinweis: Die Einstellung `quality` ist nur verfügbar, wenn das passende Format ausgewählt ist. Wenn "flac" ausgewählt ist, ist keine zusätzliche Qualitätseinstellung verfügbar.
 
-**Hinweis:** Das Präfix kann Platzhalter enthalten, die durch Werte ersetzt werden: `%date:yyyy-MM-dd%` durch das Datum, `%Empty Latent Image.width%` durch einen Widget-Wert eines anderen Knotens und `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` durch Bildgröße und Zeitwerte. Die Datums- und Knotenwert-Platzhalter werden beim Einreihen in die Warteschlange von der ComfyUI-Oberfläche gefüllt, sie werden also nur dann ersetzt, wenn das Präfix direkt in dieses Feld eingegeben wird; ein Präfix, das über eine Verbindung von einem anderen Knoten kommt, bleibt unverändert, weil nur der Wert des Feldes selbst umgeschrieben wird.
+**Hinweis:** Das Präfix kann Platzhalter enthalten, die durch Werte ersetzt werden: `%date:yyyy-MM-dd%` durch das Datum, `%Empty Latent Image.width%` durch einen Widget-Wert eines anderen Knotens und `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` durch Zeitwerte. Die Datums- und Knotenwert-Platzhalter werden beim Einreihen in die Warteschlange von der ComfyUI-Oberfläche gefüllt, sie werden also nur dann ersetzt, wenn das Präfix direkt in dieses Feld eingegeben wird; ein Präfix, das über eine Verbindung von einem anderen Knoten kommt, bleibt unverändert, weil nur der Wert des Feldes selbst umgeschrieben wird.
 
 ## Ausgaben
 
