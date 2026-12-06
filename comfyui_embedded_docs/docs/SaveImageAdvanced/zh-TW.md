@@ -59,7 +59,7 @@
 - PNG 與 EXR 影像必須具有 1（grayscale）、3（RGB）或 4（RGBA）個通道；不支援其他通道數，且會引發錯誤。
 - AVIF 僅支援 1 通道 grayscale 與 3 通道 RGB 影像；不支援 RGBA（alpha）影像，且會引發錯誤。
 
-**注意：** 前綴可以包含佔位符，它們會被替換成對應的值：`%date:yyyy-MM-dd%` 替換為日期，`%Empty Latent Image.width%` 替換為另一個節點的元件值，`%width%`、`%height%`、`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%` 替換為影像尺寸和時間值。日期與節點值佔位符由 ComfyUI 介面在加入佇列時填寫，因此只有直接把前綴輸入該欄位時才會展開；透過連線傳入的前綴會維持原樣，因為只有該欄位本身的值會被改寫。
+**注意：** 前綴可以包含佔位符，它們會被替換成對應的值：`%date:yyyy-MM-dd%` 替換為日期，`%Empty Latent Image.width%` 替換為另一個節點的元件值，`%width%`、`%height%`、`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%` 替換為影像尺寸和時間值。日期與節點值佔位符由 ComfyUI 介面在加入佇列時填寫，因此只有直接把前綴輸入該欄位時才會展開；透過連線傳入的前綴會跳過這一步，因此這些佔位符維持原樣，而尺寸與時間佔位符仍由後端替換。
 
 ## 輸出
 

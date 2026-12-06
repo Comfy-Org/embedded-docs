@@ -59,7 +59,7 @@ Estas opções aparecem quando `save_mode` está definido como `"animated"`.
 - Imagens PNG e EXR devem ter 1 (escala de cinza), 3 (RGB) ou 4 (RGBA) canais; outras contagens de canais não são suportadas e geram um erro.
 - O AVIF suporta apenas imagens em escala de cinza de 1 canal e RGB de 3 canais; imagens RGBA (alfa) não são suportadas e geram um erro.
 
-**Nota:** O prefixo pode conter marcadores de posição, que são substituídos por valores: `%date:yyyy-MM-dd%` pela data, `%Empty Latent Image.width%` pelo valor de um widget de outro nó, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` pelo tamanho da imagem e valores de tempo. Os marcadores de data e de valor de nó são preenchidos pela interface do ComfyUI no momento da fila, então só se expandem quando o prefixo é digitado neste campo; um prefixo que chega de outro nó por um link permanece literal, porque apenas o valor do próprio campo é reescrito.
+**Nota:** O prefixo pode conter marcadores de posição, que são substituídos por valores: `%date:yyyy-MM-dd%` pela data, `%Empty Latent Image.width%` pelo valor de um widget de outro nó, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` pelo tamanho da imagem e valores de tempo. Os marcadores de data e de valor de nó são preenchidos pela interface do ComfyUI no momento da fila, então só se expandem quando o prefixo é digitado neste campo; um prefixo que chega de outro nó por um link não passa por essa etapa, então esses marcadores permanecem literais, enquanto o backend continua substituindo os de tamanho e de tempo.
 
 ## Saídas
 

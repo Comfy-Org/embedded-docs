@@ -9,7 +9,7 @@ Enregistre des fichiers SVG sur le disque. Ce nœud prend des données SVG en en
 | `svg` | Les données SVG à enregistrer sur le disque | SVG | Oui | - |
 | `préfixe_nom_fichier` | Le préfixe du fichier à enregistrer. Il peut inclure des informations de formatage telles que `%date:yyyy-MM-dd%` ou `%Empty Latent Image.width%` pour inclure des valeurs provenant des nœuds. (par défaut : "svg/ComfyUI") | STRING | Oui | - |
 
-**Remarque :** Le préfixe peut contenir des espaces réservés, remplacés par des valeurs : `%date:yyyy-MM-dd%` par la date, `%Empty Latent Image.width%` par la valeur d'un widget d'un autre nœud, et `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` par des valeurs de temps. Les espaces réservés de date et de valeur de nœud sont remplis par l'interface ComfyUI au moment de la mise en file, ils ne sont donc développés que lorsque le préfixe est saisi dans ce champ ; un préfixe qui arrive d'un autre nœud par un lien reste littéral, car seule la valeur du champ lui-même est réécrite.
+**Remarque :** Le préfixe peut contenir des espaces réservés, remplacés par des valeurs : `%date:yyyy-MM-dd%` par la date, `%Empty Latent Image.width%` par la valeur d'un widget d'un autre nœud, et `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` par des valeurs de temps. Les espaces réservés de date et de valeur de nœud sont remplis par l'interface ComfyUI au moment de la mise en file, ils ne sont donc développés que lorsque le préfixe est saisi dans ce champ ; un préfixe qui arrive d'un autre nœud par un lien ne passe pas par cette étape, donc ces espaces réservés restent littéraux, tandis que le backend remplace toujours ceux de temps.
 
 ## Sorties
 

@@ -9,7 +9,7 @@ SVG dosyalarını diske kaydeder. Bu düğüm, girdi olarak SVG verisi alır ve 
 | `svg` | Diske kaydedilecek SVG verisi | SVG | Evet | - |
 | `dosya_adı_ön_eki` | Kaydedilecek dosyanın ön eki. Düğümlerden değerleri dahil etmek için %date:yyyy-MM-dd% veya %Empty Latent Image.width% gibi biçimlendirme bilgileri içerebilir. (varsayılan: "svg/ComfyUI") | STRING | Evet | - |
 
-**Not:** Ön ek yer tutucular içerebilir ve bunlar değerlerle değiştirilir: `%date:yyyy-MM-dd%` tarihle, `%Empty Latent Image.width%` başka bir düğümün widget değeriyle, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` ise zaman değerleriyle değiştirilir. Tarih ve düğüm değeri yer tutucuları kuyruğa alınırken ComfyUI arayüzü tarafından doldurulur, bu yüzden yalnızca bu alana doğrudan yazılan ön ekte genişletilir; başka bir düğümden bağlantıyla gelen ön ek, yalnızca alanın kendi değeri yeniden yazıldığı için olduğu gibi kalır.
+**Not:** Ön ek yer tutucular içerebilir ve bunlar değerlerle değiştirilir: `%date:yyyy-MM-dd%` tarihle, `%Empty Latent Image.width%` başka bir düğümün widget değeriyle, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` ise zaman değerleriyle değiştirilir. Tarih ve düğüm değeri yer tutucuları kuyruğa alınırken ComfyUI arayüzü tarafından doldurulur, bu yüzden yalnızca bu alana doğrudan yazılan ön ekte genişletilir; başka bir düğümden bağlantıyla gelen ön ek bu adımı atlar, bu yüzden bu yer tutucular olduğu gibi kalır, zaman yer tutucularını ise arka uç yine de değiştirir.
 
 ## Çıktılar
 
