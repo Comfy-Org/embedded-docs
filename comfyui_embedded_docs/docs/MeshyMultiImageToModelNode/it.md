@@ -8,13 +8,14 @@ Questo nodo utilizza l'API Meshy per generare un modello 3D da più immagini di 
 
 | Parametro | Descrizione | Tipo di dato | Richiesto | Intervallo |
 | --- | --- | --- | --- | --- |
-| `modello` | Specifica la versione del modello AI da utilizzare. | COMBO | Sì | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modello` | Specifica la versione del modello AI da utilizzare. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `ricostruisci_mesh` | Determina se la mesh generata viene elaborata. Se impostato su `"false"`, il nodo restituisce una mesh triangolare non elaborata. Se impostato su `"true"`, vengono mostrate le impostazioni di remesh sottostanti. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `modalità_simmetria` | Controlla se la simmetria viene applicata al modello generato. | COMBO | Sì | `"auto"`<br>`"on"`<br>`"off"` |
 | `genera_texture` | Determina se vengono generate le texture. Impostandolo su `"false"`, la fase di texture viene saltata e viene restituita una mesh senza texture. Se impostato su `"true"`, vengono mostrate le impostazioni texture sottostanti. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `modalità_pose` | Specifica la modalità di posa per il modello generato. | COMBO | Sì | `""` (vuoto)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed. (predefinito: 0) | INT | Sì | 0 a 2147483647 |
-| `ultra_mode` | Esegue un passaggio di raffinamento aggiuntivo a 2048³ per una geometria di maggiore fedeltà con dettagli superficiali più fini. Richiede il modello `"meshy-7.1"`, `"meshy-7"` o `"latest"` (predefinito: `False`). | BOOLEAN | No | `True`<br>`False` |
+| `ultra_mode` | Esegue un passaggio di raffinamento aggiuntivo per una geometria di maggiore fedeltà con dettagli superficiali più fini. Richiede il modello `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` o `"latest"` (predefinito: `False`). | BOOLEAN | No | `True`<br>`False` |
+| `ultra_resolution` | Risoluzione del passaggio ultra: `"2k"` lo esegue a 2048³, `"4k"` a 4096³ per il massimo dettaglio superficiale. 4k richiede il modello `"meshy-7.5"` o `"latest"`. Usato solo quando `ultra_mode` è abilitato (predefinito: `"2k"`). | COMBO | No | `"2k"`<br>`"4k"` |
 
 ### Impostazioni remesh (visibili quando `should_remesh` è `"true"`)
 
@@ -45,7 +46,7 @@ Questo nodo utilizza l'API Meshy per generare un modello 3D da più immagini di 
 * I parametri `enable_pbr`, `texture_prompt`, `texture_image` e `texture_resolution` sono attivi solo quando `should_texture` è impostato su `"true"`.
 * `texture_prompt` e `texture_image` sono mutuamente esclusivi; non puoi utilizzarli entrambi contemporaneamente. `texture_prompt` è limitato a 600 caratteri.
 * Il valore `seed` non rende i risultati deterministici; modificarlo fa semplicemente rieseguire al nodo l'attività di generazione.
-* `ultra_mode` richiede il modello `"meshy-7.1"`, `"meshy-7"` o `"latest"`; qualsiasi altro modello genera un errore.
+* `ultra_mode` richiede il modello `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` o `"latest"`; qualsiasi altro modello genera un errore.
 
 ## Output
 
@@ -59,4 +60,4 @@ Questo nodo utilizza l'API Meshy per generare un modello 3D da più immagini di 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `656386a417ce082160a25acf6ddfe3a52a2c04b295f07d8749e8d420eaf404c6`
+**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`

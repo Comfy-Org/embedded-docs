@@ -8,13 +8,14 @@ Dieser Node verwendet die Meshy-API, um aus mehreren Eingabebildern ein 3D-Model
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Gibt die zu verwendende KI-Modellversion an. | COMBO | Ja | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Gibt die zu verwendende KI-Modellversion an. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | Bestimmt, ob das generierte Mesh verarbeitet wird. Wenn auf `"false"` gesetzt, gibt der Node ein unverarbeitetes Dreiecksmesh zurück. Wenn auf `"true"` gesetzt, werden die unten stehenden Remesh-Einstellungen angezeigt. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
 | `symmetry_mode` | Steuert, ob Symmetrie auf das generierte Modell angewendet wird. | COMBO | Ja | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Bestimmt, ob Texturen generiert werden. Wenn auf `"false"` gesetzt, wird die Texturphase übersprungen und ein Mesh ohne Texturen zurückgegeben. Wenn auf `"true"` gesetzt, werden die unten stehenden Textur-Einstellungen angezeigt. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
 | `pose_mode` | Gibt den Pose-Modus für das generierte Modell an. | COMBO | Ja | `""` (leer)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. (Standard: 0) | INT | Ja | 0 bis 2147483647 |
-| `ultra_mode` | Führt einen zusätzlichen Verfeinerungsdurchlauf bei 2048³ für eine höherwertige Geometrie mit feinerem Oberflächendetail aus. Erfordert das Modell `"meshy-7.1"`, `"meshy-7"` oder `"latest"` (Standard: `False`). | BOOLEAN | Nein | `True`<br>`False` |
+| `ultra_mode` | Führt einen zusätzlichen Verfeinerungsdurchlauf für eine höherwertige Geometrie mit feinerem Oberflächendetail aus. Erfordert das Modell `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` oder `"latest"` (Standard: `False`). | BOOLEAN | Nein | `True`<br>`False` |
+| `ultra_resolution` | Auflösung des Ultra-Durchlaufs: `"2k"` führt ihn mit 2048³ aus, `"4k"` mit 4096³ für das feinste Oberflächendetail. 4k erfordert das Modell `"meshy-7.5"` oder `"latest"`. Wird nur verwendet, wenn `ultra_mode` aktiviert ist (Standard: `"2k"`). | COMBO | Nein | `"2k"`<br>`"4k"` |
 
 ### Remesh-Einstellungen (sichtbar, wenn `should_remesh` `"true"` ist)
 
@@ -45,7 +46,7 @@ Dieser Node verwendet die Meshy-API, um aus mehreren Eingabebildern ein 3D-Model
 * Die Parameter `enable_pbr`, `texture_prompt`, `texture_image` und `texture_resolution` sind nur aktiv, wenn `should_texture` auf `"true"` gesetzt ist.
 * `texture_prompt` und `texture_image` schließen sich gegenseitig aus; Sie können nicht beide gleichzeitig verwenden. `texture_prompt` ist auf 600 Zeichen begrenzt.
 * Der Wert `seed` macht die Ergebnisse nicht deterministisch; eine Änderung bewirkt lediglich, dass der Node die Generierungsaufgabe erneut ausführt.
-* `ultra_mode` erfordert das Modell `"meshy-7.1"`, `"meshy-7"` oder `"latest"`; jedes andere Modell löst einen Fehler aus.
+* `ultra_mode` erfordert das Modell `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` oder `"latest"`; jedes andere Modell löst einen Fehler aus.
 
 ## Ausgaben
 
@@ -59,4 +60,4 @@ Dieser Node verwendet die Meshy-API, um aus mehreren Eingabebildern ein 3D-Model
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `656386a417ce082160a25acf6ddfe3a52a2c04b295f07d8749e8d420eaf404c6`
+**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`

@@ -6,7 +6,7 @@ El nodo **Meshy: Image to Model** utiliza la API de Meshy para generar un modelo
 
 | Parámetro | Descripción | Tipo de datos | Requerido | Rango |
 | --- | --- | --- | --- | --- |
-| `modelo` | Especifica la versión del modelo de IA que se usará para la generación. | COMBO | Sí | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modelo` | Especifica la versión del modelo de IA que se usará para la generación. | COMBO | Sí | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `imagen` | La imagen de entrada para convertir en un modelo 3D. | IMAGE | Sí | - |
 | `remallar` | Cuando se establece en `"false"`, devuelve una malla triangular sin procesar. | DYNAMIC_COMBO | Sí | `"true"`<br>`"false"` |
 | `topology` | La topología de polígonos objetivo para el modelo remallado. Esta entrada solo está disponible cuando `should_remesh` está establecido en `"true"`. | COMBO | No* | `"triangle"`<br>`"quad"` |
@@ -20,7 +20,7 @@ El nodo **Meshy: Image to Model** utiliza la API de Meshy para generar un modelo
 | `modo de pose` | Especifica el modo de pose para el modelo generado. Este es un parámetro avanzado. | COMBO | Sí | `""` (vacío)<br>`"A-pose"`<br>`"T-pose"` |
 | `semilla` | La semilla controla si el nodo debe volver a ejecutarse; los resultados son no deterministas independientemente de la semilla. Valor predeterminado: 0. | INT | Sí | 0 - 2147483647 |
 | `modo ultra` | Ejecuta una pasada de refinamiento adicional para una geometría de mayor fidelidad con un detalle de superficie más fino. Valor predeterminado: `False`. | BOOLEAN | Sí | - |
-| `ultra_resolution` | Resolución de la pasada ultra: `"2k"` la ejecuta a 2048³ y `"4k"` a 4096³ para obtener el detalle de superficie más fino. `"4k"` requiere el modelo `"meshy-7.1"` o `"latest"`. Solo se usa cuando `ultra_mode` está habilitado (predeterminado: `"2k"`). | COMBO | No | `"2k"`<br>`"4k"` |
+| `ultra_resolution` | Resolución de la pasada ultra: `"2k"` la ejecuta a 2048³ y `"4k"` a 4096³ para obtener el detalle de superficie más fino. `"4k"` requiere el modelo `"meshy-7.5"`, `"meshy-7.1"` o `"latest"`. Solo se usa cuando `ultra_mode` está habilitado (predeterminado: `"2k"`). | COMBO | No | `"2k"`<br>`"4k"` |
 
 **Nota sobre las restricciones de parámetros:**
 
@@ -28,7 +28,7 @@ El nodo **Meshy: Image to Model** utiliza la API de Meshy para generar un modelo
 * Las entradas `enable_pbr`, `texture_prompt`, `texture_image` y `texture_resolution` solo están disponibles cuando `should_texture` está establecido en `"true"`.
 * Cuando `should_texture` está establecido en `"true"`, `texture_prompt` y `texture_image` no pueden usarse al mismo tiempo. Si se proporcionan ambos, el nodo genera un error.
 * `texture_prompt` tiene una longitud máxima de 600 caracteres.
-* Cuando `ultra_mode` está habilitado, el parámetro `model` debe establecerse en `"meshy-7.1"`, `"meshy-7"` o `"latest"`; cualquier otro modelo lanza un error. Con `"meshy-7"` la pasada ultra siempre se ejecuta a 2048³, y la resolución ultra `"4k"` requiere `"meshy-7.1"` o `"latest"`.
+* Cuando `ultra_mode` está habilitado, el parámetro `model` debe establecerse en `"meshy-7.5"`, `"meshy-7.1"`, `"meshy-7"` o `"latest"`; cualquier otro modelo lanza un error. Con `"meshy-7"` la pasada ultra siempre se ejecuta a 2048³, y la resolución ultra `"4k"` requiere `"meshy-7.5"`, `"meshy-7.1"` o `"latest"`.
 
 ## Salidas
 
@@ -42,4 +42,4 @@ El nodo **Meshy: Image to Model** utiliza la API de Meshy para generar un modelo
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `084118fd44d003e35b9ef531654be8ffbbd4845126d93101a07a7bcacfa8738e`
+**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
