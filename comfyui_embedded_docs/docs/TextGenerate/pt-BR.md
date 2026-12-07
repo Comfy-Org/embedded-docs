@@ -21,6 +21,7 @@ O nó TextGenerate usa um modelo CLIP para criar texto com base no prompt do usu
 | `use_default_template` | Usa o prompt de sistema/template integrado se o modelo tiver um. O valor padrão é True. Este é um parâmetro avançado. | BOOLEAN | Não | True or False |
 | `mtp` | Decodificação especulativa com o cabeça de previsão multítoken do checkpoint. Não tem efeito sem pesos MTP. `"auto"` adapta a profundidade e a amplitude do rascunho às correspondências de tokens observadas e ao custo de execução; `"2"` a `"5"` fixam uma profundidade constante; os modos `tree` fixam tanto a amplitude quanto a profundidade. A saída amostrada permanece corretamente distribuída, mas difere da saída sem MTP para a mesma seed (padrão: `"auto"`). | COMBO | Não | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Substitui o prompt de sistema no template de chat do modelo. Ignorado quando o template padrão não é usado. Conecte uma entrada STRING em vez de digitá-lo no nó (padrão: vazio). | STRING | Não | N/A |
+| `model_state` | Continua a conversa mantida neste estado de modelo e a estende com este turno. O prompt deve ser um único turno de texto. | MODEL_STATE | Não | N/A |
 
 ### Parâmetros de amostragem (quando `sampling_mode` está definido como "on")
 
@@ -44,8 +45,9 @@ O nó TextGenerate usa um modelo CLIP para criar texto com base no prompt do usu
 | --- | --- | --- |
 | `generated_text` | O texto gerado pelo modelo com base no prompt de entrada e na imagem, vídeo ou áudio opcionais, com qualquer bloco de raciocínio separado na saída `thinking`. | STRING |
 | `thinking` | O bloco de raciocínio produzido pelo modelo, sem a tag de abertura `<think>`. Vazio quando o modelo não produziu nenhum bloco de raciocínio. | STRING |
+| `model_state` | Uma cópia do estado de entrada estendida por este turno; a entrada permanece como estava. | MODEL_STATE |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `2ac2ffc673f152cc285e256440239de32fcb2a6c86d13374aedd5dacce7a69ee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

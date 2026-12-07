@@ -2,13 +2,13 @@
 
 Tripo: Smart UV refaz o unwrap das UVs de um modelo e remapeia suas texturas, rig e animação para o novo layout. Use-o quando o layout de UV original de um modelo não for utilizável, por exemplo após retopologia ou quando as costuras de textura precisarem ser refeitas. O modelo de entrada não deve exceder 80.000 triângulos (um quad conta como dois), então reduza modelos maiores com Tripo: Retopology ou um `face_limit` primeiro.
 
-> **Nota:** O Tripo mantém os registros de tarefas em seus servidores por 7 dias (em vigor a partir de 1º de dezembro de 2026). Um ID de tarefa mais antigo que isso não pode mais ser resolvido, então executar novamente um workflow salvo após esse período falha neste nó. Execute novamente os nós Tripo a montante que produziram a tarefa ou reimporte um modelo baixado com **Tripo: Import Model**. Baixe o modelo antes que o período termine: um ativo expirado não pode ser recuperado do registro da tarefa.
+> **Nota:** O Tripo mantém os registros de tarefas em seus servidores por até 7 dias (em vigor a partir de 1º de dezembro de 2026). Um ID de tarefa mais antigo que isso não pode mais ser resolvido, então executar novamente um workflow salvo após esse período falha neste nó. Execute novamente os nós Tripo a montante que produziram a tarefa ou reimporte um modelo baixado com **Tripo: Import Model**. Baixe o modelo antes que o período termine: um ativo expirado não pode ser recuperado do registro da tarefa.
 
 ## Entradas
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | ID da tarefa do modelo para refazer o unwrap. Aceita um ID de tarefa de modelo de um nó de geração do Tripo, ou um ID de tarefa de rig, retarget ou segment. | MODEL_TASK_ID | Sim | ID de tarefa do Tripo |
+| `model_task_id` | ID de tarefa do modelo que será desdobrado novamente. Use um ID de tarefa de modelo de um nó de geração do Tripo (`text_to_model`, `image_to_model` ou `multiview_to_model`), ou de Tripo: Retopology ou Tripo: Import Model, que também retornam um ID de tarefa de modelo. A entrada também aceita IDs de tarefa rig, retarget e segment, mas o endpoint Smart UV pode rejeitá-los. | MODEL_TASK_ID | Sim | ID de tarefa do Tripo |
 | `bake` | Grava (bake) as texturas existentes no novo layout de UV. Desativado, ignora o bake e retorna o modelo sem suas texturas de cor (padrão: True). | BOOLEAN | Sim | `True`<br>`False` |
 
 ## Saídas

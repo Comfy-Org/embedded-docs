@@ -1,6 +1,6 @@
-# Generate Text
+# Générer du texte
 
-Le nœud Generate Text utilise un modèle CLIP pour produire du texte à partir d’un prompt. Contrairement à l’ancien nœud à pièce jointe unique, il accepte des piles extensibles d’images, de vidéos et de fichiers audio comme contexte supplémentaire, ce qui permet d’alimenter un ensemble de référence complet dans un seul nœud. Vous contrôlez la longueur de la sortie, l’utilisation ou non de l’échantillonnage, ainsi que l’application ou non du gabarit de chat et du mode de réflexion propres au modèle.
+Le nœud Generate Text utilise un modèle CLIP pour produire du texte à partir d’un prompt. Contrairement à l’ancien nœud à pièce jointe unique, il accepte des piles extensibles d’images, de vidéos et de fichiers audio comme contexte supplémentaire, ce qui vous permet de fournir un ensemble de références complet dans un seul nœud. Vous contrôlez la longueur de la sortie, l’utilisation ou non de l’échantillonnage, ainsi que l’application ou non du gabarit de chat et du mode de raisonnement propres au modèle. Un état de modèle connecté permet de poursuivre une conversation d’un tour à l’autre.
 
 ## Entrées
 
@@ -8,40 +8,44 @@ Le nœud Generate Text utilise un modèle CLIP pour produire du texte à partir 
 | --- | --- | --- | --- | --- |
 | `clip` | Le modèle CLIP utilisé pour tokeniser le prompt et générer le texte. | CLIP | Oui | - |
 | `prompt` | Le prompt qui guide la génération. Prend en charge plusieurs lignes et les prompts dynamiques (par défaut : chaîne vide). | STRING | Oui | - |
-| `images` | Groupe extensible de jusqu’à 50 images, de `image1` à `image50`, utilisées comme contexte visuel pour le modèle. | AUTOGROW | Non | 0 à 50 images |
-| `vidéos` | Groupe extensible de jusqu’à 100 entrées vidéo, de `video1` à `video100`. Chaque vidéo est un lot de trames supposé à 24 FPS et sous-échantillonné à la cadence d'images du modèle en interne. | AUTOGROW | Non | 0 à 100 vidéos |
-| `audio` | Groupe extensible de jusqu’à 100 entrées audio, de `audio1` à `audio100`, utilisées comme contexte audio pour le modèle. | AUTOGROW | Non | 0 à 100 fichiers audio |
+| `images` | Groupe extensible pouvant contenir jusqu’à 50 images, `image1` à `image50`, utilisé comme contexte visuel pour le modèle. | AUTOGROW | Non | 0 à 50 images |
+| `vidéos` | Groupe extensible pouvant contenir jusqu’à 100 entrées vidéo, `video1` à `video100`. Chaque vidéo est un lot de trames supposé à 24 FPS et sous-échantillonné en interne au rythme d’images du modèle. | AUTOGROW | Non | 0 à 100 vidéos |
+| `audio` | Groupe extensible pouvant contenir jusqu’à 100 entrées audio, `audio1` à `audio100`, utilisé comme contexte audio pour le modèle. | AUTOGROW | Non | 0 à 100 fichiers audio |
 | `max_length` | Nombre maximal de tokens à générer (par défaut : 512). | INT | Oui | 1 à 32768 |
-| `sampling_mode` | `"on"` échantillonne la sortie et révèle les paramètres d’échantillonnage ci-dessous. `"off"` génère de manière gloutonne, sans échantillonnage aléatoire. | DYNAMIC_COMBO | Oui | `"on"`<br>`"off"` |
-| `réflexion` | Fonctionne en mode de réflexion si le modèle le prend en charge (par défaut : False). | BOOLEAN | Non | True ou False |
-| `use_default_template` | Utilise l’invite système ou le gabarit de chat intégré si le modèle en possède un (par défaut : True). Paramètre avancé. | BOOLEAN | Non | True ou False |
-| `mtp` | Décodage spéculatif avec la tête de prédiction multi-jetons du checkpoint. Sans pondérations MTP, ce paramètre n’a aucun effet. `"auto"` adapte la profondeur et la largeur du brouillon aux correspondances de tokens observées et au coût d’exécution, `"2"` à `"5"` fixent une profondeur de brouillon constante, et les modes `tree` fixent à la fois la largeur et la profondeur. La sortie échantillonnée reste correctement distribuée, mais diffère de la sortie non-MTP pour la même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
+| `sampling_mode` | `on` échantillonne la sortie et révèle les paramètres d’échantillonnage ci-dessous. `off` génère de manière gloutonne sans échantillonnage aléatoire. | DYNAMIC_COMBO | Oui | `"on"`<br>`"off"` |
+| `réflexion` | Fonctionner en mode de raisonnement si le modèle le prend en charge (par défaut : False). | BOOLEAN | Non | True ou False |
+| `use_default_template` | Utiliser l’invite système ou le gabarit de chat intégré si le modèle en possède un (par défaut : True). Paramètre avancé. | BOOLEAN | Non | True ou False |
+| `mtp` | Décodage spéculatif avec la tête de prédiction multi-token du checkpoint. Sans effet sans poids MTP. `"auto"` adapte la profondeur et la largeur du brouillon aux correspondances de tokens observées et au coût d’exécution ; `"2"` à `"5"` fixent une profondeur de brouillon constante ; et les modes `tree` fixent à la fois la largeur et la profondeur. La sortie échantillonnée reste correctement distribuée mais diffère de la sortie non MTP pour une même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Remplace l’invite système dans le gabarit de chat du modèle. Ignoré lorsque le gabarit par défaut n’est pas utilisé. Connectez une entrée STRING au lieu de saisir dans le nœud (par défaut : vide). | STRING | Non | - |
+| `model_state` | Poursuit la conversation tenue par cet état de modèle et l’étend avec ce tour. Le prompt doit être un unique tour de texte. | MODEL_STATE | Non | - |
 
 ### Paramètres d’échantillonnage (lorsque `sampling_mode` est `"on"`)
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `temperature` | Contrôle l’aléatoire de la sortie. Des valeurs plus faibles rendent la sortie plus prévisible, des valeurs plus élevées la rendent plus créative (par défaut : 0.7). | FLOAT | Oui | 0.01 à 2.0 |
+| `temperature` | Contrôle le caractère aléatoire de la sortie. Des valeurs plus faibles rendent la sortie plus prévisible, des valeurs plus élevées la rendent plus créative (par défaut : 0.7). | FLOAT | Oui | 0.01 à 2.0 |
 | `top_k` | Limite le pool d’échantillonnage aux K tokens suivants les plus probables. Une valeur de 0 désactive le filtre (par défaut : 64). | INT | Oui | 0 à 1000 |
 | `top_p` | Échantillonnage par noyau : conserve le plus petit ensemble de tokens les plus probables dont la probabilité cumulée atteint cette valeur (par défaut : 0.95). | FLOAT | Oui | 0.0 à 1.0 |
 | `min_p` | Probabilité minimale qu’un token doit atteindre pour rester dans le pool (par défaut : 0.05). | FLOAT | Oui | 0.0 à 1.0 |
 | `repetition_penalty` | Pénalise les tokens déjà générés afin de réduire les répétitions. Une valeur de 1.0 n’applique aucune pénalité (par défaut : 1.05). | FLOAT | Oui | 0.0 à 5.0 |
-| `presence_penalty` | Pénalise les nouveaux tokens selon qu’ils sont déjà apparus ou non dans le texte jusqu’ici, en encourageant le modèle à passer à de nouveaux sujets (par défaut : 0.0). | FLOAT | Oui | 0.0 à 5.0 |
+| `presence_penalty` | Pénalise les nouveaux tokens selon qu’ils sont déjà apparus dans le texte jusqu’ici, en encourageant le modèle à aborder de nouveaux sujets (par défaut : 0.0). | FLOAT | Oui | 0.0 à 5.0 |
 | `seed` | Nombre utilisé pour initialiser le générateur de nombres aléatoires afin d’obtenir des résultats reproductibles (par défaut : 0). | INT | Oui | 0 à 18446744073709551615 |
+
+**Remarque :** Connectez un `model_state` renvoyé par un tour précédent, ou par Save Model State, pour poursuivre une conversation : le tour est ajouté à cet état et une copie est renvoyée, afin que le même état puisse être réutilisé. Lorsque l’état contient déjà une conversation, `system_prompt` n’est pas envoyé à nouveau.
 
 **Remarque :** Les paramètres d’échantillonnage ci-dessus n’existent que lorsque `sampling_mode` est `"on"`. Avec `"off"`, le nœud génère du texte sans échantillonnage aléatoire et les paramètres sont masqués.
 
-**Remarque :** Lorsque la sortie du modèle ouvre un bloc de raisonnement avec `<think>`, le nœud le sépare : `generated_text` contient la réponse et `thinking` contient le raisonnement avec la balise d’ouverture supprimée. Sinon, `generated_text` contient tout ce que le modèle a produit et `thinking` est vide. Le raisonnement qui a été tronqué par `max_length` reste dans `generated_text`.
+**Remarque :** Lorsque la sortie du modèle ouvre un bloc de raisonnement avec `<think>`, le nœud le sépare : `generated_text` contient la réponse et `thinking` contient le raisonnement avec la balise d’ouverture supprimée. Sinon, `generated_text` contient tout ce que le modèle a produit et `thinking` est vide. Le raisonnement qui a été coupé par `max_length` reste dans `generated_text`.
 
 ## Sorties
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `generated_text` | Le texte généré par le modèle, avec tout bloc de raisonnement séparé dans la sortie `thinking`. | STRING |
+| `generated_text` | Le texte généré par le modèle, tout bloc de raisonnement étant séparé dans la sortie `thinking`. | STRING |
 | `thinking` | Le bloc de raisonnement produit par le modèle, avec la balise d’ouverture `<think>` supprimée. Vide lorsque le modèle n’a produit aucun bloc de raisonnement. | STRING |
+| `model_state` | Une copie de l’état d’entrée étendue par ce tour ; l’entrée reste telle quelle. | MODEL_STATE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `b61210726faa495a342a5eaaebe64f800ec1d2af4e2fc1321d8c3d7c594bd9ca`
+**Source fingerprint (SHA-256):** `ce78d42f206895853e4687514e80bef6d6f8fa4d69c574a4b5110565ddb88e83`

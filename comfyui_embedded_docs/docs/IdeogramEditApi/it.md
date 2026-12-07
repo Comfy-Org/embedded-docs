@@ -4,7 +4,7 @@ Modifica o combina fino a 5 immagini guidate da un prompt testuale con Ideogram 
 
 ## Input
 
-La selezione di un `model` determina quali input vengono visualizzati. Ideogram 4.6 aggiunge il parametro `background`, le dimensioni `(4K)` e dimensioni personalizzate fino a 8192 pixel per lato; 4.5 mantiene i preset `(1K)` e `(2K)` con al massimo 4608 pixel per lato. Entrambi i modelli offrono qui i livelli di qualità `very_low`, `low`, `medium` e `high`.
+La selezione di un `model` determina quali input vengono visualizzati. Ideogram 4.6 aggiunge il parametro `background`, le dimensioni `(4K)` e dimensioni personalizzate fino a 8192 pixel per lato; 4.5 mantiene i preset `(1K)` e `(2K)` con al massimo 4608 pixel per lato. Entrambi i modelli offrono qui i livelli di qualità `very_low`, `low`, `medium` e `high`. Su 4.6 il livello `very_low` è limitato a 4.194.304 pixel (2048x2048): i preset 4K e qualsiasi dimensione personalizzata superiore vengono rifiutati con un errore di richiesta, quindi scegli una dimensione minore o un livello superiore.
 
 ### Input comuni
 
@@ -39,7 +39,7 @@ La selezione di un `model` determina quali input vengono visualizzati. Ideogram 
 - **Numero di immagini:** almeno 1 e al massimo 5 immagini; un input in batch conta una volta per immagine. L'immagine 1 è l'immagine da modificare, le altre sono riferimenti.
 - **Rapporto d'aspetto delle immagini:** ogni immagine non deve essere più larga di 6 volte la sua altezza né più alta di 6 volte la sua larghezza (tra 1:6 e 6:1).
 - **Tag del prompt:** `@ImageN` viene confrontato senza distinzione tra maiuscole e minuscole e non deve superare il numero di immagini collegate; il prompt non deve essere composto solo da spazi bianchi e deve contenere al massimo 10000 caratteri.
-- **Dimensione personalizzata:** la larghezza moltiplicata per l'altezza non deve superare 16,7 MP (4096x4096) su 4.6 e 4194304 pixel (2048x2048) su 4.5, e il lato più lungo non deve superare 6 volte il lato più corto. Larghezza e altezza vengono arrotondate al multiplo di 32 più vicino.
+- **Dimensione personalizzata:** la larghezza moltiplicata per l'altezza non deve superare 16,7 MP (4096x4096) su 4.6 e 4194304 pixel (2048x2048) su 4.5, e il lato più lungo non deve superare 6 volte il lato più corto. Con qualità `very_low` il limite di area scende a 4194304 pixel (2048x2048) e nessun lato può superare 4608 pixel. Larghezza e altezza vengono arrotondate al multiplo di 32 più vicino.
 - **Ridimensionamento per il caricamento:** 4.6 invia l'immagine 1 fino a 16,7 MP e 8192 pixel per lato, ricodificandola come JPEG quando ciò la mantiene sotto il limite di caricamento; 4.5 ridimensiona l'immagine 1 sopra circa 4 MP o 4608 pixel per lato.
 - **Sicurezza dei contenuti:** se il filtro di sicurezza dei contenuti di Ideogram blocca il risultato, il nodo genera un errore invece di restituire un'immagine.
 

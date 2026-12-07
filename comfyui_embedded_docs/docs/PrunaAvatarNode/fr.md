@@ -26,7 +26,7 @@ Transformez un portrait en vidéo parlante avec Pruna P-Video-2 Pro Avatar. Fait
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `speech.audio` | Parole que la personne synchronise avec ses lèvres. La vidéo correspond à sa durée. | AUDIO | Oui | Au moins 1 seconde |
+| `speech.audio` | Voix que la personne synchronise avec ses lèvres. La vidéo en reprend la durée, mais celle de l'audio est limitée par la résolution : jusqu'à 150 secondes en 2k et 60 secondes en 4k. Un audio plus long déclenche une erreur : utilisez un audio plus court ou une résolution inférieure. | AUDIO | Oui | Au moins 1 seconde ; au plus 150 secondes en 2k et 60 secondes en 4k |
 
 **Remarques :**
 

@@ -16,8 +16,8 @@
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `size_preset` | اختر حجمًا موصى به. اختر `Custom` لاستخدام العرض والارتفاع أدناه. الافتراضي: "(2K) Auto". يتيح `Auto` للنموذج اختيار نسبة العرض إلى الارتفاع: فهو عادةً يحافظ على شكل صورة مرجعية واحدة، وإلا فإنه يختار نسبة تناسب الموجّه. | COMBO | لا | إعدادات مسبقة للأحجام الموصى بها الخاصة بالنموذج<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
-| `width` | عرض مخصص للصورة. تعمل القيمة فقط إذا تم تعيين `size_preset` إلى `Custom`. الافتراضي: 2048. | INT | لا | 240 إلى 8594 (خطوة 2) |
-| `height` | ارتفاع مخصص للصورة. تعمل القيمة فقط إذا تم تعيين `size_preset` إلى `Custom`. الافتراضي: 2048. | INT | لا | 240 إلى 8594 (خطوة 2) |
+| `width` | عرض مخصص للصورة. تعمل القيمة فقط إذا تم تعيين `size_preset` إلى `Custom`. الافتراضي: 2048. | INT | لا | 240 إلى 11520 (خطوة 2) |
+| `height` | ارتفاع مخصص للصورة. تعمل القيمة فقط إذا تم تعيين `size_preset` إلى `Custom`. الافتراضي: 2048. | INT | لا | 240 إلى 11520 (خطوة 2) |
 | `background` | يقرر `auto` من الموجّه ويعيد الشفافية أساسًا للملصقات والشعارات، ولا يعيد `opaque` الشفافية أبدًا، بينما يناسب `transparent` الموجّهات التي تصف عنصرًا معزولًا. الافتراضي: `"auto"`. | COMBO | لا | `"auto"`<br>`"opaque"`<br>`"transparent"` |
 | `seed` | البذرة المستخدمة للإنشاء. الافتراضي: 42. | INT | لا | 0 إلى 2147483647 |
 | `watermark` | ما إذا كان سيتم إضافة علامة مائية "AI generated" إلى الصورة. الافتراضي: false. | BOOLEAN | لا | true / false |
@@ -101,6 +101,7 @@
 - يتوفر `max_images` و`fail_on_partial` فقط في Seedream 5.0 Lite وSeedream 4.5 وSeedream 4.0؛ أما Seedream 5.0 Pro وSeedream 5.0 Flash فيطلبان دائمًا صورة واحدة.
 - متطلبات الدقة (العرض × الارتفاع):
   - Seedream 5.0 Pro وSeedream 5.0 Flash: بين 0.92MP (921,600 بكسل) و4.62MP (4,624,220 بكسل).
+  - Seedream 5.5: بين 0.92MP (921,600 بكسل) و8.29MP (8,294,400 بكسل).
   - Seedream 5.0 Lite وSeedream 4.5: على الأقل 3.68MP (3,686,400 بكسل).
   - Seedream 4.0: على الأقل 0.92MP (921,600 بكسل).
   - Seedream 5.0 Lite وSeedream 4.5 وSeedream 4.0: على الأكثر 16.78MP (16,777,216 بكسل).
@@ -114,4 +115,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`

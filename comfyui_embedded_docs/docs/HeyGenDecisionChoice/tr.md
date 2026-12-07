@@ -8,7 +8,7 @@ Bağladığınız metin, görseller, ses veya video için kendi seçeneklerinizd
 |-----------|-------------|-----------|----------|-------|
 | `model` | Kullanılacak model. `heygen-decision-1-turbo`, `heygen-decision-1`'den daha hızlıdır ve daha düşük maliyetlidir (varsayılan: `"heygen-decision-1"`). | COMBO | Evet | `"heygen-decision-1"`<br>`"heygen-decision-1-turbo"` |
 | `soru` | Seçeneklerin yanıtladığı soru, en fazla 5000 karakter (varsayılan: "What style is the image?"). | STRING | Evet | 1 ile 5000 karakter arası |
-| `seçenekler` | Her satırda bir seçenek, tam olarak yazıldığı gibi kullanılır, her biri en fazla 128 karakter. Hiçbirine uymayan girdiler için `other` gibi bir seçenek ekleyin (varsayılan: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Evet | 2 ile 255 seçenek arası |
+| `seçenekler` | Her satırda bir seçenek, her biri en fazla 128 karakter. Her satırın başındaki ve sonundaki boşluklar kırpılır; bu yüzden Branch girdilerinde kırpılmış adları kullanın. Hiçbirine uymayan girdiler için `other` gibi bir seçenek ekleyin (varsayılan: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Evet | 2 ile 255 seçenek arası |
 | `görseller` | Sınıflandırılacak görseller, toplamda en fazla 4; bir toplu işin her karesi sayılır. Yuvalar boyunca sırayla `image_1` ile `image_4` arasında numaralandırılırlar. | IMAGE | Hayır | En fazla 4 görsel |
 | `audio_1` | Sınıflandırılacak ses, en fazla 30 dakika. | AUDIO | Hayır | En fazla 30 dakika |
 | `video_1` | Sınıflandırılacak video, en fazla 60 saniye. | VIDEO | Hayır | En fazla 60 saniye |

@@ -21,6 +21,7 @@ Il nodo TextGenerate usa un modello CLIP per creare testo basato sul prompt dell
 | `usa_template_predefinito` | Usa il prompt/template di sistema integrato se il modello ne ha uno. Il valore predefinito è True. Questo è un parametro avanzato. | BOOLEAN | No | True o False |
 | `mtp` | Decodifica speculativa con la testa multi-token-prediction del checkpoint. Non ha effetto senza pesi MTP. `"auto"` adatta profondità e ampiezza della bozza in base alle corrispondenze di token osservate e al costo di esecuzione, `"2"`–`"5"` fissano una profondità costante, le modalità `tree` fissano sia l'ampiezza sia la profondità. L'output campionato rimane correttamente distribuito ma differisce dall'output non-MTP per lo stesso seed (predefinito: `"auto"`). | COMBO | No | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Sostituisce il prompt di sistema nel template chat del modello. Viene ignorato quando il template predefinito non viene usato. Collega un input STRING invece di digitare nel nodo (predefinito: vuoto). | STRING | No | N/A |
+| `model_state` | Continua la conversazione conservata in questo stato del modello e la estende con questo turno. Il prompt deve essere un singolo turno di testo. | MODEL_STATE | No | N/A |
 
 ### Parametri di campionamento (quando `sampling_mode` è "on")
 
@@ -44,8 +45,9 @@ Il nodo TextGenerate usa un modello CLIP per creare testo basato sul prompt dell
 | --- | --- | --- |
 | `generated_text` | Il testo generato dal modello in base al prompt di input e all'immagine, video o audio opzionali, con qualsiasi blocco di ragionamento separato nell'output `thinking`. | STRING |
 | `thinking` | Il blocco di ragionamento prodotto dal modello, con il tag di apertura `<think>` rimosso. Vuoto quando il modello non ha prodotto alcun blocco di ragionamento. | STRING |
+| `model_state` | Una copia dello stato di input esteso da questo turno; l'input resta invariato. | MODEL_STATE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `2ac2ffc673f152cc285e256440239de32fcb2a6c86d13374aedd5dacce7a69ee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`
