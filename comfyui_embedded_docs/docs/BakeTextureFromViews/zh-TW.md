@@ -18,7 +18,7 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `base_color` | 烘焙後的紋理，用於 Apply Texture to Mesh。 | IMAGE |
+| `image` | 烘焙後的紋理，用於 Apply Texture to Mesh。 | IMAGE |
 | `confidence` | 對每個紋素而言，最佳視圖正對看到它的程度；0 表示未被看到。 | MASK |
 
 注意：使用檢視器模型變換進行的渲染不會與烘焙結果對齊，且僅使用批次中的第一個網格。
@@ -26,4 +26,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`

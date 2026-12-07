@@ -18,7 +18,7 @@ Proietta le immagini renderizzate sul layout UV della mesh. Renderizza la mesh c
 
 | Nome output | Descrizione | Tipo di dato |
 | --- | --- | --- |
-| `base_color` | La texture sottoposta a bake, per Apply Texture to Mesh. | IMAGE |
+| `image` | La texture sottoposta a bake, per Apply Texture to Mesh. | IMAGE |
 | `confidence` | Per ogni texel, quanto frontalmente è stato visto dalla vista migliore; 0 significa non visto. | MASK |
 
 Nota: i render effettuati con una trasformazione del modello del visualizzatore non si allineano con il bake e viene usata solo la prima mesh di un batch.
@@ -26,4 +26,4 @@ Nota: i render effettuati con una trasformazione del modello del visualizzatore 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`

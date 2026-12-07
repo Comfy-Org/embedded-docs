@@ -18,7 +18,7 @@
 
 | اسم المخرج | الوصف | نوع البيانات |
 | --- | --- | --- |
-| `base_color` | النسيج الناتج من الخبز، لاستخدامه مع Apply Texture to Mesh. | IMAGE |
+| `image` | النسيج الناتج من الخبز، لاستخدامه مع Apply Texture to Mesh. | IMAGE |
 | `confidence` | لكل بكسل نسيجي، مدى رؤية أفضل منظر له بشكل مباشر؛ 0 يعني غير مرئي. | MASK |
 
 ملاحظة: عمليات التصيير التي تُجرى باستخدام تحويل نموذج العارض لا تتماشى مع نتيجة الخبز، وتُستخدم أول شبكة فقط من الدفعة.
@@ -26,4 +26,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`
