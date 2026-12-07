@@ -59,6 +59,8 @@ Ces options apparaissent lorsque `save_mode` est défini sur `"animated"`.
 - Les images PNG et EXR doivent avoir 1 (grayscale), 3 (RGB) ou 4 (RGBA) canaux ; les autres nombres de canaux ne sont pas pris en charge et déclenchent une erreur.
 - AVIF ne prend en charge que les images grayscale à 1 canal et RGB à 3 canaux ; les images RGBA (alpha) ne sont pas prises en charge et déclenchent une erreur.
 
+**Remarque :** Le préfixe peut contenir des espaces réservés, remplacés par des valeurs : `%date:yyyy-MM-dd%` par la date, `%Empty Latent Image.width%` par la valeur d'un widget d'un autre nœud, et `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` par la taille de l'image et des valeurs de temps. Les espaces réservés de date et de valeur de nœud sont remplis par l'interface ComfyUI au moment de la mise en file, ils ne sont donc développés que lorsque le préfixe est saisi dans ce champ ; un préfixe qui arrive d'un autre nœud par un lien ne passe pas par cette étape, donc ces espaces réservés restent littéraux, tandis que le backend remplace toujours ceux de taille et de temps. L'exception est un nœud Primitive avec **Run widget replace on values** activé : il développe les espaces réservés de date et de valeur de nœud avant d'envoyer le préfixe, donc la valeur liée n'est plus littérale dans ce cas.
+
 ## Sorties
 
 | Nom de sortie | Description | Type de données |

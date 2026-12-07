@@ -9,6 +9,8 @@ Salva arquivos SVG no disco. Este nó recebe dados SVG como entrada e os grava n
 | `svg` | Os dados SVG a serem salvos no disco | SVG | Sim | - |
 | `prefixo_do_arquivo` | O prefixo do arquivo a ser salvo. Pode incluir informações de formatação, como %date:yyyy-MM-dd% ou %Empty Latent Image.width%, para incluir valores de nós. (padrão: "svg/ComfyUI") | STRING | Sim | - |
 
+**Nota:** O prefixo pode conter marcadores de posição, que são substituídos por valores: `%date:yyyy-MM-dd%` pela data, `%Empty Latent Image.width%` pelo valor de um widget de outro nó, e `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` por valores de tempo. Os marcadores de data e de valor de nó são preenchidos pela interface do ComfyUI no momento da fila, então só se expandem quando o prefixo é digitado neste campo; um prefixo que chega de outro nó por um link não passa por essa etapa, então esses marcadores permanecem literais, enquanto o backend continua substituindo os de tempo. A exceção é um nó Primitive com **Run widget replace on values** ativado: ele expande os espaços reservados de data e de valor de nó antes de enviar o prefixo, então o valor vinculado deixa de ser literal nesse caso.
+
 ## Saídas
 
 | Nome da Saída | Descrição | Tipo de Dados |
