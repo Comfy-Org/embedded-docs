@@ -26,7 +26,7 @@ Pruna P-Video-2 Pro Avatar ile bir portreyi konuşan videoya dönüştürün. Me
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 | --- | --- | --- | --- | --- |
-| `speech.audio` | Kişinin dudak senkronizasyonu yaptığı konuşma. Videonun süresi bunun uzunluğuyla eşleşir. | AUDIO | Evet | En az 1 saniye |
+| `speech.audio` | Kişinin dudak senkronu yaptığı konuşma. Video bunun süresini izler, ancak ses süresi çözünürlükle sınırlıdır: 2k'da en fazla 150 saniye, 4k'da en fazla 60 saniye. Daha uzun ses hata verir; daha kısa ses veya daha düşük çözünürlük kullanın. | AUDIO | Evet | En az 1 saniye; 2k için en fazla 150 saniye, 4k için en fazla 60 saniye |
 
 **Notlar:**
 

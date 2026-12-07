@@ -18,7 +18,7 @@ Genera un video da un prompt guidato da immagini, video e audio di riferimento c
 | `prompt` | Descrive il video. Fai riferimento ai riferimenti come `@Image1`, `@Video1` o `@Audio1` (predefinito: vuoto). Fino a 5000 caratteri. | STRING | Sì | 1 a 5000 caratteri |
 | `model.first_frame` | Immagine da cui inizia il video. Conta ai fini del limite di 9 immagini. | IMAGE | No | - |
 | `model.last_frame` | Immagine su cui termina il video. Conta ai fini del limite di 9 immagini. | IMAGE | No | - |
-| `keep_audio` | Usa l'audio connesso come colonna sonora e genera il video in modo che vi si adatti (predefinito: False). Richiede esattamente un audio: se l'audio è più breve, viene seguito da suono generato; se è più lungo, viene tagliato alla durata. | BOOLEAN | Sì | `True`<br>`False` |
+| `keep_audio` | Usa l'audio collegato come colonna sonora e genera un video della stessa misura (predefinito: False). Richiede esattamente un audio: se l’audio è entro 1 secondo dalla durata scelta, il video prende la lunghezza dell’audio; altrimenti quello più corto è seguito da suono generato e quello più lungo viene tagliato alla durata scelta. | BOOLEAN | Sì | `True`<br>`False` |
 | `durata` | Durata del video in secondi (predefinito: `"5"`). | COMBO | Sì | `"5"`<br>`"6"`<br>`"7"`<br>`"8"`<br>`"9"`<br>`"10"`<br>`"11"`<br>`"12"`<br>`"13"`<br>`"14"` |
 | `risoluzione` | Risoluzione di output (predefinito: `"768p"`). 1080p, 2k e 4k effettuano l'upscaling del video generato a 768p. | COMBO | Sì | `"480p"`<br>`"768p"`<br>`"1080p"`<br>`"2k"`<br>`"4k"` |
 | `modalità` | `"cost"` è più economico, `"speed"` esegue il rendering più velocemente (predefinito: `"speed"`). | COMBO | Sì | `"cost"`<br>`"speed"` |
