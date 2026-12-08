@@ -30,6 +30,8 @@ Quando viene selezionato "opus" come formato, diventa disponibile la seguente im
 
 Nota: l'impostazione `quality` è disponibile solo quando è selezionato il formato corrispondente. Quando è selezionato "flac", non è disponibile alcuna impostazione di qualità aggiuntiva.
 
+**Nota:** Il prefisso può contenere segnaposto, che vengono sostituiti con dei valori: `%date:yyyy-MM-dd%` con la data, `%Empty Latent Image.width%` con il valore di un widget di un altro nodo, e `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` con i valori di tempo. I segnaposto della data e del valore del nodo vengono compilati dall'interfaccia di ComfyUI al momento dell'accodamento, quindi si espandono solo quando il prefisso viene digitato in questo campo; un prefisso che arriva da un altro nodo tramite un collegamento salta questo passaggio, quindi questi segnaposto restano letterali, mentre il backend sostituisce comunque quelli di tempo. L'eccezione è un nodo Primitive con **Run widget replace on values** attivo: espande i segnaposto della data e del valore del nodo prima di inviare il prefisso, quindi il valore collegato non resta letterale in quel caso.
+
 ## Output
 
 | Nome output | Descrizione | Tipo di dato |

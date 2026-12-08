@@ -21,6 +21,7 @@ Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du 
 | `utiliser le modèle par défaut` | Utilise le prompt système/gabarit intégré si le modèle en possède un. La valeur par défaut est True. Il s'agit d'un paramètre avancé. | BOOLEAN | Non | True ou False |
 | `mtp` | Décodage spéculatif avec la tête de prédiction multi-token du checkpoint. N'a aucun effet sans poids MTP. `"auto"` adapte la profondeur et l'ampleur du brouillon aux correspondances de tokens observées et au coût d'exécution ; `"2"` à `"5"` fixent une profondeur constante ; les modes `tree` fixent à la fois l'ampleur et la profondeur. La sortie échantillonnée reste correctement distribuée mais diffère de la sortie non-MTP pour la même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `invite système` | Remplace l'invite système dans le gabarit de chat du modèle. Ignoré lorsque le gabarit par défaut n'est pas utilisé. Connectez une entrée STRING au lieu de la saisir dans le nœud (par défaut : vide). | STRING | Non | N/A |
+| `model_state` | Poursuit la conversation conservée dans cet état de modèle et l’étend avec ce tour. Le prompt doit être un seul tour de texte. | MODEL_STATE | Non | N/A |
 
 ### Paramètres d'échantillonnage (lorsque `sampling_mode` est défini sur "on")
 
@@ -44,8 +45,9 @@ Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du 
 | --- | --- | --- |
 | `generated_text` | Le texte généré par le modèle en fonction de l'invite d'entrée et éventuellement de l'image, de la vidéo ou de l'audio, tout bloc de raisonnement étant séparé dans la sortie `thinking`. | STRING |
 | `thinking` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement. | STRING |
+| `model_state` | Une copie de l’état d’entrée étendu par ce tour ; l’entrée reste inchangée. | MODEL_STATE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `2ac2ffc673f152cc285e256440239de32fcb2a6c86d13374aedd5dacce7a69ee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

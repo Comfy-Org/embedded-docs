@@ -12,6 +12,8 @@ Suddivide il campionamento in finestre di contesto sovrapposte, in modo che un v
 | `fuse_method` | Il metodo usato per fondere le finestre di contesto (predefinito: `"pyramid"`). | COMBO | Sì | `"pyramid"`<br>`"relative"`<br>`"flat"`<br>`"overlap-linear"` |
 | `freenoise` | Se applicare il mescolamento del rumore FreeNoise, che migliora la fusione delle finestre (predefinito: True, parametro avanzato). | BOOLEAN | Sì | true<br>false |
 | `split_conds_to_windows` | Se suddividere più conditioning (creati da ConditionCombine) in ciascuna finestra in base all'indice di regione (predefinito: False, parametro avanzato). | BOOLEAN | Sì | true<br>false |
+| `sequential_steps` | Numero di passi campionati finestra per finestra prima della conclusione congiunta; ogni finestra continua dalla fine della precedente. Mantiene continui i piani lunghi da testo a video e sostituisce FreeNoise; con 0 tutti i passi vengono campionati insieme (predefinito: 0). | INT | No | da 0 a 10000 |
+| `carry_frames` | Frame alla fine della finestra precedente che ogni finestra mantiene fissi durante i passi per finestra. Deve essere 17*n + 5; i valori pari o superiori alla sovrapposizione mantengono l'intera sovrapposizione (predefinito: 5). | INT | No | da 5 a 16384 (MAX_RESOLUTION), passo 17 |
 
 Entrambe le lunghezze sono espresse in frame reali e convertite in latenti prima del campionamento: `context_length` diventa 2 latenti con 5 frame o meno, altrimenti `((frames - 5) / 17) * 5 + 2`. `context_overlap` viene convertito allo stesso modo e poi limitato a `context_length` meno 5, così la sovrapposizione lascia sempre un blocco completo per avanzare. Il nodo usa sempre la pianificazione statica con uno stride di 1, applica le finestre sulla dimensione temporale latente e non aggiunge il frame di correzione causale, poiché ogni finestra inizia su un confine di blocco. `split_conds_to_windows` prevede più conditioning creati dal nodo ConditionCombine.
 
@@ -24,4 +26,4 @@ Entrambe le lunghezze sono espresse in frame reali e convertite in latenti prima
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MiniMaxH3ContextWindows/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `e9e019d0bc870abfe226ef1aafb2607f55c0cc1b297884db35fe98c465cc0d91`
+**Source fingerprint (SHA-256):** `660f82509334c12e31016973d084d450b0e680ee502a66d2ad4ac5c986c4df95`

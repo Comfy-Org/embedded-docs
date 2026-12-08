@@ -12,6 +12,8 @@ Divide a amostragem em janelas de contexto sobrepostas para que um vídeo do Min
 | `fuse_method` | O método usado para fundir as janelas de contexto (padrão: `"pyramid"`). | COMBO | Sim | `"pyramid"`<br>`"relative"`<br>`"flat"`<br>`"overlap-linear"` |
 | `freenoise` | Se deve aplicar o embaralhamento de ruído FreeNoise, que melhora a mesclagem das janelas (padrão: True, parâmetro avançado). | BOOLEAN | Sim | true<br>false |
 | `split_conds_to_windows` | Se deve dividir múltiplos condicionamentos (criados pelo ConditionCombine) para cada janela com base no índice de região (padrão: False, parâmetro avançado). | BOOLEAN | Sim | true<br>false |
+| `sequential_steps` | Número de etapas amostradas janela a janela antes do acabamento conjunto; cada janela continua a partir do fim da anterior. Mantém planos longos de texto para vídeo contínuos e substitui o FreeNoise; com 0, todas as etapas são amostradas em conjunto (padrão: 0). | INT | Não | 0 a 10000 |
+| `carry_frames` | Quadros no fim da janela anterior que cada janela mantém fixos durante as etapas por janela. Deve ser 17*n + 5; valores iguais ou superiores à sobreposição mantêm toda a sobreposição (padrão: 5). | INT | Não | 5 a 16384 (MAX_RESOLUTION), passo 17 |
 
 Ambos os comprimentos são fornecidos em quadros reais e convertidos para latentes antes da amostragem: `context_length` torna-se 2 latentes em 5 quadros ou menos; caso contrário, `((frames - 5) / 17) * 5 + 2`. `context_overlap` é convertido da mesma forma e então limitado a `context_length` menos 5, de modo que a sobreposição sempre deixa um bloco completo para avançar. O nó sempre usa o agendamento estático com um passo de 1, aplica as janelas na dimensão temporal latente e não adiciona o quadro de correção causal, porque cada janela começa em uma fronteira de bloco. `split_conds_to_windows` espera múltiplos condicionamentos criados pelo nó ConditionCombine.
 
@@ -24,4 +26,4 @@ Ambos os comprimentos são fornecidos em quadros reais e convertidos para latent
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MiniMaxH3ContextWindows/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `e9e019d0bc870abfe226ef1aafb2607f55c0cc1b297884db35fe98c465cc0d91`
+**Source fingerprint (SHA-256):** `660f82509334c12e31016973d084d450b0e680ee502a66d2ad4ac5c986c4df95`

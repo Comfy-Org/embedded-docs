@@ -18,7 +18,7 @@ Projette les images rendues sur la disposition UV du maillage. Rendez le maillag
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `base_color` | La texture cuite, pour Apply Texture to Mesh. | IMAGE |
+| `image` | La texture cuite, pour Apply Texture to Mesh. | IMAGE |
 | `confidence` | Par texel, à quel point la meilleure vue l'a vu de face ; 0 signifie non vu. | MASK |
 
 Remarque : Les rendus effectués avec une transformation de modèle de visionneuse ne s'alignent pas avec la cuisson, et seul le premier maillage d'un lot est utilisé.
@@ -26,4 +26,4 @@ Remarque : Les rendus effectués avec une transformation de modèle de visionneu
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BakeTextureFromViews/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e5f2456977693dc09e69ce4d846f2ab775f2520115623d9f63a76807d6c9f797`
+**Source fingerprint (SHA-256):** `92ca9a6872f468f33e69043b82741a2b84bb42d65e3e3cd57dce278ec939cffd`

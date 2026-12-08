@@ -6,7 +6,7 @@ Il nodo Meshy: Refine Draft Model prende un modello 3D draft da un task Meshy pr
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|-----------|----------|-------|
-| `modello` | Il modello AI utilizzato per rifinire il modello draft. | COMBO | Sì | `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modello` | Il modello AI utilizzato per rifinire il modello draft. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | L'ID task univoco del modello draft che vuoi rifinire. | MESHY_TASK_ID, STRING | Sì | - |
 | `abilita_pbr` | Genera mappe PBR (metallic, roughness, normal) oltre al colore di base. Nota: deve essere impostato su false quando si usa lo stile Sculpture, poiché lo stile Sculpture genera il proprio insieme di mappe PBR. (predefinito: False) | BOOLEAN | Sì | - |
 | `prompt_texture` | Fornisci un prompt testuale per guidare il processo di texturing. Massimo 600 caratteri. Non può essere usato contemporaneamente a `texture_image`. (predefinito: stringa vuota) | STRING | Sì | Massimo 600 caratteri |
@@ -27,4 +27,4 @@ Il nodo Meshy: Refine Draft Model prende un modello 3D draft da un task Meshy pr
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRefineNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `fa15faa0d5bada54579c310c96451db0ed06a803d2cd2e1eeb949a5e5f556145`
+**Source fingerprint (SHA-256):** `60537b146d0c7abbde737ec51bfde80f152ef94036ec6e3401fb4b8868f2ab43`

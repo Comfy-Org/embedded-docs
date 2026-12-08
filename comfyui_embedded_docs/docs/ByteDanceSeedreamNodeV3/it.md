@@ -16,8 +16,8 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
 | `size_preset` | Scegli una dimensione consigliata. Seleziona `Custom` per usare la larghezza e l'altezza indicate di seguito. Predefinito: "(2K) Auto". `Auto` consente al modello di scegliere le proporzioni: di solito mantiene la forma di una singola immagine di riferimento, altrimenti ne sceglie una adatta al prompt. | COMBO | No | Preset di dimensioni consigliati specifici per modello<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
-| `width` | Larghezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 240 a 8594 (passo 2) |
-| `height` | Altezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 240 a 8594 (passo 2) |
+| `width` | Larghezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 240 a 11520 (passo 2) |
+| `height` | Altezza personalizzata per l'immagine. Il valore è valido solo se `size_preset` è impostato su `Custom`. Predefinito: 2048. | INT | No | 240 a 11520 (passo 2) |
 | `background` | `auto` decide dal prompt e restituisce trasparenza soprattutto per adesivi e loghi; `opaque` non restituisce mai trasparenza; `transparent` funziona meglio quando il prompt descrive un soggetto isolato. Predefinito: `"auto"`. | COMBO | No | `"auto"`<br>`"opaque"`<br>`"transparent"` |
 | `seed` | Seed da utilizzare per la generazione. Predefinito: 42. | INT | No | 0 a 2147483647 |
 | `watermark` | Se aggiungere una filigrana "AI generated" all'immagine. Predefinito: false. | BOOLEAN | No | true / false |
@@ -100,7 +100,8 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 - `prompt_optimization` è disponibile solo su Seedream 5.0 Pro.
 - `max_images` e `fail_on_partial` sono disponibili solo su Seedream 5.0 Lite, Seedream 4.5 e Seedream 4.0; Seedream 5.0 Pro e Seedream 5.0 Flash richiedono sempre una singola immagine.
 - Requisiti di risoluzione (larghezza x altezza):
-  - Seedream 5.0 Pro e Seedream 5.0 Flash: tra 0.92MP (921,600 pixel) e 4.62MP (4,624,220 pixel).
+  - Seedream 5.0 Pro e Seedream 5.0 Flash: tra 0,92 MP (921.600 pixel) e 4,62 MP (4.624.220 pixel).
+  - Seedream 5.5: tra 0,92 MP (921.600 pixel) e 8,29 MP (8.294.400 pixel).
   - Seedream 5.0 Lite e Seedream 4.5: almeno 3.68MP (3,686,400 pixel).
   - Seedream 4.0: almeno 0.92MP (921,600 pixel).
   - Seedream 5.0 Lite, Seedream 4.5 e Seedream 4.0: al massimo 16.78MP (16,777,216 pixel).
@@ -114,4 +115,4 @@ ByteDance Seedream 4.5 & 5.0 genera immagini da un prompt testuale (text-to-imag
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `3860ae92d383fb7fd2e22cdebcbbbf414dd56673a283b94376ede3bd81b84ebc`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`
