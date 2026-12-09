@@ -90,9 +90,9 @@ def extract_table_rows(content, table_type='inputs'):
     """Extract rows from Inputs or Outputs table"""
     # Find the table section
     if table_type == 'inputs':
-        pattern = r'##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
+        pattern = r'##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Ingressi|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
     else:
-        pattern = r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
+        pattern = r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
     
     match = re.search(pattern, content, re.DOTALL)
     if not match:
@@ -215,10 +215,10 @@ def update_doc_with_translations(doc_file, node_name, lang, frontend_translation
                 # Detect if we're in the Inputs section.
                 # Only H2 (## X) opens/closes a section; H3 (### X) subheadings
                 # like "### Common Inputs" must NOT close it.
-                if re.match(r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)', line):
+                if INPUTS_SECTION_RE.match(line):
                     in_input_section = True
                     continue
-                elif re.match(r'^##(?!\s*#)', line):
+                elif H2_ONLY_RE.match(line):
                     in_input_section = False
                     continue
                 if not (in_input_section and line.strip().startswith('|')):
