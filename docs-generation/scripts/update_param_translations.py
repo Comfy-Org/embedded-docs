@@ -109,7 +109,7 @@ def extract_table_rows(content, table_type='inputs'):
     return lines, table_start
 
 INPUTS_SECTION_RE = re.compile(
-    r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Inputs|Input|'
+    r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Ingressi|Inputs|Input|'
     r'المدخلات|Girdiler|ورودی‌ها)')
 H2_ONLY_RE = re.compile(r'^##(?!\s*#)')
 
@@ -233,19 +233,20 @@ def update_doc_with_translations(doc_file, node_name, lang, frontend_translation
             content = '\n'.join(lines)
     
     # Update output parameter names
-    # DISABLED (2026-09-13): output names are programmatic identifiers and must
-    # stay English per repo policy (enforced by AGENTS.md and
-    # _fix_output_names_in_translation in batch_translate_docs.py). Replacing them
-    # with frontend display names was regressing the review fixes from PR #145
-    # commit 58a9d1c2. Flip this flag only if the policy changes.
-    if False and 'outputs' in node_trans:
+    # ENABLED 2026-12-10: AGENTS.md "Output names in Outputs table" requires the
+    # frontend name per language (node_translations.json, outputs.<index>.name) so
+    # the page matches the label users see; technical identifiers stay English
+    # because the frontend has no entry for them. The 2026-09-13 disable predates
+    # that rule and every retranslation silently flattened localized output names
+    # back to the English identifier (CodeRabbit caught it on zh/pt-BR/fa).
+    if 'outputs' in node_trans:
         lines = content.split('\n')
         in_output_section = False
         output_row_index = 0  # Track which output row we're on (0-indexed)
         
         for i, line in enumerate(lines):
             # Detect if we're in the Outputs section
-            if re.match(r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)', line):
+            if re.match(r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)', line):
                 in_output_section = True
                 output_row_index = 0
                 continue
