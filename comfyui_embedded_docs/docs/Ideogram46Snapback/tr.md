@@ -1,30 +1,30 @@
 # Ideogram 4.6 Snapback
 
-Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri referans görüntüden geri yükler; böylece değişmeyen alanlar tekrarlanan düzenlemeler boyunca kaymaz. Değişen alanlar, `change_threshold` üzerinde bulanıklaştırılmış bir fark olarak bulunur ve yumuşatılmış kenarla düzenlemeye geri karıştırılır. Referans boyutunun 32'nin katlarına aşağı yuvarlanmış hâlinde oluşturulan bir düzenleme, önce referans boyutuna yeniden boyutlandırılır; diğer tüm boyutlardaki görüntüler değişmeden geçirilir.
+Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri referans görüntüden geri yükler; böylece değişmeyen alanlar tekrarlanan düzenlemelerde kaymaz. Bir piksel, bulanıklaştırılmış farkı `change_threshold` değerine ulaştığında değişmiş sayılır ve değişen alanlar yumuşak bir kenarla düzenlemeye geri karıştırılır. Düğüm, referans boyutuyla zaten eşleşen bir düzenlemeyi ve referans boyutunun 32'nin katlarına aşağı yuvarlanmış haliyle eşleşen (önce referans boyutuna yeniden boyutlandırılan) bir düzenlemeyi işler; diğer boyutlar değiştirilmeden geçer.
 
 ## Girdiler
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `image` | Kodu çözülmüş düzenleme. | IMAGE | Evet | Yok |
-| `reference` | Düzenlenen görüntü, yani düzenlemenin ilk referansı. | IMAGE | Evet | Yok |
-| `mask` | Düzenlenmiş pikselleri her zaman koruyan alanlar. | MASK | Hayır | Yok |
-| `change_threshold` | Bulanıklaştırma sonrası ölçülen, 0 ile 255 ölçeğindeki ortalama RGB farkı; bu değerden itibaren bir piksel değişmiş sayılır (varsayılan: 15.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 255.0 arası (adım: 0.5) |
-| `blur` | Eşikten önce ölçülen fark görüntüsünün piksel cinsinden Gauss sigma değeri (varsayılan: 8.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 64.0 arası (adım: 0.5) |
+| `image` | Çözümlenmiş düzenleme. | IMAGE | Evet | N/A |
+| `reference` | Düzenlenen görüntü, yani düzenlemenin ilk referansı. | IMAGE | Evet | N/A |
+| `mask` | Her zaman düzenlenmiş pikselleri koruyan alanlar. 0.5'in üzerindeki maske değeri bir pikseli değişmiş olarak işaretler; `shade_match` etkinleştirildiğinde bu pikseller, orijinal renkleri yerine renk kaydırılmış düzenlemeyi korur. | MASK | Hayır | N/A |
+| `change_threshold` | 0 ile 255 ölçeğinde, bulanıklaştırma sonrası ölçülen ve bir pikselin değişmiş sayıldığı ortalama RGB farkı (varsayılan: 15.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 255.0 arası (adım: 0.5) |
+| `blur` | Eşik öncesi ölçülen fark görüntüsünün piksel cinsinden Gauss sigma değeri (varsayılan: 8.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 64.0 arası (adım: 0.5) |
 | `feather` | Değişen alanlardan referansa geri karışımın piksel cinsinden genişliği (varsayılan: 60.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 512.0 arası (adım: 1.0) |
-| `shade_match` | Düzenlemenin renklerini, değişen alanların hemen dışındaki referansla eşleşecek şekilde kaydır (varsayılan: True). Gelişmiş girdi. | BOOLEAN | Evet | True<br>False |
+| `shade_match` | Değişen alanların hemen dışında düzenlemenin renklerini referansla eşleşecek şekilde kaydır (varsayılan: True). Gelişmiş girdi. | BOOLEAN | Evet | True<br>False |
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `image` | Değişmeyen pikselleri referanstan geri yüklenmiş düzenlenmiş görüntü. | IMAGE |
+| `image` | Değişmeyen piksellerin referanstan geri yüklendiği düzenlenmiş görüntü. | IMAGE |
 
 ## Kısıtlamalar ve Sınırlamalar
 
-- Hiçbir piksel eşiği geçmediğinde ve hiçbir maske bağlı olmadığında, referans değiştirilmeden döndürülür.
-- Ton eşleştirme, değişen alanların çevresindeki halkada 50'den fazla piksel gerektirir; daha küçük değişiklik bölgeleri renk kaydırması olmadan karıştırılır.
-- Referans toplu işinin ilk görüntüsü, toplu işteki her görüntü için kullanılır ve maskeler dizine göre eşleştirilir; fazladan görüntüler için son maske yeniden kullanılır.
+- Hiçbir piksel eşiğe ulaşmadığında ve 0.5'in üzerinde maske bağlı olmadığında, referans değiştirilmeden döndürülür.
+- Gölge eşleştirme, değişen alanların etrafındaki halkada 50'den fazla piksel gerektirir; tam olarak 50 pikselden oluşan bir halka renk kaydırması almaz.
+- Referans grubunun ilk görüntüsü, gruptaki her görüntü için kullanılır ve maskeler dizine göre eşleştirilir, son maske ekstra görüntüler için yeniden kullanılır.
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/tr.md)
 

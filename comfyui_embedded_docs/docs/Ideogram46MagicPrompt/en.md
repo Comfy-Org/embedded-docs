@@ -29,7 +29,7 @@ The Ideogram 4.6 Magic Prompt node expands a short prompt into the structured JS
 
 - The node raises an error when the model returns no valid JSON. Choose another seed or raise `max_length`.
 - With reference images the target canvas ratio the model reports is not read: the output size comes from the latent.
-- Bounding boxes and other coordinate fields are dropped from the caption, and on-object text stays its own element.
+- On-object text stays its own element, and `bbox` fields are dropped from the elements of a text-to-image caption; the other fields the model returns are kept.
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46MagicPrompt/en.md)
 

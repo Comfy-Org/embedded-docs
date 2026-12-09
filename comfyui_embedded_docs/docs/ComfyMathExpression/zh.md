@@ -23,7 +23,7 @@ ComfyMathExpression 节点会计算以文本形式编写的数学公式。公式
 |-------------|-------------|-----------|
 | `FLOAT` | 表达式的结果，作为浮点数。 | FLOAT |
 | `INT` | 表达式的结果转换为整数，小数部分被截断。 | INT |
-| `BOOL` | 结果转换为布尔值：数值结果不为零时为 TRUE，为零时为 FALSE。 | BOOLEAN |
+| `布尔值` | 结果转换为布尔值：数值结果不为零时为 TRUE，为零时为 FALSE。 | BOOLEAN |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ComfyMathExpression/zh.md)
 

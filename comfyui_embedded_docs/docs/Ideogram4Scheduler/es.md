@@ -1,25 +1,25 @@
 # Planificador Ideogram 4
 
-El nodo Ideogram 4 Scheduler genera una secuencia de valores sigma (niveles de ruido) para el proceso de muestreo de difusión, basándose en el programa de referencia de Ideogram 4. Crea un programa de ruido personalizado que se adapta a las dimensiones de la imagen y permite un ajuste fino mediante parámetros estadísticos.
+El nodo Ideogram 4 Scheduler genera una secuencia de valores sigma (niveles de ruido) para el proceso de muestreo de difusión, basado en la programación de referencia de Ideogram 4. Crea una programación de ruido personalizada que se adapta a las dimensiones de la imagen y permite un ajuste fino mediante parámetros estadísticos.
 
 ## Entradas
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `pasos` | El número de pasos de muestreo para los que se genera el programa (predeterminado: 20). La salida contiene `steps + 1` valores sigma. Utilice 12 para Ideogram 4.6. | INT | Sí | 1 a 200 |
-| `ancho` | El ancho de la imagen en píxeles (predeterminado: 1024). La resolución relativa a una referencia de 512×512 desplaza el programa de ruido. | INT | Sí | 256 a 8192 (paso: 16) |
-| `alto` | La altura de la imagen en píxeles (predeterminado: 1024). La resolución relativa a una referencia de 512×512 desplaza el programa de ruido. | INT | Sí | 256 a 8192 (paso: 16) |
-| `mu` | El parámetro de media para la distribución logit-normal, que controla el nivel de ruido central (predeterminado: 0.0). Utilice 1.25 para Ideogram 4.6. | FLOAT | Sí | -10.0 a 10.0 (paso: 0.05) |
-| `std` | El parámetro de desviación estándar para la distribución logit-normal, que controla la dispersión de los niveles de ruido (predeterminado: 1.75). Utilice 2.25 para Ideogram 4.6. | FLOAT | Sí | 0.1 a 5.0 (paso: 0.05) |
-| `alpha` | Desplazamiento por resolución de la media del programa, aplicado como `mu + alpha * log((width × height) / (512 × 512))` (predeterminado: 0.5). Utilice 0.25 para Ideogram 4.6. | FLOAT | No | 0.0 a 2.0 (paso: 0.05) |
+| `pasos` | El número de pasos de muestreo para los que se genera la programación (predeterminado: 20). La salida contiene `steps + 1` valores sigma. Utilice 12 para Ideogram 4.6. | INT | Sí | 1 a 200 |
+| `ancho` | El ancho de la imagen en píxeles (predeterminado: 1024). La resolución relativa a una referencia de 512×512 desplaza la programación de ruido. | INT | Sí | 256 a 8192 (paso: 16) |
+| `alto` | El alto de la imagen en píxeles (predeterminado: 1024). La resolución relativa a una referencia de 512×512 desplaza la programación de ruido. | INT | Sí | 256 a 8192 (paso: 16) |
+| `mu` | El parámetro de media de la distribución logit-normal, que controla el nivel de ruido central (predeterminado: 0.0). Utilice 1.25 para Ideogram 4.6. | FLOAT | Sí | -10.0 a 10.0 (paso: 0.05) |
+| `std` | El parámetro de desviación estándar de la distribución logit-normal, que controla la dispersión de los niveles de ruido (predeterminado: 1.75). Utilice 2.25 para Ideogram 4.6. | FLOAT | Sí | 0.1 a 5.0 (paso: 0.05) |
+| `alpha` | Desplazamiento de resolución de la media de la programación, aplicado como `mu + alpha * log((width × height) / (512 × 512))` (predeterminado: 0.5). Utilice 0.25 para Ideogram 4.6. | FLOAT | No | 0.0 a 2.0 (paso: 0.05) |
 
-Nota: El programa se deriva de una distribución logit-normal sobre el tiempo de referencia. El término de resolución igual a `alpha * log((width × height) / (512 × 512))` se suma a `mu`, por lo que imágenes más grandes o más pequeñas desplazan el programa en relación con una referencia de 512×512 con el mismo valor de `mu`. Ideogram 4 es el programa de referencia; para Ideogram 4.6, use `steps` 12, `mu` 1.25, `std` 2.25 y `alpha` 0.25.
+Nota: La programación se deriva de una distribución logit-normal sobre el tiempo de referencia. El término de resolución igual a `alpha * log((width × height) / (512 × 512))` se suma a `mu`, por lo que las imágenes más grandes o más pequeñas desplazan la programación con respecto a una referencia de 512×512 con el mismo valor de `mu`; con `alpha` en 0, el término es cero en todos los tamaños de imagen. Ideogram 4 es la programación de referencia; para Ideogram 4.6 utilice `steps` 12, `mu` 1.25, `std` 2.25 y `alpha` 0.25.
 
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `SIGMAS` | Un tensor de valores sigma que representa el programa de ruido, con longitud igual a `steps + 1`. Los valores descienden de ruido alto a ruido bajo, con el valor final establecido en 0.0 para una eliminación completa del ruido. | SIGMAS |
+| `SIGMAS` | Un tensor de valores sigma que representa la programación de ruido, con longitud igual a `steps + 1`. Los valores descienden de ruido alto a ruido bajo, con el valor final establecido en 0.0 para una eliminación de ruido completa. | SIGMAS |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram4Scheduler/es.md)
 

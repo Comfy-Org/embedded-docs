@@ -13,7 +13,7 @@ The Ideogram 4 Scheduler node generates a sequence of sigma values (noise levels
 | `std` | The standard deviation parameter for the logit-normal distribution, controlling the spread of noise levels (default: 1.75). Use 2.25 for Ideogram 4.6. | FLOAT | Yes | 0.1 to 5.0 (step: 0.05) |
 | `alpha` | Resolution shift of the schedule mean, applied as `mu + alpha * log((width × height) / (512 × 512))` (default: 0.5). Use 0.25 for Ideogram 4.6. | FLOAT | No | 0.0 to 2.0 (step: 0.05) |
 
-Note: The schedule is derived from a logit-normal distribution over reference time. The resolution term equal to `alpha * log((width × height) / (512 × 512))` is added to `mu`, so larger or smaller images shift the schedule relative to a 512×512 reference at the same `mu` value. Ideogram 4 is the reference schedule; for Ideogram 4.6 use `steps` 12, `mu` 1.25, `std` 2.25 and `alpha` 0.25.
+Note: The schedule is derived from a logit-normal distribution over reference time. The resolution term equal to `alpha * log((width × height) / (512 × 512))` is added to `mu`, so larger or smaller images shift the schedule relative to a 512×512 reference at the same `mu` value; with `alpha` at 0 the term is zero at every image size. Ideogram 4 is the reference schedule; for Ideogram 4.6 use `steps` 12, `mu` 1.25, `std` 2.25 and `alpha` 0.25.
 
 ## Outputs
 

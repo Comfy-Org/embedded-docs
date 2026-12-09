@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-The Ideogram 4.6 Snapback node restores the pixels an edit did not change from the reference image, so unchanged areas do not drift over repeated edits. Changed areas are found as a blurred difference above `change_threshold` and blended back to the edit with a feathered edge. An edit generated at the reference size floored to multiples of 32 is first resized back to the reference size; images of any other size pass through unchanged.
+The Ideogram 4.6 Snapback node restores the pixels an edit did not change from the reference image, so unchanged areas do not drift over repeated edits. A pixel counts as changed when its blurred difference reaches `change_threshold`, and changed areas are blended back to the edit with a feathered edge. The node processes an edit that already matches the reference size, and one that matches the reference size floored down to multiples of 32, which is resized back to the reference size first; any other size passes through unchanged.
 
 ## Inputs
 
@@ -8,7 +8,7 @@ The Ideogram 4.6 Snapback node restores the pixels an edit did not change from t
 |-----------|-------------|-----------|----------|-------|
 | `image` | The decoded edit. | IMAGE | Yes | N/A |
 | `reference` | The image being edited, that is the first reference of the edit. | IMAGE | Yes | N/A |
-| `mask` | Areas that always keep the edited pixels. | MASK | No | N/A |
+| `mask` | Areas that always keep the edited pixels. A mask value above 0.5 marks a pixel as changed; with `shade_match` enabled those pixels keep the color-shifted edit rather than necessarily their original colors. | MASK | No | N/A |
 | `change_threshold` | Mean RGB difference on the 0 to 255 scale, measured after blurring, from which a pixel counts as changed (default: 15.0). Advanced input. | FLOAT | Yes | 0.0 to 255.0 (step: 0.5) |
 | `blur` | Gaussian sigma, in pixels, of the difference image measured before the threshold (default: 8.0). Advanced input. | FLOAT | Yes | 0.0 to 64.0 (step: 0.5) |
 | `feather` | Width in pixels of the blend from the changed areas back to the reference (default: 60.0). Advanced input. | FLOAT | Yes | 0.0 to 512.0 (step: 1.0) |
@@ -22,8 +22,8 @@ The Ideogram 4.6 Snapback node restores the pixels an edit did not change from t
 
 ## Constraints and Limitations
 
-- When no pixel passes the threshold and no mask is connected, the reference is returned unchanged.
-- Shade matching needs more than 50 pixels in the ring around the changed areas; smaller change regions are blended without the color shift.
+- When no pixel reaches the threshold and no mask above 0.5 is connected, the reference is returned unchanged.
+- Shade matching needs more than 50 pixels in the ring around the changed areas; a ring of exactly 50 pixels gets no color shift.
 - The first image of the reference batch is used for every image in the batch, and masks are matched by index with the last mask reused for extra images.
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/en.md)
