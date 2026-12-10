@@ -92,7 +92,7 @@ def extract_table_rows(content, table_type='inputs'):
     if table_type == 'inputs':
         pattern = r'##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Ingressi|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
     else:
-        pattern = r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
+        pattern = r'##\s+(?:输出|輸出|出力|출력|Выходы|Выходные параметры|Salidas|Sorties|Saídas|Ausgaben|פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
     
     match = re.search(pattern, content, re.DOTALL)
     if not match:
@@ -111,6 +111,12 @@ def extract_table_rows(content, table_type='inputs'):
 INPUTS_SECTION_RE = re.compile(
     r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Ingressi|Inputs|Input|'
     r'المدخلات|Girdiler|ورودی‌ها)')
+# Russian pages write the Outputs heading as "## Выходные параметры" as well as
+# "## Выходы"; both must open the section, otherwise the output-name repair
+# silently skips those files.
+OUTPUTS_SECTION_RE = re.compile(
+    r'^##\s+(?:输出|輸出|出力|출력|Выходы|Выходные параметры|Salidas|Sorties|Saídas|Ausgaben|'
+    r'פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)')
 H2_ONLY_RE = re.compile(r'^##(?!\s*#)')
 
 
@@ -246,11 +252,11 @@ def update_doc_with_translations(doc_file, node_name, lang, frontend_translation
         
         for i, line in enumerate(lines):
             # Detect if we're in the Outputs section
-            if re.match(r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)', line):
+            if OUTPUTS_SECTION_RE.match(line):
                 in_output_section = True
                 output_row_index = 0
                 continue
-            elif re.match(r'^##(?!\s*#)', line):
+            elif H2_ONLY_RE.match(line):
                 in_output_section = False
                 continue
             
@@ -422,8 +428,8 @@ def main():
     parser.add_argument("--base", default="origin/main",
                         help="base ref for --changed-only (default: origin/main)")
     parser.add_argument("--check-only", action="store_true",
-                        help="never write; exit 1 when any Inputs param name diverges "
-                             "from the frontend table")
+                        help="never write; exit 1 when any Inputs or Outputs name "
+                             "diverges from the frontend table")
     args = parser.parse_args()
 
     if args.lang and args.lang not in SUPPORTED_LANGS:
@@ -480,6 +486,8 @@ def main():
     
     # Process each node
     total_updated = 0
+    total_inputs_updated = 0
+    total_outputs_updated = 0
     total_skipped = 0
     total_invalid = 0
     
@@ -527,6 +535,10 @@ def main():
                 prefix = "🔍 Would update" if dry_run else "✅ Updated"
                 print(f"{prefix} {node_name} ({lang}): {', '.join(changes)}")
                 total_updated += 1
+                if any(change.startswith("[Input]") for change in changes):
+                    total_inputs_updated += 1
+                if any(change.startswith("[Output]") for change in changes):
+                    total_outputs_updated += 1
             elif not name_errors:
                 total_skipped += 1
     
@@ -538,6 +550,8 @@ def main():
     else:
         print(f"✅ Updated: {total_updated}")
     print(f"⏭️  Skipped: {total_skipped}")
+    if total_inputs_updated or total_outputs_updated:
+        print(f"   of which Inputs: {total_inputs_updated}, Outputs: {total_outputs_updated}")
     if total_invalid:
         print(f"❌ Invalid: {total_invalid}")
     if dry_run:
@@ -548,10 +562,14 @@ def main():
         print(f"\n❌ {total_invalid} file(s) show an Inputs name the frontend translates "
               f"differently - see the per-file lines above.")
         sys.exit(1)
-    if args.check_only and total_updated:
-        print(f"\n❌ {total_updated} file(s) carry an Inputs parameter name that differs "
-              f"from the ComfyUI frontend.\n   Fix with: python "
-              f"docs-generation/scripts/update_param_translations.py"
+    if args.check_only and (total_inputs_updated or total_outputs_updated):
+        drift = []
+        if total_inputs_updated:
+            drift.append(f"{total_inputs_updated} with an Inputs name")
+        if total_outputs_updated:
+            drift.append(f"{total_outputs_updated} with an Outputs name")
+        print(f"\n❌ {' and '.join(drift)} that differs from the ComfyUI frontend.\n"
+              f"   Fix with: python docs-generation/scripts/update_param_translations.py"
               f"{' --changed-only --base ' + args.base if args.changed_only else ''}")
         sys.exit(1)
 
