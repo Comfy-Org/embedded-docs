@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-Le nœud Ideogram 4.6 Snapback restaure, à partir de l’image de référence, les pixels qu’une édition n’a pas modifiés, afin que les zones inchangées ne dérivent pas lors d’éditions répétées. Un pixel est considéré comme modifié lorsque sa différence floutée atteint `change_threshold`, et les zones modifiées sont refondues dans l’édition avec un bord adouci. Le nœud traite une édition qui correspond déjà à la taille de la référence, ainsi qu’une édition dont la taille correspond à celle de la référence arrondie à l’inférieur à un multiple de 32, cette dernière étant d’abord redimensionnée à la taille de la référence ; toute autre taille est transmise sans modification.
+Le nœud Ideogram 4.6 Snapback restaure, à partir de l’image de référence, les pixels qu’une édition n’a pas modifiés, afin que les zones inchangées ne dérivent pas lors d’éditions répétées. Un pixel est considéré comme modifié lorsque sa différence floutée atteint `change_threshold`, et les zones modifiées sont refondues dans l’édition avec un bord adouci. Le nœud traite une édition qui correspond déjà à la taille de la référence, ainsi qu’une édition dont la taille correspond à celle de la référence arrondie à l’inférieur à un multiple de 32, cette dernière étant d’abord redimensionnée à la taille de la référence ; toute autre taille est transmise sans modification. Les pixels inchangés sont copiés depuis la référence, sauf le long du bord adouci autour des zones modifiées, où une partie de la modification reste mélangée.
 
 ## Entrées
 
@@ -18,13 +18,14 @@ Le nœud Ideogram 4.6 Snapback restaure, à partir de l’image de référence, 
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `image` | L’image éditée avec les pixels inchangés restaurés depuis la référence. | IMAGE |
+| `image` | L'image modifiée, les pixels inchangés étant repris de la référence, sauf le long du bord adouci autour des zones modifiées, qui conserve une partie de la modification. | IMAGE |
 
 ## Contraintes et limitations
 
 - Lorsqu’aucun pixel n’atteint le seuil et qu’aucun masque supérieur à 0,5 n’est connecté, la référence est renvoyée inchangée.
 - La correspondance des teintes nécessite plus de 50 pixels dans l’anneau autour des zones modifiées ; un anneau d’exactement 50 pixels ne reçoit aucun décalage de couleur.
 - La première image du lot de référence est utilisée pour chaque image du lot, et les masques sont appariés par index, le dernier masque étant réutilisé pour les images supplémentaires.
+- Un `blur` élevé échoue sur les petites images : le noyau de flou fait environ `blur * 8 + 1` pixels et son remplissage par réflexion doit être inférieur à la dimension de l'image ; `blur` 64 sur une image 256×256 renvoie donc une erreur. Réduisez `blur` dans ce cas.
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/fr.md)
 

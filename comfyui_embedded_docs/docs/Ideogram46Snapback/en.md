@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-The Ideogram 4.6 Snapback node restores the pixels an edit did not change from the reference image, so unchanged areas do not drift over repeated edits. A pixel counts as changed when its blurred difference reaches `change_threshold`, and changed areas are blended back to the edit with a feathered edge. The node processes an edit that already matches the reference size, and one that matches the reference size floored down to multiples of 32, which is resized back to the reference size first; any other size passes through unchanged.
+The Ideogram 4.6 Snapback node restores the pixels an edit did not change from the reference image, so unchanged areas do not drift over repeated edits. A pixel counts as changed when its blurred difference reaches `change_threshold`, and changed areas are blended back to the edit with a feathered edge. The node processes an edit that already matches the reference size, and one that matches the reference size floored down to multiples of 32, which is resized back to the reference size first; any other size passes through unchanged. Unchanged pixels are copied from the reference, except along the feathered edge around changed areas, where part of the edit stays blended in.
 
 ## Inputs
 
@@ -18,13 +18,14 @@ The Ideogram 4.6 Snapback node restores the pixels an edit did not change from t
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
-| `image` | The edited image with the unchanged pixels restored from the reference. | IMAGE |
+| `image` | The edited image with unchanged pixels taken from the reference, except along the feathered edge around changed areas, which keeps part of the edit. | IMAGE |
 
 ## Constraints and Limitations
 
 - When no pixel reaches the threshold and no mask above 0.5 is connected, the reference is returned unchanged.
 - Shade matching needs more than 50 pixels in the ring around the changed areas; a ring of exactly 50 pixels gets no color shift.
 - The first image of the reference batch is used for every image in the batch, and masks are matched by index with the last mask reused for extra images.
+- A large `blur` fails on small images: the blur kernel is about `blur * 8 + 1` pixels wide and its reflection padding must be smaller than the image dimension, so `blur` 64 on a 256x256 image raises an error. Reduce `blur` for small inputs.
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/en.md)
 

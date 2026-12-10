@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-Der Ideogram 4.6 Snapback-Node stellt die Pixel, die eine Bearbeitung nicht verändert hat, aus dem Referenzbild wieder her, damit unveränderte Bereiche bei wiederholten Bearbeitungen nicht driften. Ein Pixel gilt als verändert, wenn seine weichgezeichnete Differenz `change_threshold` erreicht, und veränderte Bereiche werden mit einer weichen Kante zurück in die Bearbeitung eingeblendet. Der Node verarbeitet eine Bearbeitung, die bereits der Referenzgröße entspricht, sowie eine, die der auf Vielfache von 32 abgerundeten Referenzgröße entspricht und zuerst wieder auf die Referenzgröße skaliert wird; jede andere Größe wird unverändert durchgereicht.
+Der Ideogram 4.6 Snapback-Node stellt die Pixel, die eine Bearbeitung nicht verändert hat, aus dem Referenzbild wieder her, damit unveränderte Bereiche bei wiederholten Bearbeitungen nicht driften. Ein Pixel gilt als verändert, wenn seine weichgezeichnete Differenz `change_threshold` erreicht, und veränderte Bereiche werden mit einer weichen Kante zurück in die Bearbeitung eingeblendet. Der Node verarbeitet eine Bearbeitung, die bereits der Referenzgröße entspricht, sowie eine, die der auf Vielfache von 32 abgerundeten Referenzgröße entspricht und zuerst wieder auf die Referenzgröße skaliert wird; jede andere Größe wird unverändert durchgereicht. Unveränderte Pixel werden aus der Referenz kopiert, außer entlang der weichen Kante um geänderte Bereiche, wo ein Teil der Bearbeitung eingemischt bleibt.
 
 ## Eingaben
 
@@ -18,13 +18,14 @@ Der Ideogram 4.6 Snapback-Node stellt die Pixel, die eine Bearbeitung nicht ver�
 
 | Ausgabename | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `image` | Das bearbeitete Bild, bei dem die unveränderten Pixel aus der Referenz wiederhergestellt wurden. | IMAGE |
+| `image` | Das bearbeitete Bild, dessen unveränderte Pixel aus der Referenz stammen, außer entlang der weichen Kante um geänderte Bereiche, die einen Teil der Bearbeitung behält. | IMAGE |
 
 ## Einschränkungen und Limitierungen
 
 - Wenn kein Pixel den Schwellenwert erreicht und keine Maske über 0.5 verbunden ist, wird die Referenz unverändert zurückgegeben.
 - Die Farbanpassung benötigt mehr als 50 Pixel im Ring um die veränderten Bereiche; ein Ring aus genau 50 Pixeln erhält keine Farbverschiebung.
 - Das erste Bild des Referenz-Batches wird für jedes Bild im Batch verwendet, und Masken werden nach Index zugeordnet, wobei die letzte Maske für zusätzliche Bilder wiederverwendet wird.
+- Ein großes `blur` schlägt bei kleinen Bildern fehl: Der Weichzeichner-Kernel ist etwa `blur * 8 + 1` Pixel breit, und seine Reflexionsauffüllung muss kleiner als die Bildabmessung sein; `blur` 64 bei einem 256×256-Bild führt daher zu einem Fehler. Verringere in diesem Fall `blur`.
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/de.md)
 

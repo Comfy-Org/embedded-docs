@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-El nodo Ideogram 4.6 Snapback restaura los píxeles que una edición no cambió desde la imagen de referencia, de modo que las áreas sin cambios no se desvíen tras ediciones repetidas. Un píxel se considera cambiado cuando su diferencia desenfocada alcanza `change_threshold`, y las áreas cambiadas se vuelven a mezclar con la edición mediante un borde suavizado. El nodo procesa una edición que ya coincide con el tamaño de la referencia, y otra que coincide con el tamaño de la referencia redondeado hacia abajo a múltiplos de 32, que primero se redimensiona de nuevo al tamaño de la referencia; cualquier otro tamaño pasa sin cambios.
+El nodo Ideogram 4.6 Snapback restaura los píxeles que una edición no cambió desde la imagen de referencia, de modo que las áreas sin cambios no se desvíen tras ediciones repetidas. Un píxel se considera cambiado cuando su diferencia desenfocada alcanza `change_threshold`, y las áreas cambiadas se vuelven a mezclar con la edición mediante un borde suavizado. El nodo procesa una edición que ya coincide con el tamaño de la referencia, y otra que coincide con el tamaño de la referencia redondeado hacia abajo a múltiplos de 32, que primero se redimensiona de nuevo al tamaño de la referencia; cualquier otro tamaño pasa sin cambios. Los píxeles sin cambios se copian de la referencia, salvo en el borde difuminado alrededor de las zonas cambiadas, donde todavía se mezcla parte de la edición.
 
 ## Entradas
 
@@ -18,13 +18,14 @@ El nodo Ideogram 4.6 Snapback restaura los píxeles que una edición no cambió 
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `image` | La imagen editada con los píxeles sin cambios restaurados desde la referencia. | IMAGE |
+| `image` | La imagen editada con los píxeles sin cambios tomados de la referencia, salvo en el borde difuminado alrededor de las zonas cambiadas, que conserva parte de la edición. | IMAGE |
 
 ## Restricciones y limitaciones
 
 - Cuando ningún píxel alcanza el umbral y no hay ninguna máscara superior a 0.5 conectada, se devuelve la referencia sin cambios.
 - La coincidencia de tonos necesita más de 50 píxeles en el anillo alrededor de las áreas cambiadas; un anillo de exactamente 50 píxeles no recibe ningún desplazamiento de color.
 - La primera imagen del lote de referencia se usa para cada imagen del lote, y las máscaras se emparejan por índice, reutilizándose la última máscara para las imágenes adicionales.
+- Un `blur` grande falla en imágenes pequeñas: el núcleo de desenfoque mide unos `blur * 8 + 1` píxeles y su relleno por reflexión debe ser menor que la imagen, así que `blur` 64 en una imagen de 256×256 genera un error. Reduce `blur` en esos casos.
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/es.md)
 

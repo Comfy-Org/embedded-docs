@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-Il nodo Ideogram 4.6 Snapback ripristina dal riferimento i pixel che una modifica non ha cambiato, così le aree invariate non derivano nel corso di modifiche ripetute. Un pixel viene considerato modificato quando la sua differenza sfocata raggiunge `change_threshold`, e le aree modificate vengono fuse nuovamente con la modifica tramite un bordo sfumato. Il nodo elabora una modifica che corrisponde già alla dimensione del riferimento e una che corrisponde alla dimensione del riferimento arrotondata per difetto a multipli di 32, che viene prima ridimensionata alla dimensione del riferimento; qualsiasi altra dimensione passa invariata.
+Il nodo Ideogram 4.6 Snapback ripristina dal riferimento i pixel che una modifica non ha cambiato, così le aree invariate non derivano nel corso di modifiche ripetute. Un pixel viene considerato modificato quando la sua differenza sfocata raggiunge `change_threshold`, e le aree modificate vengono fuse nuovamente con la modifica tramite un bordo sfumato. Il nodo elabora una modifica che corrisponde già alla dimensione del riferimento e una che corrisponde alla dimensione del riferimento arrotondata per difetto a multipli di 32, che viene prima ridimensionata alla dimensione del riferimento; qualsiasi altra dimensione passa invariata. I pixel non modificati vengono copiati dal riferimento, tranne lungo il bordo sfumato attorno alle aree modificate, dove una parte della modifica resta mescolata.
 
 ## Input
 
@@ -18,13 +18,14 @@ Il nodo Ideogram 4.6 Snapback ripristina dal riferimento i pixel che una modific
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|--------------|
-| `image` | L'immagine modificata con i pixel invariati ripristinati dal riferimento. | IMAGE |
+| `image` | L'immagine modificata, con i pixel non modificati presi dal riferimento, tranne lungo il bordo sfumato attorno alle aree modificate, che conserva parte della modifica. | IMAGE |
 
 ## Vincoli e limitazioni
 
 - Quando nessun pixel raggiunge la soglia e non è collegata alcuna maschera superiore a 0.5, il riferimento viene restituito invariato.
 - La corrispondenza delle tonalità richiede più di 50 pixel nell'anello attorno alle aree modificate; un anello di esattamente 50 pixel non riceve alcuno spostamento di colore.
 - La prima immagine del batch di riferimento viene usata per ogni immagine del batch, e le maschere vengono abbinate per indice, con l'ultima maschera riutilizzata per le immagini in eccesso.
+- Un `blur` elevato fallisce sulle immagini piccole: il kernel di sfocatura è largo circa `blur * 8 + 1` pixel e il suo riempimento per riflessione deve essere inferiore alla dimensione dell'immagine, quindi `blur` 64 su un'immagine 256×256 genera un errore. Riduci `blur` in questi casi.
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/it.md)
 

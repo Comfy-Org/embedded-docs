@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri referans görüntüden geri yükler; böylece değişmeyen alanlar tekrarlanan düzenlemelerde kaymaz. Bir piksel, bulanıklaştırılmış farkı `change_threshold` değerine ulaştığında değişmiş sayılır ve değişen alanlar yumuşak bir kenarla düzenlemeye geri karıştırılır. Düğüm, referans boyutuyla zaten eşleşen bir düzenlemeyi ve referans boyutunun 32'nin katlarına aşağı yuvarlanmış haliyle eşleşen (önce referans boyutuna yeniden boyutlandırılan) bir düzenlemeyi işler; diğer boyutlar değiştirilmeden geçer.
+Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri referans görüntüden geri yükler; böylece değişmeyen alanlar tekrarlanan düzenlemelerde kaymaz. Bir piksel, bulanıklaştırılmış farkı `change_threshold` değerine ulaştığında değişmiş sayılır ve değişen alanlar yumuşak bir kenarla düzenlemeye geri karıştırılır. Düğüm, referans boyutuyla zaten eşleşen bir düzenlemeyi ve referans boyutunun 32'nin katlarına aşağı yuvarlanmış haliyle eşleşen (önce referans boyutuna yeniden boyutlandırılan) bir düzenlemeyi işler; diğer boyutlar değiştirilmeden geçer. Değişmeyen pikseller referanstan kopyalanır; ancak değişen alanların çevresindeki yumuşatılmış kenarda düzenlemenin bir kısmı karışmış olarak kalır.
 
 ## Girdiler
 
@@ -18,13 +18,14 @@ Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `image` | Değişmeyen piksellerin referanstan geri yüklendiği düzenlenmiş görüntü. | IMAGE |
+| `image` | Değişmeyen pikselleri referanstan alınan düzenlenmiş görüntü; yalnızca değişen alanların çevresindeki yumuşatılmış kenarda düzenlemenin bir kısmı korunur. | IMAGE |
 
 ## Kısıtlamalar ve Sınırlamalar
 
 - Hiçbir piksel eşiğe ulaşmadığında ve 0.5'in üzerinde maske bağlı olmadığında, referans değiştirilmeden döndürülür.
 - Gölge eşleştirme, değişen alanların etrafındaki halkada 50'den fazla piksel gerektirir; tam olarak 50 pikselden oluşan bir halka renk kaydırması almaz.
 - Referans grubunun ilk görüntüsü, gruptaki her görüntü için kullanılır ve maskeler dizine göre eşleştirilir, son maske ekstra görüntüler için yeniden kullanılır.
+- Büyük `blur` değeri küçük görüntülerde hata verir: bulanıklaştırma çekirdeği yaklaşık `blur * 8 + 1` piksel genişliğindedir ve yansıma dolgusu görüntü boyutundan küçük olmalıdır; bu yüzden 256×256 bir görüntüde `blur` 64 hata üretir. Bu durumda `blur` değerini düşürün.
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/tr.md)
 

@@ -1,6 +1,6 @@
 # Ideogram 4.6 Snapback
 
-O nó Ideogram 4.6 Snapback restaura, a partir da imagem de referência, os pixels que uma edição não alterou, para que as áreas inalteradas não sofram deriva em edições repetidas. Um pixel é considerado alterado quando sua diferença desfocada atinge `change_threshold`, e as áreas alteradas são mescladas de volta à edição com uma borda suavizada. O nó processa uma edição que já corresponde ao tamanho da referência e uma que corresponde ao tamanho da referência arredondado para baixo para múltiplos de 32, que primeiro é redimensionada de volta ao tamanho da referência; qualquer outro tamanho passa sem alterações.
+O nó Ideogram 4.6 Snapback restaura, a partir da imagem de referência, os pixels que uma edição não alterou, para que as áreas inalteradas não sofram deriva em edições repetidas. Um pixel é considerado alterado quando sua diferença desfocada atinge `change_threshold`, e as áreas alteradas são mescladas de volta à edição com uma borda suavizada. O nó processa uma edição que já corresponde ao tamanho da referência e uma que corresponde ao tamanho da referência arredondado para baixo para múltiplos de 32, que primeiro é redimensionada de volta ao tamanho da referência; qualquer outro tamanho passa sem alterações. Os pixels inalterados são copiados da referência, exceto ao longo da borda suavizada ao redor das áreas alteradas, onde parte da edição permanece misturada.
 
 ## Entradas
 
@@ -18,13 +18,14 @@ O nó Ideogram 4.6 Snapback restaura, a partir da imagem de referência, os pixe
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `image` | A imagem editada com os pixels inalterados restaurados a partir da referência. | IMAGE |
+| `image` | A imagem editada com os pixels inalterados vindos da referência, exceto ao longo da borda suavizada ao redor das áreas alteradas, que mantém parte da edição. | IMAGE |
 
 ## Restrições e limitações
 
 - Quando nenhum pixel atinge o limite e nenhuma máscara acima de 0,5 está conectada, a referência é retornada sem alterações.
 - A correspondência de sombreamento precisa de mais de 50 pixels no anel ao redor das áreas alteradas; um anel de exatamente 50 pixels não recebe deslocamento de cor.
 - A primeira imagem do lote de referência é usada para cada imagem do lote, e as máscaras são correspondidas por índice, com a última máscara reutilizada para imagens extras.
+- Um `blur` grande falha em imagens pequenas: o kernel de desfoque tem cerca de `blur * 8 + 1` pixels de largura e seu preenchimento por reflexão precisa ser menor que a dimensão da imagem, então `blur` 64 em uma imagem 256×256 gera erro. Reduza `blur` nesses casos.
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/pt-BR.md)
 

@@ -8,14 +8,14 @@ El nodo Ideogram 4.6 Magic Prompt expande un prompt corto a la descripción JSON
 |-----------|-------------|-----------|----------|-------|
 | `clip` | Qwen3-VL-8B con el LoRA de magic prompt aplicado. Codifica la descripción con el codificador de texto sin el LoRA. | CLIP | Sí | N/A |
 | `prompt` | El prompt corto que se va a expandir, o la solicitud de edición cuando se conectan imágenes de referencia. Admite entrada de varias líneas y prompts dinámicos. | STRING | Sí | Texto cualquiera |
-| `width` | Ancho de salida. Solo se usa su relación de aspecto, y solo cuando no hay imágenes de referencia conectadas. Sin ancho ni alto, la pasada de descripción elige el encuadre por sí misma. | INT | No | 16 a 16384 (paso: 16) |
-| `height` | Alto de salida. Solo se usa su relación de aspecto, y solo cuando no hay imágenes de referencia conectadas. | INT | No | 16 a 16384 (paso: 16) |
+| `width` | Ancho de salida. Solo se usa su relación de aspecto, y solo cuando están definidos `width` y `height` y no hay imágenes de referencia conectadas. Si falta alguno de los dos valores, la pasada de descripción elige el encuadre por sí misma y el valor indicado se ignora. | INT | No | 16 a 16384 (paso: 16) |
+| `height` | Alto de salida. Solo se usa su relación de aspecto, y solo cuando están definidos `width` y `height` y no hay imágenes de referencia conectadas. | INT | No | 16 a 16384 (paso: 16) |
 | `seed` | La semilla usada para muestrear la descripción (predeterminado: 0). | INT | Sí | 0 a 18446744073709551615 |
 | `max_length` | Número máximo de tokens generados por pasada de descripción (predeterminado: 2048). Entrada avanzada. | INT | Sí | 1 a 32768 |
 | `temperature` | Temperatura de muestreo; 0 usa decodificación codiciosa (predeterminado: 0.7). Los valores predeterminados son los ajustes de muestreo del LoRA. Entrada avanzada. | FLOAT | Sí | 0.0 a 2.0 (paso: 0.01) |
 | `top_k` | Corte de muestreo top-k (predeterminado: 20). Entrada avanzada. | INT | Sí | 0 a 1000 |
 | `top_p` | Corte de muestreo top-p (predeterminado: 0.8). Entrada avanzada. | FLOAT | Sí | 0.0 a 1.0 (paso: 0.01) |
-| `images` | Imágenes de referencia ampliables; la primera es la imagen que se está editando y el orden coincide con la cadena ReferenceLatent. | AUTOGROW | No | 0 a 50 imágenes |
+| `images` | Ranuras de imágenes de referencia ampliables, hasta 50; la primera es la imagen que se está editando y el orden coincide con la cadena ReferenceLatent. Una ranura puede contener un lote de imágenes, y cada imagen del lote cuenta como su propia referencia. | AUTOGROW | No | 0 a 50 ranuras |
 
 **Nota:** La relación de aspecto de `width` y `height` se reduce a su mínima expresión y se limita al intervalo de 1:6 a 6:1, el rango con el que se entrenó el LoRA. Sin imágenes de referencia, el nodo consulta al modelo dos veces: una vez para obtener un resumen estructurado en la relación de aspecto solicitada y luego para la descripción JSON, por lo que `max_length` se aplica a cada pasada.
 
@@ -23,13 +23,13 @@ El nodo Ideogram 4.6 Magic Prompt expande un prompt corto a la descripción JSON
 
 | Nombre de salida | Descripción | Tipo de datos |
 |-------------|-------------|-----------|
-| `caption` | La descripción JSON estructurada como una cadena de una sola línea. Sin imágenes de referencia incluye `high_level_description` y `compositional_deconstruction`; con imágenes de referencia incluye `instruction_caption` con las listas de cambios y de elementos que permanecen igual. | STRING |
+| `caption` | La descripción JSON estructurada como una cadena de una sola línea. Sin imágenes de referencia normalmente incluye `high_level_description` y `compositional_deconstruction`; con imágenes de referencia normalmente incluye `instruction_caption` con las listas de cambios y de elementos que permanecen igual. El JSON devuelto no se valida, por lo que esos campos o listas pueden faltar. | STRING |
 
 ## Restricciones y limitaciones
 
 - El nodo lanza un error cuando el modelo no devuelve JSON válido. Elige otra semilla o aumenta `max_length`.
 - Con imágenes de referencia, la relación de aspecto del lienzo de destino que informa el modelo no se lee: el tamaño de salida proviene del latent.
-- El texto sobre objetos permanece como su propio elemento, y los campos `bbox` se eliminan de los elementos de una descripción de texto a imagen; los demás campos que devuelve el modelo se conservan.
+- El texto sobre objetos permanece como su propio elemento. En una descripción de texto a imagen el nodo elimina el `aspect_ratio` de nivel superior y el campo `bbox` de cada elemento, y con imágenes de referencia las listas de instrucciones conservan solo sus entradas `type` y `desc`. Los demás campos que devuelve el modelo se conservan.
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46MagicPrompt/es.md)
 

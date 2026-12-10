@@ -8,14 +8,14 @@ The Ideogram 4.6 Magic Prompt node expands a short prompt into the structured JS
 |-----------|-------------|-----------|----------|-------|
 | `clip` | Qwen3-VL-8B with the magic prompt LoRA applied. Encode the caption with the text encoder without the LoRA. | CLIP | Yes | N/A |
 | `prompt` | The short prompt to expand, or the edit request when reference images are connected. Supports multi-line input and dynamic prompts. | STRING | Yes | Any text |
-| `width` | Output width. Only its aspect ratio is used, and only when no reference images are connected. Without width and height the caption pass picks the framing itself. | INT | No | 16 to 16384 (step: 16) |
-| `height` | Output height. Only its aspect ratio is used, and only when no reference images are connected. | INT | No | 16 to 16384 (step: 16) |
+| `width` | Output width. Only its aspect ratio is used, and only when both `width` and `height` are set and no reference images are connected. If either value is missing the caption pass picks the framing itself, so the supplied dimension is ignored. | INT | No | 16 to 16384 (step: 16) |
+| `height` | Output height. Only its aspect ratio is used, and only when both `width` and `height` are set and no reference images are connected. | INT | No | 16 to 16384 (step: 16) |
 | `seed` | The seed used to sample the caption (default: 0). | INT | Yes | 0 to 18446744073709551615 |
 | `max_length` | Maximum number of tokens generated per caption pass (default: 2048). Advanced input. | INT | Yes | 1 to 32768 |
 | `temperature` | Sampling temperature; 0 uses greedy decoding (default: 0.7). The defaults are the LoRA's sampling settings. Advanced input. | FLOAT | Yes | 0.0 to 2.0 (step: 0.01) |
 | `top_k` | Top-k sampling cutoff (default: 20). Advanced input. | INT | Yes | 0 to 1000 |
 | `top_p` | Top-p sampling cutoff (default: 0.8). Advanced input. | FLOAT | Yes | 0.0 to 1.0 (step: 0.01) |
-| `images` | Growable reference images; the first is the image being edited and the order matches the ReferenceLatent chain. | AUTOGROW | No | 0 to 50 images |
+| `images` | Growable reference image slots, up to 50; the first is the image being edited and the order matches the ReferenceLatent chain. One slot can hold a batch of images, and every image in a batch counts as its own reference. | AUTOGROW | No | 0 to 50 slots |
 
 **Note:** The aspect ratio of `width` and `height` is reduced to lowest terms and clamped to 1:6 through 6:1, the range the LoRA was trained on. Without reference images the node asks the model twice: once for a structured brief in the requested aspect ratio, then for the JSON caption, so `max_length` applies to each pass.
 
@@ -23,13 +23,13 @@ The Ideogram 4.6 Magic Prompt node expands a short prompt into the structured JS
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
-| `caption` | The structured JSON caption as a single-line string. Without reference images it carries `high_level_description` and `compositional_deconstruction`; with reference images it carries `instruction_caption` with the change and stay-the-same lists. | STRING |
+| `caption` | The structured JSON caption as a single-line string. Without reference images it normally carries `high_level_description` and `compositional_deconstruction`; with reference images it normally carries `instruction_caption` with the change and stay-the-same lists. The returned JSON is not validated, so documented fields or lists can be absent. | STRING |
 
 ## Constraints and Limitations
 
 - The node raises an error when the model returns no valid JSON. Choose another seed or raise `max_length`.
 - With reference images the target canvas ratio the model reports is not read: the output size comes from the latent.
-- On-object text stays its own element, and `bbox` fields are dropped from the elements of a text-to-image caption; the other fields the model returns are kept.
+- On-object text stays its own element. For a text-to-image caption the node removes the top-level `aspect_ratio` and the `bbox` field of every element, and with reference images the instruction lists keep only their `type` and `desc` entries. The other fields the model returns are kept.
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46MagicPrompt/en.md)
 
