@@ -9,6 +9,7 @@ Meshy: Rig Model 节点从之前的 Meshy 任务中获取 3D 模型，并自动�
 | `meshy_task_id` | 来自先前 Meshy 操作（例如，文本到 3D 或图像到 3D）的唯一任务 ID，该操作生成了要绑定的模型。 | MESHY_TASK_ID, STRING | 是 | N/A |
 | `height_meters` | 角色模型的近似高度（以米为单位）。这有助于缩放和绑定准确性（默认值：1.7）。 | FLOAT | 是 | 0.1 到 15.0 |
 | `texture_image` | 模型的 UV 展开基础颜色纹理图像。 | IMAGE | 否 | N/A |
+| `animation_type` | 指导骨架类型：`biped` 用于人形角色，`quadruped` 用于四足动物。Meshy: Rigging Check 节点可判断哪种更合适。（默认值："biped"） | COMBO | 否 | `"biped"`<br>`"quadruped"` |
 
 **注意：** 自动绑定过程目前不适用于无纹理网格、非人形资产或肢体和身体结构不清晰的人形资产。
 
@@ -24,4 +25,4 @@ Meshy: Rig Model 节点从之前的 Meshy 任务中获取 3D 模型，并自动�
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`

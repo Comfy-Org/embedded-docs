@@ -9,6 +9,7 @@ The Meshy: Rig Model node takes a 3D model from a previous Meshy task and automa
 | `meshy_task_id` | The unique task ID from a previous Meshy operation (e.g., text-to-3D or image-to-3D) that generated the model to be rigged. | MESHY_TASK_ID, STRING | Yes | N/A |
 | `height_meters` | The approximate height of the character model in meters. This aids in scaling and rigging accuracy (default: 1.7). | FLOAT | Yes | 0.1 to 15.0 |
 | `texture_image` | The model's UV-unwrapped base color texture image. | IMAGE | No | N/A |
+| `animation_type` | Guides the skeleton: `biped` for a humanoid character, `quadruped` for a four-legged animal. The Meshy: Rigging Check node tells which one fits. (default: "biped") | COMBO | No | `"biped"`<br>`"quadruped"` |
 
 **Note:** The auto-rigging process is currently not suitable for untextured meshes, non-humanoid assets, or humanoid assets with unclear limb and body structure.
 
@@ -24,4 +25,4 @@ The Meshy: Rig Model node takes a 3D model from a previous Meshy task and automa
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`

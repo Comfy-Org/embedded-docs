@@ -9,6 +9,7 @@ Il nodo Meshy: Rig Model prende un modello 3D da una precedente attività Meshy 
 | `meshy_task_id` | L'ID univoco dell'attività di una precedente operazione Meshy (ad es. text-to-3D o image-to-3D) che ha generato il modello da riggare. | MESHY_TASK_ID, STRING | Sì | N/A |
 | `height_meters` | L'altezza approssimativa del modello del personaggio in metri. Questo aiuta nella precisione di scalatura e rigging (predefinito: 1.7). | FLOAT | Sì | 0.1 a 15.0 |
 | `texture_image` | L'immagine di texture base color con UV unwrap del modello. | IMAGE | No | N/A |
+| `animation_type` | Determina lo scheletro: `biped` per un personaggio umanoide, `quadruped` per un animale a quattro zampe. Il nodo Meshy: Rigging Check indica quale si adatta. (predefinito: "biped") | COMBO | No | `"biped"`<br>`"quadruped"` |
 
 **Nota:** Il processo di rigging automatico al momento non è adatto a mesh non texturizzate, asset non umanoidi o asset umanoidi con struttura degli arti e del corpo non chiara.
 
@@ -24,4 +25,4 @@ Il nodo Meshy: Rig Model prende un modello 3D da una precedente attività Meshy 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`

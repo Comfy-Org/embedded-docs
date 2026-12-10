@@ -9,6 +9,7 @@ El nodo Meshy: Rig Model toma un modelo 3D de una tarea previa de Meshy y crea a
 | `id_de_tarea_meshy` | El ID de tarea único de una operación previa de Meshy (p. ej., texto a 3D o imagen a 3D) que generó el modelo al que se le aplicará rigging. | MESHY_TASK_ID, STRING | Sí | N/A |
 | `altura_metros` | La altura aproximada del modelo de personaje en metros. Esto ayuda a la precisión del escalado y del rigging (predeterminado: 1.7). | FLOAT | Sí | 0.1 a 15.0 |
 | `imagen_de_textura` | La imagen de textura de color base con desarrollo UV del modelo. | IMAGE | No | N/A |
+| `animation_type` | Determina el esqueleto: `biped` para un personaje humanoide y `quadruped` para un animal de cuatro patas. El nodo Meshy: Rigging Check indica cuál se ajusta. (predeterminado: "biped") | COMBO | No | `"biped"`<br>`"quadruped"` |
 
 **Nota:** El proceso de rigging automático actualmente no es adecuado para mallas sin textura, activos no humanoides o activos humanoides con estructura de extremidades y cuerpo poco clara.
 
@@ -24,4 +25,4 @@ El nodo Meshy: Rig Model toma un modelo 3D de una tarea previa de Meshy y crea a
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`
