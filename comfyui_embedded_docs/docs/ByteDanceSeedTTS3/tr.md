@@ -1,6 +1,6 @@
 # ByteDance Seed TTS 3.0
 
-The ByteDance Seed TTS 3.0 düğümü, ByteDance Seed TTS 3.0 hizmetiyle metni konuşmaya dönüştürür. 119 dil ve lehçe konuşabilen 538 ses sunar ve oluşturulan konuşmayı SRT altyazılarıyla birlikte döndürür. Köşeli parantez içinde yazılan [laughs] veya [whispering] gibi yönlendirme etiketleri, kendilerinden sonra gelen sözcüklerin nasıl sunulacağını değiştirir.
+ByteDance Seed TTS 3.0 düğümü, ByteDance Seed TTS 3.0 hizmetiyle metni konuşmaya dönüştürür. 119 dil ve lehçe konuşabilen 538 ses sunar ve oluşturulan konuşmayı SRT altyazılarıyla birlikte döndürür. Köşeli parantez içinde yazılan [laughs] veya [whispering] gibi yönlendirme etiketleri, kendilerinden sonra gelen sözcüklerin nasıl sunulacağını değiştirir.
 
 ## Girdiler
 
@@ -15,7 +15,7 @@ The ByteDance Seed TTS 3.0 düğümü, ByteDance Seed TTS 3.0 hizmetiyle metni k
 | `markdown_filter` | Sesli okunmaması için # ve ** gibi Markdown sözdizimini kaldırır. (varsayılan: true) | BOOLEAN | Evet | True<br>False |
 | `seed` | Seed, düğümün yeniden çalıştırılıp çalıştırılmayacağını kontrol eder; sonuçlar seed değerinden bağımsız olarak deterministik değildir. (varsayılan: 42) | INT | Evet | 0 ile 2147483647 arası |
 
-**Not:** Metin, etiketler dışında konuşulacak bir şey içermelidir. Yalnızca etiketlerden oluşan metin hatayla başarısız olur ve 10.000 karakterden uzun metin, istek gönderilmeden önce reddedilir. Konuşma 24 kHz MP3 ses olarak döndürülür. Altyazılar, cümle başına bir altyazı girişi içeren SRT kullanır; hizmetin altyazı sağlamadığı dillerde ve hizmet uzun bir metnin yalnızca bir kısmı için zamanlamalar döndürdüğünde boş olurlar. Hizmet metnin sonundan önce durursa düğüm, metni daha kısa parçalara ayırmanızı isteyen bir hata verir. Görüntülenen fiyat, `text` içindeki karakter sayısına göre hesaplanır.
+**Not:** Metin, etiketler dışında konuşulacak bir şey içermelidir. Yalnızca etiketlerden oluşan metin hatayla başarısız olur ve 10.000 karakterden uzun metin, istek gönderilmeden önce reddedilir. Konuşma 24 kHz MP3 ses olarak döndürülür. Altyazılar, cümle başına bir altyazı girişi içeren SRT kullanır; hizmetin altyazı sağlamadığı dillerde boş olurlar ve döndürülen zamanlamalar sesin bitiminden beş saniyeden fazla önce biterse altyazılar atılır; aralık daha kısaysa yalnızca zamanlaması olan kısmı kapsayan bir SRT kalır. Hizmet metnin sonundan önce durursa düğüm, metni daha kısa parçalara ayırmanızı isteyen bir hata verir. Görüntülenen fiyat, `text` içindeki karakter sayısına göre hesaplanır.
 
 ## Çıktılar
 

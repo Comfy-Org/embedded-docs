@@ -6,7 +6,7 @@ El nodo ByteDance Seed TTS 3.0 convierte texto en habla con el servicio ByteDanc
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `texto` | El texto que se va a pronunciar, hasta 10,000 caracteres. Las etiquetas de dirección entre corchetes, como `[excited]`, `[whispering]`, `[laughs]` o `[sighs]`, cambian la interpretación desde el punto en que aparecen y nunca se leen en voz alta. (predeterminado: "[happy] Welcome to ComfyUI! [laughs] Let's make something amazing together today.") | STRING | Sí | Hasta 10,000 caracteres |
+| `texto` | El texto que se va a pronunciar, hasta 10.000 caracteres. Las etiquetas de dirección entre corchetes, como `[excited]`, `[whispering]`, `[laughs]` o `[sighs]`, cambian la interpretación desde el punto en que aparecen y nunca se leen en voz alta. (predeterminado: "[happy] Welcome to ComfyUI! [laughs] Let's make something amazing together today.") | STRING | Sí | Hasta 10.000 caracteres |
 | `voz` | La voz que lee el texto. Cada voz puede hablar todos los idiomas. (predeterminado: "Ryan (Male, English, American)") | COMBO | Sí | 538 voces integradas |
 | `idioma` | Establece el acento o dialecto del habla; no traduce el texto. "auto" detecta el idioma a partir del texto. (predeterminado: "auto") | COMBO | Sí | "auto"<br>119 idiomas y dialectos |
 | `velocidad` | Multiplicador de la velocidad del habla. (predeterminado: 1.0) | FLOAT | Sí | 0.5 a 2.0 (paso 0.05) |
@@ -15,7 +15,7 @@ El nodo ByteDance Seed TTS 3.0 convierte texto en habla con el servicio ByteDanc
 | `markdown_filter` | Elimina la sintaxis de Markdown, como # y **, para que no se lea en voz alta. (predeterminado: true) | BOOLEAN | Sí | True<br>False |
 | `semilla` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. (predeterminado: 42) | INT | Sí | 0 a 2147483647 |
 
-**Nota:** El texto debe contener algo que pronunciar fuera de las etiquetas. Un texto compuesto solo por etiquetas genera un error, y los textos de más de 10,000 caracteres se rechazan antes de enviar la solicitud. El habla se devuelve como audio MP3 de 24 kHz. Los subtítulos usan SRT con una entrada por frase; están vacíos para los idiomas para los que el servicio no ofrece subtítulos, y cuando el servicio devuelve marcas de tiempo solo para una parte de un texto largo. Si el servicio se detiene antes del final del texto, el nodo genera un error que solicita dividir el texto en partes más cortas. El precio mostrado se basa en el número de caracteres de `text`.
+**Nota:** El texto debe contener algo que pronunciar fuera de las etiquetas. Un texto compuesto solo por etiquetas genera un error, y los textos de más de 10.000 caracteres se rechazan antes de enviar la solicitud. El habla se devuelve como audio MP3 de 24 kHz. Los subtítulos usan SRT con una entrada por frase; están vacíos para los idiomas para los que el servicio no ofrece subtítulos, y se descartan cuando las marcas de tiempo devueltas terminan más de cinco segundos antes del final del audio, mientras que un intervalo menor deja un SRT que solo cubre la parte cronometrada. Si el servicio se detiene antes del final del texto, el nodo genera un error que solicita dividir el texto en partes más cortas. El precio mostrado se basa en el número de caracteres de `text`.
 
 ## Salidas
 

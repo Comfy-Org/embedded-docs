@@ -11,7 +11,7 @@ Le nœud Meshy: Rig Model prend un modèle 3D issu d’une tâche Meshy précéd
 | `image_texture` | L’image de texture de couleur de base du modèle, dépliée en UV. | IMAGE | Non | N/A |
 | `animation_type` | Détermine le squelette : `biped` pour un personnage humanoïde, `quadruped` pour un animal à quatre pattes. Le nœud Meshy: Rigging Check indique lequel convient. (valeur par défaut : "biped") | COMBO | Non | `"biped"`<br>`"quadruped"` |
 
-**Remarque :** Le processus de rigging automatique n’est actuellement pas adapté aux maillages non texturés, aux ressources non humanoïdes, ni aux ressources humanoïdes dont la structure des membres et du corps n’est pas claire.
+**Remarque :** Le service indique que le rigging automatique n’est actuellement pas adapté aux maillages non texturés, aux ressources non humanoïdes, ni aux ressources humanoïdes dont la structure des membres et du corps n’est pas claire. `animation_type` sélectionne le squelette demandé pour le modèle : `biped` pour un personnage humanoïde et `quadruped` pour un animal à quatre pattes ; le nœud Meshy: Rigging Check indique lequel convient à un modèle donné.
 
 ## Sorties
 

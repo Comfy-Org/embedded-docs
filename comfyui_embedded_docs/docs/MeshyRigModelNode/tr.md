@@ -11,7 +11,7 @@ Meshy: Rig Model düğümü, önceki bir Meshy görevinden bir 3D model alır ve
 | `texture_image` | Modelin UV açılmış temel renk doku görüntüsü. | IMAGE | Hayır | N/A |
 | `animation_type` | İskelet türünü belirler: `biped` insansı karakterler, `quadruped` dört ayaklı hayvanlar içindir. Hangisinin uygun olduğunu Meshy: Rigging Check düğümü söyler. (varsayılan: "biped") | COMBO | Hayır | `"biped"`<br>`"quadruped"` |
 
-**Not:** Otomatik rigleme işlemi şu anda dokusuz mesh'ler, insansı olmayan varlıklar veya uzuv ve gövde yapısı belirsiz insansı varlıklar için uygun değildir.
+**Not:** Hizmet, otomatik riglemenin şu anda dokusuz mesh'ler, insansı olmayan varlıklar veya uzuv ve gövde yapısı belirsiz insansı varlıklar için uygun olmadığını belirtir. `animation_type`, model için istenen iskeleti seçer: insansı karakter için `biped`, dört ayaklı hayvan için `quadruped`; hangisinin belirli bir modele uyduğunu Meshy: Rigging Check düğümü söyler.
 
 ## Çıktılar
 

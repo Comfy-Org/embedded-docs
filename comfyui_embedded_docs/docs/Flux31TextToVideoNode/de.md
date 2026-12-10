@@ -6,7 +6,7 @@ Der Flux 3.1 Text to Video-Node erzeugt aus einem Text-Prompt mit FLUX 3.1 ein V
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | Was Sie möchten, in einfacher Sprache; der Prompt wird vor der Generierung interpretiert und erweitert. Beschreiben Sie Umgebungsgeräusche, Musik und Sprache getrennt für geschichtetes Audio. (Standard: "") | STRING | Ja | Bis zu 32.768 Zeichen |
+| `prompt` | Was Sie möchten, in einfacher Sprache; der Prompt wird vor der Generierung interpretiert und erweitert. Beschreiben Sie Umgebungsgeräusche, Musik und Sprache getrennt für geschichtetes Audio. (Standard: "") | STRING | Ja | Bis zu 32768 Zeichen |
 | `mode` | "quality" liefert das beste Ergebnis, insbesondere mit Referenzen; "fast" liefert früher ein Ergebnis und kostet weniger pro Sekunde. (Standard: "quality") | COMBO | Ja | "fast"<br>"quality" |
 | `aspect_ratio` | Ausgabe-Seitenverhältnis. "auto" wird anhand des Prompts und aller Eingaben gewählt. (Standard: "auto") | COMBO | Ja | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Länge des Clips in Sekunden. (Standard: "5") | COMBO | Ja | "5" bis "20" (ganzzahlige Sekunden) |

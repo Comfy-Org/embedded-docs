@@ -7,7 +7,7 @@ Flux 3.1 Görüntüden Videoya düğümü, bir görüntüyü FLUX 3.1 ile canlan
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
 | `start_frame` | Klibin açılış karesi. | IMAGE | Evet | N/A |
-| `prompt` | Sahnenin nasıl hareket edeceği ve ses çıkaracağı; istem, üretimden önce yorumlanır ve genişletilir. (varsayılan: "") | STRING | Evet | 32.768 karaktere kadar |
+| `prompt` | Sahnenin nasıl hareket edeceği ve ses çıkaracağı; istem, üretimden önce yorumlanır ve genişletilir. (varsayılan: "") | STRING | Evet | 32768 karaktere kadar |
 | `mode` | "quality" en iyi sonucu verir, özellikle referanslarla; "fast" daha çabuk döner ve saniye başına daha az maliyetlidir. (varsayılan: "quality") | COMBO | Evet | "fast"<br>"quality" |
 | `aspect_ratio` | Çıktı en-boy oranı. "auto", istemden ve herhangi bir girdiden seçilir. (varsayılan: "auto") | COMBO | Evet | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Saniye cinsinden klip uzunluğu. (varsayılan: "5") | COMBO | Evet | "5" ile "20" arası (tam sayı saniye) |

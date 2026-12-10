@@ -11,7 +11,7 @@ Meshy: Rig Model 节点从之前的 Meshy 任务中获取 3D 模型，并自动�
 | `texture_image` | 模型的 UV 展开基础颜色纹理图像。 | IMAGE | 否 | N/A |
 | `animation_type` | 指导骨架类型：`biped` 用于人形角色，`quadruped` 用于四足动物。Meshy: Rigging Check 节点可判断哪种更合适。（默认值："biped"） | COMBO | 否 | `"biped"`<br>`"quadruped"` |
 
-**注意：** 自动绑定过程目前不适用于无纹理网格、非人形资产或肢体和身体结构不清晰的人形资产。
+**注意：** 服务方说明，自动绑定目前不适用于无纹理网格、非人形资产或肢体和身体结构不清晰的人形资产。`animation_type` 用于选择绑定模型所使用的骨架：人形角色选 `biped`，四足动物选 `quadruped`；Meshy: Rigging Check 节点可判断某个模型适合哪一种。
 
 ## 输出
 

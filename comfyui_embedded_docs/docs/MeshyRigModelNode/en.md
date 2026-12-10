@@ -11,7 +11,7 @@ The Meshy: Rig Model node takes a 3D model from a previous Meshy task and automa
 | `texture_image` | The model's UV-unwrapped base color texture image. | IMAGE | No | N/A |
 | `animation_type` | Guides the skeleton: `biped` for a humanoid character, `quadruped` for a four-legged animal. The Meshy: Rigging Check node tells which one fits. (default: "biped") | COMBO | No | `"biped"`<br>`"quadruped"` |
 
-**Note:** The auto-rigging process is currently not suitable for untextured meshes, non-humanoid assets, or humanoid assets with unclear limb and body structure.
+**Note:** The service states that auto-rigging is currently not suitable for untextured meshes, non-humanoid assets, or humanoid assets with unclear limb and body structure. `animation_type` selects the skeleton that is requested for the rigged model: `biped` for a humanoid character and `quadruped` for a four-legged animal; the Meshy: Rigging Check node tells which one fits a given model.
 
 ## Outputs
 

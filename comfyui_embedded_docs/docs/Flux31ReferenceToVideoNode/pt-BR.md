@@ -9,7 +9,7 @@ O nó Flux 3.1 Reference to Video gera um vídeo com áudio sincronizado a parti
 | `images` | Imagens de referência, referenciadas no prompt como `@Image1`, `@Image2` e assim por diante. Uma entrada em lote conta uma vez por imagem. | IMAGE | Não | 0 a 8 imagens |
 | `videos` | Clipes de referência, referenciados como `@Video1`, `@Video2` e assim por diante. Apenas os primeiros 20 segundos de cada clipe são usados. | VIDEO | Não | 0 a 8 clipes |
 | `audios` | Áudio de referência, referenciado como `@Audio1`, `@Audio2` e assim por diante. Cada clipe pode ter até 60 segundos de duração. | AUDIO | Não | 0 a 8 clipes |
-| `prompt` | O que o clipe deve mostrar e como deve soar, e para que serve cada referência; refira-se a elas como `@Image1`, `@Video1` e `@Audio1`. Para editar um clipe, conecte-o como um vídeo e diga o que muda e o que permanece. (padrão: "") | STRING | Sim | Até 32.768 caracteres |
+| `prompt` | O que o clipe deve mostrar e como deve soar, e para que serve cada referência; refira-se a elas como `@Image1`, `@Video1` e `@Audio1`. Para editar um clipe, conecte-o como um vídeo e diga o que muda e o que permanece. (padrão: "") | STRING | Sim | Até 32768 caracteres |
 | `mode` | "quality" fornece o melhor resultado, especialmente com referências; "fast" retorna mais rápido e custa menos por segundo. (padrão: "quality") | COMBO | Sim | "fast"<br>"quality" |
 | `aspect_ratio` | Proporção de aspecto da saída. "auto" é escolhido com base no prompt e em quaisquer entradas. (padrão: "auto") | COMBO | Sim | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Duração do clipe em segundos. (padrão: "5") | COMBO | Sim | de "5" a "20" (segundos inteiros) |

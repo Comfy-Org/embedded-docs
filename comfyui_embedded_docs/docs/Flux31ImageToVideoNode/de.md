@@ -7,7 +7,7 @@ Der Flux 3.1 Image to Video-Node animiert ein Bild mit FLUX 3.1: Das Bild wird z
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
 | `start_frame` | Der Eröffnungsframe des Clips. | IMAGE | Ja | N/A |
-| `prompt` | Wie sich die Szene bewegen und klingen soll; der Prompt wird vor der Generierung interpretiert und erweitert. (Standard: "") | STRING | Ja | Bis zu 32.768 Zeichen |
+| `prompt` | Wie sich die Szene bewegen und klingen soll; der Prompt wird vor der Generierung interpretiert und erweitert. (Standard: "") | STRING | Ja | Bis zu 32768 Zeichen |
 | `mode` | "quality" liefert das beste Ergebnis, insbesondere mit Referenzen; "fast" wird schneller zurückgegeben und kostet weniger pro Sekunde. (Standard: "quality") | COMBO | Ja | "fast"<br>"quality" |
 | `aspect_ratio` | Ausgabe-Seitenverhältnis. "auto" wird anhand des Prompts und aller Eingaben gewählt. (Standard: "auto") | COMBO | Ja | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Cliplänge in Sekunden. (Standard: "5") | COMBO | Ja | "5" bis "20" (ganzzahlige Sekunden) |

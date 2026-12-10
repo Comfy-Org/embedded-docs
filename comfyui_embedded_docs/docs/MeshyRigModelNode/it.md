@@ -11,7 +11,7 @@ Il nodo Meshy: Rig Model prende un modello 3D da una precedente attività Meshy 
 | `texture_image` | L'immagine di texture base color con UV unwrap del modello. | IMAGE | No | N/A |
 | `animation_type` | Determina lo scheletro: `biped` per un personaggio umanoide, `quadruped` per un animale a quattro zampe. Il nodo Meshy: Rigging Check indica quale si adatta. (predefinito: "biped") | COMBO | No | `"biped"`<br>`"quadruped"` |
 
-**Nota:** Il processo di rigging automatico al momento non è adatto a mesh non texturizzate, asset non umanoidi o asset umanoidi con struttura degli arti e del corpo non chiara.
+**Nota:** Il servizio indica che il rigging automatico al momento non è adatto a mesh non texturizzate, asset non umanoidi o asset umanoidi con struttura degli arti e del corpo non chiara. `animation_type` sceglie lo scheletro richiesto per il modello: `biped` per un personaggio umanoide e `quadruped` per un animale a quattro zampe; il nodo Meshy: Rigging Check indica quale si adatta a un dato modello.
 
 ## Output
 

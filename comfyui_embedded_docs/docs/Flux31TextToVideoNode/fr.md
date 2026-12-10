@@ -6,7 +6,7 @@ Le nœud Flux 3.1 Text to Video génère une vidéo avec une piste audio synchro
 
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
-| `prompt` | Ce que vous souhaitez, en langage naturel ; le prompt est interprété et développé avant la génération. Décrivez séparément les sons ambiants, la musique et la parole pour un audio en couches. (par défaut : "") | STRING | Oui | Jusqu’à 32 768 caractères |
+| `prompt` | Ce que vous souhaitez, en langage naturel ; le prompt est interprété et développé avant la génération. Décrivez séparément les sons ambiants, la musique et la parole pour un audio en couches. (par défaut : "") | STRING | Oui | Jusqu’à 32768 caractères |
 | `mode` | "quality" donne le meilleur résultat, surtout avec des références ; "fast" renvoie plus rapidement et coûte moins par seconde. (par défaut : "quality") | COMBO | Oui | "fast"<br>"quality" |
 | `aspect_ratio` | Ratio d’aspect de sortie. "auto" est choisi à partir du prompt et des éventuelles entrées. (par défaut : "auto") | COMBO | Oui | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Durée du clip en secondes. (par défaut : "5") | COMBO | Oui | "5" à "20" (secondes entières) |

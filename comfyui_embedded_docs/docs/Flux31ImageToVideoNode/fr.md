@@ -7,7 +7,7 @@ Le nœud Flux 3.1 Image to Video anime une image avec FLUX 3.1 : l’image devie
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
 | `start_frame` | L’image d’ouverture du clip. | IMAGE | Oui | N/A |
-| `prompt` | Comment la scène doit se déplacer et sonoriser ; le prompt est interprété et développé avant la génération. (par défaut : "") | STRING | Oui | Jusqu’à 32 768 caractères |
+| `prompt` | Comment la scène doit se déplacer et sonoriser ; le prompt est interprété et développé avant la génération. (par défaut : "") | STRING | Oui | Jusqu’à 32768 caractères |
 | `mode` | "quality" donne le meilleur résultat, en particulier avec des références ; "fast" renvoie le résultat plus tôt et coûte moins cher par seconde. (par défaut : "quality") | COMBO | Oui | "fast"<br>"quality" |
 | `aspect_ratio` | Format d’image de sortie. "auto" est choisi à partir du prompt et des éventuelles entrées. (par défaut : "auto") | COMBO | Oui | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Durée du clip en secondes. (par défaut : "5") | COMBO | Oui | "5" à "20" (secondes entières) |

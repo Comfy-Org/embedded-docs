@@ -6,7 +6,7 @@ The Flux 3.1 Text to Video node generates a video with synchronized audio from a
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | What you want, in plain language; the prompt is interpreted and expanded before generation. Describe ambient sound, music and speech separately for layered audio. (default: "") | STRING | Yes | Up to 32,768 characters |
+| `prompt` | What you want, in plain language; the prompt is interpreted and expanded before generation. Describe ambient sound, music and speech separately for layered audio. (default: "") | STRING | Yes | Up to 32768 characters |
 | `mode` | "quality" gives the best result, especially with references; "fast" returns sooner and costs less per second. (default: "quality") | COMBO | Yes | "fast"<br>"quality" |
 | `aspect_ratio` | Output aspect ratio. "auto" is chosen from the prompt and any inputs. (default: "auto") | COMBO | Yes | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Clip length in seconds. (default: "5") | COMBO | Yes | "5" through "20" (integer seconds) |

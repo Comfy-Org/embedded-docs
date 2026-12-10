@@ -15,7 +15,7 @@ The ByteDance Seed TTS 3.0 node turns text into speech with the ByteDance Seed T
 | `markdown_filter` | Remove Markdown syntax such as # and ** so that it is not read aloud. (default: true) | BOOLEAN | Yes | True<br>False |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. (default: 42) | INT | Yes | 0 to 2147483647 |
 
-**Note:** The text must contain something to speak outside the tags. Text made only of tags fails with an error, and text longer than 10,000 characters is rejected before the request is sent. The speech is returned as 24 kHz MP3 audio. Subtitles use SRT with one cue per sentence; they are empty for languages the service does not subtitle, and when the service returns timings for only part of a long text. If the service stops before the end of the text, the node raises an error asking you to split the text into shorter parts. The displayed price is based on the number of characters in `text`.
+**Note:** The text must contain something to speak outside the tags. Text made only of tags fails with an error, and text longer than 10,000 characters is rejected before the request is sent. The speech is returned as 24 kHz MP3 audio. Subtitles use SRT with one cue per sentence; they are empty for languages the service does not subtitle, and they are dropped when the returned timings stop more than five seconds before the end of the audio, while a shorter gap leaves an SRT that covers only the timed part. If the service stops before the end of the text, the node raises an error asking you to split the text into shorter parts. The displayed price is based on the number of characters in `text`.
 
 ## Outputs
 

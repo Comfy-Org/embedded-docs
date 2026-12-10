@@ -6,7 +6,7 @@ Flux 3.1 Metinden Videoya düğümü, FLUX 3.1 ile bir metin isteminden senkroni
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|----------|-----------|---------|--------|
-| `prompt` | Ne istediğinizi sade bir dille belirtin; istem, üretimden önce yorumlanır ve genişletilir. Katmanlı ses için ortam sesini, müziği ve konuşmayı ayrı ayrı tanımlayın. (varsayılan: "") | STRING | Evet | En fazla 32,768 karakter |
+| `prompt` | Ne istediğinizi sade bir dille belirtin; istem, üretimden önce yorumlanır ve genişletilir. Katmanlı ses için ortam sesini, müziği ve konuşmayı ayrı ayrı tanımlayın. (varsayılan: "") | STRING | Evet | En fazla 32768 karakter |
 | `mode` | `"quality"` en iyi sonucu verir, özellikle referanslarla; `"fast"` daha hızlı sonuç verir ve saniye başına daha düşük maliyetlidir. (varsayılan: "quality") | COMBO | Evet | "fast"<br>"quality" |
 | `aspect_ratio` | Çıktı en-boy oranı. `"auto"`, istemden ve mevcut girdilerden seçilir. (varsayılan: "auto") | COMBO | Evet | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Klibin saniye cinsinden uzunluğu. (varsayılan: "5") | COMBO | Evet | `"5"` ile `"20"` arası (tam sayı saniye) |

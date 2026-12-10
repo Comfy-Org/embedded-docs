@@ -9,7 +9,7 @@ The Flux 3.1 Reference to Video node generates a video with synchronized audio f
 | `images` | Reference images, addressed in the prompt as `@Image1`, `@Image2` and so on. A batched input counts once per image. | IMAGE | No | 0 to 8 images |
 | `videos` | Reference clips, addressed as `@Video1`, `@Video2` and so on. Only the first 20 seconds of each clip are used. | VIDEO | No | 0 to 8 clips |
 | `audios` | Reference audio, addressed as `@Audio1`, `@Audio2` and so on. Each clip can be up to 60 seconds long. | AUDIO | No | 0 to 8 clips |
-| `prompt` | What the clip should show and sound like, and what each reference is for; address them as `@Image1`, `@Video1` and `@Audio1`. To edit a clip, connect it as a video and say what changes and what stays. (default: "") | STRING | Yes | Up to 32,768 characters |
+| `prompt` | What the clip should show and sound like, and what each reference is for; address them as `@Image1`, `@Video1` and `@Audio1`. To edit a clip, connect it as a video and say what changes and what stays. (default: "") | STRING | Yes | Up to 32768 characters |
 | `mode` | "quality" gives the best result, especially with references; "fast" returns sooner and costs less per second. (default: "quality") | COMBO | Yes | "fast"<br>"quality" |
 | `aspect_ratio` | Output aspect ratio. "auto" is chosen from the prompt and any inputs. (default: "auto") | COMBO | Yes | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Clip length in seconds. (default: "5") | COMBO | Yes | "5" through "20" (integer seconds) |

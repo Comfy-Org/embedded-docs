@@ -7,7 +7,7 @@ El nodo Flux 3.1 Image to Video anima una imagen con FLUX 3.1: la imagen se conv
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
 | `start_frame` | El fotograma inicial del clip. | IMAGE | Sí | N/A |
-| `prompt` | Cómo debe moverse y sonar la escena; el prompt se interpreta y se amplía antes de la generación. (predeterminado: "") | STRING | Sí | Hasta 32,768 caracteres |
+| `prompt` | Cómo debe moverse y sonar la escena; el prompt se interpreta y se amplía antes de la generación. (predeterminado: "") | STRING | Sí | Hasta 32768 caracteres |
 | `mode` | "quality" ofrece el mejor resultado, especialmente con referencias; "fast" devuelve antes y cuesta menos por segundo. (predeterminado: "quality") | COMBO | Sí | "fast"<br>"quality" |
 | `aspect_ratio` | Relación de aspecto de salida. "auto" se elige a partir del prompt y de cualquier entrada. (predeterminado: "auto") | COMBO | Sí | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Duración del clip en segundos. (predeterminado: "5") | COMBO | Sí | de "5" a "20" (segundos enteros) |

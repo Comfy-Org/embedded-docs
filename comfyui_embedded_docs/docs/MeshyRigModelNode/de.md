@@ -11,7 +11,7 @@ Der Node Meshy: Rig Model nimmt ein 3D-Modell aus einer vorherigen Meshy-Aufgabe
 | `texture_image` | Das UV-entfaltete Basisfarbtextur-Bild des Modells. | IMAGE | Nein | N/A |
 | `animation_type` | Legt das Skelett fest: `biped` für einen humanoiden Charakter, `quadruped` für ein vierbeiniges Tier. Welche Variante passt, zeigt der Knoten Meshy: Rigging Check. (Standard: "biped") | COMBO | Nein | `"biped"`<br>`"quadruped"` |
 
-**Hinweis:** Der automatische Rigging-Prozess ist derzeit nicht für untexturierte Meshes, nicht humanoide Assets oder humanoide Assets mit unklarer Gliedmaßen- und Körperstruktur geeignet.
+**Hinweis:** Der Dienst gibt an, dass der automatische Rigging-Prozess derzeit nicht für untexturierte Meshes, nicht humanoide Assets oder humanoide Assets mit unklarer Gliedmaßen- und Körperstruktur geeignet ist. `animation_type` wählt das angeforderte Skelett: `biped` für einen humanoiden Charakter und `quadruped` für ein vierbeiniges Tier; der Node Meshy: Rigging Check zeigt, welche Variante zu einem Modell passt.
 
 ## Ausgaben
 

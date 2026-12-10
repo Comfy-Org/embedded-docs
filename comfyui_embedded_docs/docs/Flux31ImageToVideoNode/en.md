@@ -7,7 +7,7 @@ The Flux 3.1 Image to Video node animates an image with FLUX 3.1: the image beco
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `start_frame` | The opening frame of the clip. | IMAGE | Yes | N/A |
-| `prompt` | How the scene should move and sound; the prompt is interpreted and expanded before generation. (default: "") | STRING | Yes | Up to 32,768 characters |
+| `prompt` | How the scene should move and sound; the prompt is interpreted and expanded before generation. (default: "") | STRING | Yes | Up to 32768 characters |
 | `mode` | "quality" gives the best result, especially with references; "fast" returns sooner and costs less per second. (default: "quality") | COMBO | Yes | "fast"<br>"quality" |
 | `aspect_ratio` | Output aspect ratio. "auto" is chosen from the prompt and any inputs. (default: "auto") | COMBO | Yes | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Clip length in seconds. (default: "5") | COMBO | Yes | "5" through "20" (integer seconds) |

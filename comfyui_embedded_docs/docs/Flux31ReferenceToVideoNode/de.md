@@ -9,7 +9,7 @@ Der Flux 3.1 Reference to Video-Node erzeugt aus 1 bis 8 Referenzen mit FLUX 3.1
 | `images` | Referenzbilder, die im Prompt als `@Image1`, `@Image2` usw. adressiert werden. Eine gebündelte Eingabe zählt pro Bild einmal. | IMAGE | Nein | 0 bis 8 Bilder |
 | `videos` | Referenzclips, die als `@Video1`, `@Video2` usw. adressiert werden. Es werden nur die ersten 20 Sekunden jedes Clips verwendet. | VIDEO | Nein | 0 bis 8 Clips |
 | `audios` | Referenzaudio, das als `@Audio1`, `@Audio2` usw. adressiert wird. Jeder Clip kann bis zu 60 Sekunden lang sein. | AUDIO | Nein | 0 bis 8 Clips |
-| `prompt` | Was der Clip zeigen und wie er klingen soll und wofür jede Referenz dient; adressieren Sie sie als `@Image1`, `@Video1` und `@Audio1`. Um einen Clip zu bearbeiten, verbinden Sie ihn als Video und geben Sie an, was sich ändert und was bleibt. (Standard: "") | STRING | Ja | Bis zu 32,768 Zeichen |
+| `prompt` | Was der Clip zeigen und wie er klingen soll und wofür jede Referenz dient; adressieren Sie sie als `@Image1`, `@Video1` und `@Audio1`. Um einen Clip zu bearbeiten, verbinden Sie ihn als Video und geben Sie an, was sich ändert und was bleibt. (Standard: "") | STRING | Ja | Bis zu 32768 Zeichen |
 | `mode` | "quality" liefert das beste Ergebnis, insbesondere mit Referenzen; "fast" ist schneller fertig und kostet weniger pro Sekunde. (Standard: "quality") | COMBO | Ja | "fast"<br>"quality" |
 | `aspect_ratio` | Seitenverhältnis der Ausgabe. "auto" wird anhand des Prompts und aller Eingaben gewählt. (Standard: "auto") | COMBO | Ja | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Länge des Clips in Sekunden. (Standard: "5") | COMBO | Ja | "5" bis "20" (ganzzahlige Sekunden) |

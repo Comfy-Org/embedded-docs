@@ -6,7 +6,7 @@ Il nodo Flux 3.1 Text to Video genera un video con audio sincronizzato da un pro
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `prompt` | Ciò che desideri, in linguaggio naturale; il prompt viene interpretato ed espanso prima della generazione. Descrivi separatamente suoni ambientali, musica e parlato per un audio a più livelli. (predefinito: "") | STRING | Sì | Fino a 32,768 caratteri |
+| `prompt` | Ciò che desideri, in linguaggio naturale; il prompt viene interpretato ed espanso prima della generazione. Descrivi separatamente suoni ambientali, musica e parlato per un audio a più livelli. (predefinito: "") | STRING | Sì | Fino a 32768 caratteri |
 | `mode` | "quality" dà il risultato migliore, soprattutto con i riferimenti; "fast" restituisce prima e costa meno al secondo. (predefinito: "quality") | COMBO | Sì | "fast"<br>"quality" |
 | `aspect_ratio` | Rapporto d'aspetto dell'output. "auto" viene scelto dal prompt e da eventuali input. (predefinito: "auto") | COMBO | Sì | "auto"<br>"21:9"<br>"2:1"<br>"16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"9:21" |
 | `duration` | Durata della clip in secondi. (predefinito: "5") | COMBO | Sì | "5" fino a "20" (secondi interi) |
