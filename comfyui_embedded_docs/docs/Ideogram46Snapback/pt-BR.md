@@ -6,12 +6,12 @@ O nó Ideogram 4.6 Snapback restaura, a partir da imagem de referência, os pixe
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `image` | A edição decodificada. | IMAGE | Sim | N/A |
-| `reference` | A imagem que está sendo editada, ou seja, a primeira referência da edição. | IMAGE | Sim | N/A |
-| `mask` | Áreas que sempre mantêm os pixels editados. Um valor de máscara acima de 0,5 marca um pixel como alterado; com `shade_match` ativado, esses pixels mantêm a edição com deslocamento de cor, em vez de necessariamente suas cores originais. | MASK | Não | N/A |
+| `imagem` | A edição decodificada. | IMAGE | Sim | N/A |
+| `referência` | A imagem que está sendo editada, ou seja, a primeira referência da edição. | IMAGE | Sim | N/A |
+| `máscara` | Áreas que sempre mantêm os pixels editados. Um valor de máscara acima de 0,5 marca um pixel como alterado; com `shade_match` ativado, esses pixels mantêm a edição com deslocamento de cor, em vez de necessariamente suas cores originais. | MASK | Não | N/A |
 | `change_threshold` | Diferença RGB média na escala de 0 a 255, medida após o desfoque, a partir da qual um pixel é considerado alterado (padrão: 15.0). Entrada avançada. | FLOAT | Sim | 0.0 a 255.0 (passo: 0.5) |
-| `blur` | Sigma gaussiano, em pixels, da imagem de diferença medida antes do limite (padrão: 8.0). Entrada avançada. | FLOAT | Sim | 0.0 a 64.0 (passo: 0.5) |
-| `feather` | Largura, em pixels, da mesclagem das áreas alteradas de volta para a referência (padrão: 60.0). Entrada avançada. | FLOAT | Sim | 0.0 a 512.0 (passo: 1.0) |
+| `desfoque` | Sigma gaussiano, em pixels, da imagem de diferença medida antes do limite (padrão: 8.0). Entrada avançada. | FLOAT | Sim | 0.0 a 64.0 (passo: 0.5) |
+| `suavização de borda` | Largura, em pixels, da mesclagem das áreas alteradas de volta para a referência (padrão: 60.0). Entrada avançada. | FLOAT | Sim | 0.0 a 512.0 (passo: 1.0) |
 | `shade_match` | Desloca as cores da edição para corresponder à referência logo fora das áreas alteradas (padrão: True). Entrada avançada. | BOOLEAN | Sim | True<br>False |
 
 ## Saídas
@@ -25,7 +25,7 @@ O nó Ideogram 4.6 Snapback restaura, a partir da imagem de referência, os pixe
 - Quando nenhum pixel atinge o limite e nenhuma máscara acima de 0,5 está conectada, a referência é retornada sem alterações.
 - A correspondência de sombreamento precisa de mais de 50 pixels no anel ao redor das áreas alteradas; um anel de exatamente 50 pixels não recebe deslocamento de cor.
 - A primeira imagem do lote de referência é usada para cada imagem do lote, e as máscaras são correspondidas por índice, com a última máscara reutilizada para imagens extras.
-- Um `blur` grande falha em imagens pequenas: o kernel de desfoque tem cerca de `blur * 8 + 1` pixels de largura e seu preenchimento por reflexão precisa ser menor que a dimensão da imagem, então `blur` 64 em uma imagem 256×256 gera erro. Reduza `blur` nesses casos.
+- Um `desfoque` grande falha em imagens pequenas: o kernel de desfoque tem cerca de `blur * 8 + 1` pixels de largura e seu preenchimento por reflexão precisa ser menor que a dimensão da imagem, então `desfoque` 64 em uma imagem 256×256 gera erro. Reduza `desfoque` nesses casos.
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/pt-BR.md)
 

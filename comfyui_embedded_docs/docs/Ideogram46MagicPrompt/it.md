@@ -8,16 +8,16 @@ Il nodo Ideogram 4.6 Magic Prompt espande un prompt breve nella didascalia JSON 
 |-----------|-------------|--------------|--------------|------------|
 | `clip` | Qwen3-VL-8B con la LoRA del Magic Prompt applicata. Codifica la didascalia con il text encoder senza la LoRA. | CLIP | Sì | N/A |
 | `prompt` | Il prompt breve da espandere, oppure la richiesta di modifica quando sono collegate immagini di riferimento. Supporta input multiriga e prompt dinamici. | STRING | Sì | Qualsiasi testo |
-| `width` | Larghezza di output. Viene utilizzato solo il suo rapporto d'aspetto, e solo quando `width` e `height` sono entrambi impostati e non sono collegate immagini di riferimento. Se manca uno dei due valori, la fase della didascalia sceglie da sé l'inquadratura e il valore fornito viene ignorato. | INT | No | 16 a 16384 (passo: 16) |
-| `height` | Altezza di output. Viene utilizzato solo il suo rapporto d'aspetto, e solo quando `width` e `height` sono entrambi impostati e non sono collegate immagini di riferimento. | INT | No | 16 a 16384 (passo: 16) |
-| `seed` | Il seed utilizzato per campionare la didascalia (predefinito: 0). | INT | Sì | 0 a 18446744073709551615 |
+| `larghezza` | Larghezza di output. Viene utilizzato solo il suo rapporto d'aspetto, e solo quando `larghezza` e `altezza` sono entrambi impostati e non sono collegate immagini di riferimento. Se manca uno dei due valori, la fase della didascalia sceglie da sé l'inquadratura e il valore fornito viene ignorato. | INT | No | 16 a 16384 (passo: 16) |
+| `altezza` | Altezza di output. Viene utilizzato solo il suo rapporto d'aspetto, e solo quando `larghezza` e `altezza` sono entrambi impostati e non sono collegate immagini di riferimento. | INT | No | 16 a 16384 (passo: 16) |
+| `seme` | Il seed utilizzato per campionare la didascalia (predefinito: 0). | INT | Sì | 0 a 18446744073709551615 |
 | `max_length` | Numero massimo di token generati per ogni passaggio della didascalia (predefinito: 2048). Input avanzato. | INT | Sì | 1 a 32768 |
-| `temperature` | Temperatura di campionamento; 0 utilizza la decodifica greedy (predefinito: 0.7). I valori predefiniti sono le impostazioni di campionamento della LoRA. Input avanzato. | FLOAT | Sì | 0.0 a 2.0 (passo: 0.01) |
+| `temperatura` | Temperatura di campionamento; 0 utilizza la decodifica greedy (predefinito: 0.7). I valori predefiniti sono le impostazioni di campionamento della LoRA. Input avanzato. | FLOAT | Sì | 0.0 a 2.0 (passo: 0.01) |
 | `top_k` | Soglia di campionamento top-k (predefinito: 20). Input avanzato. | INT | Sì | 0 a 1000 |
 | `top_p` | Soglia di campionamento top-p (predefinito: 0.8). Input avanzato. | FLOAT | Sì | 0.0 a 1.0 (passo: 0.01) |
-| `images` | Slot di immagini di riferimento espandibili, fino a 50; la prima è l'immagine da modificare e l'ordine corrisponde alla catena ReferenceLatent. Uno slot può contenere un batch di immagini e ogni immagine del batch conta come riferimento a sé. | AUTOGROW | No | 0 a 50 slot |
+| `immagini` | Slot di immagini di riferimento espandibili, fino a 50; la prima è l'immagine da modificare e l'ordine corrisponde alla catena ReferenceLatent. Uno slot può contenere un batch di immagini e ogni immagine del batch conta come riferimento a sé. | AUTOGROW | No | 0 a 50 slot |
 
-**Nota:** Il rapporto d'aspetto di `width` e `height` viene ridotto ai minimi termini e limitato all'intervallo 1:6–6:1, quello su cui è stata addestrata la LoRA. Senza immagini di riferimento, il nodo interroga il modello due volte: una per un brief strutturato nel rapporto d'aspetto richiesto, poi per la didascalia JSON, quindi `max_length` si applica a ogni passaggio.
+**Nota:** Il rapporto d'aspetto di `larghezza` e `altezza` viene ridotto ai minimi termini e limitato all'intervallo 1:6–6:1, quello su cui è stata addestrata la LoRA. Senza immagini di riferimento, il nodo interroga il modello due volte: una per un brief strutturato nel rapporto d'aspetto richiesto, poi per la didascalia JSON, quindi `max_length` si applica a ogni passaggio.
 
 ## Output
 

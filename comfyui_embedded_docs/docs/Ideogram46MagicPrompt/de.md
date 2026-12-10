@@ -7,17 +7,17 @@ Der Node Ideogram 4.6 Magic Prompt erweitert einen kurzen Prompt zu der struktur
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
 | `clip` | Qwen3-VL-8B mit angewendetem Magic-Prompt-LoRA. Kodieren Sie die Beschriftung mit dem Textencoder ohne das LoRA. | CLIP | Ja | N/A |
-| `prompt` | Der kurze Prompt, der erweitert werden soll, oder die Bearbeitungsanfrage, wenn Referenzbilder verbunden sind. Unterstützt mehrzeilige Eingaben und dynamische Prompts. | STRING | Ja | Beliebiger Text |
-| `width` | Ausgabebreite. Nur ihr Seitenverhältnis wird verwendet, und nur wenn `width` und `height` beide gesetzt sind und keine Referenzbilder verbunden sind. Fehlt einer der beiden Werte, wählt der Beschriftungsdurchlauf den Bildausschnitt selbst, und der angegebene Wert wird ignoriert. | INT | Nein | 16 bis 16384 (Schritt: 16) |
-| `height` | Ausgabehöhe. Nur ihr Seitenverhältnis wird verwendet, und nur wenn `width` und `height` beide gesetzt sind und keine Referenzbilder verbunden sind. | INT | Nein | 16 bis 16384 (Schritt: 16) |
-| `seed` | Der Seed, der zum Sampling der Beschriftung verwendet wird (Standard: 0). | INT | Ja | 0 bis 18446744073709551615 |
-| `max_length` | Maximale Anzahl der pro Beschriftungsdurchlauf generierten Token (Standard: 2048). Fortgeschrittene Eingabe. | INT | Ja | 1 bis 32768 |
-| `temperature` | Sampling-Temperatur; 0 verwendet Greedy-Decoding (Standard: 0.7). Die Standardwerte sind die Sampling-Einstellungen des LoRA. Fortgeschrittene Eingabe. | FLOAT | Ja | 0.0 bis 2.0 (Schritt: 0.01) |
+| `Prompt` | Der kurze Prompt, der erweitert werden soll, oder die Bearbeitungsanfrage, wenn Referenzbilder verbunden sind. Unterstützt mehrzeilige Eingaben und dynamische Prompts. | STRING | Ja | Beliebiger Text |
+| `Breite` | Ausgabebreite. Nur ihr Seitenverhältnis wird verwendet, und nur wenn `Breite` und `Höhe` beide gesetzt sind und keine Referenzbilder verbunden sind. Fehlt einer der beiden Werte, wählt der Beschriftungsdurchlauf den Bildausschnitt selbst, und der angegebene Wert wird ignoriert. | INT | Nein | 16 bis 16384 (Schritt: 16) |
+| `Höhe` | Ausgabehöhe. Nur ihr Seitenverhältnis wird verwendet, und nur wenn `Breite` und `Höhe` beide gesetzt sind und keine Referenzbilder verbunden sind. | INT | Nein | 16 bis 16384 (Schritt: 16) |
+| `Seed` | Der Seed, der zum Sampling der Beschriftung verwendet wird (Standard: 0). | INT | Ja | 0 bis 18446744073709551615 |
+| `maximale_Länge` | Maximale Anzahl der pro Beschriftungsdurchlauf generierten Token (Standard: 2048). Fortgeschrittene Eingabe. | INT | Ja | 1 bis 32768 |
+| `Temperatur` | Sampling-Temperatur; 0 verwendet Greedy-Decoding (Standard: 0.7). Die Standardwerte sind die Sampling-Einstellungen des LoRA. Fortgeschrittene Eingabe. | FLOAT | Ja | 0.0 bis 2.0 (Schritt: 0.01) |
 | `top_k` | Top-k-Sampling-Grenzwert (Standard: 20). Fortgeschrittene Eingabe. | INT | Ja | 0 bis 1000 |
 | `top_p` | Top-p-Sampling-Grenzwert (Standard: 0.8). Fortgeschrittene Eingabe. | FLOAT | Ja | 0.0 bis 1.0 (Schritt: 0.01) |
-| `images` | Erweiterbare Slots für Referenzbilder, bis zu 50; das erste ist das Bild, das bearbeitet wird, und die Reihenfolge entspricht der ReferenceLatent-Kette. Ein Slot kann einen Stapel Bilder aufnehmen, und jedes Bild eines Stapels zählt als eigene Referenz. | AUTOGROW | Nein | 0 bis 50 Slots |
+| `Bilder` | Erweiterbare Slots für Referenzbilder, bis zu 50; das erste ist das Bild, das bearbeitet wird, und die Reihenfolge entspricht der ReferenceLatent-Kette. Ein Slot kann einen Stapel Bilder aufnehmen, und jedes Bild eines Stapels zählt als eigene Referenz. | AUTOGROW | Nein | 0 bis 50 Slots |
 
-**Hinweis:** Das Seitenverhältnis von `width` und `height` wird auf den kleinsten gemeinsamen Nenner gekürzt und auf 1:6 bis 6:1 begrenzt, den Bereich, auf dem das LoRA trainiert wurde. Ohne Referenzbilder fragt der Node das Modell zweimal ab: einmal für eine strukturierte Anweisung im angeforderten Seitenverhältnis, dann für die JSON-Beschriftung, sodass `max_length` für jeden Durchlauf gilt.
+**Hinweis:** Das Seitenverhältnis von `Breite` und `Höhe` wird auf den kleinsten gemeinsamen Nenner gekürzt und auf 1:6 bis 6:1 begrenzt, den Bereich, auf dem das LoRA trainiert wurde. Ohne Referenzbilder fragt der Node das Modell zweimal ab: einmal für eine strukturierte Anweisung im angeforderten Seitenverhältnis, dann für die JSON-Beschriftung, sodass `maximale_Länge` für jeden Durchlauf gilt.
 
 ## Ausgaben
 
@@ -27,7 +27,7 @@ Der Node Ideogram 4.6 Magic Prompt erweitert einen kurzen Prompt zu der struktur
 
 ## Einschränkungen und Beschränkungen
 
-- Der Node löst einen Fehler aus, wenn das Modell kein gültiges JSON zurückgibt. Wählen Sie einen anderen Seed oder erhöhen Sie `max_length`.
+- Der Node löst einen Fehler aus, wenn das Modell kein gültiges JSON zurückgibt. Wählen Sie einen anderen Seed oder erhöhen Sie `maximale_Länge`.
 - Bei Referenzbildern wird das vom Modell gemeldete Ziel-Leinwandverhältnis nicht gelesen: Die Ausgabegröße stammt aus dem Latent.
 - Text auf Objekten bleibt ein eigenes Element. Bei einer Text-zu-Bild-Beschriftung entfernt der Knoten das übergeordnete `aspect_ratio` und das Feld `bbox` jedes Elements, und bei Referenzbildern behalten die Instruktionslisten nur ihre Einträge `type` und `desc`. Die übrigen vom Modell zurückgegebenen Felder werden beibehalten.
 

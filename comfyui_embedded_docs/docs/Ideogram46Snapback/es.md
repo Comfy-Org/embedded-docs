@@ -6,12 +6,12 @@ El nodo Ideogram 4.6 Snapback restaura los píxeles que una edición no cambió 
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `image` | La edición decodificada. | IMAGE | Sí | N/A |
-| `reference` | La imagen que se está editando, es decir, la primera referencia de la edición. | IMAGE | Sí | N/A |
-| `mask` | Áreas que siempre conservan los píxeles editados. Un valor de máscara superior a 0.5 marca un píxel como cambiado; con `shade_match` habilitado, esos píxeles conservan la edición con el color desplazado en lugar de conservar necesariamente sus colores originales. | MASK | No | N/A |
+| `imagen` | La edición decodificada. | IMAGE | Sí | N/A |
+| `referencia` | La imagen que se está editando, es decir, la primera referencia de la edición. | IMAGE | Sí | N/A |
+| `máscara` | Áreas que siempre conservan los píxeles editados. Un valor de máscara superior a 0.5 marca un píxel como cambiado; con `shade_match` habilitado, esos píxeles conservan la edición con el color desplazado en lugar de conservar necesariamente sus colores originales. | MASK | No | N/A |
 | `change_threshold` | Diferencia media de RGB en la escala de 0 a 255, medida después del desenfoque, a partir de la cual un píxel se considera cambiado (predeterminado: 15.0). Entrada avanzada. | FLOAT | Sí | 0.0 a 255.0 (paso: 0.5) |
-| `blur` | Sigma gaussiana, en píxeles, de la imagen de diferencia medida antes del umbral (predeterminado: 8.0). Entrada avanzada. | FLOAT | Sí | 0.0 a 64.0 (paso: 0.5) |
-| `feather` | Ancho en píxeles de la mezcla desde las áreas cambiadas de vuelta a la referencia (predeterminado: 60.0). Entrada avanzada. | FLOAT | Sí | 0.0 a 512.0 (paso: 1.0) |
+| `desenfoque` | Sigma gaussiana, en píxeles, de la imagen de diferencia medida antes del umbral (predeterminado: 8.0). Entrada avanzada. | FLOAT | Sí | 0.0 a 64.0 (paso: 0.5) |
+| `difuminado` | Ancho en píxeles de la mezcla desde las áreas cambiadas de vuelta a la referencia (predeterminado: 60.0). Entrada avanzada. | FLOAT | Sí | 0.0 a 512.0 (paso: 1.0) |
 | `shade_match` | Desplaza los colores de la edición para que coincidan con la referencia justo fuera de las áreas cambiadas (predeterminado: True). Entrada avanzada. | BOOLEAN | Sí | True<br>False |
 
 ## Salidas
@@ -25,7 +25,7 @@ El nodo Ideogram 4.6 Snapback restaura los píxeles que una edición no cambió 
 - Cuando ningún píxel alcanza el umbral y no hay ninguna máscara superior a 0.5 conectada, se devuelve la referencia sin cambios.
 - La coincidencia de tonos necesita más de 50 píxeles en el anillo alrededor de las áreas cambiadas; un anillo de exactamente 50 píxeles no recibe ningún desplazamiento de color.
 - La primera imagen del lote de referencia se usa para cada imagen del lote, y las máscaras se emparejan por índice, reutilizándose la última máscara para las imágenes adicionales.
-- Un `blur` grande falla en imágenes pequeñas: el núcleo de desenfoque mide unos `blur * 8 + 1` píxeles y su relleno por reflexión debe ser menor que la imagen, así que `blur` 64 en una imagen de 256×256 genera un error. Reduce `blur` en esos casos.
+- Un `desenfoque` grande falla en imágenes pequeñas: el núcleo de desenfoque mide unos `blur * 8 + 1` píxeles y su relleno por reflexión debe ser menor que la imagen, así que `desenfoque` 64 en una imagen de 256×256 genera un error. Reduce `desenfoque` en esos casos.
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/es.md)
 

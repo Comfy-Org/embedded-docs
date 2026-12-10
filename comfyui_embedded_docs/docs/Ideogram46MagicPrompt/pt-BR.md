@@ -8,16 +8,16 @@ O nó Ideogram 4.6 Magic Prompt expande um prompt curto para a legenda JSON estr
 |-----------|-------------|-----------|----------|-------|
 | `clip` | Qwen3-VL-8B com a LoRA de magic prompt aplicada. Codifique a legenda com o codificador de texto sem a LoRA. | CLIP | Sim | N/A |
 | `prompt` | O prompt curto a ser expandido, ou a solicitação de edição quando imagens de referência estiverem conectadas. Suporta entrada multilinha e prompts dinâmicos. | STRING | Sim | Qualquer texto |
-| `width` | Largura da saída. Apenas sua proporção é usada, e somente quando `width` e `height` estão ambos definidos e nenhuma imagem de referência está conectada. Se um dos dois valores faltar, a passada de legenda escolhe o enquadramento por conta própria e o valor informado é ignorado. | INT | Não | 16 a 16384 (passo: 16) |
-| `height` | Altura da saída. Apenas sua proporção é usada, e somente quando `width` e `height` estão ambos definidos e nenhuma imagem de referência está conectada. | INT | Não | 16 a 16384 (passo: 16) |
-| `seed` | A seed usada para amostrar a legenda (padrão: 0). | INT | Sim | 0 a 18446744073709551615 |
+| `largura` | Largura da saída. Apenas sua proporção é usada, e somente quando `largura` e `altura` estão ambos definidos e nenhuma imagem de referência está conectada. Se um dos dois valores faltar, a passada de legenda escolhe o enquadramento por conta própria e o valor informado é ignorado. | INT | Não | 16 a 16384 (passo: 16) |
+| `altura` | Altura da saída. Apenas sua proporção é usada, e somente quando `largura` e `altura` estão ambos definidos e nenhuma imagem de referência está conectada. | INT | Não | 16 a 16384 (passo: 16) |
+| `semente` | A seed usada para amostrar a legenda (padrão: 0). | INT | Sim | 0 a 18446744073709551615 |
 | `max_length` | Número máximo de tokens gerados por passada de legenda (padrão: 2048). Entrada avançada. | INT | Sim | 1 a 32768 |
-| `temperature` | Temperatura de amostragem; 0 usa decodificação gulosa (padrão: 0.7). Os padrões são as configurações de amostragem da LoRA. Entrada avançada. | FLOAT | Sim | 0.0 a 2.0 (passo: 0.01) |
+| `temperatura` | Temperatura de amostragem; 0 usa decodificação gulosa (padrão: 0.7). Os padrões são as configurações de amostragem da LoRA. Entrada avançada. | FLOAT | Sim | 0.0 a 2.0 (passo: 0.01) |
 | `top_k` | Corte de amostragem top-k (padrão: 20). Entrada avançada. | INT | Sim | 0 a 1000 |
 | `top_p` | Corte de amostragem top-p (padrão: 0.8). Entrada avançada. | FLOAT | Sim | 0.0 a 1.0 (passo: 0.01) |
-| `images` | Slots de imagens de referência expansíveis, até 50; o primeiro é a imagem que está sendo editada e a ordem corresponde à cadeia ReferenceLatent. Um slot pode conter um lote de imagens, e cada imagem do lote conta como sua própria referência. | AUTOGROW | Não | 0 a 50 slots |
+| `imagens` | Slots de imagens de referência expansíveis, até 50; o primeiro é a imagem que está sendo editada e a ordem corresponde à cadeia ReferenceLatent. Um slot pode conter um lote de imagens, e cada imagem do lote conta como sua própria referência. | AUTOGROW | Não | 0 a 50 slots |
 
-**Observação:** A proporção de `width` e `height` é reduzida aos menores termos e limitada entre 1:6 e 6:1, a faixa na qual a LoRA foi treinada. Sem imagens de referência, o nó consulta o modelo duas vezes: uma vez para um resumo estruturado na proporção solicitada, depois para a legenda JSON, então `max_length` se aplica a cada passada.
+**Observação:** A proporção de `largura` e `altura` é reduzida aos menores termos e limitada entre 1:6 e 6:1, a faixa na qual a LoRA foi treinada. Sem imagens de referência, o nó consulta o modelo duas vezes: uma vez para um resumo estruturado na proporção solicitada, depois para a legenda JSON, então `max_length` se aplica a cada passada.
 
 ## Saídas
 

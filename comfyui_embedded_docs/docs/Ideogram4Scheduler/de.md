@@ -11,7 +11,7 @@ Der Ideogram 4 Scheduler-Node generiert eine Sequenz von Sigma-Werten (Rauschpeg
 | `height` | Die Höhe des Bildes in Pixeln (Standard: 1024). Die Auflösung relativ zu einer 512×512-Referenz verschiebt den Rauschzeitplan. | INT | Ja | 256 bis 8192 (Schritt: 16) |
 | `mu` | Der Mittelwert-Parameter für die logit-normale Verteilung, der den zentralen Rauschpegel steuert (Standard: 0.0). Verwenden Sie 1.25 für Ideogram 4.6. | FLOAT | Ja | -10.0 bis 10.0 (Schritt: 0.05) |
 | `std` | Der Standardabweichungs-Parameter für die logit-normale Verteilung, der die Streuung der Rauschpegel steuert (Standard: 1.75). Verwenden Sie 2.25 für Ideogram 4.6. | FLOAT | Ja | 0.1 bis 5.0 (Schritt: 0.05) |
-| `alpha` | Auflösungsverschiebung des Zeitplan-Mittelwerts, angewendet als `mu + alpha * log((width × height) / (512 × 512))` (Standard: 0.5). Verwenden Sie 0.25 für Ideogram 4.6. | FLOAT | Nein | 0.0 bis 2.0 (Schritt: 0.05) |
+| `Alpha` | Auflösungsverschiebung des Zeitplan-Mittelwerts, angewendet als `mu + alpha * log((width × height) / (512 × 512))` (Standard: 0.5). Verwenden Sie 0.25 für Ideogram 4.6. | FLOAT | Nein | 0.0 bis 2.0 (Schritt: 0.05) |
 
 Hinweis: Der Zeitplan wird aus einer logit-normalen Verteilung über die Referenzzeit abgeleitet. Der Auflösungsterm gleich `alpha * log((width × height) / (512 × 512))` wird zu `mu` addiert, sodass größere oder kleinere Bilder den Zeitplan relativ zu einer 512×512-Referenz beim selben `mu`-Wert verschieben; bei `alpha` = 0 ist der Term bei jeder Bildgröße null. Ideogram 4 ist der Referenzzeitplan; für Ideogram 4.6 verwenden Sie `steps` 12, `mu` 1.25, `std` 2.25 und `alpha` 0.25.
 

@@ -7,17 +7,17 @@ Ideogram 4.6 Magic Prompt düğümü, kısa bir istemi Ideogram 4.6'nın okuduğ
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
 | `clip` | Qwen3-VL-8B'ye magic prompt LoRA'sı uygulanmış. Başlığı, LoRA olmadan metin kodlayıcı ile kodlayın. | CLIP | Evet | N/A |
-| `prompt` | Genişletilecek kısa istem veya referans görüntüler bağlandığında düzenleme isteği. Çok satırlı girişi ve dinamik istemleri destekler. | STRING | Evet | Herhangi bir metin |
-| `width` | Çıktı genişliği. Yalnızca en-boy oranı kullanılır ve yalnızca `width` ile `height` birlikte ayarlanmışsa ve referans görüntü bağlı değilse. İki değerden biri eksikse başlık geçişi çerçevelemeyi kendisi seçer ve verilen değer yok sayılır. | INT | Hayır | 16 ile 16384 arası (adım: 16) |
-| `height` | Çıktı yüksekliği. Yalnızca en-boy oranı kullanılır ve yalnızca `width` ile `height` birlikte ayarlanmışsa ve referans görüntü bağlı değilse. | INT | Hayır | 16 ile 16384 arası (adım: 16) |
-| `seed` | Başlığı örneklemek için kullanılan tohum (varsayılan: 0). | INT | Evet | 0 ile 18446744073709551615 arası |
+| `istem` | Genişletilecek kısa istem veya referans görüntüler bağlandığında düzenleme isteği. Çok satırlı girişi ve dinamik istemleri destekler. | STRING | Evet | Herhangi bir metin |
+| `genişlik` | Çıktı genişliği. Yalnızca en-boy oranı kullanılır ve yalnızca `genişlik` ile `yükseklik` birlikte ayarlanmışsa ve referans görüntü bağlı değilse. İki değerden biri eksikse başlık geçişi çerçevelemeyi kendisi seçer ve verilen değer yok sayılır. | INT | Hayır | 16 ile 16384 arası (adım: 16) |
+| `yükseklik` | Çıktı yüksekliği. Yalnızca en-boy oranı kullanılır ve yalnızca `genişlik` ile `yükseklik` birlikte ayarlanmışsa ve referans görüntü bağlı değilse. | INT | Hayır | 16 ile 16384 arası (adım: 16) |
+| `tohum` | Başlığı örneklemek için kullanılan tohum (varsayılan: 0). | INT | Evet | 0 ile 18446744073709551615 arası |
 | `max_length` | Başlık geçişi başına oluşturulan maksimum token sayısı (varsayılan: 2048). Gelişmiş girdi. | INT | Evet | 1 ile 32768 arası |
-| `temperature` | Örnekleme sıcaklığı; 0 açgözlü kod çözme kullanır (varsayılan: 0.7). Varsayılanlar LoRA'nın örnekleme ayarlarıdır. Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 2.0 arası (adım: 0.01) |
+| `sıcaklık` | Örnekleme sıcaklığı; 0 açgözlü kod çözme kullanır (varsayılan: 0.7). Varsayılanlar LoRA'nın örnekleme ayarlarıdır. Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 2.0 arası (adım: 0.01) |
 | `top_k` | Top-k örnekleme kesme değeri (varsayılan: 20). Gelişmiş girdi. | INT | Evet | 0 ile 1000 arası |
 | `top_p` | Top-p örnekleme kesme değeri (varsayılan: 0.8). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 1.0 arası (adım: 0.01) |
-| `images` | Büyütülebilir referans görüntü yuvaları, en fazla 50; ilki düzenlenen görüntüdür ve sıra ReferenceLatent zinciriyle eşleşir. Bir yuva bir görüntü grubu barındırabilir ve gruptaki her görüntü ayrı bir referans sayılır. | AUTOGROW | Hayır | 0 ile 50 yuva arası |
+| `görüntüler` | Büyütülebilir referans görüntü yuvaları, en fazla 50; ilki düzenlenen görüntüdür ve sıra ReferenceLatent zinciriyle eşleşir. Bir yuva bir görüntü grubu barındırabilir ve gruptaki her görüntü ayrı bir referans sayılır. | AUTOGROW | Hayır | 0 ile 50 yuva arası |
 
-**Not:** `width` ve `height` değerlerinin en-boy oranı en düşük terimlere indirgenir ve LoRA'nın eğitildiği aralık olan 1:6 ile 6:1 arasına sıkıştırılır. Referans görüntü olmadan düğüm modelden iki kez ister: bir kez istenen en-boy oranında yapılandırılmış bir özet için, ardından JSON başlığı için, böylece `max_length` her geçiş için geçerlidir.
+**Not:** `genişlik` ve `yükseklik` değerlerinin en-boy oranı en düşük terimlere indirgenir ve LoRA'nın eğitildiği aralık olan 1:6 ile 6:1 arasına sıkıştırılır. Referans görüntü olmadan düğüm modelden iki kez ister: bir kez istenen en-boy oranında yapılandırılmış bir özet için, ardından JSON başlığı için, böylece `max_length` her geçiş için geçerlidir.
 
 ## Çıktılar
 

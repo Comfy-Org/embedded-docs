@@ -6,12 +6,12 @@ Der Ideogram 4.6 Snapback-Node stellt die Pixel, die eine Bearbeitung nicht ver�
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `image` | Die decodierte Bearbeitung. | IMAGE | Ja | N/A |
-| `reference` | Das Bild, das bearbeitet wird, also die erste Referenz der Bearbeitung. | IMAGE | Ja | N/A |
+| `Bild` | Die decodierte Bearbeitung. | IMAGE | Ja | N/A |
+| `Referenz` | Das Bild, das bearbeitet wird, also die erste Referenz der Bearbeitung. | IMAGE | Ja | N/A |
 | `mask` | Bereiche, die stets die bearbeiteten Pixel behalten. Ein Maskenwert über 0.5 markiert ein Pixel als verändert; bei aktiviertem `shade_match` behalten diese Pixel die farbverschobene Bearbeitung statt zwangsläufig ihre ursprünglichen Farben. | MASK | Nein | N/A |
 | `change_threshold` | Mittlere RGB-Differenz auf der Skala 0 bis 255, gemessen nach dem Weichzeichnen, ab der ein Pixel als verändert gilt (Standard: 15.0). Erweiterte Eingabe. | FLOAT | Ja | 0.0 bis 255.0 (Schritt: 0.5) |
-| `blur` | Gauß-Sigma in Pixeln des Differenzbilds, das vor der Schwellenwertbildung gemessen wird (Standard: 8.0). Erweiterte Eingabe. | FLOAT | Ja | 0.0 bis 64.0 (Schritt: 0.5) |
-| `feather` | Breite in Pixeln der Überblendung von den veränderten Bereichen zurück zur Referenz (Standard: 60.0). Erweiterte Eingabe. | FLOAT | Ja | 0.0 bis 512.0 (Schritt: 1.0) |
+| `Weichzeichnen` | Gauß-Sigma in Pixeln des Differenzbilds, das vor der Schwellenwertbildung gemessen wird (Standard: 8.0). Erweiterte Eingabe. | FLOAT | Ja | 0.0 bis 64.0 (Schritt: 0.5) |
+| `Weiche Kante` | Breite in Pixeln der Überblendung von den veränderten Bereichen zurück zur Referenz (Standard: 60.0). Erweiterte Eingabe. | FLOAT | Ja | 0.0 bis 512.0 (Schritt: 1.0) |
 | `shade_match` | Verschiebt die Farben der Bearbeitung, damit sie direkt außerhalb der veränderten Bereiche zur Referenz passen (Standard: True). Erweiterte Eingabe. | BOOLEAN | Ja | True<br>False |
 
 ## Ausgaben
@@ -25,7 +25,7 @@ Der Ideogram 4.6 Snapback-Node stellt die Pixel, die eine Bearbeitung nicht ver�
 - Wenn kein Pixel den Schwellenwert erreicht und keine Maske über 0.5 verbunden ist, wird die Referenz unverändert zurückgegeben.
 - Die Farbanpassung benötigt mehr als 50 Pixel im Ring um die veränderten Bereiche; ein Ring aus genau 50 Pixeln erhält keine Farbverschiebung.
 - Das erste Bild des Referenz-Batches wird für jedes Bild im Batch verwendet, und Masken werden nach Index zugeordnet, wobei die letzte Maske für zusätzliche Bilder wiederverwendet wird.
-- Ein großes `blur` schlägt bei kleinen Bildern fehl: Der Weichzeichner-Kernel ist etwa `blur * 8 + 1` Pixel breit, und seine Reflexionsauffüllung muss kleiner als die Bildabmessung sein; `blur` 64 bei einem 256×256-Bild führt daher zu einem Fehler. Verringere in diesem Fall `blur`.
+- Ein großes `Weichzeichnen` schlägt bei kleinen Bildern fehl: Der Weichzeichner-Kernel ist etwa `blur * 8 + 1` Pixel breit, und seine Reflexionsauffüllung muss kleiner als die Bildabmessung sein; `Weichzeichnen` 64 bei einem 256×256-Bild führt daher zu einem Fehler. Verringere in diesem Fall `Weichzeichnen`.
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/de.md)
 

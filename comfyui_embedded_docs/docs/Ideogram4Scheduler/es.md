@@ -11,7 +11,7 @@ El nodo Ideogram 4 Scheduler genera una secuencia de valores sigma (niveles de r
 | `alto` | El alto de la imagen en píxeles (predeterminado: 1024). La resolución relativa a una referencia de 512×512 desplaza la programación de ruido. | INT | Sí | 256 a 8192 (paso: 16) |
 | `mu` | El parámetro de media de la distribución logit-normal, que controla el nivel de ruido central (predeterminado: 0.0). Utilice 1.25 para Ideogram 4.6. | FLOAT | Sí | -10.0 a 10.0 (paso: 0.05) |
 | `std` | El parámetro de desviación estándar de la distribución logit-normal, que controla la dispersión de los niveles de ruido (predeterminado: 1.75). Utilice 2.25 para Ideogram 4.6. | FLOAT | Sí | 0.1 a 5.0 (paso: 0.05) |
-| `alpha` | Desplazamiento de resolución de la media de la programación, aplicado como `mu + alpha * log((width × height) / (512 × 512))` (predeterminado: 0.5). Utilice 0.25 para Ideogram 4.6. | FLOAT | No | 0.0 a 2.0 (paso: 0.05) |
+| `alfa` | Desplazamiento de resolución de la media de la programación, aplicado como `mu + alpha * log((width × height) / (512 × 512))` (predeterminado: 0.5). Utilice 0.25 para Ideogram 4.6. | FLOAT | No | 0.0 a 2.0 (paso: 0.05) |
 
 Nota: La programación se deriva de una distribución logit-normal sobre el tiempo de referencia. El término de resolución igual a `alpha * log((width × height) / (512 × 512))` se suma a `mu`, por lo que las imágenes más grandes o más pequeñas desplazan la programación con respecto a una referencia de 512×512 con el mismo valor de `mu`; con `alpha` en 0, el término es cero en todos los tamaños de imagen. Ideogram 4 es la programación de referencia; para Ideogram 4.6 utilice `steps` 12, `mu` 1.25, `std` 2.25 y `alpha` 0.25.
 

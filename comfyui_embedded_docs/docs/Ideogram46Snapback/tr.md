@@ -6,12 +6,12 @@ Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `image` | Çözümlenmiş düzenleme. | IMAGE | Evet | N/A |
-| `reference` | Düzenlenen görüntü, yani düzenlemenin ilk referansı. | IMAGE | Evet | N/A |
-| `mask` | Her zaman düzenlenmiş pikselleri koruyan alanlar. 0.5'in üzerindeki maske değeri bir pikseli değişmiş olarak işaretler; `shade_match` etkinleştirildiğinde bu pikseller, orijinal renkleri yerine renk kaydırılmış düzenlemeyi korur. | MASK | Hayır | N/A |
+| `görüntü` | Çözümlenmiş düzenleme. | IMAGE | Evet | N/A |
+| `referans` | Düzenlenen görüntü, yani düzenlemenin ilk referansı. | IMAGE | Evet | N/A |
+| `maske` | Her zaman düzenlenmiş pikselleri koruyan alanlar. 0.5'in üzerindeki maske değeri bir pikseli değişmiş olarak işaretler; `shade_match` etkinleştirildiğinde bu pikseller, orijinal renkleri yerine renk kaydırılmış düzenlemeyi korur. | MASK | Hayır | N/A |
 | `change_threshold` | 0 ile 255 ölçeğinde, bulanıklaştırma sonrası ölçülen ve bir pikselin değişmiş sayıldığı ortalama RGB farkı (varsayılan: 15.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 255.0 arası (adım: 0.5) |
-| `blur` | Eşik öncesi ölçülen fark görüntüsünün piksel cinsinden Gauss sigma değeri (varsayılan: 8.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 64.0 arası (adım: 0.5) |
-| `feather` | Değişen alanlardan referansa geri karışımın piksel cinsinden genişliği (varsayılan: 60.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 512.0 arası (adım: 1.0) |
+| `bulanıklaştırma` | Eşik öncesi ölçülen fark görüntüsünün piksel cinsinden Gauss sigma değeri (varsayılan: 8.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 64.0 arası (adım: 0.5) |
+| `kenar yumuşatma` | Değişen alanlardan referansa geri karışımın piksel cinsinden genişliği (varsayılan: 60.0). Gelişmiş girdi. | FLOAT | Evet | 0.0 ile 512.0 arası (adım: 1.0) |
 | `shade_match` | Değişen alanların hemen dışında düzenlemenin renklerini referansla eşleşecek şekilde kaydır (varsayılan: True). Gelişmiş girdi. | BOOLEAN | Evet | True<br>False |
 
 ## Çıktılar
@@ -25,7 +25,7 @@ Ideogram 4.6 Snapback düğümü, bir düzenlemenin değiştirmediği pikselleri
 - Hiçbir piksel eşiğe ulaşmadığında ve 0.5'in üzerinde maske bağlı olmadığında, referans değiştirilmeden döndürülür.
 - Gölge eşleştirme, değişen alanların etrafındaki halkada 50'den fazla piksel gerektirir; tam olarak 50 pikselden oluşan bir halka renk kaydırması almaz.
 - Referans grubunun ilk görüntüsü, gruptaki her görüntü için kullanılır ve maskeler dizine göre eşleştirilir, son maske ekstra görüntüler için yeniden kullanılır.
-- Büyük `blur` değeri küçük görüntülerde hata verir: bulanıklaştırma çekirdeği yaklaşık `blur * 8 + 1` piksel genişliğindedir ve yansıma dolgusu görüntü boyutundan küçük olmalıdır; bu yüzden 256×256 bir görüntüde `blur` 64 hata üretir. Bu durumda `blur` değerini düşürün.
+- Büyük `bulanıklaştırma` değeri küçük görüntülerde hata verir: bulanıklaştırma çekirdeği yaklaşık `blur * 8 + 1` piksel genişliğindedir ve yansıma dolgusu görüntü boyutundan küçük olmalıdır; bu yüzden 256×256 bir görüntüde `bulanıklaştırma` 64 hata üretir. Bu durumda `bulanıklaştırma` değerini düşürün.
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Ideogram46Snapback/tr.md)
 
