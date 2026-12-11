@@ -17,7 +17,7 @@ Selecting a `plan_mode` determines whether the arrangement plan is written by th
 | `duration` | Maximum duration in seconds. The song can finish earlier (default: 30). | FLOAT | Yes | 0.08 to 600 (step 0.04) |
 | `seed` | The random seed that controls generation (default: 0). | INT | Yes | 0 to 18446744073709551615 |
 | `use_abc` | Generate a score here if the ABC input is empty (default: False). Advanced setting. | BOOLEAN | Yes | True<br>False |
-| `abc` | Connect Generate ABC, paste a score, or leave it empty for music without a score (default: empty). | STRING | No | Multiline text |
+| `abc` | Connect the score from Generate ABC, paste a score, or leave it empty. With `use_abc` enabled an empty score is generated here; with `use_abc` disabled an empty score gives music without a score (default: empty). | STRING | No | Multiline text |
 | `music_temperature` | Sampling temperature for the music stage. Lower values give more predictable music (default: 1.0). Optional advanced setting. | FLOAT | No | 0.05 to 2.0 (step 0.05) |
 | `music_top_k` | Number of highest probability tokens kept by the music stage (default: 100). Optional advanced setting. | INT | No | 1 to 1000 |
 | `music_top_p` | Nucleus sampling probability for the music stage (default: 0.95). Optional advanced setting. | FLOAT | No | 0.01 to 1.0 (step 0.01) |
@@ -48,7 +48,7 @@ These inputs appear when `plan_mode` is set to `use supplied plan`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `plan` | The YAML plan to use. Write a plan, connect the `plan` output of ACE Music Flash Generate ABC, or leave it empty (default: empty). | STRING | No | Multiline text |
+| `plan` | The YAML plan to use. Write one, or connect the `plan` output of ACE Music Flash Generate ABC. Leave it empty and the model writes a plan instead, and the `duration` input replaces any `duration:` line written in the plan (default: empty). | STRING | No | Multiline text |
 
 ## Outputs
 

@@ -1,17 +1,17 @@
 # Empty ACE Music Flash Latent Audio
 
-为 ACE Music v1 Flash 模型创建一个空的音频 latent，其大小按请求的秒数设置。将其连接到需要 latent 的位置，以便采样器和解码器在与 ACE Music Flash Generate Music 生成的音乐长度匹配的画布上工作。
+为 ACE Music v1 Flash 模型创建一个空的音频 latent，其长度按请求的秒数设置。将 latent 连接到需要 latent 的位置，并将 ACE Music Flash Generate Music 的 `seconds` 输出连接到此节点的 `seconds` 输入，以便当歌曲在达到最大时长之前结束时，latent 仍能与歌曲匹配。
 
 ## 输入
 
 | 参数 | 描述 | 数据类型 | 必填 | 范围 |
 |-----------|-------------|-----------|----------|-------|
-| `seconds` | 音频 latent 的长度（秒）（默认：30）。 | FLOAT | 是 | 0.04 到 600（步长 0.04） |
+| `seconds` | 音频 latent 的长度，单位为秒（默认：30）。 | FLOAT | 是 | 0.04 到 600（步长 0.04） |
 | `batch_size` | 批次中的 latent 样本数量（默认：1）。 | INT | 是 | 1 到 4096 |
 
 ## 输出
 
-| 输出名 | 描述 | 数据类型 |
+| 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
 | `LATENT` | 空音频 latent，具有 128 个通道，每 1/25 秒音频对应一帧。 | LATENT |
 

@@ -42,14 +42,14 @@ These inputs appear when `plan_mode` is set to `use supplied plan`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `plan` | The YAML plan to use. Write a plan, connect the `plan` output of this node, or leave it empty (default: empty). | STRING | No | Multiline text |
+| `plan` | The YAML plan to use. Write one, or connect the `plan` output of a separate ACE Music Flash Generate ABC node, because connecting this node's own output creates a dependency cycle. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line written in the plan (default: empty). | STRING | No | Multiline text |
 
 ## Outputs
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
 | `abc` | The generated score in ABC notation. Edit it or connect it to the `abc` input of ACE Music Flash Generate Music. | STRING |
-| `plan` | The YAML plan produced by the language model, with the opening thinking block removed. | STRING |
+| `plan` | The plan used for the song. In `generate` mode the language model writes it; in `use supplied plan` mode it is the plan you supplied, with its `duration:` line set to this node's `duration`. | STRING |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/AceMusicFlashGenerateABC/en.md)
 

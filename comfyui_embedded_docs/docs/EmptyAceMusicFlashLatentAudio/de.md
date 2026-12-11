@@ -1,6 +1,6 @@
 # Empty ACE Music Flash Latent Audio
 
-Erstellt ein leeres Audio-Latent für das ACE Music v1 Flash-Modell, dimensioniert auf die angeforderte Anzahl von Sekunden. Verbinden Sie es dort, wo ein Latent erwartet wird, damit Sampler und Decoder auf einer Arbeitsfläche arbeiten, die der von ACE Music Flash Generate Music erzeugten Musiklänge entspricht.
+Erstellt ein leeres Audio-Latent für das ACE Music v1 Flash Modell, dimensioniert auf die angeforderte Anzahl von Sekunden. Verbinden Sie das Latent dort, wo ein Latent erwartet wird, und verbinden Sie die `seconds`-Ausgabe von ACE Music Flash Generate Music mit dem `seconds`-Eingang dieses Nodes, damit das Latent weiterhin zum Song passt, wenn er vor der maximalen Dauer endet.
 
 ## Eingaben
 

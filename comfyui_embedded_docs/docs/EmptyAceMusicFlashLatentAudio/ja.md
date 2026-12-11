@@ -1,19 +1,19 @@
 # Empty ACE Music Flash Latent Audio
 
-ACE Music v1 Flash モデル用に、指定された秒数に合わせたサイズの空のオーディオ latent を作成します。latent が想定される入力に接続してください。これにより、サンプラーとデコーダーは、ACE Music Flash Generate Music が生成する音楽の長さに一致するキャンバス上で動作します。
+ACE Music v1 Flash モデル用の空のオーディオ潜在変数を、指定された秒数に合わせたサイズで作成します。潜在変数が期待される箇所にこの潜在変数を接続し、曲が最大時間より前に終了した場合でも潜在変数が曲と一致するように、ACE Music Flash Generate Music の `seconds` 出力をこのノードの `seconds` 入力に接続してください。
 
 ## 入力
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 |-----------|-------------|-----------|----------|-------|
-| `seconds` | オーディオ latent の長さ（秒）（デフォルト: 30）。 | FLOAT | はい | 0.04～600（ステップ 0.04） |
-| `batch_size` | バッチ内の latent サンプル数（デフォルト: 1）。 | INT | はい | 1～4096 |
+| `seconds` | オーディオ潜在変数の長さ（秒、デフォルト: 30）。 | FLOAT | はい | 0.04～600（ステップ 0.04） |
+| `batch_size` | バッチ内の潜在変数サンプル数（デフォルト: 1）。 | INT | はい | 1～4096 |
 
 ## 出力
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `LATENT` | 空のオーディオ latent。128 チャンネルを持ち、オーディオ 1/25 秒ごとに 1 フレームです。 | LATENT |
+| `LATENT` | 空のオーディオ潜在変数です。128 チャンネルを持ち、オーディオ 1/25 秒あたり 1 フレームです。 | LATENT |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/EmptyAceMusicFlashLatentAudio/ja.md)
 

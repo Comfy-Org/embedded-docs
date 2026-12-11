@@ -1,6 +1,6 @@
 # Empty ACE Music Flash Latent Audio
 
-Creates an empty audio latent for the ACE Music v1 Flash model, sized to the requested number of seconds. Connect it where a latent is expected so the sampler and decoder work on a canvas that matches the music length produced by ACE Music Flash Generate Music.
+Creates an empty audio latent for the ACE Music v1 Flash model, sized to the requested number of seconds. Connect the latent where a latent is expected, and connect the `seconds` output of ACE Music Flash Generate Music to this node's `seconds` input so the latent still matches the song when it ends before the maximum duration.
 
 ## Inputs
 

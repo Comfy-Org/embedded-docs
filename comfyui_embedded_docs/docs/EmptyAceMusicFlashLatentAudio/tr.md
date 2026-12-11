@@ -1,19 +1,19 @@
 # Empty ACE Music Flash Latent Audio
 
-ACE Music v1 Flash modeli için istenen saniye sayısına göre boyutlandırılmış boş bir ses latent'i oluşturur. Örnekleyici ve kod çözücünün, ACE Music Flash Generate Music tarafından üretilen müzik uzunluğuyla eşleşen bir tuval üzerinde çalışması için latent beklenen yere bağlayın.
+ACE Music v1 Flash modeli için istenen saniye sayısına göre boyutlandırılmış boş bir ses latentı oluşturur. Latentı, latent beklenen yere bağlayın ve şarkı maksimum süreden önce bittiğinde latentın şarkıyla hâlâ eşleşmesi için ACE Music Flash Generate Music düğümünün `seconds` çıktısını bu düğümün `seconds` girdisine bağlayın.
 
 ## Girdiler
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `seconds` | Ses latent'inin saniye cinsinden uzunluğu (varsayılan: 30). | FLOAT | Evet | 0.04 ile 600 arası (adım: 0.04) |
-| `batch_size` | Partideki latent örnek sayısı (varsayılan: 1). | INT | Evet | 1 ile 4096 arası |
+| `seconds` | Ses latentının saniye cinsinden uzunluğu (varsayılan: 30). | FLOAT | Evet | 0.04 ile 600 arası (adım: 0.04) |
+| `batch_size` | Toplu işteki latent örneklerinin sayısı (varsayılan: 1). | INT | Evet | 1 ile 4096 arası |
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `LATENT` | Boş ses latent'i; 128 kanala ve sesin her 1/25 saniyesi başına bir çerçeveye sahiptir. | LATENT |
+| `LATENT` | Boş ses latentı; 128 kanal ve sesin her 1/25 saniyesi için bir kare içerir. | LATENT |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/EmptyAceMusicFlashLatentAudio/tr.md)
 

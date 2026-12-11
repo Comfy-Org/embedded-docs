@@ -1,12 +1,12 @@
 # Empty ACE Music Flash Latent Audio
 
-Crea un latente audio vuoto per il modello ACE Music v1 Flash, dimensionato in base al numero di secondi richiesto. Collegalo dove è previsto un latente, in modo che il sampler e il decoder lavorino su un canvas che corrisponda alla durata della musica prodotta da ACE Music Flash Generate Music.
+Crea un latente audio vuoto per il modello ACE Music v1 Flash, dimensionato per il numero di secondi richiesto. Collega il latente dove è previsto un latente e collega l'output `seconds` di ACE Music Flash Generate Music all'input `seconds` di questo nodo, in modo che il latente corrisponda ancora al brano quando questo termina prima della durata massima.
 
 ## Input
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `seconds` | Durata del latente audio in secondi (predefinito: 30). | FLOAT | Sì | 0.04 a 600 (passo: 0.04) |
+| `seconds` | Lunghezza del latente audio in secondi (predefinito: 30). | FLOAT | Sì | 0.04 a 600 (passo 0.04) |
 | `batch_size` | Numero di campioni latenti nel batch (predefinito: 1). | INT | Sì | 1 a 4096 |
 
 ## Output

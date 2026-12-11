@@ -1,6 +1,6 @@
 # ACE Music Flash Generate Music
 
-Convierte una descripción y una letra en acondicionamiento de audio para el modelo ACE Music v1 Flash, genera tokens de música a partir del texto e informa cuántos segundos de audio cubren esos tokens. El acondicionamiento y la longitud devuelta alimentan la ruta de muestreo: conecte `seconds` a Empty ACE Music Flash Latent Audio para que el latente vacío coincida con la música generada.
+Convierte una descripción y letras en acondicionamiento de audio para el modelo ACE Music v1 Flash, generando tokens de música a partir del texto e informando cuántos segundos de audio cubren esos tokens. El acondicionamiento y la longitud devuelta alimentan la ruta de muestreo: conecte `seconds` a Empty ACE Music Flash Latent Audio para que el latente vacío coincida con la música generada.
 
 ## Entradas
 
@@ -8,54 +8,54 @@ Seleccionar un `plan_mode` determina si el plan de arreglo lo escribe el modelo 
 
 ### Entradas comunes
 
-| Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|-----------|----------|-------|
-| `plan_mode` | Cómo se produce el plan YAML: `generate` solicita al modelo de lenguaje que escriba un plan; `use supplied plan` toma en su lugar el plan que usted escriba o conecte. | DYNAMIC_COMBO | No | `"generate"`<br>`"use supplied plan"` |
-| `clip` | El modelo CLIP de ACE Music Flash que tokeniza la descripción, la letra y la partitura, y codifica los tokens de música generados. | CLIP | Sí | N/A |
-| `caption` | Descripción de la música que se va a generar, por ejemplo, género, estado de ánimo, instrumentos y tempo. Admite entrada multilínea y prompts dinámicos. | STRING | Sí | Texto cualquiera |
-| `lyrics` | La letra que se va a cantar. Admite entrada multilínea y prompts dinámicos. | STRING | Sí | Texto cualquiera |
-| `duration` | Duración máxima en segundos. La canción puede terminar antes (predeterminado: 30). | FLOAT | Sí | 0.08 a 600 (paso: 0.04) |
+| Parámetro | Descripción | Tipo de dato | Requerido | Rango |
+|-----------|-------------|--------------|-----------|-------|
+| `plan_mode` | Cómo se produce el plan YAML: `generate` solicita al modelo de lenguaje que escriba un plan, `use supplied plan` toma el plan que usted escriba o conecte en su lugar. | DYNAMIC_COMBO | No | `"generate"`<br>`"use supplied plan"` |
+| `clip` | El modelo CLIP de ACE Music Flash que tokeniza la descripción, las letras y la partitura, y codifica los tokens de música generados. | CLIP | Sí | N/A |
+| `caption` | Descripción de la música a generar, por ejemplo género, estado de ánimo, instrumentos y tempo. Admite entrada multilínea y prompts dinámicos. | STRING | Sí | Cualquier texto |
+| `lyrics` | Las letras a cantar. Admite entrada multilínea y prompts dinámicos. | STRING | Sí | Cualquier texto |
+| `duration` | Duración máxima en segundos. La canción puede terminar antes (predeterminado: 30). | FLOAT | Sí | 0.08 a 600 (paso 0.04) |
 | `seed` | La semilla aleatoria que controla la generación (predeterminado: 0). | INT | Sí | 0 a 18446744073709551615 |
-| `use_abc` | Genere una partitura aquí si la entrada ABC está vacía (predeterminado: False). Ajuste avanzado. | BOOLEAN | Sí | True<br>False |
-| `abc` | Conecte Generate ABC, pegue una partitura o déjelo vacío para música sin partitura (predeterminado: vacío). | STRING | No | Texto multilínea |
-| `music_temperature` | Temperatura de muestreo para la etapa de música. Los valores más bajos producen música más predecible (predeterminado: 1.0). Ajuste avanzado opcional. | FLOAT | No | 0.05 a 2.0 (paso: 0.05) |
-| `music_top_k` | Número de tokens de mayor probabilidad que conserva la etapa de música (predeterminado: 100). Ajuste avanzado opcional. | INT | No | 1 a 1000 |
-| `music_top_p` | Probabilidad de muestreo de núcleo para la etapa de música (predeterminado: 0.95). Ajuste avanzado opcional. | FLOAT | No | 0.01 a 1.0 (paso: 0.01) |
-| `music_repetition_penalty` | Penalización por repetición aplicada por la etapa de música (predeterminado: 1.2). Ajuste avanzado opcional. | FLOAT | No | 1.0 a 2.0 (paso: 0.005) |
-| `music_penalty_window` | Número de tokens recientes que se comprueban por repetición en la etapa de música (predeterminado: 50). Cero desactiva la penalización. Ajuste avanzado opcional. | INT | No | 0 a 100 |
-| `abc_temperature` | Temperatura de muestreo para la etapa de partitura, que se usa cuando aquí se genera una partitura (predeterminado: 0.7). Ajuste avanzado opcional. | FLOAT | No | 0.05 a 2.0 (paso: 0.05) |
-| `abc_top_k` | Número de tokens de mayor probabilidad que conserva la etapa de partitura (predeterminado: 30). Ajuste avanzado opcional. | INT | No | 1 a 1000 |
-| `abc_top_p` | Probabilidad de muestreo de núcleo para la etapa de partitura (predeterminado: 0.9). Ajuste avanzado opcional. | FLOAT | No | 0.01 a 1.0 (paso: 0.01) |
-| `abc_repetition_penalty` | Penalización por repetición aplicada por la etapa de partitura (predeterminado: 1.005). Ajuste avanzado opcional. | FLOAT | No | 1.0 a 2.0 (paso: 0.005) |
-| `abc_penalty_window` | Número de tokens recientes que se comprueban por repetición en la etapa de partitura (predeterminado: 100). Cero desactiva la penalización. Ajuste avanzado opcional. | INT | No | 0 a 100 |
-| `loop_depth` | Número de pasadas por las capas compartidas del modelo de lenguaje para cada token generado (predeterminado: 2). Ajuste avanzado opcional. | INT | No | 1 a 20 |
+| `use_abc` | Generar una partitura aquí si la entrada ABC está vacía (predeterminado: False). Configuración avanzada. | BOOLEAN | Sí | True<br>False |
+| `abc` | Conecte la partitura desde Generate ABC, pegue una partitura o déjela vacía. Con `use_abc` habilitado, aquí se genera una partitura vacía; con `use_abc` deshabilitado, una partitura vacía produce música sin partitura (predeterminado: vacío). | STRING | No | Texto multilínea |
+| `music_temperature` | Temperatura de muestreo para la etapa de música. Valores más bajos producen música más predecible (predeterminado: 1.0). Configuración avanzada opcional. | FLOAT | No | 0.05 a 2.0 (paso 0.05) |
+| `music_top_k` | Número de tokens de mayor probabilidad conservados por la etapa de música (predeterminado: 100). Configuración avanzada opcional. | INT | No | 1 a 1000 |
+| `music_top_p` | Probabilidad de muestreo de núcleo para la etapa de música (predeterminado: 0.95). Configuración avanzada opcional. | FLOAT | No | 0.01 a 1.0 (paso 0.01) |
+| `music_repetition_penalty` | Penalización por repetición aplicada por la etapa de música (predeterminado: 1.2). Configuración avanzada opcional. | FLOAT | No | 1.0 a 2.0 (paso 0.005) |
+| `music_penalty_window` | Número de tokens recientes verificados por repetición en la etapa de música (predeterminado: 50). Cero deshabilita la penalización. Configuración avanzada opcional. | INT | No | 0 a 100 |
+| `abc_temperature` | Temperatura de muestreo para la etapa de partitura, utilizada cuando se genera una partitura aquí (predeterminado: 0.7). Configuración avanzada opcional. | FLOAT | No | 0.05 a 2.0 (paso 0.05) |
+| `abc_top_k` | Número de tokens de mayor probabilidad conservados por la etapa de partitura (predeterminado: 30). Configuración avanzada opcional. | INT | No | 1 a 1000 |
+| `abc_top_p` | Probabilidad de muestreo de núcleo para la etapa de partitura (predeterminado: 0.9). Configuración avanzada opcional. | FLOAT | No | 0.01 a 1.0 (paso 0.01) |
+| `abc_repetition_penalty` | Penalización por repetición aplicada por la etapa de partitura (predeterminado: 1.005). Configuración avanzada opcional. | FLOAT | No | 1.0 a 2.0 (paso 0.005) |
+| `abc_penalty_window` | Número de tokens recientes verificados por repetición en la etapa de partitura (predeterminado: 100). Cero deshabilita la penalización. Configuración avanzada opcional. | INT | No | 0 a 100 |
+| `loop_depth` | Número de pasadas a través de las capas compartidas del modelo de lenguaje para cada token generado (predeterminado: 2). Configuración avanzada opcional. | INT | No | 1 a 20 |
 
-### Entradas para generar el plan
+### Entradas de generación de plan
 
 Estas entradas aparecen cuando `plan_mode` se establece en `generate`.
 
-| Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|-----------|----------|-------|
-| `plan_temperature` | Temperatura de muestreo para la etapa del plan (predeterminado: 1.0). | FLOAT | No | 0.05 a 2.0 (paso: 0.05) |
-| `plan_top_k` | Número de tokens de mayor probabilidad que conserva la etapa del plan (predeterminado: 30). | INT | No | 1 a 1000 |
-| `plan_top_p` | Probabilidad de muestreo de núcleo para la etapa del plan (predeterminado: 0.9). | FLOAT | No | 0.01 a 1.0 (paso: 0.01) |
-| `plan_repetition_penalty` | Penalización por repetición aplicada por la etapa del plan (predeterminado: 1.0). | FLOAT | No | 1.0 a 2.0 (paso: 0.005) |
-| `plan_penalty_window` | Número de tokens recientes que se comprueban por repetición en la etapa del plan (predeterminado: 0). Cero desactiva la penalización. | INT | No | 0 a 100 |
+| Parámetro | Descripción | Tipo de dato | Requerido | Rango |
+|-----------|-------------|--------------|-----------|-------|
+| `plan_temperature` | Temperatura de muestreo para la etapa de plan (predeterminado: 1.0). | FLOAT | No | 0.05 a 2.0 (paso 0.05) |
+| `plan_top_k` | Número de tokens de mayor probabilidad conservados por la etapa de plan (predeterminado: 30). | INT | No | 1 a 1000 |
+| `plan_top_p` | Probabilidad de muestreo de núcleo para la etapa de plan (predeterminado: 0.9). | FLOAT | No | 0.01 a 1.0 (paso 0.01) |
+| `plan_repetition_penalty` | Penalización por repetición aplicada por la etapa de plan (predeterminado: 1.0). | FLOAT | No | 1.0 a 2.0 (paso 0.005) |
+| `plan_penalty_window` | Número de tokens recientes verificados por repetición en la etapa de plan (predeterminado: 0). Cero deshabilita la penalización. | INT | No | 0 a 100 |
 
-### Entradas para usar el plan proporcionado
+### Entradas para usar plan suministrado
 
 Estas entradas aparecen cuando `plan_mode` se establece en `use supplied plan`.
 
-| Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|-----------|----------|-------|
-| `plan` | El plan YAML que se va a usar. Escriba un plan, conecte la salida `plan` de ACE Music Flash Generate ABC o déjelo vacío (predeterminado: vacío). | STRING | No | Texto multilínea |
+| Parámetro | Descripción | Tipo de dato | Requerido | Rango |
+|-----------|-------------|--------------|-----------|-------|
+| `plan` | El plan YAML a utilizar. Escriba uno o conecte la salida `plan` de ACE Music Flash Generate ABC. Déjelo vacío y el modelo escribirá un plan en su lugar, y la entrada `duration` reemplaza cualquier línea `duration:` escrita en el plan (predeterminado: vacío). | STRING | No | Texto multilínea |
 
 ## Salidas
 
-| Nombre de salida | Descripción | Tipo de datos |
-|-------------|-------------|-----------|
+| Nombre de salida | Descripción | Tipo de dato |
+|------------------|-------------|--------------|
 | `CONDITIONING` | El acondicionamiento de audio que contiene los tokens de música generados para el modelo. | CONDITIONING |
-| `seconds` | Duración de la música generada en segundos, calculada a partir del número de códigos de audio generados. | FLOAT |
+| `seconds` | Longitud de la música generada en segundos, calculada a partir del número de códigos de audio generados. | FLOAT |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextEncodeAceMusicFlash/es.md)
 
