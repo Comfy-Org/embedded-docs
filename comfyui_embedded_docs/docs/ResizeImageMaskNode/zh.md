@@ -9,14 +9,14 @@ Resize Image/Mask 节点提供多种方法来更改输入图像或遮罩的尺�
 | `输入` | 要调整尺寸的图像或遮罩。 | IMAGE 或 MASK | 是 | 不适用 |
 | `调整类型` | 用于确定新尺寸的方法。所需参数会根据所选类型而变化。 | COMBO | 是 | `SCALE_BY`<br>`SCALE_DIMENSIONS`<br>`SCALE_LONGER_DIMENSION`<br>`SCALE_SHORTER_DIMENSION`<br>`SCALE_WIDTH`<br>`SCALE_HEIGHT`<br>`SCALE_TOTAL_PIXELS`<br>`MATCH_SIZE`<br>`SCALE_TO_MULTIPLE`<br>`STRETCH_TO_MULTIPLE` |
 | `multiplier` | 缩放因子。当 `调整类型` 为 `SCALE_BY` 时必需（默认：1.00）。 | FLOAT | 否 | 0.01 到 8.0 |
-| `width` | 目标宽度（像素）。当 `调整类型` 为 `SCALE_DIMENSIONS` 或 `SCALE_WIDTH` 时必需（默认：512）。 | INT | 否 | 0 到 8192 |
-| `height` | 目标高度（像素）。当 `调整类型` 为 `SCALE_DIMENSIONS` 或 `SCALE_HEIGHT` 时必需（默认：512）。 | INT | 否 | 0 到 8192 |
+| `width` | 目标宽度（像素）。当 `调整类型` 为 `SCALE_DIMENSIONS` 或 `SCALE_WIDTH` 时必需（默认：512）。 | INT | 否 | 0 到 16384 |
+| `height` | 目标高度（像素）。当 `调整类型` 为 `SCALE_DIMENSIONS` 或 `SCALE_HEIGHT` 时必需（默认：512）。 | INT | 否 | 0 到 16384 |
 | `crop` | 当尺寸与宽高比不匹配时应用的裁剪方法。仅在 `调整类型` 为 `SCALE_DIMENSIONS` 或 `MATCH_SIZE` 时可用（默认："center"）。 | COMBO | 否 | `"disabled"`<br>`"center"` |
-| `longer_size` | 图像较长边的目标尺寸。当 `调整类型` 为 `SCALE_LONGER_DIMENSION` 时必需（默认：512）。 | INT | 否 | 0 到 8192 |
-| `shorter_size` | 图像较短边的目标尺寸。当 `调整类型` 为 `SCALE_SHORTER_DIMENSION` 时必需（默认：512）。 | INT | 否 | 0 到 8192 |
+| `longer_size` | 图像较长边的目标尺寸。当 `调整类型` 为 `SCALE_LONGER_DIMENSION` 时必需（默认：512）。 | INT | 否 | 0 到 16384 |
+| `shorter_size` | 图像较短边的目标尺寸。当 `调整类型` 为 `SCALE_SHORTER_DIMENSION` 时必需（默认：512）。 | INT | 否 | 0 到 16384 |
 | `megapixels` | 目标总百万像素数。当 `调整类型` 为 `SCALE_TOTAL_PIXELS` 时必需（默认：1.0）。 | FLOAT | 否 | 0.01 到 16.0 |
 | `match` | 用作尺寸匹配目标的图像或遮罩；输入将被调整尺寸以匹配其尺寸。当 `调整类型` 为 `MATCH_SIZE` 时必需。 | IMAGE 或 MASK | 否 | 不适用 |
-| `multiple` | 使宽度和高度可被其整除的数；适用于潜空间对齐（例如 8 或 64）。当 `调整类型` 为 `SCALE_TO_MULTIPLE` 或 `STRETCH_TO_MULTIPLE` 时必需（默认：8）。`SCALE_TO_MULTIPLE` 会将尺寸向下取整到最接近的倍数，该尺寸绝不会大于输入，并对其进行中心裁剪；当某一维度小于 `multiple` 时，原样返回输入。`STRETCH_TO_MULTIPLE` 会将每个维度向下调整到最接近的倍数而不裁剪，但绝不会低于 `multiple`。 小于 `multiple` 的尺寸会增大到 `multiple`。 | INT | 否 | 1 到 8192 |
+| `multiple` | 使宽度和高度可被其整除的数；适用于潜空间对齐（例如 8 或 64）。当 `调整类型` 为 `SCALE_TO_MULTIPLE` 或 `STRETCH_TO_MULTIPLE` 时必需（默认：8）。`SCALE_TO_MULTIPLE` 会将尺寸向下取整到最接近的倍数，该尺寸绝不会大于输入，并对其进行中心裁剪；当某一维度小于 `multiple` 时，原样返回输入。`STRETCH_TO_MULTIPLE` 会将每个维度向下调整到最接近的倍数而不裁剪，但绝不会低于 `multiple`。 小于 `multiple` 的尺寸会增大到 `multiple`。 | INT | 否 | 1 到 16384 |
 | `缩放方法` | 用于缩放的插值算法（默认："area"）。 | COMBO | 是 | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
 
 **注意：** 仅当 `调整类型` 设置为 `SCALE_DIMENSIONS` 或 `MATCH_SIZE` 时，`crop` 参数才可用且相关。使用 `SCALE_WIDTH` 或 `SCALE_HEIGHT` 时，另一维度会自动缩放以保持原始宽高比。
