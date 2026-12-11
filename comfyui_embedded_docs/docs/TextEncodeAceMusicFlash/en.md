@@ -48,7 +48,7 @@ These inputs appear when `plan_mode` is set to `use supplied plan`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `plan` | The YAML plan to use. Write one, or connect the `plan` output of ACE Music Flash Generate ABC. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line in the plan, whether the plan is supplied or generated (default: empty). | STRING | No | Multiline text |
+| `plan` | The YAML plan to use. Write it as block-style YAML without a document-end marker (`...`), because a single-line flow mapping or a trailing `...` fails once the `duration:` line is added, or connect the `plan` output of ACE Music Flash Generate ABC. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line in the plan, whether the plan is supplied or generated (default: empty). | STRING | No | Multiline text |
 
 ## Outputs
 

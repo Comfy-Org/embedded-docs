@@ -14,7 +14,7 @@ Selecting a `plan_mode` determines whether the plan is written by the model here
 | `clip` | The ACE Music Flash CLIP model that tokenizes the caption and lyrics and decodes the generated score and plan. | CLIP | Yes | N/A |
 | `caption` | Description of the music to write, for example genre, mood, instruments, and tempo. Supports multiline input and dynamic prompts. | STRING | Yes | Any text |
 | `lyrics` | The lyrics to set to music. Supports multiline input and dynamic prompts. | STRING | Yes | Any text |
-| `duration` | Length of the song in seconds (default: 30). | FLOAT | Yes | 0.08 to 600 (step 0.04) |
+| `duration` | Duration in seconds that is written into the plan (default: 30). The rendered song follows the `duration` input of ACE Music Flash Generate Music, so it can finish earlier than this value. | FLOAT | Yes | 0.08 to 600 (step 0.04) |
 | `seed` | The random seed that controls generation (default: 0). | INT | Yes | 0 to 18446744073709551615 |
 | `max_abc_tokens` | Maximum number of tokens in the generated ABC score (default: 8192). Advanced setting. | INT | Yes | 1 to 8192 |
 | `abc_temperature` | Sampling temperature for the score stage. Lower values give a more predictable score (default: 0.7). Optional advanced setting. | FLOAT | No | 0.05 to 2.0 (step 0.05) |
@@ -42,7 +42,7 @@ These inputs appear when `plan_mode` is set to `use supplied plan`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `plan` | The YAML plan to use. Write it as block-style YAML, because a single-line flow mapping fails once the `duration:` line is added, or connect the `plan` output of a separate ACE Music Flash Generate ABC node, since connecting this node's own output creates a dependency cycle. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line in the plan (default: empty). | STRING | No | Multiline text |
+| `plan` | The YAML plan to use. Write it as block-style YAML without a document-end marker (`...`), because a single-line flow mapping or a trailing `...` fails once the `duration:` line is added, or connect the `plan` output of a separate ACE Music Flash Generate ABC node, since connecting this node's own output creates a dependency cycle. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line in the plan (default: empty). | STRING | No | Multiline text |
 
 ## Outputs
 
