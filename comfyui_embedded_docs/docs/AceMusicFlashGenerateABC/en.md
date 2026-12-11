@@ -1,6 +1,6 @@
 # ACE Music Flash Generate ABC
 
-Creates a song score in ABC notation and a YAML plan that describes the arrangement, both written by the ACE Music v1 Flash language model from a caption and lyrics. The two outputs are returned as editable text, so you can read, correct, or rewrite them before anything is rendered, and both can be connected to the ACE Music Flash Generate Music node.
+Creates a song score in ABC notation from a caption and lyrics, together with a YAML plan that describes the arrangement. The score and the plan are returned as editable text, so you can read, correct, or rewrite them before anything is rendered, and both can be connected to the ACE Music Flash Generate Music node. The ACE Music v1 Flash language model writes both of them, unless you supply your own plan, in which case only the score is generated.
 
 ## Inputs
 
@@ -42,14 +42,14 @@ These inputs appear when `plan_mode` is set to `use supplied plan`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `plan` | The YAML plan to use. Write one, or connect the `plan` output of a separate ACE Music Flash Generate ABC node, because connecting this node's own output creates a dependency cycle. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line written in the plan (default: empty). | STRING | No | Multiline text |
+| `plan` | The YAML plan to use. Write it as block-style YAML, because a single-line flow mapping fails once the `duration:` line is added, or connect the `plan` output of a separate ACE Music Flash Generate ABC node, since connecting this node's own output creates a dependency cycle. Leave it empty and the model writes a plan instead. The `duration` input replaces any `duration:` line in the plan (default: empty). | STRING | No | Multiline text |
 
 ## Outputs
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
 | `abc` | The generated score in ABC notation. Edit it or connect it to the `abc` input of ACE Music Flash Generate Music. | STRING |
-| `plan` | The plan used for the song. In `generate` mode the language model writes it; in `use supplied plan` mode it is the plan you supplied, with its `duration:` line set to this node's `duration`. | STRING |
+| `plan` | The plan used for the song, with its `duration:` line set to this node's `duration`. In `generate` mode, or when a supplied plan is empty, the language model writes it; otherwise it is the plan you supplied. | STRING |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/AceMusicFlashGenerateABC/en.md)
 
