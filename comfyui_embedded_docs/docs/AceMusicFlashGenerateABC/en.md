@@ -1,0 +1,57 @@
+# ACE Music Flash Generate ABC
+
+Creates a song score in ABC notation and a YAML plan that describes the arrangement, both written by the ACE Music v1 Flash language model from a caption and lyrics. The two outputs are returned as editable text, so you can read, correct, or rewrite them before anything is rendered, and both can be connected to the ACE Music Flash Generate Music node.
+
+## Inputs
+
+Selecting a `plan_mode` determines whether the plan is written by the model here or taken from text you supply.
+
+### Common Inputs
+
+| Parameter | Description | Data Type | Required | Range |
+|-----------|-------------|-----------|----------|-------|
+| `plan_mode` | How the YAML plan is produced: `generate` asks the language model to write a plan, `use supplied plan` takes the plan you write or connect instead. | DYNAMIC_COMBO | No | `"generate"`<br>`"use supplied plan"` |
+| `clip` | The ACE Music Flash CLIP model that tokenizes the caption and lyrics and decodes the generated score and plan. | CLIP | Yes | N/A |
+| `caption` | Description of the music to write, for example genre, mood, instruments, and tempo. Supports multiline input and dynamic prompts. | STRING | Yes | Any text |
+| `lyrics` | The lyrics to set to music. Supports multiline input and dynamic prompts. | STRING | Yes | Any text |
+| `duration` | Length of the song in seconds (default: 30). | FLOAT | Yes | 0.08 to 600 (step 0.04) |
+| `seed` | The random seed that controls generation (default: 0). | INT | Yes | 0 to 18446744073709551615 |
+| `max_abc_tokens` | Maximum number of tokens in the generated ABC score (default: 8192). Advanced setting. | INT | Yes | 1 to 8192 |
+| `abc_temperature` | Sampling temperature for the score stage. Lower values give a more predictable score (default: 0.7). Optional advanced setting. | FLOAT | No | 0.05 to 2.0 (step 0.05) |
+| `abc_top_k` | Number of highest probability tokens kept by the score stage (default: 30). Optional advanced setting. | INT | No | 1 to 1000 |
+| `abc_top_p` | Nucleus sampling probability for the score stage (default: 0.9). Optional advanced setting. | FLOAT | No | 0.01 to 1.0 (step 0.01) |
+| `abc_repetition_penalty` | Repetition penalty applied by the score stage (default: 1.005). Optional advanced setting. | FLOAT | No | 1.0 to 2.0 (step 0.005) |
+| `abc_penalty_window` | Number of recent tokens checked for repetition in the score stage (default: 100). Zero disables the penalty. Optional advanced setting. | INT | No | 0 to 100 |
+| `loop_depth` | Number of passes through the language model's shared layers for each generated token (default: 2). Optional advanced setting. | INT | No | 1 to 20 |
+
+### Generate Plan Inputs
+
+These inputs appear when `plan_mode` is set to `generate`.
+
+| Parameter | Description | Data Type | Required | Range |
+|-----------|-------------|-----------|----------|-------|
+| `plan_temperature` | Sampling temperature for the plan stage (default: 1.0). | FLOAT | No | 0.05 to 2.0 (step 0.05) |
+| `plan_top_k` | Number of highest probability tokens kept by the plan stage (default: 30). | INT | No | 1 to 1000 |
+| `plan_top_p` | Nucleus sampling probability for the plan stage (default: 0.9). | FLOAT | No | 0.01 to 1.0 (step 0.01) |
+| `plan_repetition_penalty` | Repetition penalty applied by the plan stage (default: 1.0). | FLOAT | No | 1.0 to 2.0 (step 0.005) |
+| `plan_penalty_window` | Number of recent tokens checked for repetition in the plan stage (default: 0). Zero disables the penalty. | INT | No | 0 to 100 |
+
+### Use Supplied Plan Inputs
+
+These inputs appear when `plan_mode` is set to `use supplied plan`.
+
+| Parameter | Description | Data Type | Required | Range |
+|-----------|-------------|-----------|----------|-------|
+| `plan` | The YAML plan to use. Write a plan, connect the `plan` output of this node, or leave it empty (default: empty). | STRING | No | Multiline text |
+
+## Outputs
+
+| Output Name | Description | Data Type |
+|-------------|-------------|-----------|
+| `abc` | The generated score in ABC notation. Edit it or connect it to the `abc` input of ACE Music Flash Generate Music. | STRING |
+| `plan` | The YAML plan produced by the language model, with the opening thinking block removed. | STRING |
+
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/AceMusicFlashGenerateABC/en.md)
+
+---
+**Source fingerprint (SHA-256):** `e52c05757240d38b2947657c345bb151a6a2b29c421aca04d5150792c7ad64ea`

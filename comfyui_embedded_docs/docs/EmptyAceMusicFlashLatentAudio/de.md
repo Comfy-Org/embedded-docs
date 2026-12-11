@@ -1,0 +1,21 @@
+# Empty ACE Music Flash Latent Audio
+
+Erstellt ein leeres Audio-Latent für das ACE Music v1 Flash-Modell, dimensioniert auf die angeforderte Anzahl von Sekunden. Verbinden Sie es dort, wo ein Latent erwartet wird, damit Sampler und Decoder auf einer Arbeitsfläche arbeiten, die der von ACE Music Flash Generate Music erzeugten Musiklänge entspricht.
+
+## Eingaben
+
+| Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
+|-----------|-------------|-----------|----------|-------|
+| `seconds` | Länge des Audio-Latents in Sekunden (Standard: 30). | FLOAT | Ja | 0.04 bis 600 (Schritt: 0.04) |
+| `batch_size` | Anzahl der Latent-Samples im Batch (Standard: 1). | INT | Ja | 1 bis 4096 |
+
+## Ausgaben
+
+| Ausgabenname | Beschreibung | Datentyp |
+|-------------|-------------|-----------|
+| `LATENT` | Das leere Audio-Latent mit 128 Kanälen und einem Frame pro 1/25 Sekunde Audio. | LATENT |
+
+> Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/EmptyAceMusicFlashLatentAudio/de.md)
+
+---
+**Source fingerprint (SHA-256):** `4a22e55b49ddae5fd02170fb7a32fa9affa95b0a47f1dbe6a99b38bdd71bbb8d`
