@@ -90,9 +90,9 @@ def extract_table_rows(content, table_type='inputs'):
     """Extract rows from Inputs or Outputs table"""
     # Find the table section
     if table_type == 'inputs':
-        pattern = r'##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
+        pattern = r'##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Ingressi|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
     else:
-        pattern = r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
+        pattern = r'##\s+(?:输出|輸出|出力|출력|Выходы|Выходные параметры|Salidas|Sorties|Saídas|Ausgaben|פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)\s*\n\n(.*?)(?=\n##|\Z)'
     
     match = re.search(pattern, content, re.DOTALL)
     if not match:
@@ -109,8 +109,14 @@ def extract_table_rows(content, table_type='inputs'):
     return lines, table_start
 
 INPUTS_SECTION_RE = re.compile(
-    r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Inputs|Input|'
+    r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Ingressi|Inputs|Input|'
     r'المدخلات|Girdiler|ورودی‌ها)')
+# Russian pages write the Outputs heading as "## Выходные параметры" as well as
+# "## Выходы"; both must open the section, otherwise the output-name repair
+# silently skips those files.
+OUTPUTS_SECTION_RE = re.compile(
+    r'^##\s+(?:输出|輸出|出力|출력|Выходы|Выходные параметры|Salidas|Sorties|Saídas|Ausgaben|'
+    r'פלטים|Uscite|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)')
 H2_ONLY_RE = re.compile(r'^##(?!\s*#)')
 
 
@@ -215,10 +221,10 @@ def update_doc_with_translations(doc_file, node_name, lang, frontend_translation
                 # Detect if we're in the Inputs section.
                 # Only H2 (## X) opens/closes a section; H3 (### X) subheadings
                 # like "### Common Inputs" must NOT close it.
-                if re.match(r'^##\s+(?:输入|輸入|入力|입력|Входы|Entradas|Entrées|Eingaben|קלטים|Inputs|Input|المدخلات|Girdiler|ورودی‌ها)', line):
+                if INPUTS_SECTION_RE.match(line):
                     in_input_section = True
                     continue
-                elif re.match(r'^##(?!\s*#)', line):
+                elif H2_ONLY_RE.match(line):
                     in_input_section = False
                     continue
                 if not (in_input_section and line.strip().startswith('|')):
@@ -233,23 +239,24 @@ def update_doc_with_translations(doc_file, node_name, lang, frontend_translation
             content = '\n'.join(lines)
     
     # Update output parameter names
-    # DISABLED (2026-09-13): output names are programmatic identifiers and must
-    # stay English per repo policy (enforced by AGENTS.md and
-    # _fix_output_names_in_translation in batch_translate_docs.py). Replacing them
-    # with frontend display names was regressing the review fixes from PR #145
-    # commit 58a9d1c2. Flip this flag only if the policy changes.
-    if False and 'outputs' in node_trans:
+    # ENABLED 2026-12-10: AGENTS.md "Output names in Outputs table" requires the
+    # frontend name per language (node_translations.json, outputs.<index>.name) so
+    # the page matches the label users see; technical identifiers stay English
+    # because the frontend has no entry for them. The 2026-09-13 disable predates
+    # that rule and every retranslation silently flattened localized output names
+    # back to the English identifier (CodeRabbit caught it on zh/pt-BR/fa).
+    if 'outputs' in node_trans:
         lines = content.split('\n')
         in_output_section = False
         output_row_index = 0  # Track which output row we're on (0-indexed)
         
         for i, line in enumerate(lines):
             # Detect if we're in the Outputs section
-            if re.match(r'##\s+(?:输出|輸出|出力|출력|Выходы|Salidas|Sorties|Saídas|Ausgaben|פלטים|Outputs|Output|المخرجات|Çıktılar|خروجی‌ها)', line):
+            if OUTPUTS_SECTION_RE.match(line):
                 in_output_section = True
                 output_row_index = 0
                 continue
-            elif re.match(r'^##(?!\s*#)', line):
+            elif H2_ONLY_RE.match(line):
                 in_output_section = False
                 continue
             
@@ -421,8 +428,8 @@ def main():
     parser.add_argument("--base", default="origin/main",
                         help="base ref for --changed-only (default: origin/main)")
     parser.add_argument("--check-only", action="store_true",
-                        help="never write; exit 1 when any Inputs param name diverges "
-                             "from the frontend table")
+                        help="never write; exit 1 when any Inputs or Outputs name "
+                             "diverges from the frontend table")
     args = parser.parse_args()
 
     if args.lang and args.lang not in SUPPORTED_LANGS:
@@ -479,6 +486,8 @@ def main():
     
     # Process each node
     total_updated = 0
+    total_inputs_updated = 0
+    total_outputs_updated = 0
     total_skipped = 0
     total_invalid = 0
     
@@ -526,6 +535,10 @@ def main():
                 prefix = "🔍 Would update" if dry_run else "✅ Updated"
                 print(f"{prefix} {node_name} ({lang}): {', '.join(changes)}")
                 total_updated += 1
+                if any(change.startswith("[Input]") for change in changes):
+                    total_inputs_updated += 1
+                if any(change.startswith("[Output]") for change in changes):
+                    total_outputs_updated += 1
             elif not name_errors:
                 total_skipped += 1
     
@@ -537,6 +550,8 @@ def main():
     else:
         print(f"✅ Updated: {total_updated}")
     print(f"⏭️  Skipped: {total_skipped}")
+    if total_inputs_updated or total_outputs_updated:
+        print(f"   of which Inputs: {total_inputs_updated}, Outputs: {total_outputs_updated}")
     if total_invalid:
         print(f"❌ Invalid: {total_invalid}")
     if dry_run:
@@ -547,10 +562,14 @@ def main():
         print(f"\n❌ {total_invalid} file(s) show an Inputs name the frontend translates "
               f"differently - see the per-file lines above.")
         sys.exit(1)
-    if args.check_only and total_updated:
-        print(f"\n❌ {total_updated} file(s) carry an Inputs parameter name that differs "
-              f"from the ComfyUI frontend.\n   Fix with: python "
-              f"docs-generation/scripts/update_param_translations.py"
+    if args.check_only and (total_inputs_updated or total_outputs_updated):
+        drift = []
+        if total_inputs_updated:
+            drift.append(f"{total_inputs_updated} with an Inputs name")
+        if total_outputs_updated:
+            drift.append(f"{total_outputs_updated} with an Outputs name")
+        print(f"\n❌ {' and '.join(drift)} that differs from the ComfyUI frontend.\n"
+              f"   Fix with: python docs-generation/scripts/update_param_translations.py"
               f"{' --changed-only --base ' + args.base if args.changed_only else ''}")
         sys.exit(1)
 
