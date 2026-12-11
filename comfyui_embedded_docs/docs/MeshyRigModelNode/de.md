@@ -9,8 +9,9 @@ Der Node Meshy: Rig Model nimmt ein 3D-Modell aus einer vorherigen Meshy-Aufgabe
 | `meshy_task_id` | Die eindeutige Aufgaben-ID aus einem vorherigen Meshy-Vorgang (z. B. Text-zu-3D oder Bild-zu-3D), der das zu riggende Modell erzeugt hat. | MESHY_TASK_ID, STRING | Ja | N/A |
 | `height_meters` | Die ungefähre Höhe des Charaktermodells in Metern. Dies trägt zur Genauigkeit von Skalierung und Rigging bei (Standard: 1,7). | FLOAT | Ja | 0.1 bis 15.0 |
 | `texture_image` | Das UV-entfaltete Basisfarbtextur-Bild des Modells. | IMAGE | Nein | N/A |
+| `animation_type` | Legt das Skelett fest: `biped` für einen humanoiden Charakter, `quadruped` für ein vierbeiniges Tier. Welche Variante passt, zeigt der Knoten Meshy: Rigging Check. (Standard: "biped") | COMBO | Nein | `"biped"`<br>`"quadruped"` |
 
-**Hinweis:** Der automatische Rigging-Prozess ist derzeit nicht für untexturierte Meshes, nicht humanoide Assets oder humanoide Assets mit unklarer Gliedmaßen- und Körperstruktur geeignet.
+**Hinweis:** Der Dienst gibt an, dass der automatische Rigging-Prozess derzeit nicht für untexturierte Meshes, nicht humanoide Assets oder humanoide Assets mit unklarer Gliedmaßen- und Körperstruktur geeignet ist. `animation_type` wählt das angeforderte Skelett: `biped` für einen humanoiden Charakter und `quadruped` für ein vierbeiniges Tier; der Node Meshy: Rigging Check zeigt, welche Variante zu einem Modell passt.
 
 ## Ausgaben
 
@@ -24,4 +25,4 @@ Der Node Meshy: Rig Model nimmt ein 3D-Modell aus einer vorherigen Meshy-Aufgabe
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`

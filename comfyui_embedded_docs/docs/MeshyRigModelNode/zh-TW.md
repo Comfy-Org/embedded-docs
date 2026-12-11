@@ -9,8 +9,9 @@ Meshy: Rig Model 節點會取得先前 Meshy 任務中的 3D 模型，並自動�
 | `meshy_task_id` | 來自先前 Meshy 操作的唯一任務 ID（例如文字轉 3D 或圖像轉 3D），該操作產生了要綁定骨骼的模型。 | MESHY_TASK_ID, STRING | 是 | N/A |
 | `height_meters` | 角色模型的大約高度，以公尺為單位。這有助於提升縮放與骨骼綁定的準確度（預設值：1.7）。 | FLOAT | 是 | 0.1 至 15.0 |
 | `texture_image` | 模型的 UV 展開基礎色紋理影像。 | IMAGE | 否 | N/A |
+| `animation_type` | 指導骨架類型：`biped` 用於人形角色，`quadruped` 用於四足動物。Meshy: Rigging Check 節點可判斷哪種更合適。（預設值："biped"） | COMBO | 否 | `"biped"`<br>`"quadruped"` |
 
-**注意：** 自動骨骼綁定程序目前不適合未貼紋理的網格、非人形資產，或肢體與身體結構不明確的人形資產。
+**注意：** 服務方說明，自動骨骼綁定目前不適合未貼紋理的網格、非人形資產，或肢體與身體結構不明確的人形資產。`animation_type` 用於選擇綁定模型所用的骨架：人形角色選 `biped`，四足動物選 `quadruped`；Meshy: Rigging Check 節點可判斷某個模型適合哪一種。
 
 ## 輸出
 
@@ -24,4 +25,4 @@ Meshy: Rig Model 節點會取得先前 Meshy 任務中的 3D 模型，並自動�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`

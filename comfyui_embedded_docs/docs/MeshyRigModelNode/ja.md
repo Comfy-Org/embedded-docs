@@ -9,8 +9,9 @@ Meshy: Rig Model ノードは、以前のMeshyタスクの3Dモデルを受け�
 | `meshy_task_id` | リギング対象のモデルを生成した、以前のMeshy操作（例：text-to-3D や image-to-3D）の一意のタスクIDです。 | MESHY_TASK_ID, STRING | はい | 該当なし |
 | `height_meters` | キャラクターモデルのおおよその身長（メートル単位）です。スケーリングとリギングの精度向上に役立ちます（デフォルト：1.7）。 | FLOAT | はい | 0.1～15.0 |
 | `texture_image` | モデルのUV展開済みベースカラーテクスチャ画像です。 | IMAGE | いいえ | 該当なし |
+| `animation_type` | 骨格の種類を指定します。`biped` は人型キャラクター、`quadruped` は四足動物に使用します。どちらが適しているかは Meshy: Rigging Check ノードで確認できます。（デフォルト："biped"） | COMBO | いいえ | `"biped"`<br>`"quadruped"` |
 
-**注記：** 自動リギング処理は現在、テクスチャのないメッシュ、非人型アセット、または手足や体の構造が不明瞭な人型アセットには適していません。
+**注記：** サービスによると、自動リギング処理は現在、テクスチャのないメッシュ、非人型アセット、または手足や体の構造が不明瞭な人型アセットには適していません。`animation_type` はリグに要求する骨格を選びます。人型キャラクターは `biped`、四足動物は `quadruped` を指定し、どちらがそのモデルに合うかは Meshy: Rigging Check ノードで確認できます。
 
 ## 出力
 
@@ -24,4 +25,4 @@ Meshy: Rig Model ノードは、以前のMeshyタスクの3Dモデルを受け�
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `6f1c9cdf1f27511b66fb4a26259657eb41b331b8e7e1d33e5450d275dd7cacba`
+**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`
