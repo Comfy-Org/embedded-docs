@@ -9,14 +9,14 @@ Resize Image/Mask ノードは、入力画像またはマスクの寸法を変�
 | `input` | サイズ変更する画像またはマスクです。 | IMAGE または MASK | はい | N/A |
 | `resize_type` | 新しいサイズを決定するために使用する方法です。必要なパラメータは、選択したタイプによって変わります。 | COMBO | はい | `SCALE_BY`<br>`SCALE_DIMENSIONS`<br>`SCALE_LONGER_DIMENSION`<br>`SCALE_SHORTER_DIMENSION`<br>`SCALE_WIDTH`<br>`SCALE_HEIGHT`<br>`SCALE_TOTAL_PIXELS`<br>`MATCH_SIZE`<br>`SCALE_TO_MULTIPLE`<br>`STRETCH_TO_MULTIPLE` |
 | `multiplier` | スケーリング係数です。`resize_type` が `SCALE_BY` の場合に必須です（デフォルト: 1.00）。 | FLOAT | いいえ | 0.01～8.0 |
-| `width` | ピクセル単位の目標幅です。`resize_type` が `SCALE_DIMENSIONS` または `SCALE_WIDTH` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～8192 |
-| `height` | ピクセル単位の目標高さです。`resize_type` が `SCALE_DIMENSIONS` または `SCALE_HEIGHT` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～8192 |
+| `width` | ピクセル単位の目標幅です。`resize_type` が `SCALE_DIMENSIONS` または `SCALE_WIDTH` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～16384 |
+| `height` | ピクセル単位の目標高さです。`resize_type` が `SCALE_DIMENSIONS` または `SCALE_HEIGHT` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～16384 |
 | `crop` | 寸法がアスペクト比と一致しない場合に適用する切り抜き方法です。`resize_type` が `SCALE_DIMENSIONS` または `MATCH_SIZE` の場合にのみ使用できます（デフォルト: "center"）。 | COMBO | いいえ | `"disabled"`<br>`"center"` |
-| `longer_size` | 画像の長辺の目標サイズです。`resize_type` が `SCALE_LONGER_DIMENSION` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～8192 |
-| `shorter_size` | 画像の短辺の目標サイズです。`resize_type` が `SCALE_SHORTER_DIMENSION` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～8192 |
+| `longer_size` | 画像の長辺の目標サイズです。`resize_type` が `SCALE_LONGER_DIMENSION` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～16384 |
+| `shorter_size` | 画像の短辺の目標サイズです。`resize_type` が `SCALE_SHORTER_DIMENSION` の場合に必須です（デフォルト: 512）。 | INT | いいえ | 0～16384 |
 | `megapixels` | 目標の総メガピクセル数です。`resize_type` が `SCALE_TOTAL_PIXELS` の場合に必須です（デフォルト: 1.0）。 | FLOAT | いいえ | 0.01～16.0 |
 | `match` | 入力のサイズを一致させる対象となる画像またはマスクです。`resize_type` が `MATCH_SIZE` の場合に必須です。 | IMAGE または MASK | いいえ | N/A |
-| `multiple` | 幅と高さを割り切れるようにする数値です。潜在空間のアラインメントに便利です（例: 8 または 64）。`resize_type` が `SCALE_TO_MULTIPLE` または `STRETCH_TO_MULTIPLE` の場合に必須です（デフォルト: 8）。`SCALE_TO_MULTIPLE` は、最も近い倍数に切り捨てたサイズへリサイズします。このサイズは入力より大きくなることはなく、そのサイズへセンタークロップします。いずれかの次元が `multiple` より小さい場合、入力は変更されずに返されます。`STRETCH_TO_MULTIPLE` は、各次元を切り抜きなしで最も近い倍数まで縮小しますが、`multiple` より小さくなることはありません。 `multiple` より小さい寸法は `multiple` まで拡大されます。 | INT | いいえ | 1～8192 |
+| `multiple` | 幅と高さを割り切れるようにする数値です。潜在空間のアラインメントに便利です（例: 8 または 64）。`resize_type` が `SCALE_TO_MULTIPLE` または `STRETCH_TO_MULTIPLE` の場合に必須です（デフォルト: 8）。`SCALE_TO_MULTIPLE` は、最も近い倍数に切り捨てたサイズへリサイズします。このサイズは入力より大きくなることはなく、そのサイズへセンタークロップします。いずれかの次元が `multiple` より小さい場合、入力は変更されずに返されます。`STRETCH_TO_MULTIPLE` は、各次元を切り抜きなしで最も近い倍数まで縮小しますが、`multiple` より小さくなることはありません。 `multiple` より小さい寸法は `multiple` まで拡大されます。 | INT | いいえ | 1～16384 |
 | `scale_method` | スケーリングに使用する補間アルゴリズムです（デフォルト: "area"）。 | COMBO | はい | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
 
 **注:** `crop` パラメータは、`resize_type` が `SCALE_DIMENSIONS` または `MATCH_SIZE` に設定されている場合にのみ使用でき、関連します。`SCALE_WIDTH` または `SCALE_HEIGHT` を使用する場合、もう一方の次元は元のアスペクト比を維持するように自動的にスケーリングされます。

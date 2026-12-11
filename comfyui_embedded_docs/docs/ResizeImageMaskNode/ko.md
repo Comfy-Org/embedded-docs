@@ -9,14 +9,14 @@ Resize Image/Mask 노드는 입력 이미지 또는 마스크의 치수를 변�
 | `input` | 크기를 조정할 이미지 또는 마스크입니다. | IMAGE 또는 MASK | 예 | N/A |
 | `resize_type` | 새 크기를 결정하는 데 사용하는 방법입니다. 선택한 유형에 따라 필요한 매개변수가 달라집니다. | COMBO | 예 | `SCALE_BY`<br>`SCALE_DIMENSIONS`<br>`SCALE_LONGER_DIMENSION`<br>`SCALE_SHORTER_DIMENSION`<br>`SCALE_WIDTH`<br>`SCALE_HEIGHT`<br>`SCALE_TOTAL_PIXELS`<br>`MATCH_SIZE`<br>`SCALE_TO_MULTIPLE`<br>`STRETCH_TO_MULTIPLE` |
 | `multiplier` | 스케일링 계수입니다. `resize_type`이 `SCALE_BY`일 때 필요합니다(기본값: 1.00). | FLOAT | 아니오 | 0.01 ~ 8.0 |
-| `width` | 픽셀 단위의 대상 너비입니다. `resize_type`이 `SCALE_DIMENSIONS` 또는 `SCALE_WIDTH`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 8192 |
-| `height` | 픽셀 단위의 대상 높이입니다. `resize_type`이 `SCALE_DIMENSIONS` 또는 `SCALE_HEIGHT`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 8192 |
+| `width` | 픽셀 단위의 대상 너비입니다. `resize_type`이 `SCALE_DIMENSIONS` 또는 `SCALE_WIDTH`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 16384 |
+| `height` | 픽셀 단위의 대상 높이입니다. `resize_type`이 `SCALE_DIMENSIONS` 또는 `SCALE_HEIGHT`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 16384 |
 | `crop` | 치수가 가로세로 비율과 일치하지 않을 때 적용할 자르기 방법입니다. `resize_type`이 `SCALE_DIMENSIONS` 또는 `MATCH_SIZE`일 때만 사용할 수 있습니다(기본값: "center"). | COMBO | 아니오 | `"disabled"`<br>`"center"` |
-| `longer_size` | 이미지의 긴 변에 대한 대상 크기입니다. `resize_type`이 `SCALE_LONGER_DIMENSION`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 8192 |
-| `shorter_size` | 이미지의 짧은 변에 대한 대상 크기입니다. `resize_type`이 `SCALE_SHORTER_DIMENSION`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 8192 |
+| `longer_size` | 이미지의 긴 변에 대한 대상 크기입니다. `resize_type`이 `SCALE_LONGER_DIMENSION`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 16384 |
+| `shorter_size` | 이미지의 짧은 변에 대한 대상 크기입니다. `resize_type`이 `SCALE_SHORTER_DIMENSION`일 때 필요합니다(기본값: 512). | INT | 아니오 | 0 ~ 16384 |
 | `megapixels` | 대상 총 메가픽셀 수입니다. `resize_type`이 `SCALE_TOTAL_PIXELS`일 때 필요합니다(기본값: 1.0). | FLOAT | 아니오 | 0.01 ~ 16.0 |
 | `match` | 입력의 크기를 맞출 대상 이미지 또는 마스크입니다. `resize_type`이 `MATCH_SIZE`일 때 필요합니다. | IMAGE 또는 MASK | 아니오 | N/A |
-| `multiple` | 너비와 높이가 이 값으로 나누어떨어지도록 만드는 수입니다. 잠재 정렬(latent alignment)에 유용합니다(예: 8 또는 64). `resize_type`이 `SCALE_TO_MULTIPLE` 또는 `STRETCH_TO_MULTIPLE`일 때 필요합니다(기본값: 8). `SCALE_TO_MULTIPLE`은 가장 가까운 배수로 내림한 크기로 조정하며, 이 크기는 입력보다 커지지 않고 해당 크기로 중앙 자르기를 수행합니다. 어느 한 치수가 `multiple`보다 작으면 입력을 변경하지 않고 반환합니다. `STRETCH_TO_MULTIPLE`은 자르기 없이 각 치수를 가장 가까운 배수로 내림하여 조정하지만, `multiple`보다 작아지지는 않습니다. `multiple`보다 작은 치수는 `multiple`까지 늘어납니다. | INT | 아니오 | 1 ~ 8192 |
+| `multiple` | 너비와 높이가 이 값으로 나누어떨어지도록 만드는 수입니다. 잠재 정렬(latent alignment)에 유용합니다(예: 8 또는 64). `resize_type`이 `SCALE_TO_MULTIPLE` 또는 `STRETCH_TO_MULTIPLE`일 때 필요합니다(기본값: 8). `SCALE_TO_MULTIPLE`은 가장 가까운 배수로 내림한 크기로 조정하며, 이 크기는 입력보다 커지지 않고 해당 크기로 중앙 자르기를 수행합니다. 어느 한 치수가 `multiple`보다 작으면 입력을 변경하지 않고 반환합니다. `STRETCH_TO_MULTIPLE`은 자르기 없이 각 치수를 가장 가까운 배수로 내림하여 조정하지만, `multiple`보다 작아지지는 않습니다. `multiple`보다 작은 치수는 `multiple`까지 늘어납니다. | INT | 아니오 | 1 ~ 16384 |
 | `scale_method` | 스케일링에 사용되는 보간 알고리즘입니다(기본값: "area"). | COMBO | 예 | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
 
 **참고:** `crop` 매개변수는 `resize_type`이 `SCALE_DIMENSIONS` 또는 `MATCH_SIZE`로 설정된 경우에만 사용할 수 있으며 의미가 있습니다. `SCALE_WIDTH` 또는 `SCALE_HEIGHT`를 사용할 때 다른 치수는 원래 가로세로 비율을 유지하도록 자동으로 조정됩니다.
