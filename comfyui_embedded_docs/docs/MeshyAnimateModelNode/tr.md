@@ -18,6 +18,8 @@ Bu düğüm, Meshy hizmetini kullanarak önceden riglenmiş bir 3D karaktere kit
 | `GLB` | Animasyonlu 3B model dosyası GLB biçiminde. | FILE3DGLB |
 | `FBX` | Animasyonlu 3B model dosyası FBX biçiminde. | FILE3DFBX |
 
+**Not:** `motion_task_id` ile seçilen bir klip FBX dosyası olmadan dönebilir; bu durumda `FBX` çıktısı boş olur ve yalnızca GLB döndürülür.
+
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/tr.md)
 
 ---

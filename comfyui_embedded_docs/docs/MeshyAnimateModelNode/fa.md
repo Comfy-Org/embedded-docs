@@ -18,6 +18,8 @@
 | `GLB` | فایل مدل سه‌بعدی انیمیشن‌شده در قالب GLB. | FILE3DGLB |
 | `FBX` | فایل مدل سه‌بعدی انیمیشن‌شده در قالب FBX. | FILE3DFBX |
 
+**توجه:** کلیپی که با `motion_task_id` انتخاب می‌شود ممکن است بدون فایل FBX برگردد؛ در این صورت خروجی `FBX` خالی است و فقط GLB برگردانده می‌شود.
+
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/fa.md)
 
 ---

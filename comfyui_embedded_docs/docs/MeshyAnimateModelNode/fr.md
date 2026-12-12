@@ -18,6 +18,8 @@ Ce nœud applique une action d'animation de la bibliothèque ou un clip Video to
 | `GLB` | Le fichier de modèle 3D animé au format GLB. | FILE3DGLB |
 | `FBX` | Le fichier de modèle 3D animé au format FBX. | FILE3DFBX |
 
+**Remarque :** Un clip sélectionné avec `motion_task_id` peut revenir sans fichier FBX ; dans ce cas la sortie `FBX` est vide et seul le GLB est renvoyé.
+
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/fr.md)
 
 ---

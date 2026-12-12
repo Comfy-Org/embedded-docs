@@ -18,6 +18,8 @@
 | `GLB` | GLB 格式的带动画 3D 模型文件。 | FILE3DGLB |
 | `FBX` | FBX 格式的带动画 3D 模型文件。 | FILE3DFBX |
 
+**注意：** 通过 `motion_task_id` 选择的片段可能不返回 FBX 文件；此时 `FBX` 输出为空，仅返回 GLB。
+
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/zh.md)
 
 ---

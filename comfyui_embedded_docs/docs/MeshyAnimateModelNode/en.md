@@ -18,6 +18,8 @@ This node applies a library animation or a Video to Motion clip to a previously 
 | `GLB` | The animated 3D model file in GLB format. | FILE3DGLB |
 | `FBX` | The animated 3D model file in FBX format. | FILE3DFBX |
 
+**Note:** A clip selected with `motion_task_id` can come back without an FBX file; in that case the `FBX` output is empty and only the GLB is returned.
+
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/en.md)
 
 ---

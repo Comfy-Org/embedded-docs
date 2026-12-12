@@ -6,7 +6,7 @@ Il nodo Meshy: Texture Model applica texture generate dall'IA a un modello 3D es
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `model` | La versione del modello IA da usare per la texturizzazione. `meshy-7` viene eseguito su `meshy-7.1`. | COMBO | Sì | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | La versione del modello IA da usare per la texturizzazione. Tutte le opzioni applicano la texture con `meshy-7`. | COMBO | Sì | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | L'identificatore univoco (ID attività) di una precedente attività di generazione o conversione 3D di Meshy. Fornisce il modello 3D di base da texturizzare. | MESHY_TASK_ID, STRING | Sì | - |
 | `enable_original_uv` | Usa l'UV originale del modello invece di generare nuovi UV. Quando è abilitata (predefinito: `True`), Meshy conserva le texture esistenti dal modello caricato. Se il modello non ha un UV originale, la qualità dell'output potrebbe non essere altrettanto buona. Questa è un'opzione avanzata. | BOOLEAN | Sì | true / false |
 | `pbr` | Abilita l'output del materiale PBR (Physically Based Rendering) per il modello texturizzato (predefinito: `False`). Questa è un'opzione avanzata. | BOOLEAN | Sì | true / false |

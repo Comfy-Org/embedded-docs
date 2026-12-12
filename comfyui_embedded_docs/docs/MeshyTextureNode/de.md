@@ -6,7 +6,7 @@ Der Node „Meshy: Texture Model“ wendet KI-generierte Texturen auf ein vorhan
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Die KI-Modellversion, die für die Texturierung verwendet werden soll. `meshy-7` läuft auf `meshy-7.1`. | COMBO | Ja | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Die KI-Modellversion, die für die Texturierung verwendet werden soll. Jede Option texturiert mit `meshy-7`. | COMBO | Ja | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | Die eindeutige Kennung (Task-ID) aus einer vorherigen Meshy-3D-Generierungs- oder -Konvertierungsaufgabe. Sie stellt das zu texturierende Basis-3D-Modell bereit. | MESHY_TASK_ID, STRING | Ja | - |
 | `enable_original_uv` | Verwendet die ursprünglichen UVs des Modells, anstatt neue UVs zu generieren. Wenn aktiviert (Standard: `True`), bewahrt Meshy vorhandene Texturen des hochgeladenen Modells. Wenn das Modell keine ursprünglichen UVs hat, ist die Qualität der Ausgabe möglicherweise nicht so gut. Dies ist eine erweiterte Option. | BOOLEAN | Ja | true / false |
 | `pbr` | Aktiviert die Ausgabe von Physically Based Rendering (PBR)-Material für das texturierte Modell (Standard: `False`). Dies ist eine erweiterte Option. | BOOLEAN | Ja | true / false |

@@ -18,6 +18,8 @@
 | `GLB` | アニメーション付き3Dモデルファイル（GLB形式）。 | FILE3DGLB |
 | `FBX` | アニメーション付き3Dモデルファイル（FBX形式）。 | FILE3DFBX |
 
+**注記：** `motion_task_id` で選択したクリップは FBX ファイルを返さない場合があります。その場合 `FBX` 出力は空になり、GLB のみが返されます。
+
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/ja.md)
 
 ---

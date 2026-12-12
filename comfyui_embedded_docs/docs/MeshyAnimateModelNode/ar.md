@@ -18,6 +18,8 @@
 | `GLB` | ملف النموذج ثلاثي الأبعاد المتحرك بصيغة GLB. | FILE3DGLB |
 | `FBX` | ملف النموذج ثلاثي الأبعاد المتحرك بصيغة FBX. | FILE3DFBX |
 
+**ملاحظة:** قد يعود المقطع المحدد بواسطة `motion_task_id` دون ملف FBX؛ في هذه الحالة يكون خرج `FBX` فارغًا ولا يُعاد سوى GLB.
+
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/ar.md)
 
 ---

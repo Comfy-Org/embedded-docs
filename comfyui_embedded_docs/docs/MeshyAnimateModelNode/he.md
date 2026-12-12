@@ -18,6 +18,8 @@
 | `GLB` | קובץ מודל תלת-ממדי מונפש בפורמט GLB. | FILE3DGLB |
 | `FBX` | קובץ מודל תלת-ממדי מונפש בפורמט FBX. | FILE3DFBX |
 
+**הערה:** קליפ שנבחר עם `motion_task_id` עשוי לחזור ללא קובץ FBX; במקרה זה הפלט `FBX` ריק ומוחזר רק GLB.
+
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/he.md)
 
 ---
