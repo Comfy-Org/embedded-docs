@@ -23,7 +23,7 @@ Meshy: Texture Model 節點會將 AI 生成的紋理套用到既有的 3D 模型
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `model_file` | 所產生 GLB 模型的檔案名稱。此輸出僅為了向後相容而提供。 | STRING |
+| `模型檔案` | 所產生 GLB 模型的檔案名稱。此輸出僅為了向後相容而提供。 | STRING |
 | `meshy_task_id` | 此紋理貼圖工作的唯一任務識別碼，可用於參照結果。 | MESHY_TASK_ID, STRING |
 | `GLB` | 以 GLB 檔案格式儲存的紋理貼圖後 3D 模型。 | FILE3DGLB |
 | `FBX` | 以 FBX 檔案格式儲存的紋理貼圖後 3D 模型。 | FILE3DFBX |

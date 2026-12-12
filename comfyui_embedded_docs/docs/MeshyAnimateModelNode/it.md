@@ -14,7 +14,7 @@ Questo nodo applica un'azione di animazione della libreria o un clip Video to Mo
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-----------|-----------|
-| `model_file` | Un identificatore stringa per il modello animato. Questo output è fornito solo per compatibilità con le versioni precedenti. | STRING |
+| `file_modello` | Un identificatore stringa per il modello animato. Questo output è fornito solo per compatibilità con le versioni precedenti. | STRING |
 | `GLB` | Il file del modello 3D animato in formato GLB. | FILE3DGLB |
 | `FBX` | Il file del modello 3D animato in formato FBX. | FILE3DFBX |
 

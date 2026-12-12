@@ -23,7 +23,7 @@ Meshy: Texture Model 节点将 AI 生成的纹理应用到现有的 3D 模型。
 
 | 输出名称 | 描述 | 数据类型 |
 | --- | --- | --- |
-| `model_file` | 生成的 GLB 模型的文件名。此输出仅为向后兼容而提供。 | STRING |
+| `模型文件` | 生成的 GLB 模型的文件名。此输出仅为向后兼容而提供。 | STRING |
 | `meshy_task_id` | 此纹理化作业的唯一任务标识符，可用于引用结果。 | MESHY_TASK_ID, STRING |
 | `GLB` | 以 GLB 文件格式保存的已纹理化 3D 模型。 | FILE3DGLB |
 | `FBX` | 以 FBX 文件格式保存的已纹理化 3D 模型。 | FILE3DFBX |

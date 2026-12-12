@@ -23,8 +23,8 @@ Meshy: Texture Model düğümü, yapay zekâ tarafından oluşturulan dokuları 
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `model_file` | Oluşturulan GLB modelinin dosya adı. Bu çıktı yalnızca geriye dönük uyumluluk için sağlanır. | STRING |
-| `meshy_task_id` | Bu doku kaplama işi için benzersiz görev tanımlayıcısı; sonuca başvurmak için kullanılabilir. | MESHY_TASK_ID, STRING |
+| `model_dosyası` | Oluşturulan GLB modelinin dosya adı. Bu çıktı yalnızca geriye dönük uyumluluk için sağlanır. | STRING |
+| `meshy_görev_id` | Bu doku kaplama işi için benzersiz görev tanımlayıcısı; sonuca başvurmak için kullanılabilir. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB dosya biçiminde kaydedilen doku kaplanmış 3D model. | FILE3DGLB |
 | `FBX` | FBX dosya biçiminde kaydedilen doku kaplanmış 3D model. | FILE3DFBX |
 

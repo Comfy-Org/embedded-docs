@@ -23,7 +23,7 @@ O nó Meshy: Texture Model aplica texturas geradas por IA a um modelo 3D existen
 
 | Nome da saída | Descrição | Tipo de dados |
 | --- | --- | --- |
-| `model_file` | O nome do arquivo do modelo GLB gerado. Esta saída é fornecida apenas para compatibilidade com versões anteriores. | STRING |
+| `arquivo_do_modelo` | O nome do arquivo do modelo GLB gerado. Esta saída é fornecida apenas para compatibilidade com versões anteriores. | STRING |
 | `meshy_task_id` | O identificador exclusivo da tarefa para este trabalho de texturização, que pode ser usado para referenciar o resultado. | MESHY_TASK_ID, STRING |
 | `GLB` | O modelo 3D texturizado salvo no formato de arquivo GLB. | FILE3DGLB |
 | `FBX` | O modelo 3D texturizado salvo no formato de arquivo FBX. | FILE3DFBX |

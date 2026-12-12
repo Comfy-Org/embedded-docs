@@ -17,7 +17,7 @@ Meshy: Rig Model 节点从之前的 Meshy 任务中获取 3D 模型，并自动�
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `model_file` | 仅为向后兼容而保留的旧版输出，包含 GLB 模型的文件名。 | STRING |
+| `模型文件` | 仅为向后兼容而保留的旧版输出，包含 GLB 模型的文件名。 | STRING |
 | `rig_task_id` | 此绑定操作的唯一任务 ID，可用于在后续 Meshy 节点中引用结果。 | MESHY_RIGGED_TASK_ID, STRING |
 | `GLB` | 以 GLB 文件格式保存的绑定后的 3D 角色模型。 | FILE3DGLB |
 | `FBX` | 以 FBX 文件格式保存的绑定后的 3D 角色模型。 | FILE3DFBX |

@@ -23,7 +23,7 @@ Meshy: Texture Model 노드는 기존 3D 모델에 AI 생성 텍스처를 적용
 
 | 출력 이름 | 설명 | 데이터 타입 |
 | --- | --- | --- |
-| `model_file` | 생성된 GLB 모델의 파일 이름입니다. 이 출력은 하위 호환성을 위해서만 제공됩니다. | STRING |
+| `모델 파일` | 생성된 GLB 모델의 파일 이름입니다. 이 출력은 하위 호환성을 위해서만 제공됩니다. | STRING |
 | `meshy_task_id` | 이 텍스처링 작업의 고유 task 식별자로, 결과를 참조하는 데 사용할 수 있습니다. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB 파일 형식으로 저장된 텍스처가 적용된 3D 모델입니다. | FILE3DGLB |
 | `FBX` | FBX 파일 형식으로 저장된 텍스처가 적용된 3D 모델입니다. | FILE3DFBX |

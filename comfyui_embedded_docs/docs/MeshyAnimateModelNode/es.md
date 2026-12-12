@@ -14,7 +14,7 @@ Este nodo aplica una acción de animación de la biblioteca o un clip de Video t
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `model_file` | Un identificador de cadena para el modelo animado. Esta salida se proporciona únicamente por compatibilidad con versiones anteriores. | STRING |
+| `archivo_del_modelo` | Un identificador de cadena para el modelo animado. Esta salida se proporciona únicamente por compatibilidad con versiones anteriores. | STRING |
 | `GLB` | El archivo de modelo 3D animado en formato GLB. | FILE3DGLB |
 | `FBX` | El archivo de modelo 3D animado en formato FBX. | FILE3DFBX |
 

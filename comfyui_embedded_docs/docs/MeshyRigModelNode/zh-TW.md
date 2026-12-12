@@ -17,8 +17,8 @@ Meshy: Rig Model 節點會取得先前 Meshy 任務中的 3D 模型，並自動�
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model_file` | 僅為了向後相容而保留的舊版輸出，包含 GLB 模型的檔案名稱。 | STRING |
-| `rig_task_id` | 此骨骼綁定操作的唯一任務 ID，可用於在後續 Meshy 節點中參照結果。 | MESHY_RIGGED_TASK_ID, STRING |
+| `模型檔案` | 僅為了向後相容而保留的舊版輸出，包含 GLB 模型的檔案名稱。 | STRING |
+| `rig 任務 ID` | 此骨骼綁定操作的唯一任務 ID，可用於在後續 Meshy 節點中參照結果。 | MESHY_RIGGED_TASK_ID, STRING |
 | `GLB` | 以 GLB 檔案格式儲存的已綁定骨骼 3D 角色模型。 | FILE3DGLB |
 | `FBX` | 以 FBX 檔案格式儲存的已綁定骨骼 3D 角色模型。 | FILE3DFBX |
 

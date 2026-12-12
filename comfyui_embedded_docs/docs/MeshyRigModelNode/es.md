@@ -17,8 +17,8 @@ El nodo Meshy: Rig Model toma un modelo 3D de una tarea previa de Meshy y crea a
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `model_file` | Una salida heredada que se conserva únicamente por compatibilidad con versiones anteriores y que contiene el nombre de archivo del modelo GLB. | STRING |
-| `rig_task_id` | El ID de tarea único para esta operación de rigging, que se puede usar para hacer referencia al resultado en nodos Meshy posteriores. | MESHY_RIGGED_TASK_ID, STRING |
+| `archivo_del_modelo` | Una salida heredada que se conserva únicamente por compatibilidad con versiones anteriores y que contiene el nombre de archivo del modelo GLB. | STRING |
+| `id_de_tarea_de_rig` | El ID de tarea único para esta operación de rigging, que se puede usar para hacer referencia al resultado en nodos Meshy posteriores. | MESHY_RIGGED_TASK_ID, STRING |
 | `GLB` | El modelo de personaje 3D con rigging guardado en formato de archivo GLB. | FILE3DGLB |
 | `FBX` | El modelo de personaje 3D con rigging guardado en formato de archivo FBX. | FILE3DFBX |
 

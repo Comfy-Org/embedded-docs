@@ -23,7 +23,7 @@ Le nœud Meshy: Texture Model applique des textures générées par IA à un mod
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `model_file` | Nom du fichier du modèle GLB généré. Cette sortie est fournie uniquement pour des raisons de compatibilité ascendante. | STRING |
+| `fichier_modèle` | Nom du fichier du modèle GLB généré. Cette sortie est fournie uniquement pour des raisons de compatibilité ascendante. | STRING |
 | `meshy_task_id` | Identifiant unique de tâche pour cette tâche de texturation, qui peut être utilisé pour référencer le résultat. | MESHY_TASK_ID, STRING |
 | `GLB` | Le modèle 3D texturé enregistré au format de fichier GLB. | FILE3DGLB |
 | `FBX` | Le modèle 3D texturé enregistré au format de fichier FBX. | FILE3DFBX |

@@ -14,7 +14,7 @@ Este nó aplica uma ação de animação da biblioteca ou um clipe de Video to M
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `model_file` | Um identificador de string para o modelo animado. Esta saída é fornecida apenas para compatibilidade com versões anteriores. | STRING |
+| `arquivo_do_modelo` | Um identificador de string para o modelo animado. Esta saída é fornecida apenas para compatibilidade com versões anteriores. | STRING |
 | `GLB` | O arquivo do modelo 3D animado no formato GLB. | FILE3DGLB |
 | `FBX` | O arquivo do modelo 3D animado no formato FBX. | FILE3DFBX |
 
