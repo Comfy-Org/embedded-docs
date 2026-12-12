@@ -26,8 +26,8 @@ Meshy: Text to Model düğümü, bir metin açıklamasından 3B model oluşturma
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `model_file` | Oluşturulan GLB modelinin dosya adı. Bu çıktı geriye dönük uyumluluk için sağlanmıştır. | STRING |
-| `meshy_task_id` | Meshy API görevi için benzersiz tanımlayıcı. | MESHY_TASK_ID, STRING |
+| `model_dosyası` | Oluşturulan GLB modelinin dosya adı. Bu çıktı geriye dönük uyumluluk için sağlanmıştır. | STRING |
+| `meshy_görev_id` | Meshy API görevi için benzersiz tanımlayıcı. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB biçiminde oluşturulan 3B model dosyası. | FILE3DGLB |
 | `FBX` | FBX biçiminde oluşturulan 3B model dosyası. | FILE3DFBX |
 

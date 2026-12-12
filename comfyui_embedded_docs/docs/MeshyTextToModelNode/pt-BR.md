@@ -26,7 +26,7 @@ Quando `ultra_mode` está habilitado, o parâmetro `model` deve ser definido com
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |---------------|-----------|---------------|
-| `model_file` | O nome do arquivo do modelo GLB gerado. Esta saída é fornecida para compatibilidade com versões anteriores. | STRING |
+| `arquivo_do_modelo` | O nome do arquivo do modelo GLB gerado. Esta saída é fornecida para compatibilidade com versões anteriores. | STRING |
 | `meshy_task_id` | O identificador único da tarefa da API Meshy. | MESHY_TASK_ID, STRING |
 | `GLB` | O arquivo de modelo 3D gerado no formato GLB. | FILE3DGLB |
 | `FBX` | O arquivo de modelo 3D gerado no formato FBX. | FILE3DFBX |

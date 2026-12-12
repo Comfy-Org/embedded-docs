@@ -52,7 +52,7 @@ Questo nodo utilizza l'API Meshy per generare un modello 3D da più immagini di 
 
 | Nome output | Descrizione | Tipo di dato |
 | --- | --- | --- |
-| `model_file` | Il nome file del modello GLB generato. Questo output è fornito solo per compatibilità all'indietro. | STRING |
+| `file_modello` | Il nome file del modello GLB generato. Questo output è fornito solo per compatibilità all'indietro. | STRING |
 | `meshy_task_id` | L'identificatore univoco dell'attività API Meshy. | MESHY_TASK_ID, STRING |
 | `GLB` | Il modello 3D generato in formato GLB. | FILE3DGLB |
 | `FBX` | Il modello 3D generato in formato FBX. | FILE3DFBX |

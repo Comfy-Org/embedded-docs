@@ -26,7 +26,7 @@ Meshy: Text to Model ノードは、Meshy API を使用してテキスト記述�
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `model_file` | 生成された GLB モデルのファイル名です。この出力は後方互換性のために提供されています。 | STRING |
+| `モデルファイル` | 生成された GLB モデルのファイル名です。この出力は後方互換性のために提供されています。 | STRING |
 | `meshy_task_id` | Meshy API タスクの一意の識別子です。 | MESHY_TASK_ID, STRING |
 | `GLB` | GLB 形式で生成された 3D モデルファイルです。 | FILE3DGLB |
 | `FBX` | FBX 形式で生成された 3D モデルファイルです。 | FILE3DFBX |

@@ -19,8 +19,8 @@ El nodo Meshy: Refine Draft Model toma un modelo 3D preliminar de una tarea Mesh
 
 | Nombre de salida | Descripción | Tipo de datos |
 |-------------|-------------|-----------|
-| `model_file` | El nombre del archivo del modelo GLB generado. (Solo para compatibilidad con versiones anteriores) | STRING |
-| `meshy_task_id` | El ID de tarea único para el trabajo de refinamiento enviado. | MESHY_TASK_ID, STRING |
+| `archivo_del_modelo` | El nombre del archivo del modelo GLB generado. (Solo para compatibilidad con versiones anteriores) | STRING |
+| `id_de_tarea_meshy` | El ID de tarea único para el trabajo de refinamiento enviado. | MESHY_TASK_ID, STRING |
 | `GLB` | El modelo 3D refinado final en formato GLB. | FILE3DGLB |
 | `FBX` | El modelo 3D refinado final en formato FBX. | FILE3DFBX |
 

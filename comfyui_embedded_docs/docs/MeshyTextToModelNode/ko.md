@@ -26,7 +26,7 @@ The Meshy: Text to Model 노드는 Meshy API를 사용하여 텍스트 설명으
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `model_file` | 생성된 GLB 모델의 파일 이름입니다. 이 출력은 이전 버전과의 호환성을 위해 제공됩니다. | STRING |
+| `모델 파일` | 생성된 GLB 모델의 파일 이름입니다. 이 출력은 이전 버전과의 호환성을 위해 제공됩니다. | STRING |
 | `meshy_task_id` | Meshy API 작업의 고유 식별자입니다. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB 형식으로 생성된 3D 모델 파일입니다. | FILE3DGLB |
 | `FBX` | FBX 형식으로 생성된 3D 모델 파일입니다. | FILE3DFBX |

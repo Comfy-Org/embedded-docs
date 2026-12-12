@@ -26,7 +26,7 @@ Meshy: Text to Model 節點使用 Meshy API 根據文字描述生成 3D 模型�
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model_file` | 產生的 GLB 模型檔案名稱。此輸出是為了向後相容而提供。 | STRING |
+| `模型檔案` | 產生的 GLB 模型檔案名稱。此輸出是為了向後相容而提供。 | STRING |
 | `meshy_task_id` | Meshy API 任務的唯一識別碼。 | MESHY_TASK_ID, STRING |
 | `GLB` | 產生的 GLB 格式 3D 模型檔案。 | FILE3DGLB |
 | `FBX` | 產生的 FBX 格式 3D 模型檔案。 | FILE3DFBX |
