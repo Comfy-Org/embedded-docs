@@ -6,7 +6,7 @@
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | ドラフトモデルのリファインに使用する AI モデル。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | ドラフトモデルのリファインに使用する AI モデル。 `meshy-7` は `meshy-7.1` で実行されます。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | リファインしたいドラフトモデルの一意のタスク ID。 | MESHY_TASK_ID, STRING | はい | - |
 | `enable_pbr` | ベースカラーに加えて PBR マップ（メタリック、ラフネス、ノーマル）を生成します。注意: Sculpture スタイルを使用する場合は false に設定してください。Sculpture スタイルは独自の PBR マップを生成するためです。（デフォルト: False） | BOOLEAN | はい | - |
 | `texture_prompt` | テクスチャ処理をガイドするテキストプロンプトを指定します。最大 600 文字です。`texture_image` とは同時に使用できません。（デフォルト: 空文字列） | STRING | はい | - |
@@ -27,4 +27,4 @@
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRefineNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `60537b146d0c7abbde737ec51bfde80f152ef94036ec6e3401fb4b8868f2ab43`
+**Source fingerprint (SHA-256):** `be05583b5aa6bc0d5d281a239040ca33693cfc4f6e0ad83598af453cdc528037`

@@ -8,9 +8,9 @@
 
 | 参数 | 描述 | 数据类型 | 必填 | 范围 |
 | --- | --- | --- | --- | --- |
-| `model` | 指定要使用的 AI 模型版本。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 指定要使用的 AI 模型版本。 `meshy-7` 实际运行在 `meshy-7.1` 上。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | 决定是否处理生成的网格。设为 `"false"` 时，节点返回未经处理的三角网格。设为 `"true"` 时，显示下方的重新网格化设置。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
-| `symmetry_mode` | 控制是否对生成的模型应用对称。 | COMBO | 是 | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 为保持向后兼容而保留：该输入不会发送到 Meshy API，也不会影响结果。 | COMBO | 是 | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | 决定是否生成纹理。设为 `"false"` 会跳过纹理阶段并返回不带纹理的网格。设为 `"true"` 时，显示下方的纹理设置。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
 | `pose_mode` | 指定生成模型的姿态模式。 | COMBO | 是 | `""`（空）<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | 种子控制节点是否重新运行；无论种子如何，结果都是非确定性的。（默认值：0） | INT | 是 | 0 到 2147483647 |
@@ -60,4 +60,4 @@
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

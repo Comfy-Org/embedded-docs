@@ -6,7 +6,7 @@ Meshy: Text to Model 节点使用 Meshy API 根据文本描述生成 3D 模型�
 
 | 参数 | 描述 | 数据类型 | 必需 | 范围 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 指定用于生成的 AI 模型版本。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 指定用于生成的 AI 模型版本。 `meshy-7` 实际运行在 `meshy-7.1` 上。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | 你想要生成的 3D 模型的文本描述。长度必须在 1 到 600 个字符之间。默认值为空字符串。 | STRING | 是 | 1 - 600 个字符 |
 | `style` | 生成的 3D 模型的艺术风格。 | COMBO | 是 | `"realistic"` |
 | `should_remesh` | 当设置为 false 时，返回未处理的三角网格。选择 "true" 会显示用于拓扑和目标多边形数量的额外参数。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@ Meshy: Text to Model 节点使用 Meshy API 根据文本描述生成 3D 模型�
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

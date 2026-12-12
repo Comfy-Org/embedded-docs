@@ -6,7 +6,7 @@ Der Node Meshy: Text to Model verwendet die Meshy-API, um aus einer Textbeschrei
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Gibt die KI-Modellversion an, die für die Generierung verwendet werden soll. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Gibt die KI-Modellversion an, die für die Generierung verwendet werden soll. `meshy-7` läuft auf `meshy-7.1`. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | Die Textbeschreibung des 3D-Modells, das Sie generieren möchten. Muss zwischen 1 und 600 Zeichen lang sein. Standardwert ist eine leere Zeichenkette. | STRING | Ja | 1 - 600 Zeichen |
 | `style` | Der künstlerische Stil für das generierte 3D-Modell. | COMBO | Ja | `"realistic"` |
 | `should_remesh` | Wenn auf false gesetzt, wird ein unverarbeitetes Dreiecksnetz zurückgegeben. Bei Auswahl von "true" werden zusätzliche Parameter für Topologie und Ziel-Polygonanzahl eingeblendet. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@ Wenn `ultra_mode` aktiviert ist, muss der Parameter `model` auf `"meshy-7.5"`, `
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

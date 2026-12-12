@@ -6,12 +6,12 @@ Meshy: Image to Model düğümü, tek bir girdi görüntüsünden 3D model oluş
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 | --- | --- | --- | --- | --- |
-| `model` | Üretim için kullanılacak AI model sürümünü belirtir. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Üretim için kullanılacak AI model sürümünü belirtir. `meshy-7`, `meshy-7.1` üzerinde çalışır. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | 3D modele dönüştürülecek girdi görüntüsü. | IMAGE | Evet | - |
 | `should_remesh` | `"false"` olarak ayarlandığında, işlenmemiş üçgen bir ağ döndürür. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
 | `topology` | Yeniden ağ oluşturulmuş model için hedef çokgen topolojisi. Bu girdi yalnızca `should_remesh` `"true"` olarak ayarlandığında kullanılabilir. | COMBO | Hayır* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | Yeniden ağ oluşturulmuş model için hedef çokgen sayısı. Bu girdi yalnızca `should_remesh` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: 300000. | INT | Hayır* | 100 - 300000 |
-| `symmetry_mode` | Oluşturulan 3D modele uygulanan simetriyi kontrol eder. | COMBO | Evet | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | Geriye dönük uyumluluk için korunmuştur: bu giriş Meshy API'sine gönderilmez ve sonucu değiştirmez. | COMBO | Evet | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Dokuların oluşturulup oluşturulmayacağını belirler. `"false"` olarak ayarlandığında doku aşamasını atlar ve dokusuz bir ağ döndürür. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
 | `enable_pbr` | Temel renge ek olarak PBR Haritaları (metalik, pürüzlülük, normal) oluşturun. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `False`. | BOOLEAN | Hayır* | - |
 | `texture_prompt` | Doku oluşturma sürecini yönlendirmek için bir metin istemi sağlayın. Maksimum 600 karakter. `texture_image` ile aynı anda kullanılamaz. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: boş dize. | STRING | Hayır* | - |
@@ -42,4 +42,4 @@ Meshy: Image to Model düğümü, tek bir girdi görüntüsünden 3D model oluş
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

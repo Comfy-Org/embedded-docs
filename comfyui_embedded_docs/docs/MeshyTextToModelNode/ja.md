@@ -6,7 +6,7 @@ Meshy: Text to Model ノードは、Meshy API を使用してテキスト記述�
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 生成に使用する AI モデルのバージョンを指定します。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 生成に使用する AI モデルのバージョンを指定します。 `meshy-7` は `meshy-7.1` で実行されます。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | 生成する3Dモデルのテキスト記述です。1～600文字である必要があります。デフォルトは空文字列です。 | STRING | はい | 1 - 600 文字 |
 | `style` | 生成される3Dモデルの芸術的スタイルです。 | COMBO | はい | `"realistic"` |
 | `should_remesh` | false に設定すると、未処理の三角形メッシュを返します。"true" を選択すると、トポロジーとターゲットポリゴン数に関する追加パラメータが表示されます。 | DYNAMIC_COMBO | はい | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@ Meshy: Text to Model ノードは、Meshy API を使用してテキスト記述�
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

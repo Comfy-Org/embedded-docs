@@ -8,9 +8,9 @@ Questo nodo utilizza l'API Meshy per generare un modello 3D da più immagini di 
 
 | Parametro | Descrizione | Tipo di dato | Richiesto | Intervallo |
 | --- | --- | --- | --- | --- |
-| `modello` | Specifica la versione del modello AI da utilizzare. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modello` | Specifica la versione del modello AI da utilizzare. `meshy-7` viene eseguito su `meshy-7.1`. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `ricostruisci_mesh` | Determina se la mesh generata viene elaborata. Se impostato su `"false"`, il nodo restituisce una mesh triangolare non elaborata. Se impostato su `"true"`, vengono mostrate le impostazioni di remesh sottostanti. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
-| `modalità_simmetria` | Controlla se la simmetria viene applicata al modello generato. | COMBO | Sì | `"auto"`<br>`"on"`<br>`"off"` |
+| `modalità_simmetria` | Mantenuto per compatibilità: questo input non viene inviato all'API Meshy e non modifica il risultato. | COMBO | Sì | `"auto"`<br>`"on"`<br>`"off"` |
 | `genera_texture` | Determina se vengono generate le texture. Impostandolo su `"false"`, la fase di texture viene saltata e viene restituita una mesh senza texture. Se impostato su `"true"`, vengono mostrate le impostazioni texture sottostanti. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `modalità_pose` | Specifica la modalità di posa per il modello generato. | COMBO | Sì | `""` (vuoto)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed. (predefinito: 0) | INT | Sì | 0 a 2147483647 |
@@ -60,4 +60,4 @@ Questo nodo utilizza l'API Meshy per generare un modello 3D da più immagini di 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

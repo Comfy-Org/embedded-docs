@@ -8,9 +8,9 @@ This node uses the Meshy API to generate a 3D model from multiple input images. 
 
 | Parameter | Description | Data Type | Required | Range |
 | --- | --- | --- | --- | --- |
-| `model` | Specifies the AI model version to use. | COMBO | Yes | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Specifies the AI model version to use. `meshy-7` runs on `meshy-7.1`. | COMBO | Yes | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | Determines whether the generated mesh is processed. When set to `"false"`, the node returns an unprocessed triangular mesh. When set to `"true"`, the remesh settings below are shown. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
-| `symmetry_mode` | Controls whether symmetry is applied to the generated model. | COMBO | Yes | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | Kept for backward compatibility: this input is not sent to the Meshy API and does not change the result. | COMBO | Yes | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Determines whether textures are generated. Setting it to `"false"` skips the texture phase and returns a mesh without textures. When set to `"true"`, the texture settings below are shown. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
 | `pose_mode` | Specify the pose mode for the generated model. | COMBO | Yes | `""` (empty)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. (default: 0) | INT | Yes | 0 to 2147483647 |
@@ -60,4 +60,4 @@ This node uses the Meshy API to generate a 3D model from multiple input images. 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

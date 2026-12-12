@@ -8,9 +8,9 @@
 
 | 參數 | 描述 | 資料類型 | 必要 | 範圍 |
 | --- | --- | --- | --- | --- |
-| `model` | 指定要使用的 AI 模型版本。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 指定要使用的 AI 模型版本。 `meshy-7` 實際執行於 `meshy-7.1`。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | 決定產生的網格是否進行處理。設為 `"false"` 時，節點會回傳未經處理的三角形網格；設為 `"true"` 時，會顯示下方的重新網格化設定。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
-| `symmetry_mode` | 控制是否對產生的模型套用對稱。 | COMBO | 是 | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 為保持向後相容而保留：此輸入不會傳送到 Meshy API，也不會影響結果。 | COMBO | 是 | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | 決定是否產生紋理。設為 `"false"` 時會跳過紋理階段，回傳不含紋理的網格；設為 `"true"` 時，會顯示下方的紋理設定。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
 | `pose_mode` | 指定產生模型的姿勢模式。 | COMBO | 是 | `""`（空）<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | `seed` 控制節點是否重新執行；無論 seed 為何，結果皆不具確定性。（預設值：0） | INT | 是 | 0 至 2147483647 |
@@ -60,4 +60,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

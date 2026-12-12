@@ -6,12 +6,12 @@ Meshy: Image to Model 노드는 Meshy API를 사용하여 단일 입력 이미�
 
 | 매개변수 | 설명 | 데이터 유형 | 필수 여부 | 범위 |
 | --- | --- | --- | --- | --- |
-| `model` | 생성에 사용할 AI 모델 버전을 지정합니다. | COMBO | 예 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 생성에 사용할 AI 모델 버전을 지정합니다. `meshy-7`은 `meshy-7.1`에서 실행됩니다. | COMBO | 예 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | 3D 모델로 변환할 입력 이미지입니다. | IMAGE | 예 | - |
 | `should_remesh` | `"false"`로 설정하면 처리되지 않은 삼각형 메시가 반환됩니다. | DYNAMIC_COMBO | 예 | `"true"`<br>`"false"` |
 | `topology` | 리메시된 모델의 목표 폴리곤 토폴로지입니다. 이 입력은 `should_remesh` 값이 `"true"`로 설정된 경우에만 사용할 수 있습니다. | COMBO | 아니요* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | 리메시된 모델의 목표 폴리곤 수입니다. 이 입력은 `should_remesh` 값이 `"true"`로 설정된 경우에만 사용할 수 있습니다. 기본값: 300000. | INT | 아니요* | 100 - 300000 |
-| `symmetry_mode` | 생성된 3D 모델에 적용되는 대칭을 제어합니다. | COMBO | 예 | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 하위 호환성을 위해 유지됩니다. 이 입력은 Meshy API로 전송되지 않으며 결과에 영향을 주지 않습니다. | COMBO | 예 | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | 텍스처 생성 여부를 결정합니다. `"false"`로 설정하면 텍스처 단계를 건너뛰고 텍스처가 없는 메시를 반환합니다. | DYNAMIC_COMBO | 예 | `"true"`<br>`"false"` |
 | `enable_pbr` | 베이스 컬러에 더해 PBR 맵(금속성, 거칠기, 법선)을 생성합니다. 이 입력은 `should_texture` 값이 `"true"`로 설정된 경우에만 사용할 수 있습니다. 기본값: `False`. | BOOLEAN | 아니요* | - |
 | `texture_prompt` | 텍스처링 과정을 안내하는 텍스트 프롬프트를 제공합니다. 최대 600자입니다. `texture_image`와 동시에 사용할 수 없습니다. 이 입력은 `should_texture` 값이 `"true"`로 설정된 경우에만 사용할 수 있습니다. 기본값: 빈 문자열. | STRING | 아니요* | - |
@@ -42,4 +42,4 @@ Meshy: Image to Model 노드는 Meshy API를 사용하여 단일 입력 이미�
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/ko.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

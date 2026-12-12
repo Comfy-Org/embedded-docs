@@ -6,7 +6,7 @@ Il nodo Meshy: Text to Model utilizza l'API Meshy per generare un modello 3D da 
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Specifica la versione del modello AI da utilizzare per la generazione. | COMBO | Sì | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Specifica la versione del modello AI da utilizzare per la generazione. `meshy-7` viene eseguito su `meshy-7.1`. | COMBO | Sì | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | La descrizione testuale del modello 3D che desideri generare. Deve essere compresa tra 1 e 600 caratteri. Il valore predefinito è una stringa vuota. | STRING | Sì | 1 - 600 caratteri |
 | `style` | Lo stile artistico per il modello 3D generato. | COMBO | Sì | `"realistic"` |
 | `should_remesh` | Se impostato su false, restituisce una mesh triangolare non elaborata. Selezionando "true" vengono rivelati parametri aggiuntivi per la topologia e il numero di poligoni target. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@ Quando `ultra_mode` è abilitato, il parametro `model` deve essere impostato su 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

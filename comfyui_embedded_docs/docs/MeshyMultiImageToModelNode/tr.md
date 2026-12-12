@@ -8,9 +8,9 @@ Bu düğüm, Meshy API'yi kullanarak birden fazla girdi görselinden 3B model ol
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 | --- | --- | --- | --- | --- |
-| `model` | Kullanılacak AI model sürümünü belirtir. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Kullanılacak AI model sürümünü belirtir. `meshy-7`, `meshy-7.1` üzerinde çalışır. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | Oluşturulan ağın (mesh) işlenip işlenmeyeceğini belirler. `"false"` olarak ayarlandığında düğüm işlenmemiş üçgensel ağ döndürür. `"true"` olarak ayarlandığında aşağıdaki remesh ayarları gösterilir. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
-| `symmetry_mode` | Oluşturulan modele simetri uygulanıp uygulanmayacağını kontrol eder. | COMBO | Evet | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | Geriye dönük uyumluluk için korunmuştur: bu giriş Meshy API'sine gönderilmez ve sonucu değiştirmez. | COMBO | Evet | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Dokuların oluşturulup oluşturulmayacağını belirler. `"false"` olarak ayarlandığında doku aşaması atlanır ve dokusuz bir ağ döndürülür. `"true"` olarak ayarlandığında aşağıdaki doku ayarları gösterilir. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
 | `pose_mode` | Oluşturulan model için duruş modunu belirtin. | COMBO | Evet | `""` (boş)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Tohum, düğümün yeniden çalıştırılıp çalıştırılmamasını kontrol eder; sonuçlar tohumdan bağımsız olarak deterministik değildir. (varsayılan: 0) | INT | Evet | 0 ila 2147483647 |
@@ -60,4 +60,4 @@ Bu düğüm, Meshy API'yi kullanarak birden fazla girdi görselinden 3B model ol
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

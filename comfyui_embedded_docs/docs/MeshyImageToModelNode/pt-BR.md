@@ -6,12 +6,12 @@ O nó Meshy: Image to Model usa a API Meshy para gerar um modelo 3D a partir de 
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 | --- | --- | --- | --- | --- |
-| `modelo` | Especifica a versão do modelo de IA a ser usada para a geração. | COMBO | Sim | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modelo` | Especifica a versão do modelo de IA a ser usada para a geração. `meshy-7` é executado em `meshy-7.1`. | COMBO | Sim | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `imagem` | A imagem de entrada para converter em um modelo 3D. | IMAGE | Sim | - |
 | `refazer_malha` | Quando definido como `"false"`, retorna uma malha triangular não processada. | DYNAMIC_COMBO | Sim | `"true"`<br>`"false"` |
 | `topology` | A topologia de polígonos alvo para o modelo remalhado. Esta entrada está disponível somente quando `should_remesh` está definido como `"true"`. | COMBO | Não* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | O número alvo de polígonos para o modelo remalhado. Esta entrada está disponível somente quando `should_remesh` está definido como `"true"`. Padrão: 300000. | INT | Não* | 100 - 300000 |
-| `modo_de_simetria` | Controla a simetria aplicada ao modelo 3D gerado. | COMBO | Sim | `"auto"`<br>`"on"`<br>`"off"` |
+| `modo_de_simetria` | Mantido por compatibilidade: esta entrada não é enviada à API da Meshy e não altera o resultado. | COMBO | Sim | `"auto"`<br>`"on"`<br>`"off"` |
 | `gerar_textura` | Determina se texturas são geradas. Definir como `"false"` pula a fase de texturização e retorna uma malha sem texturas. | DYNAMIC_COMBO | Sim | `"true"`<br>`"false"` |
 | `enable_pbr` | Gera mapas PBR (metálico, rugosidade, normal) além da cor base. Esta entrada está disponível somente quando `should_texture` está definido como `"true"`. Padrão: `False`. | BOOLEAN | Não* | - |
 | `texture_prompt` | Fornece um prompt de texto para orientar o processo de texturização. Máximo de 600 caracteres. Não pode ser usado ao mesmo tempo que `texture_image`. Esta entrada está disponível somente quando `should_texture` está definido como `"true"`. Padrão: string vazia. | STRING | Não* | - |
@@ -42,4 +42,4 @@ O nó Meshy: Image to Model usa a API Meshy para gerar um modelo 3D a partir de 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

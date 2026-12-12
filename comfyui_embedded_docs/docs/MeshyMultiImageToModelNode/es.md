@@ -8,9 +8,9 @@ Este nodo utiliza la API de Meshy para generar un modelo 3D a partir de múltipl
 
 | Parámetro | Descripción | Tipo de datos | Requerido | Rango |
 | --- | --- | --- | --- | --- |
-| `modelo` | Especifica la versión del modelo de IA a utilizar. | COMBO | Sí | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modelo` | Especifica la versión del modelo de IA a utilizar. `meshy-7` se ejecuta en `meshy-7.1`. | COMBO | Sí | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `remallar` | Determina si la malla generada se procesa. Cuando se establece en `"false"`, el nodo devuelve una malla triangular sin procesar. Cuando se establece en `"true"`, se muestran los ajustes de remallado siguientes. | DYNAMIC_COMBO | Sí | `"true"`<br>`"false"` |
-| `modo de simetría` | Controla si se aplica simetría al modelo generado. | COMBO | Sí | `"auto"`<br>`"on"`<br>`"off"` |
+| `modo de simetría` | Se mantiene por compatibilidad: esta entrada no se envía a la API de Meshy y no modifica el resultado. | COMBO | Sí | `"auto"`<br>`"on"`<br>`"off"` |
 | `texturizar` | Determina si se generan texturas. Establecerlo en `"false"` omite la fase de texturizado y devuelve una malla sin texturas. Cuando se establece en `"true"`, se muestran los ajustes de texturizado siguientes. | DYNAMIC_COMBO | Sí | `"true"`<br>`"false"` |
 | `modo de pose` | Especifica el modo de pose para el modelo generado. | COMBO | Sí | `""` (vacío)<br>`"A-pose"`<br>`"T-pose"` |
 | `semilla` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. (predeterminado: 0) | INT | Sí | 0 a 2147483647 |
@@ -60,4 +60,4 @@ Este nodo utiliza la API de Meshy para generar un modelo 3D a partir de múltipl
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

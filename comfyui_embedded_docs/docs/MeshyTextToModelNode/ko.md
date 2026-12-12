@@ -6,7 +6,7 @@ The Meshy: Text to Model 노드는 Meshy API를 사용하여 텍스트 설명으
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 생성에 사용할 AI 모델 버전을 지정합니다. | COMBO | 예 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 생성에 사용할 AI 모델 버전을 지정합니다. `meshy-7`은 `meshy-7.1`에서 실행됩니다. | COMBO | 예 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | 생성하려는 3D 모델의 텍스트 설명입니다. 길이는 1자 이상 600자 이하여야 합니다. 기본값은 빈 문자열입니다. | STRING | 예 | 1 - 600 자 |
 | `style` | 생성된 3D 모델의 예술적 스타일입니다. | COMBO | 예 | `"realistic"` |
 | `should_remesh` | false로 설정하면 처리되지 않은 삼각형 메시를 반환합니다. "true"를 선택하면 `topology` 및 `target_polycount`에 대한 추가 매개변수가 표시됩니다. | DYNAMIC_COMBO | 예 | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@ The Meshy: Text to Model 노드는 Meshy API를 사용하여 텍스트 설명으
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/ko.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

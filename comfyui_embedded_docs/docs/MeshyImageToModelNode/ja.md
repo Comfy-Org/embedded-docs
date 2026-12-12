@@ -6,12 +6,12 @@ Meshy: Image to Model ノードは、Meshy API を使用して、1枚の入力�
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 | --- | --- | --- | --- | --- |
-| `model` | 生成に使用するAIモデルのバージョンを指定します。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 生成に使用するAIモデルのバージョンを指定します。 `meshy-7` は `meshy-7.1` で実行されます。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | 3Dモデルに変換する入力画像です。 | IMAGE | はい | - |
 | `should_remesh` | `"false"` に設定すると、未処理の三角形メッシュを返します。 | DYNAMIC_COMBO | はい | `"true"`<br>`"false"` |
 | `topology` | リメッシュ後のモデルのターゲットとなるポリゴントポロジーです。この入力は、`should_remesh` が `"true"` に設定されている場合にのみ使用できます。 | COMBO | いいえ* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | リメッシュ後のモデルのターゲットとなるポリゴン数です。この入力は、`should_remesh` が `"true"` に設定されている場合にのみ使用できます。デフォルト: 300000。 | INT | いいえ* | 100 - 300000 |
-| `symmetry_mode` | 生成された3Dモデルに適用する対称性を制御します。 | COMBO | はい | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 後方互換性のために保持されています。この入力は Meshy API に送信されず、結果に影響しません。 | COMBO | はい | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | テクスチャを生成するかどうかを決定します。`"false"` に設定すると、テクスチャフェーズをスキップして、テクスチャのないメッシュを返します。 | DYNAMIC_COMBO | はい | `"true"`<br>`"false"` |
 | `enable_pbr` | ベースカラーに加えてPBRマップ（メタリック、ラフネス、ノーマル）を生成します。この入力は、`should_texture` が `"true"` に設定されている場合にのみ使用できます。デフォルト: `False`。 | BOOLEAN | いいえ* | - |
 | `texture_prompt` | テクスチャ処理をガイドするテキストプロンプトを指定します。最大600文字です。`texture_image` と同時に使用することはできません。この入力は、`should_texture` が `"true"` に設定されている場合にのみ使用できます。デフォルト: 空文字列。 | STRING | いいえ* | - |
@@ -42,4 +42,4 @@ Meshy: Image to Model ノードは、Meshy API を使用して、1枚の入力�
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

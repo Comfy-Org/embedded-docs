@@ -6,12 +6,12 @@ Der Node Meshy: Image to Model verwendet die Meshy-API, um aus einem einzelnen E
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Gibt die für die Generierung zu verwendende KI-Modellversion an. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Gibt die für die Generierung zu verwendende KI-Modellversion an. `meshy-7` läuft auf `meshy-7.1`. | COMBO | Ja | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | Das Eingabebild, das in ein 3D-Modell umgewandelt werden soll. | IMAGE | Ja | - |
 | `should_remesh` | Bei Einstellung auf `"false"` wird ein unverarbeitetes Dreiecksnetz zurückgegeben. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
 | `topology` | Die Ziel-Polygontopologie für das neu vernetzte Modell. Diese Eingabe ist nur verfügbar, wenn `should_remesh` auf `"true"` gesetzt ist. | COMBO | Nein* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | Die Zielanzahl der Polygone für das neu vernetzte Modell. Diese Eingabe ist nur verfügbar, wenn `should_remesh` auf `"true"` gesetzt ist. Standard: 300000. | INT | Nein* | 100 - 300000 |
-| `symmetry_mode` | Steuert die auf das generierte 3D-Modell angewendete Symmetrie. | COMBO | Ja | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | Aus Gründen der Abwärtskompatibilität beibehalten: Diese Eingabe wird nicht an die Meshy-API gesendet und ändert das Ergebnis nicht. | COMBO | Ja | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Bestimmt, ob Texturen generiert werden. Bei Einstellung auf `"false"` wird die Texturphase übersprungen und ein Netz ohne Texturen zurückgegeben. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
 | `enable_pbr` | Generiert PBR-Maps (metallic, roughness, normal) zusätzlich zur Grundfarbe. Diese Eingabe ist nur verfügbar, wenn `should_texture` auf `"true"` gesetzt ist. Standard: `False`. | BOOLEAN | Nein* | - |
 | `texture_prompt` | Geben Sie einen Text-Prompt an, um den Texturierungsprozess zu steuern. Maximal 600 Zeichen. Kann nicht gleichzeitig mit `texture_image` verwendet werden. Diese Eingabe ist nur verfügbar, wenn `should_texture` auf `"true"` gesetzt ist. Standard: leerer String. | STRING | Nein* | - |
@@ -42,4 +42,4 @@ Der Node Meshy: Image to Model verwendet die Meshy-API, um aus einem einzelnen E
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`
