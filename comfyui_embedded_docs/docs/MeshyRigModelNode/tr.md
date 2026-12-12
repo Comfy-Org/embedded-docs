@@ -8,7 +8,7 @@ Meshy: Rig Model düğümü, önceki bir Meshy görevinden bir 3D model alır ve
 |-----------|-------------|-----------|----------|-------|
 | `meshy_task_id` | Riglenmek üzere modeli üreten önceki bir Meshy işleminden (örn. metinden 3D'ye veya görüntüden 3D'ye) alınan benzersiz görev kimliği. | MESHY_TASK_ID, STRING | Evet | N/A |
 | `height_meters` | Karakter modelinin metre cinsinden yaklaşık yüksekliği. Bu, ölçekleme ve rigleme doğruluğuna yardımcı olur (varsayılan: 1.7). | FLOAT | Evet | 0.1 ile 15.0 |
-| `texture_image` | Modelin UV açılmış temel renk doku görüntüsü. | IMAGE | Hayır | N/A |
+| `texture_image` | Geriye dönük uyumluluk için korunmuştur: bu giriş Meshy API'sine gönderilmez ve rigleme işlemini etkilemez. | IMAGE | Hayır | N/A |
 | `animation_type` | İskelet türünü belirler: `biped` insansı karakterler, `quadruped` dört ayaklı hayvanlar içindir. Hangisinin uygun olduğunu Meshy: Rigging Check düğümü söyler. (varsayılan: "biped") | COMBO | Hayır | `"biped"`<br>`"quadruped"` |
 
 **Not:** Hizmet, otomatik riglemenin şu anda dokusuz mesh'ler, insansı olmayan varlıklar veya uzuv ve gövde yapısı belirsiz insansı varlıklar için uygun olmadığını belirtir. `animation_type`, model için istenen iskeleti seçer: insansı karakter için `biped`, dört ayaklı hayvan için `quadruped`; hangisinin belirli bir modele uyduğunu Meshy: Rigging Check düğümü söyler.
@@ -25,4 +25,4 @@ Meshy: Rig Model düğümü, önceki bir Meshy görevinden bir 3D model alır ve
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `0f7625c3dda887521c204ebb404e816ecbb61a3e1195a152902b5dd3e2763f14`
+**Source fingerprint (SHA-256):** `94c7a0095bcb9fd7710619abba497e31b60e8c56b24fb9dd00c071d2015212fe`

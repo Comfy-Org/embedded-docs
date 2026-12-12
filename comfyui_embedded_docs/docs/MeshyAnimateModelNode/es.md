@@ -1,13 +1,14 @@
 # Meshy: Animar Modelo
 
-Este nodo aplica una acción de animación específica a un personaje 3D previamente riggeado mediante el servicio Meshy. Toma un ID de tarea de una operación de rigging anterior y un ID de acción para seleccionar la animación deseada de la biblioteca, y luego devuelve el modelo animado tanto en formato de archivo GLB como FBX.
+Este nodo aplica una acción de animación de la biblioteca o un clip de Video to Motion a un personaje 3D previamente riggeado mediante el servicio Meshy. Toma un ID de tarea de una operación de rigging anterior y, o bien un ID de acción que selecciona una animación de la biblioteca, o bien un ID de tarea de movimiento del nodo Meshy: Video to Motion; después devuelve el modelo animado en formato GLB y FBX.
 
 ## Entradas
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
 | `id_de_tarea_de_rig` | El ID de tarea único de una operación de rigging de personaje de Meshy completada previamente. | MESHY_RIGGED_TASK_ID, STRING | Sí | N/A |
-| `id_de_acción` | El número de ID de la acción de animación que se aplicará. Visite https://docs.meshy.ai/en/api/animation-library para obtener una lista de los valores disponibles. (predeterminado: 0) | INT | Sí | 0 a 696 |
+| `id_de_acción` | El número de ID de la acción de animación que se aplicará. Visite https://docs.meshy.ai/en/api/animation-library para obtener una lista de los valores disponibles. Solo se usa cuando `motion_task_id` está vacío. (predeterminado: 0) | INT | No | 0 a 1264 |
+| `motion_task_id` | El ID de tarea de un clip de Video to Motion que se reproduce en lugar de `action_id`. El rig debe ser bípedo. | MESHY_MOTION_TASK_ID, STRING | No | - |
 
 ## Salidas
 
@@ -20,4 +21,4 @@ Este nodo aplica una acción de animación específica a un personaje 3D previam
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyAnimateModelNode/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `d2fe5e62d8261880fe55cf305bc8bac4cb85367914d9ddfe2308ad1b43c85a16`
+**Source fingerprint (SHA-256):** `7eca28b2c6b8aed95f7aeacdd73abc2c880599d5986eb5a73dbd4bca5fea5682`

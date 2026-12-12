@@ -6,7 +6,7 @@ Meshy: Texture Model ノードは、AI生成テクスチャを既存の3Dモデ�
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 | --- | --- | --- | --- | --- |
-| `モデル` | テクスチャリングに使用するAIモデルのバージョンです。 | COMBO | はい | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `モデル` | テクスチャリングに使用するAIモデルのバージョンです。 `meshy-7` は `meshy-7.1` で実行されます。 | COMBO | はい | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | 以前のMeshy 3D生成または変換タスクの一意の識別子（タスクID）です。テクスチャを適用するベース3Dモデルを提供します。 | MESHY_TASK_ID, STRING | はい | - |
 | `元のUVを使用` | 新しいUVを生成する代わりに、モデルの元のUVを使用します。有効（デフォルト: `True`）にすると、Meshyはアップロードされたモデルの既存のテクスチャを保持します。モデルに元のUVがない場合、出力品質が十分でない可能性があります。これは詳細オプションです。 | BOOLEAN | はい | true / false |
 | `PBR` | テクスチャ適用済みモデルのPhysically Based Rendering（PBR）マテリアル出力を有効にします（デフォルト: `False`）。これは詳細オプションです。 | BOOLEAN | はい | true / false |
@@ -31,4 +31,4 @@ Meshy: Texture Model ノードは、AI生成テクスチャを既存の3Dモデ�
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextureNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `31a79c719799c04d1819d36dc1ec231b9954030a14dbb29461ecd782867c32cb`
+**Source fingerprint (SHA-256):** `f091b1b3eb59e9492aa922ada3c1e604596d6dd16dccc934668b0cd74d661190`

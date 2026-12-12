@@ -6,7 +6,7 @@ Meshy: Texture Model 节点将 AI 生成的纹理应用到现有的 3D 模型。
 
 | 参数 | 描述 | 数据类型 | 必需 | 范围 |
 | --- | --- | --- | --- | --- |
-| `模型` | 用于纹理化的 AI 模型版本。 | COMBO | 是 | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `模型` | 用于纹理化的 AI 模型版本。 `meshy-7` 实际运行在 `meshy-7.1` 上。 | COMBO | 是 | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | 来自先前 Meshy 3D 生成或转换任务的唯一标识符（任务 ID）。它提供要进行纹理化的基础 3D 模型。 | MESHY_TASK_ID, STRING | 是 | - |
 | `启用原始UV` | 使用模型的原始 UV，而不是生成新的 UV。启用时（默认：`True`），Meshy 会保留上传的模型中已有的纹理。如果模型没有原始 UV，输出质量可能不会那么好。这是一个高级选项。 | BOOLEAN | 是 | true / false |
 | `PBR` | 为纹理化模型启用基于物理的渲染（PBR）材质输出（默认：`False`）。这是一个高级选项。 | BOOLEAN | 是 | true / false |
@@ -31,4 +31,4 @@ Meshy: Texture Model 节点将 AI 生成的纹理应用到现有的 3D 模型。
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextureNode/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `31a79c719799c04d1819d36dc1ec231b9954030a14dbb29461ecd782867c32cb`
+**Source fingerprint (SHA-256):** `f091b1b3eb59e9492aa922ada3c1e604596d6dd16dccc934668b0cd74d661190`

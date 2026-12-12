@@ -6,7 +6,7 @@
 
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
 | --- | --- | --- | --- | --- |
-| `model` | גרסת מודל ה-AI שבה יש להשתמש ליצירת הטקסטורה. | COMBO | כן | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | גרסת מודל ה-AI שבה יש להשתמש ליצירת הטקסטורה. `meshy-7` פועל על `meshy-7.1`. | COMBO | כן | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | המזהה הייחודי (task ID) ממשימת יצירה או המרה קודמת של Meshy 3D. זה מספק את מודל התלת-ממד הבסיסי שעליו תיושם הטקסטורה. | MESHY_TASK_ID, STRING | כן | - |
 | `enable_original_uv` | השתמש ב-UV המקוריים של המודל במקום ליצור UV חדשים. כאשר מופעל (ברירת מחדל: `True`), Meshy משמר טקסטורות קיימות מהמודל שהועלה. אם למודל אין UV מקוריים, איכות הפלט עשויה שלא להיות טובה כמו שהיא יכולה להיות. זוהי אפשרות מתקדמת. | BOOLEAN | כן | true / false |
 | `pbr` | מאפשר פלט חומר מבוסס PBR (Physically Based Rendering) עבור המודל שמיושמת עליו טקסטורה (ברירת מחדל: `False`). זוהי אפשרות מתקדמת. | BOOLEAN | כן | true / false |
@@ -31,4 +31,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextureNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `31a79c719799c04d1819d36dc1ec231b9954030a14dbb29461ecd782867c32cb`
+**Source fingerprint (SHA-256):** `f091b1b3eb59e9492aa922ada3c1e604596d6dd16dccc934668b0cd74d661190`

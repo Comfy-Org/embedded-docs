@@ -6,7 +6,7 @@ Le nœud Meshy: Texture Model applique des textures générées par IA à un mod
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `modèle` | Version du modèle IA à utiliser pour la texturation. | COMBO | Oui | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modèle` | Version du modèle IA à utiliser pour la texturation. `meshy-7` s'exécute sur `meshy-7.1`. | COMBO | Oui | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | Identifiant unique (ID de tâche) provenant d'une précédente tâche Meshy de génération ou de conversion 3D. Fournit le modèle 3D de base à texturer. | MESHY_TASK_ID, STRING | Oui | - |
 | `activer_uv_original` | Utiliser l'UV d'origine du modèle au lieu de générer de nouveaux UV. Lorsque cette option est activée (valeur par défaut : `True`), Meshy préserve les textures existantes du modèle téléversé. Si le modèle n'a pas d'UV d'origine, la qualité de la sortie risque de ne pas être aussi bonne. Il s'agit d'une option avancée. | BOOLEAN | Oui | true / false |
 | `pbr` | Active la sortie de matériau PBR (rendu basé sur la physique) pour le modèle texturé (valeur par défaut : `False`). Il s'agit d'une option avancée. | BOOLEAN | Oui | true / false |
@@ -31,4 +31,4 @@ Le nœud Meshy: Texture Model applique des textures générées par IA à un mod
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextureNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `31a79c719799c04d1819d36dc1ec231b9954030a14dbb29461ecd782867c32cb`
+**Source fingerprint (SHA-256):** `f091b1b3eb59e9492aa922ada3c1e604596d6dd16dccc934668b0cd74d661190`
