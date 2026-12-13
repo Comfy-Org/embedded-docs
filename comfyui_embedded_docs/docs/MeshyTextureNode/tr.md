@@ -6,7 +6,7 @@ Meshy: Texture Model düğümü, yapay zekâ tarafından oluşturulan dokuları 
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 | --- | --- | --- | --- | --- |
-| `model` | Doku kaplama için kullanılacak AI model sürümü. | COMBO | Evet | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Doku kaplama için kullanılacak AI model sürümü. Tüm seçenekler `meshy-7` ile doku kaplama yapar. | COMBO | Evet | `"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `meshy_task_id` | Önceki bir Meshy 3D üretim veya dönüştürme görevinden alınan benzersiz tanımlayıcı (görev kimliği). Bu, doku kaplanacak temel 3D modeli sağlar. | MESHY_TASK_ID, STRING | Evet | - |
 | `orijinal UV'yi etkinleştir` | Modelin yeni UV'leri oluşturulmak yerine özgün UV'sini kullanın. Etkinleştirildiğinde (varsayılan: `True`), Meshy yüklenen modeldeki mevcut dokuları korur. Modelin özgün UV'si yoksa çıktının kalitesi o kadar iyi olmayabilir. Bu gelişmiş bir seçenektir. | BOOLEAN | Evet | true / false |
 | `pbr` | Doku kaplanmış model için Fiziksel Tabanlı İşleme (PBR) malzeme çıktısını etkinleştirir (varsayılan: `False`). Bu gelişmiş bir seçenektir. | BOOLEAN | Evet | true / false |
@@ -23,12 +23,12 @@ Meshy: Texture Model düğümü, yapay zekâ tarafından oluşturulan dokuları 
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `model_file` | Oluşturulan GLB modelinin dosya adı. Bu çıktı yalnızca geriye dönük uyumluluk için sağlanır. | STRING |
-| `meshy_task_id` | Bu doku kaplama işi için benzersiz görev tanımlayıcısı; sonuca başvurmak için kullanılabilir. | MESHY_TASK_ID, STRING |
+| `model_dosyası` | Oluşturulan GLB modelinin dosya adı. Bu çıktı yalnızca geriye dönük uyumluluk için sağlanır. | STRING |
+| `meshy_görev_id` | Bu doku kaplama işi için benzersiz görev tanımlayıcısı; sonuca başvurmak için kullanılabilir. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB dosya biçiminde kaydedilen doku kaplanmış 3D model. | FILE3DGLB |
 | `FBX` | FBX dosya biçiminde kaydedilen doku kaplanmış 3D model. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextureNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `31a79c719799c04d1819d36dc1ec231b9954030a14dbb29461ecd782867c32cb`
+**Source fingerprint (SHA-256):** `f091b1b3eb59e9492aa922ada3c1e604596d6dd16dccc934668b0cd74d661190`
