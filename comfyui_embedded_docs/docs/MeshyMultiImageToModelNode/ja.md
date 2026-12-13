@@ -8,9 +8,9 @@
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 | --- | --- | --- | --- | --- |
-| `model` | 使用するAIモデルのバージョンを指定します。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 使用するAIモデルのバージョンを指定します。 `meshy-7` は `meshy-7.1` で実行されます。 | COMBO | はい | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | 生成されたメッシュを処理するかどうかを決定します。`"false"` に設定すると、ノードは未処理の三角形メッシュを返します。`"true"` に設定すると、以下のリメッシュ設定が表示されます。 | DYNAMIC_COMBO | はい | `"true"`<br>`"false"` |
-| `symmetry_mode` | 生成されたモデルに対称性を適用するかどうかを制御します。 | COMBO | はい | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 後方互換性のために保持されています。この入力は Meshy API に送信されず、結果に影響しません。 | COMBO | はい | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | テクスチャを生成するかどうかを決定します。`"false"` に設定すると、テクスチャフェーズをスキップして、テクスチャのないメッシュを返します。`"true"` に設定すると、以下のテクスチャ設定が表示されます。 | DYNAMIC_COMBO | はい | `"true"`<br>`"false"` |
 | `pose_mode` | 生成されたモデルのポーズモードを指定します。 | COMBO | はい | `""`（空）<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | シードは、ノードを再実行するかどうかを制御します。シードに関係なく、結果は非決定的です。（デフォルト: 0） | INT | はい | 0〜2147483647 |
@@ -60,4 +60,4 @@
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

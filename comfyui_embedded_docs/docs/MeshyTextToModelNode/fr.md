@@ -6,7 +6,7 @@ Le nœud Meshy: Text to Model utilise l'API Meshy pour générer un modèle 3D �
 
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
-| `modèle` | Spécifie la version du modèle d'IA à utiliser pour la génération. | COMBO | Oui | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modèle` | Spécifie la version du modèle d'IA à utiliser pour la génération. `meshy-7` s'exécute sur `meshy-7.1`. | COMBO | Oui | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `invite` | Description textuelle du modèle 3D que vous souhaitez générer. Doit contenir entre 1 et 600 caractères. La valeur par défaut est une chaîne vide. | STRING | Oui | 1 - 600 caractères |
 | `style` | Le style artistique du modèle 3D généré. | COMBO | Oui | `"realistic"` |
 | `doit_remesher` | Lorsqu'il est défini sur false, renvoie un maillage triangulaire non traité. Sélectionner "true" révèle des paramètres supplémentaires pour la topologie et le nombre de polygones cible. | DYNAMIC_COMBO | Oui | `"true"`<br>`"false"` |
@@ -26,7 +26,7 @@ Lorsque `ultra_mode` est activé, le paramètre `model` doit être défini sur `
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `model_file` | Nom de fichier du modèle GLB généré. Cette sortie est fournie pour la compatibilité descendante. | STRING |
+| `fichier_modèle` | Nom de fichier du modèle GLB généré. Cette sortie est fournie pour la compatibilité descendante. | STRING |
 | `meshy_task_id` | Identifiant unique de la tâche de l'API Meshy. | MESHY_TASK_ID, STRING |
 | `GLB` | Fichier de modèle 3D généré au format GLB. | FILE3DGLB |
 | `FBX` | Fichier de modèle 3D généré au format FBX. | FILE3DFBX |
@@ -34,4 +34,4 @@ Lorsque `ultra_mode` est activé, le paramètre `model` doit être défini sur `
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

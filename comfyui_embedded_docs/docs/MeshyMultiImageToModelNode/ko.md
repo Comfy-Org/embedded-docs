@@ -8,9 +8,9 @@
 
 | 매개변수 | 설명 | 데이터 유형 | 필수 | 범위 |
 | --- | --- | --- | --- | --- |
-| `model` | 사용할 AI 모델 버전을 지정합니다. | COMBO | 예 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 사용할 AI 모델 버전을 지정합니다. `meshy-7`은 `meshy-7.1`에서 실행됩니다. | COMBO | 예 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | 생성된 메시가 처리되는지 여부를 결정합니다. `"false"`로 설정하면 노드가 처리되지 않은 삼각형 메시를 반환합니다. `"true"`로 설정하면 아래의 리메시 설정이 표시됩니다. | DYNAMIC_COMBO | 예 | `"true"`<br>`"false"` |
-| `symmetry_mode` | 생성된 모델에 대칭 적용 여부를 제어합니다. | COMBO | 예 | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 하위 호환성을 위해 유지됩니다. 이 입력은 Meshy API로 전송되지 않으며 결과에 영향을 주지 않습니다. | COMBO | 예 | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | 텍스처 생성 여부를 결정합니다. `"false"`로 설정하면 텍스처 단계를 건너뛰고 텍스처가 없는 메시를 반환합니다. `"true"`로 설정하면 아래의 텍스처 설정이 표시됩니다. | DYNAMIC_COMBO | 예 | `"true"`<br>`"false"` |
 | `pose_mode` | 생성된 모델의 포즈 모드를 지정합니다. | COMBO | 예 | `""` (빈 값)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | 시드는 노드가 다시 실행될지 여부를 제어합니다. 시드와 관계없이 결과는 비결정적입니다. (기본값: 0) | INT | 예 | 0 ~ 2147483647 |
@@ -60,4 +60,4 @@
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/ko.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

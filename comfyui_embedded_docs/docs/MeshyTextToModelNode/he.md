@@ -6,7 +6,7 @@
 
 | פרמטר | תיאור | סוג נתונים | נדרש | טווח |
 |-----------|-------------|-----------|----------|-------|
-| `model` | מציין את גרסת מודל ה-AI לשימוש ביצירה. | COMBO | כן | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | מציין את גרסת מודל ה-AI לשימוש ביצירה. `meshy-7` פועל על `meshy-7.1`. | COMBO | כן | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | התיאור הטקסטואלי של המודל התלת-ממדי שברצונך ליצור. חייב להיות באורך שבין 1 ל-600 תווים. ברירת המחדל היא מחרוזת ריקה. | STRING | כן | 1 - 600 תווים |
 | `style` | הסגנון האמנותי עבור המודל התלת-ממדי שנוצר. | COMBO | כן | `"realistic"` |
 | `should_remesh` | כאשר מוגדר ל-false, מחזיר רשת משולשת לא מעובדת. בחירה ב-`"true"` חושפת פרמטרים נוספים עבור טופולוגיה ומספר פוליגונים מטרה. | DYNAMIC_COMBO | כן | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

@@ -6,12 +6,12 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `modello` | Specifica la versione del modello AI da utilizzare per la generazione. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modello` | Specifica la versione del modello AI da utilizzare per la generazione. `meshy-7` viene eseguito su `meshy-7.1`. | COMBO | Sì | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `immagine` | L'immagine di input da convertire in un modello 3D. | IMAGE | Sì | - |
 | `rimodellare` | Se impostato su `"false"`, restituisce una mesh triangolare non elaborata. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `topology` | La topologia poligonale di destinazione per il modello rimagliato. Questo input è disponibile solo quando `should_remesh` è impostato su `"true"`. | COMBO | No* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | Il numero obiettivo di poligoni per il modello rimagliato. Questo input è disponibile solo quando `should_remesh` è impostato su `"true"`. Predefinito: 300000. | INT | No* | 100 - 300000 |
-| `modalità_simmetria` | Controlla la simmetria applicata al modello 3D generato. | COMBO | Sì | `"auto"`<br>`"on"`<br>`"off"` |
+| `modalità_simmetria` | Mantenuto per compatibilità: questo input non viene inviato all'API Meshy e non modifica il risultato. | COMBO | Sì | `"auto"`<br>`"on"`<br>`"off"` |
 | `applica_texture` | Determina se vengono generate le texture. Impostandolo su `"false"` si salta la fase di texturizzazione e si restituisce una mesh senza texture. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `enable_pbr` | Genera mappe PBR (metallico, rugosità, normale) oltre al colore di base. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `False`. | BOOLEAN | No* | - |
 | `texture_prompt` | Fornisce un prompt testuale per guidare il processo di texturizzazione. Massimo 600 caratteri. Non può essere usato contemporaneamente a `texture_image`. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: stringa vuota. | STRING | No* | - |
@@ -34,7 +34,7 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 
 | Nome output | Descrizione | Tipo di dato |
 | --- | --- | --- |
-| `model_file` | Il nome file del modello GLB generato. Mantenuto solo per retrocompatibilità. | STRING |
+| `file_modello` | Il nome file del modello GLB generato. Mantenuto solo per retrocompatibilità. | STRING |
 | `meshy_task_id` | L'identificatore univoco dell'attività API Meshy, che può essere utilizzato come riferimento o per la risoluzione dei problemi. | MESHY_TASK_ID, STRING |
 | `GLB` | Il modello 3D generato nel formato file GLB. | FILE3DGLB |
 | `FBX` | Il modello 3D generato nel formato file FBX. | FILE3DFBX |
@@ -42,4 +42,4 @@ Il nodo Meshy: Image to Model utilizza l'API Meshy per generare un modello 3D da
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

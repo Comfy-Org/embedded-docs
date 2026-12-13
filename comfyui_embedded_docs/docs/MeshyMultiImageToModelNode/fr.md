@@ -8,9 +8,9 @@ Ce nœud utilise l'API Meshy pour générer un modèle 3D à partir de plusieurs
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `model` | Spécifie la version du modèle IA à utiliser. | COMBO | Oui | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Spécifie la version du modèle IA à utiliser. `meshy-7` s'exécute sur `meshy-7.1`. | COMBO | Oui | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `should_remesh` | Détermine si le maillage généré est traité. Lorsqu'il est défini sur `"false"`, le nœud renvoie un maillage triangulaire non traité. Lorsqu'il est défini sur `"true"`, les paramètres de remaillage ci-dessous sont affichés. | DYNAMIC_COMBO | Oui | `"true"`<br>`"false"` |
-| `symmetry_mode` | Contrôle si une symétrie est appliquée au modèle généré. | COMBO | Oui | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | Conservé pour compatibilité : cette entrée n'est pas envoyée à l'API Meshy et ne modifie pas le résultat. | COMBO | Oui | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Détermine si les textures sont générées. Le définir sur `"false"` ignore la phase de texturation et renvoie un maillage sans textures. Lorsqu'il est défini sur `"true"`, les paramètres de texture ci-dessous sont affichés. | DYNAMIC_COMBO | Oui | `"true"`<br>`"false"` |
 | `pose_mode` | Spécifie le mode de pose pour le modèle généré. | COMBO | Oui | `""` (vide)<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Le seed contrôle si le nœud doit se relancer ; les résultats sont non déterministes quel que soit le seed. (défaut : 0) | INT | Oui | 0 à 2147483647 |
@@ -60,4 +60,4 @@ Ce nœud utilise l'API Meshy pour générer un modèle 3D à partir de plusieurs
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

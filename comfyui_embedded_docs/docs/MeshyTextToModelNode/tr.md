@@ -6,7 +6,7 @@ Meshy: Text to Model düğümü, bir metin açıklamasından 3B model oluşturma
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Oluşturma için kullanılacak yapay zeka model sürümünü belirtir. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Oluşturma için kullanılacak yapay zeka model sürümünü belirtir. `meshy-7`, `meshy-7.1` üzerinde çalışır. | COMBO | Evet | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | Oluşturmak istediğiniz 3B modelin metin açıklaması. 1 ile 600 karakter arasında olmalıdır. Varsayılan değer boş bir dizedir. | STRING | Evet | 1 - 600 karakter |
 | `style` | Oluşturulan 3B model için sanatsal stil. | COMBO | Evet | `"realistic"` |
 | `should_remesh` | false olarak ayarlandığında, işlenmemiş bir üçgen ağ döndürür. "true" seçildiğinde topoloji ve hedef poligon sayısı için ek parametreler görünür. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
@@ -26,12 +26,12 @@ Meshy: Text to Model düğümü, bir metin açıklamasından 3B model oluşturma
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `model_file` | Oluşturulan GLB modelinin dosya adı. Bu çıktı geriye dönük uyumluluk için sağlanmıştır. | STRING |
-| `meshy_task_id` | Meshy API görevi için benzersiz tanımlayıcı. | MESHY_TASK_ID, STRING |
+| `model_dosyası` | Oluşturulan GLB modelinin dosya adı. Bu çıktı geriye dönük uyumluluk için sağlanmıştır. | STRING |
+| `meshy_görev_id` | Meshy API görevi için benzersiz tanımlayıcı. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB biçiminde oluşturulan 3B model dosyası. | FILE3DGLB |
 | `FBX` | FBX biçiminde oluşturulan 3B model dosyası. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

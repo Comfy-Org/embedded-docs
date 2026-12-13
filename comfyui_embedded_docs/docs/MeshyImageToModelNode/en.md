@@ -6,12 +6,12 @@ The Meshy: Image to Model node uses the Meshy API to generate a 3D model from a 
 
 | Parameter | Description | Data Type | Required | Range |
 | --- | --- | --- | --- | --- |
-| `model` | Specifies the AI model version to use for generation. | COMBO | Yes | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Specifies the AI model version to use for generation. `meshy-7` runs on `meshy-7.1`. | COMBO | Yes | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | The input image to convert into a 3D model. | IMAGE | Yes | - |
 | `should_remesh` | When set to `"false"`, returns an unprocessed triangular mesh. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
 | `topology` | The target polygon topology for the remeshed model. This input is only available when `should_remesh` is set to `"true"`. | COMBO | No* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | The target number of polygons for the remeshed model. This input is only available when `should_remesh` is set to `"true"`. Default: 300000. | INT | No* | 100 - 300000 |
-| `symmetry_mode` | Controls the symmetry applied to the generated 3D model. | COMBO | Yes | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | Kept for backward compatibility: this input is not sent to the Meshy API and does not change the result. | COMBO | Yes | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | Determines whether textures are generated. Setting it to `"false"` skips the texture phase and returns a mesh without textures. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
 | `enable_pbr` | Generate PBR Maps (metallic, roughness, normal) in addition to the base color. This input is only available when `should_texture` is set to `"true"`. Default: `False`. | BOOLEAN | No* | - |
 | `texture_prompt` | Provide a text prompt to guide the texturing process. Maximum 600 characters. Cannot be used at the same time as `texture_image`. This input is only available when `should_texture` is set to `"true"`. Default: empty string. | STRING | No* | - |
@@ -42,4 +42,4 @@ The Meshy: Image to Model node uses the Meshy API to generate a 3D model from a 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

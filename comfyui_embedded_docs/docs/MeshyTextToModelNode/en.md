@@ -6,7 +6,7 @@ The Meshy: Text to Model node uses the Meshy API to generate a 3D model from a t
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Specifies the AI model version to use for generation. | COMBO | Yes | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | Specifies the AI model version to use for generation. `meshy-7` runs on `meshy-7.1`. | COMBO | Yes | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | The text description of the 3D model you want to generate. Must be between 1 and 600 characters long. Default is an empty string. | STRING | Yes | 1 - 600 characters |
 | `style` | The artistic style for the generated 3D model. | COMBO | Yes | `"realistic"` |
 | `should_remesh` | When set to false, returns an unprocessed triangular mesh. Selecting "true" reveals additional parameters for topology and target polycount. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
@@ -34,4 +34,4 @@ When `ultra_mode` is enabled, the `model` parameter must be set to `"meshy-7.5"`
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`

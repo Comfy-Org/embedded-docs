@@ -5,12 +5,12 @@ Mesh：Image to Model 节点使用 Meshy API，从单个输入图像生成 3D �
 ## 输入
 | 参数 | 描述 | 数据类型 | 必需 | 范围 |
 | --- | --- | --- | --- | --- |
-| `model` | 指定用于生成的 AI 模型版本。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 指定用于生成的 AI 模型版本。 `meshy-7` 实际运行在 `meshy-7.1` 上。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `image` | 要转换为 3D 模型的输入图像。 | IMAGE | 是 | - |
 | `should_remesh` | 当设置为 `"false"` 时，返回未经处理的三角网格。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
 | `topology` | 重新网格化后模型的目标多边形拓扑。此输入仅在 `should_remesh` 设置为 `"true"` 时可用。 | COMBO | 否* | `"triangle"`<br>`"quad"` |
 | `target_polycount` | 重新网格化后模型的目标多边形数量。此输入仅在 `should_remesh` 设置为 `"true"` 时可用。默认值：300000。 | INT | 否* | 100 - 300000 |
-| `symmetry_mode` | 控制应用于所生成 3D 模型的对称性。 | COMBO | 是 | `"auto"`<br>`"on"`<br>`"off"` |
+| `symmetry_mode` | 为保持向后兼容而保留：该输入不会发送到 Meshy API，也不会影响结果。 | COMBO | 是 | `"auto"`<br>`"on"`<br>`"off"` |
 | `should_texture` | 决定是否生成纹理。将其设置为 `"false"` 将跳过纹理阶段，并返回不带纹理的网格。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
 | `enable_pbr` | 在基础颜色之外生成 PBR 贴图（金属度、粗糙度、法线）。此输入仅在 `should_texture` 设置为 `"true"` 时可用。默认值：`False`。 | BOOLEAN | 否* | - |
 | `texture_prompt` | 提供文本提示以指导纹理生成过程。最多 600 个字符。不能与 `texture_image` 同时使用。此输入仅在 `should_texture` 设置为 `"true"` 时可用。默认值：空字符串。 | STRING | 否* | - |
@@ -40,4 +40,4 @@ Mesh：Image to Model 节点使用 Meshy API，从单个输入图像生成 3D �
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelNode/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc405aa9ffebc28753cea6b662f5da7b03a0048bb6d783734191f6bc2959e2f2`
+**Source fingerprint (SHA-256):** `a701223d5295931580182fd1dc6fc05c76d3a7aaf731ea32d3928d9c80571b1b`

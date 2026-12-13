@@ -8,9 +8,9 @@ Este nó usa a API Meshy para gerar um modelo 3D a partir de múltiplas imagens 
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 | --- | --- | --- | --- | --- |
-| `modelo` | Especifica a versão do modelo de IA a ser usada. | COMBO | Sim | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `modelo` | Especifica a versão do modelo de IA a ser usada. `meshy-7` é executado em `meshy-7.1`. | COMBO | Sim | `"meshy-7.5"`, `"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `refazer_malha` | Determina se a malha gerada é processada. Quando definido como `"false"`, o nó retorna uma malha triangular não processada. Quando definido como `"true"`, as configurações de remesh abaixo são exibidas. | DYNAMIC_COMBO | Sim | `"true"`<br>`"false"` |
-| `modo_de_simetria` | Controla se a simetria é aplicada ao modelo gerado. | COMBO | Sim | `"auto"`<br>`"on"`<br>`"off"` |
+| `modo_de_simetria` | Mantido por compatibilidade: esta entrada não é enviada à API da Meshy e não altera o resultado. | COMBO | Sim | `"auto"`<br>`"on"`<br>`"off"` |
 | `gerar_textura` | Determina se as texturas são geradas. Definir como `"false"` pula a etapa de texturização e retorna uma malha sem texturas. Quando definido como `"true"`, as configurações de textura abaixo são exibidas. | DYNAMIC_COMBO | Sim | `"true"`<br>`"false"` |
 | `modo_de_pose` | Especifica o modo de pose do modelo gerado. | COMBO | Sim | `""` (vazio)<br>`"A-pose"`<br>`"T-pose"` |
 | `semente` | A semente controla se o nó deve ser executado novamente; os resultados não são determinísticos, independentemente da semente. (padrão: 0) | INT | Sim | 0 a 2147483647 |
@@ -60,4 +60,4 @@ Este nó usa a API Meshy para gerar um modelo 3D a partir de múltiplas imagens 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyMultiImageToModelNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `6fb47f00de1838924145ee76836c66b21ab5072fce34f87a30fd131dde840685`
+**Source fingerprint (SHA-256):** `7007af31a0f4afe1a9a022e73a4a4c556049fb46b86d6071b7df2f89be52f72c`

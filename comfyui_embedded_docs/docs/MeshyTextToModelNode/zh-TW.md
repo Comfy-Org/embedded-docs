@@ -6,7 +6,7 @@ Meshy: Text to Model 節點使用 Meshy API 根據文字描述生成 3D 模型�
 
 | 參數 | 描述 | 資料類型 | 必要 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 指定要用於生成的 AI 模型版本。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
+| `model` | 指定要用於生成的 AI 模型版本。 `meshy-7` 實際執行於 `meshy-7.1`。 | COMBO | 是 | `"meshy-7.5"`<br>`"meshy-7.1"`<br>`"meshy-7"`<br>`"meshy-6"`<br>`"latest"` |
 | `prompt` | 你想生成之 3D 模型的文字描述。長度必須介於 1 到 600 個字元之間。預設為空字串。 | STRING | 是 | 1 - 600 個字元 |
 | `style` | 產生的 3D 模型之藝術風格。 | COMBO | 是 | `"realistic"` |
 | `should_remesh` | 設為 false 時，會傳回未處理的三角網格。選取 "true" 會顯示 `topology` 與 `target_polycount` 這兩個額外參數。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
@@ -26,7 +26,7 @@ Meshy: Text to Model 節點使用 Meshy API 根據文字描述生成 3D 模型�
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model_file` | 產生的 GLB 模型檔案名稱。此輸出是為了向後相容而提供。 | STRING |
+| `模型檔案` | 產生的 GLB 模型檔案名稱。此輸出是為了向後相容而提供。 | STRING |
 | `meshy_task_id` | Meshy API 任務的唯一識別碼。 | MESHY_TASK_ID, STRING |
 | `GLB` | 產生的 GLB 格式 3D 模型檔案。 | FILE3DGLB |
 | `FBX` | 產生的 FBX 格式 3D 模型檔案。 | FILE3DFBX |
@@ -34,4 +34,4 @@ Meshy: Text to Model 節點使用 Meshy API 根據文字描述生成 3D 模型�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `3f232df807760407b203485ba3fa05f2b3ba130b608ac7d25a6e1a1250d7a4f0`
+**Source fingerprint (SHA-256):** `ad11db3afe1b2530e86ffd33c3ce501347031e4780399efbe1f4d2a4b1f893a9`
