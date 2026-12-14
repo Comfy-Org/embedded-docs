@@ -8,7 +8,7 @@ Dieser Node erzeugt ein Video aus einem ersten Frame, einem letzten Frame oder b
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Die zu verwendende HappyWan-Modellvariante. `happywan-prime` ist die Variante mit höherer Wiedergabetreue und ist teurer. | DYNAMIC_COMBO | Ja | `"happywan"`<br>`"happywan-prime"` |
+| `Modell` | Die zu verwendende HappyWan-Modellvariante. `happywan-prime` ist die Variante mit höherer Wiedergabetreue und ist teurer. | DYNAMIC_COMBO | Ja | `"happywan"`<br>`"happywan-prime"` |
 
 ### happywan und happywan-prime Eingaben
 

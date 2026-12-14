@@ -8,7 +8,7 @@
 
 | 参数 | 描述 | 数据类型 | 必填 | 范围 |
 | --- | --- | --- | --- | --- |
-| `model` | 要使用的 HappyWan 模型变体。`happywan-prime` 是保真度更高的变体，价格也更高。 | DYNAMIC_COMBO | 是 | `"happywan"`<br>`"happywan-prime"` |
+| `模型` | 要使用的 HappyWan 模型变体。`happywan-prime` 是保真度更高的变体，价格也更高。 | DYNAMIC_COMBO | 是 | `"happywan"`<br>`"happywan-prime"` |
 
 ### happywan 和 happywan-prime 输入
 
@@ -37,7 +37,7 @@
 | 输出名称 | 描述 | 数据类型 |
 | --- | --- | --- |
 | `video` | 生成的视频。启用 `audio` 时包含音轨。 | VIDEO |
-| `last_frame` | 生成视频的最后一帧，可用作后续镜头的首帧。 | IMAGE |
+| `末帧` | 生成视频的最后一帧，可用作后续镜头的首帧。 | IMAGE |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/HappyWanImageToVideoApi/zh.md)
 

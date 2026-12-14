@@ -22,7 +22,7 @@ ByteDance Seed TTS 3.0 노드는 ByteDance Seed TTS 3.0 서비스를 사용하�
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
 | `audio` | 생성된 음성입니다. | AUDIO |
-| `subtitles` | 문장마다 하나의 큐를 포함하는 SRT 자막이며, 사용 가능한 자막이 없으면 빈 문자열입니다. | STRING |
+| `자막` | 문장마다 하나의 큐를 포함하는 SRT 자막이며, 사용 가능한 자막이 없으면 빈 문자열입니다. | STRING |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedTTS3/ko.md)
 

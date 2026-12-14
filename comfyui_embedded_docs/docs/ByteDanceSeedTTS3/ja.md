@@ -22,7 +22,7 @@ ByteDance Seed TTS 3.0 ノードは、ByteDance Seed TTS 3.0 サービスを使�
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
 | `audio` | 生成された音声です。 | AUDIO |
-| `subtitles` | 1 文につき 1 キューの SRT 字幕です。字幕が利用できない場合は空文字列です。 | STRING |
+| `字幕` | 1 文につき 1 キューの SRT 字幕です。字幕が利用できない場合は空文字列です。 | STRING |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedTTS3/ja.md)
 

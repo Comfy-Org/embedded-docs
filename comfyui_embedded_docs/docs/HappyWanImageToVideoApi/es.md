@@ -8,7 +8,7 @@ Este nodo genera un vídeo a partir de un primer fotograma, un último fotograma
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 | --- | --- | --- | --- | --- |
-| `model` | La variante del modelo HappyWan a utilizar. `happywan-prime` es la variante de mayor fidelidad y tiene un precio más alto. | DYNAMIC_COMBO | Sí | `"happywan"`<br>`"happywan-prime"` |
+| `modelo` | La variante del modelo HappyWan a utilizar. `happywan-prime` es la variante de mayor fidelidad y tiene un precio más alto. | DYNAMIC_COMBO | Sí | `"happywan"`<br>`"happywan-prime"` |
 
 ### Entradas de happywan y happywan-prime
 
@@ -37,7 +37,7 @@ Ambas variantes del modelo exponen el mismo conjunto de parámetros.
 | Nombre de salida | Descripción | Tipo de datos |
 | --- | --- | --- |
 | `video` | El vídeo generado. Incluye una pista de audio cuando `audio` está habilitado. | VIDEO |
-| `last_frame` | El fotograma final del vídeo generado, utilizable como primer fotograma de una toma posterior. | IMAGE |
+| `último_fotograma` | El fotograma final del vídeo generado, utilizable como primer fotograma de una toma posterior. | IMAGE |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/HappyWanImageToVideoApi/es.md)
 

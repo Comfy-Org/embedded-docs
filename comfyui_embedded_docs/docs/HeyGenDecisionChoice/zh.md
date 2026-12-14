@@ -20,9 +20,9 @@
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `choice` | 所选的选项，已去除首尾空白。 | STRING |
+| `选择` | 所选的选项，已去除首尾空白。 | STRING |
 | `option_index` | 所选选项在 `options` 中的位置，从 0 开始。 | INT |
-| `confidence` | 对该选择的置信度，介于 0 和 1 之间。 | FLOAT |
+| `置信度` | 对该选择的置信度，介于 0 和 1 之间。 | FLOAT |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/HeyGenDecisionChoice/zh.md)
 

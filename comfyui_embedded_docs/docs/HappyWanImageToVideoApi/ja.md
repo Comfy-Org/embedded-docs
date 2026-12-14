@@ -8,7 +8,7 @@
 
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 | --- | --- | --- | --- | --- |
-| `model` | 使用する HappyWan モデルバリアント。`happywan-prime` はより高忠実度のバリアントで、料金が高くなります。 | DYNAMIC_COMBO | はい | `"happywan"`<br>`"happywan-prime"` |
+| `モデル` | 使用する HappyWan モデルバリアント。`happywan-prime` はより高忠実度のバリアントで、料金が高くなります。 | DYNAMIC_COMBO | はい | `"happywan"`<br>`"happywan-prime"` |
 
 ### happywan および happywan-prime 入力
 

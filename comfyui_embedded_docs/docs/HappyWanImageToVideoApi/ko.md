@@ -8,7 +8,7 @@
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 | --- | --- | --- | --- | --- |
-| `model` | 사용할 HappyWan 모델 변형입니다. `happywan-prime`은 더 높은 충실도를 제공하는 변형이며 가격이 더 높습니다. | DYNAMIC_COMBO | 예 | `"happywan"`<br>`"happywan-prime"` |
+| `모델` | 사용할 HappyWan 모델 변형입니다. `happywan-prime`은 더 높은 충실도를 제공하는 변형이며 가격이 더 높습니다. | DYNAMIC_COMBO | 예 | `"happywan"`<br>`"happywan-prime"` |
 
 ### happywan 및 happywan-prime 입력
 
@@ -37,7 +37,7 @@
 | 출력 이름 | 설명 | 데이터 타입 |
 | --- | --- | --- |
 | `video` | 생성된 비디오입니다. `audio`가 활성화된 경우 오디오 트랙이 포함됩니다. | VIDEO |
-| `last_frame` | 생성된 비디오의 최종 프레임으로, 다음 장면의 첫 프레임으로 사용할 수 있습니다. | IMAGE |
+| `마지막_프레임` | 생성된 비디오의 최종 프레임으로, 다음 장면의 첫 프레임으로 사용할 수 있습니다. | IMAGE |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/HappyWanImageToVideoApi/ko.md)
 
