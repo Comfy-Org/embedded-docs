@@ -16,8 +16,8 @@ Both model variants expose the same parameter set.
 
 | Parameter | Description | Data Type | Required | Range |
 | --- | --- | --- | --- | --- |
-| `first_frame` | The frame the video starts from. Connect `first_frame`, `last_frame`, or both; the node fails when neither is connected. | IMAGE | No | Single image, at least 240×240 px, aspect ratio up to 8:1 |
-| `last_frame` | The frame the video ends on. Connect `first_frame`, `last_frame`, or both. | IMAGE | No | Single image, at least 240×240 px, aspect ratio up to 8:1 |
+| `first_frame` | The frame the video starts from. Connect `first_frame`, `last_frame`, or both; the node fails when neither is connected. | IMAGE | No | Single image, 240 to 8000 px per side, aspect ratio up to 8:1 |
+| `last_frame` | The frame the video ends on. Connect `first_frame`, `last_frame`, or both. | IMAGE | No | Single image, 240 to 8000 px per side, aspect ratio up to 8:1 |
 | `prompt` | Describes the motion and the scene. May be left empty. | STRING | Yes | Up to 25000 characters |
 | `resolution` | Output resolution. (default: `"720P"`) | COMBO | Yes | `"480P"`<br>`"720P"`<br>`"1080P"` |
 | `ratio` | Output aspect ratio. With `"adaptive"`, the output keeps the shape of the first frame, or of the last frame when it is the only one connected; the other values crop the frame. | COMBO | Yes | `"adaptive"`<br>`"16:9"`<br>`"9:16"`<br>`"1:1"`<br>`"4:3"`<br>`"3:4"`<br>`"21:9"` |
@@ -29,7 +29,7 @@ Both model variants expose the same parameter set.
 **Constraints:**
 
 - At least one of `first_frame` and `last_frame` must be connected, otherwise the node raises an error.
-- Each connected frame must be a single image, not a batch, must be at least 240×240 pixels, and must not be more extreme than 8:1 in either direction.
+- Each connected frame must be a single image, not a batch, must be 240 to 8000 pixels on each side, and must not be more extreme than 8:1 in either direction.
 - With `ratio` set to `"adaptive"`, the output takes the shape of the connected frame. Any other value crops the frame to that ratio.
 
 ## Outputs

@@ -16,8 +16,8 @@ Ambas variantes del modelo exponen el mismo conjunto de parámetros.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 | --- | --- | --- | --- | --- |
-| `first_frame` | El fotograma desde el que comienza el vídeo. Conecte `first_frame`, `last_frame` o ambos; el nodo falla cuando no se conecta ninguno. | IMAGE | No | Imagen única, al menos 240×240 px, relación de aspecto de hasta 8:1 |
-| `last_frame` | El fotograma en el que termina el vídeo. Conecte `first_frame`, `last_frame` o ambos. | IMAGE | No | Imagen única, al menos 240×240 px, relación de aspecto de hasta 8:1 |
+| `first_frame` | El fotograma desde el que comienza el vídeo. Conecte `first_frame`, `last_frame` o ambos; el nodo falla cuando no se conecta ninguno. | IMAGE | No | Imagen única, de 240 a 8000 px por lado, relación de aspecto de hasta 8:1 |
+| `last_frame` | El fotograma en el que termina el vídeo. Conecte `first_frame`, `last_frame` o ambos. | IMAGE | No | Imagen única, de 240 a 8000 px por lado, relación de aspecto de hasta 8:1 |
 | `prompt` | Describe el movimiento y la escena. Puede dejarse vacío. | STRING | Sí | Hasta 25000 caracteres |
 | `resolution` | Resolución de salida. (predeterminado: `"720P"`) | COMBO | Sí | `"480P"`<br>`"720P"`<br>`"1080P"` |
 | `ratio` | Relación de aspecto de salida. Con `"adaptive"`, la salida mantiene la forma del primer fotograma, o del último fotograma cuando es el único conectado; los demás valores recortan el fotograma. | COMBO | Sí | `"adaptive"`<br>`"16:9"`<br>`"9:16"`<br>`"1:1"`<br>`"4:3"`<br>`"3:4"`<br>`"21:9"` |
@@ -29,7 +29,7 @@ Ambas variantes del modelo exponen el mismo conjunto de parámetros.
 **Restricciones:**
 
 - Al menos uno de `first_frame` y `last_frame` debe estar conectado; de lo contrario, el nodo genera un error.
-- Cada fotograma conectado debe ser una única imagen, no un lote, debe tener al menos 240×240 píxeles y no debe ser más extremo que 8:1 en ninguna dirección.
+- Cada fotograma conectado debe ser una única imagen, no un lote, debe medir de 240 a 8000 píxeles por lado y no debe ser más extremo que 8:1 en ninguna dirección.
 - Con `ratio` establecido en `"adaptive"`, la salida adopta la forma del fotograma conectado. Cualquier otro valor recorta el fotograma a esa relación.
 
 ## Salidas

@@ -20,7 +20,7 @@ Geben Sie 2 bis 255 Optionen an, keine davon doppelt und keine, die sich nur in 
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `choice` | Die gewählte Option, genau wie sie in `options` geschrieben wurde. | STRING |
+| `choice` | Die gewählte Option, ohne führende und abschließende Leerzeichen. | STRING |
 | `option_index` | Position der gewählten Option in `options`, beginnend bei 0. | INT |
 | `confidence` | Konfidenz der Wahl, zwischen 0 und 1. | FLOAT |
 

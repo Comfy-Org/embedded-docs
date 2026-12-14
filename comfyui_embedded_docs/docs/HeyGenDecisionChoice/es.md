@@ -20,7 +20,7 @@ Proporciona de 2 a 255 opciones, ninguna repetida y ninguna que difiera solo en 
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `choice` | La opción elegida, exactamente como se escribió en `options`. | STRING |
+| `choice` | La opción elegida, sin los espacios iniciales y finales. | STRING |
 | `option_index` | Posición de la opción elegida en `options`, comenzando en 0. | INT |
 | `confidence` | Confianza en la elección, entre 0 y 1. | FLOAT |
 
