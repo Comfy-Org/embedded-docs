@@ -16,7 +16,7 @@ These inputs appear when `model` is set to `"kling-4.5-preview"`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `draft_id` | The `draft_id` output of a Kling 4.5 Text to Video or Image to Video run at 480p, or a pasted draft ID. Set that node's seed control to fixed, otherwise the next run generates a new draft instead of reusing the one you reviewed. A draft can be finalized for 14 days. Default: empty string. | STRING | Yes | - |
+| `draft_id` | The `draft_id` output of a Kling 4.5 Text to Video or Image to Video run at 480p, or a pasted draft ID. Set that node's seed control to fixed before you generate the draft; changing the control afterward does not restore the reviewed seed, so the next run generates a new draft instead of reusing the one you reviewed. A draft can be finalized for 14 days. Default: empty string. | STRING | Yes | - |
 | `resolution` | Resolution of the rendered final video. Kling 4.5 Draft to Final renders 1080p only. | COMBO | Yes | `"1080p"` |
 
 **Constraints and behavior:**
