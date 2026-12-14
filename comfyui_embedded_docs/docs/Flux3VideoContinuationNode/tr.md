@@ -9,7 +9,7 @@ Bu düğüm, mevcut bir video klibini FLUX 3 ile devam ettirir: yeni klip, sağl
 | `video` | Devam ettirilecek klip. 3840x2160 piksel alanını aşan klipler sığacak şekilde küçültülür. | VIDEO | Evet | Tek video klibi |
 | `prompt` | Devamın ne göstermesi gerektiği; istem, oluşturmadan önce yorumlanır ve genişletilir. (varsayılan: "") | STRING | Evet | Boş olmayan metin (en az 1 karakter) |
 | `aspect_ratio` | Çıktı en-boy oranı. 'auto' istemden ve girdilerden birini seçer. (varsayılan: "auto") | COMBO | Evet | "auto" (varsayılan)<br>Birden çok ön tanımlı seçenek |
-| `duration` | Klip uzunluğu saniye cinsinden. 'auto' uzunluğu içeriğe uydurur. (varsayılan: "auto") | COMBO | Evet | "auto" (varsayılan)<br>Saniye cinsinden sayısal değerler |
+| `duration` | Klip uzunluğu saniye cinsinden. 'auto' uzunluğu içeriğe uydurur. (varsayılan: "auto") | COMBO | Evet | "auto" (varsayılan)<br>5 ile 15 saniye arası |
 | `resolution` | Çıktı çözünürlüğü. (varsayılan: "720p") | COMBO | Evet | "720p" (varsayılan)<br>"1080p"<br>"1440p"<br>"2160p" |
 | `generate_audio` | Senkronize ses (ortam sesi, konuşma, efektler) oluştur. Kapalı, ses parçası olmayan bir video üretir. (varsayılan: true) | BOOLEAN | Evet | true<br>false |
 | `safety_tolerance` | Moderasyon toleransı, 0 en katıdır. Görsel veya video gönderen istekler, burada ne ayarlarsanız ayarlayın 2 ile sınırlandırılır. (gelişmiş parametre, varsayılan: 2) | INT | Evet | 0 - 4 (video istekleri için geçerli maksimum: 2) |
@@ -33,4 +33,4 @@ Bu düğüm, mevcut bir video klibini FLUX 3 ile devam ettirir: yeni klip, sağl
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3VideoContinuationNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `112004aa664617ce23adba425705327898a1f7632c8d3e8fa4f9ae3e7620776b`
+**Source fingerprint (SHA-256):** `deb50bbe97c75ee6f2eece9723cb5e220d2c8bfd2f108556a25d402517cfc134`

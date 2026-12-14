@@ -9,7 +9,7 @@
 | `video` | 要延續的片段。面積超過 3840x2160 像素的影片片段會降取樣以符合限制。 | VIDEO | 是 | 單一影片片段 |
 | `prompt` | 續接內容應顯示什麼；`prompt` 會在生成前被解讀並擴展。（預設：""） | STRING | 是 | 非空文字（至少 1 個字元） |
 | `aspect_ratio` | 輸出長寬比。'auto' 會根據提示詞與輸入選擇一個。（預設："auto"） | COMBO | 是 | "auto"（預設）<br>多個預定義選項 |
-| `duration` | 片段長度（秒）。'auto' 會讓長度配合內容。（預設："auto"） | COMBO | 是 | "auto"（預設）<br>以秒為單位的數值 |
+| `duration` | 片段長度（秒）。'auto' 會讓長度配合內容。（預設："auto"） | COMBO | 是 | "auto"（預設）<br>5 至 15 秒 |
 | `resolution` | 輸出解析度。（預設："720p"） | COMBO | 是 | "720p"（預設）<br>"1080p"<br>"1440p"<br>"2160p" |
 | `generate_audio` | 生成同步音訊（環境音、語音、效果）。關閉時會產生沒有音軌的影片。（預設：true） | BOOLEAN | 是 | true<br>false |
 | `safety_tolerance` | 內容審核容許度，0 最嚴格。傳送圖片或影片的請求，無論此處設定為何，上限均為 2。（進階參數，預設：2） | INT | 是 | 0 - 4（影片請求的有效上限：2） |
@@ -33,4 +33,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3VideoContinuationNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `112004aa664617ce23adba425705327898a1f7632c8d3e8fa4f9ae3e7620776b`
+**Source fingerprint (SHA-256):** `deb50bbe97c75ee6f2eece9723cb5e220d2c8bfd2f108556a25d402517cfc134`
