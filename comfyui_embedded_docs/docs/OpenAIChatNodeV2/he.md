@@ -6,7 +6,7 @@
 
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
 |-----------|-------------|-----------|----------|-------|
-| `model` | המודל המשמש ליצירת התגובה. כל מודל חושף את רמות ה-`reasoning_effort` שהוא תומך בהן (ברירת מחדל: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | כן | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | המודל המשמש ליצירת התגובה. כל מודל חושף את רמות ה-`reasoning_effort` שהוא תומך בהן (ברירת מחדל: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | כן | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | קלט טקסט למודל (ברירת מחדל: מחרוזת ריקה). | STRING | כן | - |
 | `images` | משבצת ניתנת להרחבה: חברו 1..16 פריטים (`image_1`, `image_2`, ...). תמונה/תמונות אופציונליות המשמשות כהקשר למודל. כל משבצת יכולה לקבל אצווה, וכל תמונה באצווה נשלחת. | IMAGE | לא | 0 עד 16 קלטי תמונה |
 | `files` | קובץ/קבצים אופציונליים המשמשים כהקשר למודל. מקבל קלטים מהצומת OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | לא | - |
@@ -17,7 +17,7 @@
 
 ### רמות מאמץ חשיבה לפי מודל
 
-- `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, ברירת מחדל `"medium"`.
+- `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, ברירת מחדל `"medium"`.
 - `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, ברירת מחדל `"medium"`.
 - `gpt-5.5-pro`: `"medium"`, `"high"`, `"xhigh"`, ברירת מחדל `"high"`.
 - `gpt-5.5`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, ברירת מחדל `"medium"`.
@@ -38,4 +38,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`

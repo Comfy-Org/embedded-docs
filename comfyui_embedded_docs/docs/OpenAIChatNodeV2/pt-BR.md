@@ -6,7 +6,7 @@ Este nó gera respostas de texto com os modelos GPT da OpenAI. Ele envia um prom
 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `model` | O modelo usado para gerar a resposta. Cada modelo expõe os níveis de `reasoning_effort` que suporta (padrão: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Sim | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | O modelo usado para gerar a resposta. Cada modelo expõe os níveis de `reasoning_effort` que suporta (padrão: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Sim | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Entrada de texto para o modelo (padrão: string vazia). | STRING | Sim | - |
 | `images` | Slot expansível: conecte 1..16 itens (`image_1`, `image_2`, ...). Imagem(ns) opcional(is) usada(s) como contexto para o modelo. Cada slot pode receber um lote e cada imagem do lote é enviada. | IMAGE | Não | 0 a 16 entradas de imagem |
 | `files` | Arquivo(s) opcional(is) usado(s) como contexto para o modelo. Aceita entradas do nó OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | Não | - |
@@ -17,7 +17,7 @@ Este nó gera respostas de texto com os modelos GPT da OpenAI. Ele envia um prom
 
 ### Níveis de esforço de raciocínio por modelo
 
-- `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, padrão `"medium"`.
+- `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, padrão `"medium"`.
 - `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, padrão `"medium"`.
 - `gpt-5.5-pro`: `"medium"`, `"high"`, `"xhigh"`, padrão `"high"`.
 - `gpt-5.5`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, padrão `"medium"`.
@@ -38,4 +38,4 @@ Este nó gera respostas de texto com os modelos GPT da OpenAI. Ele envia um prom
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`

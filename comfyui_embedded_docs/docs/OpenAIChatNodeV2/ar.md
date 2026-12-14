@@ -6,7 +6,7 @@
 
 | المعامل | الوصف | نوع البيانات | مطلوب | النطاق |
 |-----------|-------------|-----------|----------|-------|
-| `model` | النموذج المستخدم لتوليد الاستجابة. يعرض كل نموذج مستويات `reasoning_effort` التي يدعمها (افتراضي: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | نعم | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | النموذج المستخدم لتوليد الاستجابة. يعرض كل نموذج مستويات `reasoning_effort` التي يدعمها (افتراضي: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | نعم | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | إدخال نصي إلى النموذج (افتراضي: سلسلة فارغة). | STRING | نعم | - |
 | `images` | حقل قابل للتوسيع: وصّل من 1..16 عنصرًا (`image_1`، `image_2`، ...). صورة/صور اختيارية تُستخدم كسياق للنموذج. يمكن لكل خانة استقبال دفعة، وتُرسل كل صورة في الدفعة. | IMAGE | لا | 0 إلى 16 مدخل صورة |
 | `files` | ملف/ملفات اختيارية تُستخدم كسياق للنموذج. تقبل مدخلات من عقدة OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | لا | - |
@@ -17,7 +17,7 @@
 
 ### مستويات جهد الاستدلال لكل نموذج
 
-- `gpt-6.2-sol`، `gpt-6.2-astra`، `gpt-6-astra`، `gpt-6.1-sol`: `"low"`، `"medium"`، `"high"`، `"xhigh"`، `"max"`، الافتراضي `"medium"`.
+- `gpt-6.2-sol`، `gpt-6.3-astra`، `gpt-6.2-astra`، `gpt-6-astra`، `gpt-6.1-sol`: `"low"`، `"medium"`، `"high"`، `"xhigh"`، `"max"`، الافتراضي `"medium"`.
 - `gpt-6.1-terra`، `gpt-6-sol`، `gpt-6-luna`، `gpt-5.6-sol`، `gpt-5.6-terra`، `gpt-5.6-luna`: `"none"`، `"low"`، `"medium"`، `"high"`، `"xhigh"`، `"max"`، الافتراضي `"medium"`.
 - `gpt-5.5-pro`: `"medium"`، `"high"`، `"xhigh"`، الافتراضي `"high"`.
 - `gpt-5.5`: `"none"`، `"low"`، `"medium"`، `"high"`، `"xhigh"`، الافتراضي `"medium"`.
@@ -38,4 +38,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`

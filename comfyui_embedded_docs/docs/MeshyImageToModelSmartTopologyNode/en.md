@@ -1,14 +1,14 @@
 # Meshy: Image to Model (Smart Topology)
 
-This node generates a game-ready triangle mesh from a reference image at a target face count with Meshy T2.5. The topology is built at the requested polycount instead of being decimated afterwards, so the result is ready for a game engine without a separate retopology pass.
+This node generates a game-ready mesh from a reference image at a target face count: triangles with Meshy T2.5, and quads or triangles with Meshy T3 Preview. The topology is built at the requested polycount instead of being decimated afterwards, so the result is ready for a game engine without a separate retopology pass. Quads are kept in the FBX output; the GLB is triangulated.
 
 ## Inputs
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model` | The Meshy model version to use for generation. | COMBO | Yes | `"meshy-t2.5"` |
+| `model` | Model selector. `"meshy-t2.5"` builds a triangle mesh; `"meshy-t3-preview"` builds quads or triangles. Selecting a model reveals its inputs below. | DYNAMIC_COMBO | Yes | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `image` | The reference image the model is generated from. | IMAGE | Yes | - |
-| `target_polycount` | Approximate number of triangles in the generated mesh. Default: 15000. | INT | Yes | 100 to 30000 |
+| `target_polycount` | Approximate number of faces in the generated mesh. Default: 15000. | INT | Yes | 100 to 30000 |
 | `should_texture` | Determines whether textures are generated. `"false"` skips the texture phase and returns an untextured mesh. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
 | `enable_pbr` | Generate PBR Maps (metallic, roughness, normal) in addition to the base color. This input is only available when `should_texture` is set to `"true"`. Default: `False`. | BOOLEAN | No | - |
 | `texture_prompt` | Text prompt to guide the texturing process. Maximum 800 characters. Cannot be used at the same time as `texture_image`. This input is only available when `should_texture` is set to `"true"`. Default: `""` (empty string). | STRING | No | 1 to 800 characters |
@@ -17,11 +17,19 @@ This node generates a game-ready triangle mesh from a reference image at a targe
 | `pose_mode` | The pose of the generated character. An empty string requests no specific pose. This is an advanced setting. Default: `""` (empty string). | COMBO | Yes | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. Default: 42. | INT | Yes | 0 to 2147483647 |
 
+### meshy-t3-preview Inputs
+
+Available when `model` is set to `"meshy-t3-preview"`.
+
+| Parameter | Description | Data Type | Required | Range |
+|-----------|-------------|-----------|----------|-------|
+| `topology` | Topology of the generated mesh. Quads are kept in the FBX output; the GLB is triangulated. With `"quad"`, `target_polycount` is limited to 100 to 15,000. Default: `"quad"`. | COMBO | Yes | `"quad"`<br>`"triangle"` |
+
 **Note:** The `enable_pbr`, `texture_prompt`, `texture_image` and `texture_resolution` inputs are only available when `should_texture` is set to `"true"`.
 
 **Constraints:**
 
-* `target_polycount` is the number of triangles the mesh is built from, not a limit applied after generation.
+* `target_polycount` is the number of faces the mesh is built from, not a limit applied after generation.
 * When `should_texture` is set to `"true"`, `texture_prompt` and `texture_image` cannot be used at the same time. If both are provided, the node raises an error.
 * `texture_prompt` has a maximum length of 800 characters.
 
@@ -36,4 +44,4 @@ This node generates a game-ready triangle mesh from a reference image at a targe
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelSmartTopologyNode/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `17704680639b8abca5247f2a3f6392871a0feb2a67e4396ba6922cf4c11d7143`
+**Source fingerprint (SHA-256):** `531e634e3604c1eee7b869107900a7fb3ec1742b44de0311e6c827e1699ac5df`

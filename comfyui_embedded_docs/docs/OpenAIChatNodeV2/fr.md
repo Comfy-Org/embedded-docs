@@ -6,7 +6,7 @@ Ce nœud génère des réponses textuelles avec les modèles GPT d’OpenAI. Il 
 
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
-| `model` | Le modèle utilisé pour générer la réponse. Chaque modèle expose les niveaux `reasoning_effort` qu’il prend en charge (par défaut : `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Oui | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | Le modèle utilisé pour générer la réponse. Chaque modèle expose les niveaux `reasoning_effort` qu’il prend en charge (par défaut : `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Oui | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Entrée texte pour le modèle (par défaut : chaîne vide). | STRING | Oui | - |
 | `images` | Emplacement extensible : connectez 1..16 éléments (`image_1`, `image_2`, ...). Image(s) facultative(s) utilisée(s) comme contexte pour le modèle. Chaque emplacement peut recevoir un lot et chaque image du lot est envoyée. | IMAGE | Non | 0 à 16 entrées d’image |
 | `files` | Fichier(s) facultatif(s) utilisé(s) comme contexte pour le modèle. Accepte les entrées du nœud OpenAI ChatGPT Input Files. | OPENAI_INPUT_FILES | Non | - |
@@ -17,7 +17,7 @@ Ce nœud génère des réponses textuelles avec les modèles GPT d’OpenAI. Il 
 
 ### Niveaux d’effort de raisonnement par modèle
 
-- `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol` : `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, par défaut `"medium"`.
+- `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol` : `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, par défaut `"medium"`.
 - `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna` : `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, par défaut `"medium"`.
 - `gpt-5.5-pro` : `"medium"`, `"high"`, `"xhigh"`, par défaut `"high"`.
 - `gpt-5.5` : `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, par défaut `"medium"`.
@@ -38,4 +38,4 @@ Ce nœud génère des réponses textuelles avec les modèles GPT d’OpenAI. Il 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`

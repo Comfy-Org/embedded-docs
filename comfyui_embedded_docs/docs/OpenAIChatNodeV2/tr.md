@@ -6,7 +6,7 @@ Bu düğüm, OpenAI'nin GPT modelleriyle metin yanıtları üretir. Bir metin is
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Yanıtı oluşturmak için kullanılan model. Her model, desteklediği `reasoning_effort` seviyelerini sunar (varsayılan: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Evet | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | Yanıtı oluşturmak için kullanılan model. Her model, desteklediği `reasoning_effort` seviyelerini sunar (varsayılan: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | Evet | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | Modele verilen metin girdisi (varsayılan: boş dize). | STRING | Evet | - |
 | `images` | Genişletilebilir yuva: 1..16 öğe bağlayın (`image_1`, `image_2`, ...). Model için bağlam olarak kullanılan isteğe bağlı görsel(ler). Her yuva bir toplu iş alabilir ve toplu işteki her görsel gönderilir. | IMAGE | Hayır | 0 ile 16 görsel girişi arası |
 | `files` | Model için bağlam olarak kullanılan isteğe bağlı dosya(lar). OpenAI ChatGPT Input Files düğümünden girdileri kabul eder. | OPENAI_INPUT_FILES | Hayır | - |
@@ -17,7 +17,7 @@ Bu düğüm, OpenAI'nin GPT modelleriyle metin yanıtları üretir. Bir metin is
 
 ### Model başına akıl yürütme çabası seviyeleri
 
-- `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, varsayılan `"medium"`.
+- `gpt-6.2-sol`, `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6-astra`, `gpt-6.1-sol`: `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, varsayılan `"medium"`.
 - `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-5.6-luna`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, `"max"`, varsayılan `"medium"`.
 - `gpt-5.5-pro`: `"medium"`, `"high"`, `"xhigh"`, varsayılan `"high"`.
 - `gpt-5.5`: `"none"`, `"low"`, `"medium"`, `"high"`, `"xhigh"`, varsayılan `"medium"`.
@@ -38,4 +38,4 @@ Bu düğüm, OpenAI'nin GPT modelleriyle metin yanıtları üretir. Bir metin is
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`
