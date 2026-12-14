@@ -8,7 +8,7 @@ This node generates a game-ready mesh from a reference image at a target face co
 |-----------|-------------|-----------|----------|-------|
 | `model` | Model selector. `"meshy-t2.5"` builds a triangle mesh; `"meshy-t3-preview"` builds quads or triangles. Selecting a model reveals its inputs below. | DYNAMIC_COMBO | Yes | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `image` | The reference image the model is generated from. | IMAGE | Yes | - |
-| `target_polycount` | Approximate number of faces in the generated mesh. Default: 15000. | INT | Yes | 100 to 30000 |
+| `target_polycount` | Approximate number of faces in the generated mesh; with `"meshy-t3-preview"` and `"quad"`, it targets the number of quads, so the result is quad-dominant. Default: 15000. | INT | Yes | 100 to 30000 |
 | `should_texture` | Determines whether textures are generated. `"false"` skips the texture phase and returns an untextured mesh. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
 | `enable_pbr` | Generate PBR Maps (metallic, roughness, normal) in addition to the base color. This input is only available when `should_texture` is set to `"true"`. Default: `False`. | BOOLEAN | No | - |
 | `texture_prompt` | Text prompt to guide the texturing process. Maximum 800 characters. Cannot be used at the same time as `texture_image`. This input is only available when `should_texture` is set to `"true"`. Default: `""` (empty string). | STRING | No | 1 to 800 characters |
@@ -23,13 +23,13 @@ Available when `model` is set to `"meshy-t3-preview"`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `topology` | Topology of the generated mesh. Quads are kept in the FBX output; the GLB is triangulated. With `"quad"`, `target_polycount` is limited to 100 to 15,000. Default: `"quad"`. | COMBO | Yes | `"quad"`<br>`"triangle"` |
+| `topology` | Topology of the generated mesh. Quads are kept in the FBX output; the GLB is triangulated. With `"quad"`, `target_polycount` counts quads and is limited to 100 to 15,000; with `"triangle"` it counts triangles up to 30,000. Default: `"quad"`. | COMBO | Yes | `"quad"`<br>`"triangle"` |
 
 **Note:** The `enable_pbr`, `texture_prompt`, `texture_image` and `texture_resolution` inputs are only available when `should_texture` is set to `"true"`.
 
 **Constraints:**
 
-* `target_polycount` is the number of faces the mesh is built from, not a limit applied after generation.
+* `target_polycount` sets the number of faces the mesh is built from, not a limit applied after generation. In `"meshy-t3-preview"` quad mode it counts quads (100 to 15,000) and the result is quad-dominant.
 * When `should_texture` is set to `"true"`, `texture_prompt` and `texture_image` cannot be used at the same time. If both are provided, the node raises an error.
 * `texture_prompt` has a maximum length of 800 characters.
 

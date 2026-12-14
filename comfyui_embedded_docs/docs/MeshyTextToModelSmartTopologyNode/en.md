@@ -8,7 +8,7 @@ This node generates a game-ready mesh from a text prompt at a target face count:
 |-----------|-------------|-----------|----------|-------|
 | `model` | Model selector. `"meshy-t2.5"` builds a triangle mesh; `"meshy-t3-preview"` builds quads or triangles. Selecting a model reveals its inputs below. | DYNAMIC_COMBO | Yes | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `prompt` | The text description of the 3D model to generate. | STRING | Yes | 1 to 800 characters |
-| `target_polycount` | Approximate number of faces in the generated mesh. Default: 15000. | INT | Yes | 100 to 30000 |
+| `target_polycount` | Approximate number of faces in the generated mesh; with `"meshy-t3-preview"` and `"quad"`, it targets the number of quads, so the result is quad-dominant. Default: 15000. | INT | Yes | 100 to 30000 |
 | `pose_mode` | The pose of the generated character. An empty string requests no specific pose. This is an advanced setting. Default: `""` (empty string). | COMBO | Yes | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. Default: 42. | INT | Yes | 0 to 2147483647 |
 
@@ -18,12 +18,12 @@ Available when `model` is set to `"meshy-t3-preview"`.
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `topology` | Topology of the generated mesh. Quads are kept in the FBX output; the GLB is triangulated. With `"quad"`, `target_polycount` is limited to 100 to 15,000. Default: `"quad"`. | COMBO | Yes | `"quad"`<br>`"triangle"` |
+| `topology` | Topology of the generated mesh. Quads are kept in the FBX output; the GLB is triangulated. With `"quad"`, `target_polycount` counts quads and is limited to 100 to 15,000; with `"triangle"` it counts triangles up to 30,000. Default: `"quad"`. | COMBO | Yes | `"quad"`<br>`"triangle"` |
 
 **Constraints:**
 
 * The prompt must contain between 1 and 800 characters.
-* `target_polycount` is the number of faces the mesh is built from, not a limit applied after generation.
+* `target_polycount` sets the number of faces the mesh is built from, not a limit applied after generation. In `"meshy-t3-preview"` quad mode it counts quads (100 to 15,000) and the result is quad-dominant.
 
 ## Outputs
 

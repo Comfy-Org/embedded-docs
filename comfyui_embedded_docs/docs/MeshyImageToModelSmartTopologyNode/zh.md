@@ -1,45 +1,45 @@
 # Meshy：图像转模型（智能拓扑）
 
-此节点根据参考图像，按目标面数生成可用于游戏的网格：使用 Meshy T2.5 时为三角形，使用 Meshy T3 Preview 时为四边形或三角形。拓扑是直接按所要求的多边形数量构建的，而不是先高模生成再减面，因此生成结果可以直接用于游戏引擎，无需额外的重拓扑步骤。FBX 输出会保留四边形；GLB 则会被三角化。
+此节点根据参考图像按目标面数生成可直接用于游戏的网格：Meshy T2.5 生成三角形，Meshy T3 Preview 可生成四边形或三角形。拓扑直接按所请求的多边形数量构建，而非在生成后再进行减面，因此结果可直接用于游戏引擎，无需额外的重拓扑流程。四边形会保留在 FBX 输出中；GLB 则会被三角化。
 
 ## 输入
 
 | 参数 | 描述 | 数据类型 | 必填 | 范围 |
-|-----------|-------------|-----------|----------|-------|
-| `模型` | 模型选择器。`"meshy-t2.5"` 构建三角形网格；`"meshy-t3-preview"` 构建四边形或三角形。选择模型后，下方会显示其对应的输入项。 | DYNAMIC_COMBO | 是 | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
-| `图像` | 用于生成模型的参考图像。 | IMAGE | 是 | - |
-| `目标面数` | 生成网格的大致面数。默认：15000。 | INT | 是 | 100 到 30000 |
+|------|------|----------|------|------|
+| `模型` | 模型选择器。`"meshy-t2.5"` 构建三角形网格；`"meshy-t3-preview"` 构建四边形或三角形。选择某个模型后会显示其下方的输入项。 | DYNAMIC_COMBO | 是 | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
+| `图像` | 模型生成所依据的参考图像。 | IMAGE | 是 | - |
+| `目标面数` | 生成网格的大致面数；在 `"meshy-t3-preview"` 配合 `"quad"` 时，它针对的是四边形数量，因此结果以四边形为主。默认值：15000。 | INT | 是 | 100 到 30000 |
 | `生成纹理` | 决定是否生成纹理。`"false"` 会跳过纹理阶段并返回无纹理网格。 | DYNAMIC_COMBO | 是 | `"true"`<br>`"false"` |
-| `enable_pbr` | 除基础色外，还生成 PBR 贴图（金属度、粗糙度、法线）。仅当 `should_texture` 设为 `"true"` 时可用。默认：`False`。 | BOOLEAN | 否 | - |
-| `texture_prompt` | 用于引导纹理生成过程的文本提示。最多 800 个字符。不能与 `texture_image` 同时使用。仅当 `should_texture` 设为 `"true"` 时可用。默认：`""`（空字符串）。 | STRING | 否 | 1 到 800 个字符 |
-| `texture_image` | 纹理生成过程的参考图像。`texture_image` 与 `texture_prompt` 同一时间只能使用其中一个。仅当 `should_texture` 设为 `"true"` 时可用。 | IMAGE | 否 | - |
-| `texture_resolution` | 纹理分辨率。分辨率越高，可呈现的细节越多。仅当 `should_texture` 设为 `"true"` 时可用。 | COMBO | 否 | `"2k"`<br>`"4k"`<br>`"8k"` |
-| `姿势模式` | 生成角色的姿势。空字符串表示不指定姿势。这是一个高级设置。默认：`""`（空字符串）。 | COMBO | 是 | `""`<br>`"A-pose"`<br>`"T-pose"` |
-| `随机种` | 随机种子控制节点是否重新运行；但无论种子为何，结果都是不确定的。默认：42。 | INT | 是 | 0 到 2147483647 |
+| `enable_pbr` | 除基础颜色外，还生成 PBR 贴图（金属度、粗糙度、法线）。仅当 `should_texture` 设为 `"true"` 时可用。默认值：`False`。 | BOOLEAN | 否 | - |
+| `texture_prompt` | 用于引导纹理生成过程的文本提示。最多 800 个字符。不能与 `texture_image` 同时使用。仅当 `should_texture` 设为 `"true"` 时可用。默认值：`""`（空字符串）。 | STRING | 否 | 1 到 800 个字符 |
+| `texture_image` | 纹理生成过程的参考图像。`texture_image` 与 `texture_prompt` 只能同时使用其中之一。仅当 `should_texture` 设为 `"true"` 时可用。 | IMAGE | 否 | - |
+| `texture_resolution` | 纹理分辨率。分辨率越高，能捕捉的表面细节越多。仅当 `should_texture` 设为 `"true"` 时可用。 | COMBO | 否 | `"2k"`<br>`"4k"`<br>`"8k"` |
+| `姿势模式` | 生成角色的姿势。空字符串表示不指定姿势。这是一项高级设置。默认值：`""`（空字符串）。 | COMBO | 是 | `""`<br>`"A-pose"`<br>`"T-pose"` |
+| `随机种` | 种子控制节点是否重新运行；无论种子如何，结果都是非确定性的。默认值：42。 | INT | 是 | 0 到 2147483647 |
 
 ### meshy-t3-preview 输入
 
 当 `model` 设为 `"meshy-t3-preview"` 时可用。
 
 | 参数 | 描述 | 数据类型 | 必填 | 范围 |
-|-----------|-------------|-----------|----------|-------|
-| `topology` | 生成网格的拓扑。FBX 输出会保留四边形；GLB 则会被三角化。使用 `"quad"` 时，`target_polycount` 限制为 100 到 15,000。默认：`"quad"`。 | COMBO | 是 | `"quad"`<br>`"triangle"` |
+|------|------|----------|------|------|
+| `topology` | 生成网格的拓扑。四边形会保留在 FBX 输出中；GLB 会被三角化。使用 `"quad"` 时，`target_polycount` 统计四边形数量，范围为 100 到 15,000；使用 `"triangle"` 时统计三角形数量，最高 30,000。默认值：`"quad"`。 | COMBO | 是 | `"quad"`<br>`"triangle"` |
 
-**注意：**`enable_pbr`、`texture_prompt`、`texture_image` 和 `texture_resolution` 输入仅在 `should_texture` 设为 `"true"` 时可用。
+**注意：** `enable_pbr`、`texture_prompt`、`texture_image` 和 `texture_resolution` 输入仅在 `should_texture` 设为 `"true"` 时可用。
 
-**约束：**
+**约束条件：**
 
-* `target_polycount` 是构建网格时使用的面数，而不是生成之后再施加的上限。
-* 当 `should_texture` 设为 `"true"` 时，`texture_prompt` 和 `texture_image` 不能同时使用。若两者同时提供，节点会抛出错误。
+* `target_polycount` 设定的是网格构建时使用的面数，而不是生成后施加的限制。在 `"meshy-t3-preview"` 的四边形模式下，它统计四边形数量（100 到 15,000），结果以四边形为主。
+* 当 `should_texture` 设为 `"true"` 时，`texture_prompt` 和 `texture_image` 不能同时使用。若两者都提供，节点会报错。
 * `texture_prompt` 的最大长度为 800 个字符。
 
 ## 输出
 
 | 输出名称 | 描述 | 数据类型 |
-|-------------|-------------|-----------|
+|----------|------|----------|
 | `meshy_task_id` | Meshy API 任务的唯一标识符。 | MESHY_TASK_ID, STRING |
-| `GLB` | 生成的 3D 模型，GLB 格式。 | FILE3DGLB |
-| `FBX` | 生成的 3D 模型，FBX 格式。 | FILE3DFBX |
+| `GLB` | 生成的 GLB 格式 3D 模型。 | FILE3DGLB |
+| `FBX` | 生成的 FBX 格式 3D 模型。 | FILE3DFBX |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelSmartTopologyNode/zh.md)
 

@@ -1,43 +1,43 @@
 # Meshy: da immagine a modello (topologia intelligente)
 
-Questo nodo genera una mesh pronta per il gioco a partire da un'immagine di riferimento con un numero di facce target: triangoli con Meshy T2.5, e quad o triangoli con Meshy T3 Preview. La topologia viene costruita al polycount richiesto invece di essere decimata successivamente, quindi il risultato è pronto per un motore di gioco senza necessità di un passaggio di retopologia separato. I quad vengono mantenuti nell'output FBX; il GLB viene triangolato.
+Questo nodo genera una mesh pronta per il gioco a partire da un'immagine di riferimento con un numero di facce target: triangoli con Meshy T2.5, e quad o triangoli con Meshy T3 Preview. La topologia viene costruita direttamente al polycount richiesto invece di essere decimata successivamente, quindi il risultato è pronto per un motore di gioco senza una passata di retopologia separata. I quad vengono mantenuti nell'output FBX; il GLB è triangolato.
 
 ## Input
 
-| Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
-|-----------|-------------|--------------|--------------|------------|
-| `modello` | Selettore del modello. `"meshy-t2.5"` costruisce una mesh di triangoli; `"meshy-t3-preview"` costruisce quad o triangoli. La selezione di un modello mostra i relativi input di seguito. | DYNAMIC_COMBO | Sì | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
+| Parametro | Descrizione | Tipo di dato | Obbligatorio | Range |
+|-----------|-------------|--------------|--------------|-------|
+| `modello` | Selettore del modello. `"meshy-t2.5"` costruisce una mesh di triangoli; `"meshy-t3-preview"` costruisce quad o triangoli. Selezionando un modello vengono mostrati di seguito i relativi input. | DYNAMIC_COMBO | Sì | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `immagine` | L'immagine di riferimento da cui viene generato il modello. | IMAGE | Sì | - |
-| `target_polycount` | Numero approssimativo di facce nella mesh generata. Predefinito: 15000. | INT | Sì | 100 a 30000 |
+| `target_polycount` | Numero approssimativo di facce nella mesh generata; con `"meshy-t3-preview"` e `"quad"`, indica il numero di quad, quindi il risultato è a prevalenza di quad. Predefinito: 15000. | INT | Sì | 100 a 30000 |
 | `should_texture` | Determina se vengono generate le texture. `"false"` salta la fase di texturing e restituisce una mesh non texturizzata. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
-| `enable_pbr` | Genera mappe PBR (metallic, roughness, normal) in aggiunta al colore di base. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `False`. | BOOLEAN | No | - |
-| `texture_prompt` | Prompt testuale per guidare il processo di texturing. Massimo 800 caratteri. Non può essere utilizzato contemporaneamente a `texture_image`. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `""` (stringa vuota). | STRING | No | 1 a 800 caratteri |
-| `texture_image` | Immagine di riferimento per il processo di texturing. È possibile utilizzare solo uno tra `texture_image` e `texture_prompt` contemporaneamente. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. | IMAGE | No | - |
-| `texture_resolution` | Risoluzione delle texture. Risoluzioni più elevate catturano più dettagli della superficie. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. | COMBO | No | `"2k"`<br>`"4k"`<br>`"8k"` |
-| `pose_mode` | La posa del personaggio generato. Una stringa vuota non richiede alcuna posa specifica. Questa è un'impostazione avanzata. Predefinito: `""` (stringa vuota). | COMBO | Sì | `""`<br>`"A-pose"`<br>`"T-pose"` |
+| `enable_pbr` | Genera PBR Maps (metallic, roughness, normal) oltre al colore di base. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `False`. | BOOLEAN | No | - |
+| `texture_prompt` | Prompt testuale per guidare il processo di texturing. Massimo 800 caratteri. Non può essere usato contemporaneamente a `texture_image`. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `""` (stringa vuota). | STRING | No | 1 a 800 caratteri |
+| `texture_image` | Immagine di riferimento per il processo di texturing. È possibile usare solo uno tra `texture_image` e `texture_prompt` alla volta. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. | IMAGE | No | - |
+| `texture_resolution` | Risoluzione della texture. Risoluzioni più alte catturano più dettagli della superficie. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. | COMBO | No | `"2k"`<br>`"4k"`<br>`"8k"` |
+| `pose_mode` | La posa del personaggio generato. Una stringa vuota richiede nessuna posa specifica. Questa è un'impostazione avanzata. Predefinito: `""` (stringa vuota). | COMBO | Sì | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `seme` | Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed. Predefinito: 42. | INT | Sì | 0 a 2147483647 |
 
 ### Input di meshy-t3-preview
 
 Disponibili quando `model` è impostato su `"meshy-t3-preview"`.
 
-| Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
-|-----------|-------------|--------------|--------------|------------|
-| `topology` | Topologia della mesh generata. I quad vengono mantenuti nell'output FBX; il GLB viene triangolato. Con `"quad"`, `target_polycount` è limitato a 100-15.000. Predefinito: `"quad"`. | COMBO | Sì | `"quad"`<br>`"triangle"` |
+| Parametro | Descrizione | Tipo di dato | Obbligatorio | Range |
+|-----------|-------------|--------------|--------------|-------|
+| `topology` | Topologia della mesh generata. I quad vengono mantenuti nell'output FBX; il GLB è triangolato. Con `"quad"`, `target_polycount` conta i quad ed è limitato a 100-15.000; con `"triangle"` conta i triangoli fino a 30.000. Predefinito: `"quad"`. | COMBO | Sì | `"quad"`<br>`"triangle"` |
 
 **Nota:** Gli input `enable_pbr`, `texture_prompt`, `texture_image` e `texture_resolution` sono disponibili solo quando `should_texture` è impostato su `"true"`.
 
 **Vincoli:**
 
-* `target_polycount` è il numero di facce su cui viene costruita la mesh, non un limite applicato dopo la generazione.
-* Quando `should_texture` è impostato su `"true"`, `texture_prompt` e `texture_image` non possono essere utilizzati contemporaneamente. Se vengono forniti entrambi, il nodo restituisce un errore.
+* `target_polycount` imposta il numero di facce con cui viene costruita la mesh, non un limite applicato dopo la generazione. Nella modalità quad di `"meshy-t3-preview"` conta i quad (100-15.000) e il risultato è a prevalenza di quad.
+* Quando `should_texture` è impostato su `"true"`, `texture_prompt` e `texture_image` non possono essere usati contemporaneamente. Se vengono forniti entrambi, il nodo genera un errore.
 * `texture_prompt` ha una lunghezza massima di 800 caratteri.
 
 ## Output
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `meshy_task_id` | L'identificatore univoco dell'attività API Meshy. | MESHY_TASK_ID, STRING |
+| `meshy_task_id` | L'identificatore univoco dell'attività Meshy API. | MESHY_TASK_ID, STRING |
 | `GLB` | Il modello 3D generato in formato GLB. | FILE3DGLB |
 | `FBX` | Il modello 3D generato in formato FBX. | FILE3DFBX |
 

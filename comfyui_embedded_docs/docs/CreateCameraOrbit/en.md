@@ -20,7 +20,7 @@ Available when `poles` is set to `"tilted top and bottom"`.
 
 | Parameter | Description | Data Type | Required | Range |
 | --- | --- | --- | --- | --- |
-| `tilt` | Degrees the pair leans from straight down and up: the top one toward the input camera, the bottom one away from it. Default: 45.0. | FLOAT | Yes | -90.0 to 90.0 (step 1.0) |
+| `tilt` | Degrees the pair leans from straight down and up: for positive values the top one leans toward the input camera and the bottom one away from it; negative values reverse the directions. Default: 45.0. | FLOAT | Yes | -90.0 to 90.0 (step 1.0) |
 
 ## Outputs
 

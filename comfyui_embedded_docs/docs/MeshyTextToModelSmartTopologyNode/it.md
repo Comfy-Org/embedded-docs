@@ -1,35 +1,35 @@
 # Meshy: da testo a modello (topologia intelligente)
 
-Questo nodo genera una mesh pronta per il gioco da un prompt testuale, con un numero di facce target: triangoli con Meshy T2.5 e quad o triangoli con Meshy T3 Preview. La topologia viene costruita al polycount richiesto anziché essere decimata successivamente, quindi il risultato è pronto per un motore di gioco senza una passata di retopologia separata. I quad sono mantenuti nell'output FBX; il GLB viene triangolato.
+Questo nodo genera una mesh pronta per il gioco da un prompt testuale a un numero di facce target: triangoli con Meshy T2.5, e quad o triangoli con Meshy T3 Preview. La topologia viene costruita al polycount richiesto invece di essere decimata successivamente, quindi il risultato è pronto per un motore di gioco senza una passata di retopologia separata. I quad vengono mantenuti nell'output FBX; il GLB è triangolato.
 
 ## Input
 
-| Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
+| Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `modello` | Selettore del modello. `"meshy-t2.5"` costruisce una mesh di triangoli; `"meshy-t3-preview"` costruisce quad o triangoli. Selezionando un modello, i relativi input vengono mostrati di seguito. | DYNAMIC_COMBO | Sì | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
-| `prompt` | La descrizione testuale del modello 3D da generare. | STRING | Sì | 1 a 800 caratteri |
-| `target_polycount` | Numero approssimativo di facce nella mesh generata. Predefinito: 15000. | INT | Sì | 100 a 30000 |
-| `modalità posa` | La posa del personaggio generato. Una stringa vuota non richiede alcuna posa specifica. Questa è un'impostazione avanzata. Predefinito: `""` (stringa vuota). | COMBO | Sì | `""`<br>`"A-pose"`<br>`"T-pose"` |
-| `seme` | Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed. Predefinito: 42. | INT | Sì | 0 a 2147483647 |
+| `modello` | Selettore di modello. `"meshy-t2.5"` costruisce una mesh a triangoli; `"meshy-t3-preview"` costruisce quad o triangoli. La selezione di un modello rivela i relativi input di seguito. | DYNAMIC_COMBO | Sì | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
+| `prompt` | La descrizione testuale del modello 3D da generare. | STRING | Sì | Da 1 a 800 caratteri |
+| `target_polycount` | Numero approssimativo di facce nella mesh generata; con `"meshy-t3-preview"` e `"quad"`, punta al numero di quad, quindi il risultato è a dominanza di quad. Predefinito: 15000. | INT | Sì | Da 100 a 30000 |
+| `modalità posa` | La posa del personaggio generato. Una stringa vuota non richiede una posa specifica. Questa è un'impostazione avanzata. Predefinito: `""` (stringa vuota). | COMBO | Sì | `""`<br>`"A-pose"`<br>`"T-pose"` |
+| `seme` | Il seed controlla se il nodo deve essere rieseguito; i risultati sono non deterministici indipendentemente dal seed. Predefinito: 42. | INT | Sì | Da 0 a 2147483647 |
 
 ### Input di meshy-t3-preview
 
-Disponibile quando `model` è impostato su `"meshy-t3-preview"`.
+Disponibili quando `model` è impostato su `"meshy-t3-preview"`.
 
-| Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
+| Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `topology` | Topologia della mesh generata. I quad sono mantenuti nell'output FBX; il GLB viene triangolato. Con `"quad"`, `target_polycount` è limitato da 100 a 15.000. Predefinito: `"quad"`. | COMBO | Sì | `"quad"`<br>`"triangle"` |
+| `topology` | Topologia della mesh generata. I quad vengono mantenuti nell'output FBX; il GLB è triangolato. Con `"quad"`, `target_polycount` conta i quad ed è limitato da 100 a 15.000; con `"triangle"` conta i triangoli fino a 30.000. Predefinito: `"quad"`. | COMBO | Sì | `"quad"`<br>`"triangle"` |
 
 **Vincoli:**
 
 * Il prompt deve contenere tra 1 e 800 caratteri.
-* `target_polycount` è il numero di facce con cui viene costruita la mesh, non un limite applicato dopo la generazione.
+* `target_polycount` imposta il numero di facce con cui viene costruita la mesh, non un limite applicato dopo la generazione. Nella modalità quad di `"meshy-t3-preview"` conta i quad (da 100 a 15.000) e il risultato è a dominanza di quad.
 
 ## Output
 
-| Nome output | Descrizione | Tipo di dato |
+| Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|--------------|
-| `meshy_task_id` | L'identificatore univoco del task API Meshy. | MESHY_TASK_ID, STRING |
+| `meshy_task_id` | L'identificatore univoco dell'attività API Meshy. | MESHY_TASK_ID, STRING |
 | `GLB` | Il modello 3D generato in formato GLB. | FILE3DGLB |
 | `FBX` | Il modello 3D generato in formato FBX. | FILE3DFBX |
 

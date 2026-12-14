@@ -1,15 +1,15 @@
 # Meshy: Text zu Modell (Intelligente Topologie)
 
-Dieser Node erzeugt aus einem Text-Prompt ein spielbereites Mesh mit einer Zielanzahl an Flächen: Dreiecke mit Meshy T2.5 sowie Quads oder Dreiecke mit Meshy T3 Preview. Die Topologie wird mit der angeforderten Polygonanzahl aufgebaut, anstatt nachträglich dezimiert zu werden, sodass das Ergebnis ohne einen separaten Retopologie-Durchgang für eine Game-Engine bereit ist. Quads bleiben in der FBX-Ausgabe erhalten; das GLB wird trianguliert.
+Dieser Node generiert aus einem Text-Prompt ein Game-Engine-taugliches Mesh mit einer Ziel-Flächenanzahl: Dreiecke mit Meshy T2.5 sowie Quads oder Dreiecke mit Meshy T3 Preview. Die Topologie wird mit dem angeforderten Polycount aufgebaut und nicht nachträglich dezimiert, sodass das Ergebnis ohne separaten Retopologie-Durchlauf für eine Game Engine bereit ist. Quads bleiben in der FBX-Ausgabe erhalten; das GLB wird trianguliert.
 
 ## Eingaben
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `Modell` | Modellauswahl. `"meshy-t2.5"` erstellt ein Dreiecks-Mesh; `"meshy-t3-preview"` erstellt Quads oder Dreiecke. Die Auswahl eines Modells blendet dessen Eingaben unten ein. | DYNAMIC_COMBO | Ja | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
+| `Modell` | Modellauswahl. `"meshy-t2.5"` erzeugt ein Dreiecks-Mesh; `"meshy-t3-preview"` erzeugt Quads oder Dreiecke. Die Auswahl eines Modells blendet seine Eingaben unten ein. | DYNAMIC_COMBO | Ja | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `Prompt` | Die Textbeschreibung des zu generierenden 3D-Modells. | STRING | Ja | 1 bis 800 Zeichen |
-| `Ziel-Polycount` | Ungefähre Anzahl der Flächen im generierten Mesh. Standard: 15000. | INT | Ja | 100 bis 30000 |
-| `Pose-Modus` | Die Pose des generierten Charakters. Ein leerer String bedeutet, dass keine bestimmte Pose angefordert wird. Dies ist eine erweiterte Einstellung. Standard: `""` (leerer String). | COMBO | Ja | `""`<br>`"A-pose"`<br>`"T-pose"` |
+| `Ziel-Polycount` | Ungefähre Anzahl der Flächen im generierten Mesh; bei `"meshy-t3-preview"` und `"quad"` zielt sie auf die Anzahl der Quads ab, sodass das Ergebnis quad-dominant ist. Standard: 15000. | INT | Ja | 100 bis 30000 |
+| `Pose-Modus` | Die Pose des generierten Charakters. Ein leerer String fordert keine bestimmte Pose an. Dies ist eine erweiterte Einstellung. Standard: `""` (leerer String). | COMBO | Ja | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `Seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. Standard: 42. | INT | Ja | 0 bis 2147483647 |
 
 ### meshy-t3-preview Eingaben
@@ -18,12 +18,12 @@ Verfügbar, wenn `model` auf `"meshy-t3-preview"` gesetzt ist.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `topology` | Topologie des generierten Meshes. Quads bleiben in der FBX-Ausgabe erhalten; das GLB wird trianguliert. Bei `"quad"` ist `target_polycount` auf 100 bis 15.000 begrenzt. Standard: `"quad"`. | COMBO | Ja | `"quad"`<br>`"triangle"` |
+| `topology` | Topologie des generierten Meshes. Quads bleiben in der FBX-Ausgabe erhalten; das GLB wird trianguliert. Bei `"quad"` zählt `target_polycount` Quads und ist auf 100 bis 15.000 begrenzt; bei `"triangle"` zählt er Dreiecke bis 30.000. Standard: `"quad"`. | COMBO | Ja | `"quad"`<br>`"triangle"` |
 
 **Einschränkungen:**
 
-* Der Prompt muss zwischen 1 und 800 Zeichen lang sein.
-* `target_polycount` ist die Anzahl der Flächen, aus denen das Mesh aufgebaut wird, und kein Limit, das nach der Generierung angewendet wird.
+* Der Prompt muss eine Länge zwischen 1 und 800 Zeichen haben.
+* `target_polycount` legt die Anzahl der Flächen fest, aus denen das Mesh aufgebaut wird, und nicht ein nach der Generierung angewendetes Limit. Im Quad-Modus von `"meshy-t3-preview"` zählt er Quads (100 bis 15.000) und das Ergebnis ist quad-dominant.
 
 ## Ausgaben
 
