@@ -37,7 +37,7 @@ Bu düğüm, bir referans görüntüden hedef yüz sayısında oyuna hazır bir 
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `meshy_task_id` | Meshy API görevinin benzersiz tanımlayıcısı. | MESHY_TASK_ID, STRING |
+| `meshy_görev_kimliği` | Meshy API görevinin benzersiz tanımlayıcısı. | MESHY_TASK_ID, STRING |
 | `GLB` | Oluşturulan 3B model, GLB biçiminde. | FILE3DGLB |
 | `FBX` | Oluşturulan 3B model, FBX biçiminde. | FILE3DFBX |
 

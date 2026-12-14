@@ -29,7 +29,7 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `meshy_task_id` | Meshy API 任務的唯一識別碼。 | MESHY_TASK_ID, STRING |
+| `Meshy 任務 ID` | Meshy API 任務的唯一識別碼。 | MESHY_TASK_ID, STRING |
 | `GLB` | 以 GLB 格式產生的 3D 模型。 | FILE3DGLB |
 | `FBX` | 以 FBX 格式產生的 3D 模型。 | FILE3DFBX |
 

@@ -37,7 +37,7 @@
 
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
-| `meshy_task_id` | המזהה הייחודי של משימת Meshy API. | MESHY_TASK_ID, STRING |
+| `מזהה_משימת_meshy` | המזהה הייחודי של משימת Meshy API. | MESHY_TASK_ID, STRING |
 | `GLB` | המודל התלת-ממדי הנוצר בפורמט GLB. | FILE3DGLB |
 | `FBX` | המודל התלת-ממדי הנוצר בפורמט FBX. | FILE3DFBX |
 

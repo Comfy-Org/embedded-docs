@@ -37,7 +37,7 @@
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `meshy_task_id` | Meshy API タスクの一意な識別子です。 | MESHY_TASK_ID, STRING |
+| `meshy タスク ID` | Meshy API タスクの一意な識別子です。 | MESHY_TASK_ID, STRING |
 | `GLB` | GLB 形式で生成された 3D モデルです。 | FILE3DGLB |
 | `FBX` | FBX 形式で生成された 3D モデルです。 | FILE3DFBX |
 

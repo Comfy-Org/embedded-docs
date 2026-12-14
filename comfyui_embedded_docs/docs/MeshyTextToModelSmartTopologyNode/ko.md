@@ -29,7 +29,7 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `meshy_task_id` | Meshy API 작업의 고유 식별자입니다. | MESHY_TASK_ID, STRING |
+| `Meshy 작업 ID` | Meshy API 작업의 고유 식별자입니다. | MESHY_TASK_ID, STRING |
 | `GLB` | GLB 형식으로 생성된 3D 모델입니다. | FILE3DGLB |
 | `FBX` | FBX 형식으로 생성된 3D 모델입니다. | FILE3DFBX |
 

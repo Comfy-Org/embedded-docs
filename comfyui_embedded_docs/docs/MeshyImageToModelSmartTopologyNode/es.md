@@ -37,7 +37,7 @@ Disponible cuando `model` se establece en `"meshy-t3-preview"`.
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `meshy_task_id` | El identificador único de la tarea de la API de Meshy. | MESHY_TASK_ID, STRING |
+| `id_de_tarea_meshy` | El identificador único de la tarea de la API de Meshy. | MESHY_TASK_ID, STRING |
 | `GLB` | El modelo 3D generado en formato GLB. | FILE3DGLB |
 | `FBX` | El modelo 3D generado en formato FBX. | FILE3DFBX |
 
