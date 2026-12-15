@@ -8,7 +8,7 @@ Dieser Node erzeugt ein Video aus einem ersten Frame, einem letzten Frame oder b
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `model` | Die zu verwendende HappyWan-Modellvariante. `happywan-prime` ist die Variante mit höherer Wiedergabetreue und ist teurer. | DYNAMIC_COMBO | Ja | `"happywan"`<br>`"happywan-prime"` |
+| `Modell` | Die zu verwendende HappyWan-Modellvariante. `happywan-prime` ist die Variante mit höherer Wiedergabetreue und ist teurer. | DYNAMIC_COMBO | Ja | `"happywan"`<br>`"happywan-prime"` |
 
 ### happywan und happywan-prime Eingaben
 
@@ -16,8 +16,8 @@ Beide Modellvarianten bieten denselben Parametersatz.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `first_frame` | Das Frame, mit dem das Video beginnt. Verbinden Sie `first_frame`, `last_frame` oder beide; der Node schlägt fehl, wenn keines verbunden ist. | IMAGE | Nein | Einzelbild, mindestens 240×240 px, Seitenverhältnis bis zu 8:1 |
-| `last_frame` | Das Frame, mit dem das Video endet. Verbinden Sie `first_frame`, `last_frame` oder beide. | IMAGE | Nein | Einzelbild, mindestens 240×240 px, Seitenverhältnis bis zu 8:1 |
+| `first_frame` | Das Frame, mit dem das Video beginnt. Verbinden Sie `first_frame`, `last_frame` oder beide; der Node schlägt fehl, wenn keines verbunden ist. | IMAGE | Nein | Einzelbild, 240 bis 8000 px pro Seite, Seitenverhältnis bis zu 8:1 |
+| `last_frame` | Das Frame, mit dem das Video endet. Verbinden Sie `first_frame`, `last_frame` oder beide. | IMAGE | Nein | Einzelbild, 240 bis 8000 px pro Seite, Seitenverhältnis bis zu 8:1 |
 | `prompt` | Beschreibt die Bewegung und die Szene. Kann leer gelassen werden. | STRING | Ja | Bis zu 25000 Zeichen |
 | `resolution` | Ausgabeauflösung. (Standard: `"720P"`) | COMBO | Ja | `"480P"`<br>`"720P"`<br>`"1080P"` |
 | `ratio` | Ausgabeseitenverhältnis. Bei `"adaptive"` behält die Ausgabe die Form des ersten Frames bzw. des letzten Frames, wenn nur dieses verbunden ist; die anderen Werte beschneiden das Frame. | COMBO | Ja | `"adaptive"`<br>`"16:9"`<br>`"9:16"`<br>`"1:1"`<br>`"4:3"`<br>`"3:4"`<br>`"21:9"` |
@@ -29,7 +29,7 @@ Beide Modellvarianten bieten denselben Parametersatz.
 **Einschränkungen:**
 
 - Mindestens eines von `first_frame` und `last_frame` muss verbunden sein, andernfalls wirft der Node einen Fehler.
-- Jedes verbundene Frame muss ein Einzelbild sein, kein Batch, muss mindestens 240×240 Pixel groß sein und darf in keine Richtung extremer als 8:1 sein.
+- Jedes verbundene Frame muss ein Einzelbild sein, kein Batch, muss 240 bis 8000 Pixel pro Seite groß sein und darf in keine Richtung extremer als 8:1 sein.
 - Bei `ratio` auf `"adaptive"` nimmt die Ausgabe die Form des verbundenen Frames an. Jeder andere Wert beschneidet das Frame auf dieses Verhältnis.
 
 ## Ausgaben
