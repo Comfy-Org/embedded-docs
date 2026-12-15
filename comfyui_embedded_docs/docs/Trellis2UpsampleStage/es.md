@@ -16,9 +16,15 @@ Este nodo escala un latente de forma de resolución 512 a coordenadas dispersas 
 
 | Nombre de salida | Descripción | Tipo de datos |
 |-------------|-------------|-----------|
-| `positive` | Condicionamiento positivo con los metadatos de forma de la etapa de escalado adjuntos. | CONDITIONING |
-| `negative` | Condicionamiento negativo con los metadatos de forma de la etapa de escalado adjuntos. | CONDITIONING |
+| `positivo` | Condicionamiento positivo con los metadatos de forma de la etapa de escalado adjuntos. | CONDITIONING |
+| `negativo` | Condicionamiento negativo con los metadatos de forma de la etapa de escalado adjuntos. | CONDITIONING |
 | `latent` | Latente rellenado con ceros, preparado para la segunda pasada de muestreo de la etapa de forma en la resolución objetivo, que transporta las coordenadas escaladas, los recuentos de coordenadas por muestra y los metadatos de resolución de coordenadas. | LATENT |
+
+## Uso de un latente de forma de resolución 64
+
+Cuatro bloques de escalado convierten un latente de estructura de resolución 32 en una rejilla de 512 y uno de resolución 64 en una rejilla de 1024. `Trellis2UpsampleStage` usa una escala de coordenadas fija de 512; con una rejilla de 1024, esto puede cuantizar mal las coordenadas y dañar la malla.
+
+En un flujo de resolución 64, omita `Trellis2UpsampleStage` y la segunda pasada de muestreo de forma. Conecte la salida LATENT del primer muestreador de la etapa de forma a `VaeDecodeShapeTrellis.samples` y el VAE de TRELLIS.2 adecuado a `VaeDecodeShapeTrellis.vae`. Omitir el escalado puede cambiar el resultado. La decodificación directa aún puede producir una malla muy densa; decímela si es necesario antes de operaciones que consuman mucha memoria. Las pruebas limitadas a la geometría no demuestran que funcionen la generación de texturas, el procesamiento UV o el horneado en 4K. No se ha demostrado que la discrepancia de coordenadas sea la única causa del error de falta de memoria (OOM) comunicado.
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/es.md)
 

@@ -2,6 +2,8 @@
 
 TextGenerate 節點使用 CLIP 模型根據使用者的提示詞產生文字。它可選擇性地使用圖像、影片或音訊作為額外上下文來引導文字產生。你可以控制輸出長度、為支援的模型啟用思考模式，並選擇要使用隨機取樣與各種設定，或是在不進行取樣的情況下產生文字。
 
+**注意：** 此節點在原始碼中標記為已棄用。
+
 ## 輸入
 
 ### 通用輸入
@@ -12,13 +14,14 @@ TextGenerate 節點使用 CLIP 模型根據使用者的提示詞產生文字。�
 | `clip` | 用於對提示詞進行 token 化並產生文字的 CLIP 模型。 | CLIP | 是 | N/A |
 | `提示詞` | 引導產生的文字提示詞。此欄位支援多行與動態提示詞。預設值為空字串。 | STRING | 是 | N/A |
 | `圖像` | 可選圖像，可與文字提示詞一起使用以影響產生的文字。 | IMAGE | 否 | N/A |
-| `影片` | 作為圖像批次的影片影格。假設為 24 FPS；內部會降採樣至 1 FPS。 | IMAGE | 否 | N/A |
+| `影片` | 作為圖像批次的影片影格。假設為 24 FPS；內部會降採樣至 模型的影格率。 | IMAGE | 否 | N/A |
 | `音訊` | 可選音訊輸入，可與文字提示詞一起使用以影響產生的文字。 | AUDIO | 否 | N/A |
 | `最大長度` | 模型將產生的最大 token 數量。預設值為 512。 | INT | 是 | 1 至 32768 |
-| `思考模式` | 若模型支援，則以思考模式運作。預設值為 False。 | BOOLEAN | 否 | True or False |
-| `use_default_template` | 若模型有內建的系統提示詞/範本，則使用它。預設值為 True。這是進階參數。 | BOOLEAN | 否 | True or False |
+| `思考模式` | 若模型支援，則以思考模式運作。預設值為 False。 | BOOLEAN | 否 | True 或 False |
+| `use_default_template` | 若模型有內建的系統提示詞/範本，則使用它。預設值為 True。這是進階參數。 | BOOLEAN | 否 | True 或 False |
 | `mtp` | 使用檢查點的多 token 預測頭進行推測解碼。沒有 MTP 權重時無效。`"auto"` 會依觀察到的 token 匹配情況與執行開銷調整草稿深度與廣度，`"2"` 到 `"5"` 固定草稿深度，`tree` 模式則同時固定廣度與深度。取樣輸出仍保持正確的分布，但相同 `seed` 下會與非 MTP 輸出不同（預設：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `系統提示詞` | 取代模型聊天範本中的系統提示詞。未使用預設範本時會被忽略。以 STRING 輸入連接，而不是在節點中輸入（預設值：空）。 | STRING | 否 | N/A |
+| `model_state` | 延續此模型狀態中保存的對話，並用本輪內容擴充。提示詞應為單輪文字。 | MODEL_STATE | 否 | N/A |
 
 ### 取樣參數（當 `sampling_mode` 為 "on" 時）
 
@@ -42,8 +45,9 @@ TextGenerate 節點使用 CLIP 模型根據使用者的提示詞產生文字。�
 | --- | --- | --- |
 | `generated_text` | 模型根據輸入提示詞及可選的圖像、影片或音訊所產生的文字，推理區塊會單獨輸出至 `thinking`。 | STRING |
 | `thinking` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。模型未產生推理區塊時為空。 | STRING |
+| `model_state` | 本輪擴充後的輸入狀態副本；輸入本身保持不變。 | MODEL_STATE |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

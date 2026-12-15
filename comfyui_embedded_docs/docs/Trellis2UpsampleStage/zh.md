@@ -16,9 +16,15 @@
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `positive` | 附加了上采样阶段形状元数据的正向 conditioning。 | CONDITIONING |
-| `negative` | 附加了上采样阶段形状元数据的负向 conditioning。 | CONDITIONING |
+| `正面` | 附加了上采样阶段形状元数据的正向 conditioning。 | CONDITIONING |
+| `负面` | 附加了上采样阶段形状元数据的负向 conditioning。 | CONDITIONING |
 | `latent` | 为目标分辨率下第二阶段形状采样准备的零填充 latent，其中携带上采样后的坐标、每样本坐标数量以及坐标分辨率元数据。 | LATENT |
+
+## 使用分辨率为 64 的形状潜变量
+
+经过四个上采样块，分辨率为 32 的结构潜变量会生成 512 网格，分辨率为 64 的结构潜变量则会生成 1024 网格。`Trellis2UpsampleStage` 的坐标尺度固定为 512，在 1024 网格上可能导致坐标量化错误并损坏网格模型。
+
+在分辨率为 64 的工作流中，绕过 `Trellis2UpsampleStage` 和第二轮形状采样。将第一阶段形状采样器的 LATENT 输出连接到 `VaeDecodeShapeTrellis.samples`，并将适用的 TRELLIS.2 VAE 连接到 `VaeDecodeShapeTrellis.vae`。跳过上采样可能改变输出。直接解码仍可能生成非常密集的网格；在执行高内存占用操作之前，请按需减少多边形数量。仅测试几何体无法验证纹理生成、UV 处理或 4K 烘焙是否成功。尚未证实坐标尺度不匹配是所报告的内存不足 (OOM) 的唯一原因。
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/zh.md)
 

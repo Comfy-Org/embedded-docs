@@ -20,6 +20,7 @@ These options appear when `format` is set to `"png"`.
 | --- | --- | --- | --- | --- |
 | `bit_depth` | The bit depth for the saved PNG file. (default: "8-bit") | COMBO | Yes (conditional) | `"8-bit"`<br>`"16-bit"` |
 | `input_color_space` | Colorspace of the input tensor. Only sRGB is available for PNG format. (default: "sRGB") | COMBO | Yes (conditional) | `"sRGB"` |
+| `channels` | Which channels to write to the PNG. `"auto"` keeps the input channels, grayscale converts RGB to brightness and drops alpha, RGB saves color without alpha, and RGBA keeps alpha or adds a fully opaque one. (default: `"auto"`) | COMBO | No | `"auto"`<br>`"grayscale (1 channel)"`<br>`"RGB (3 channels)"`<br>`"RGBA (4 channels)"` |
 
 ### EXR Inputs
 
@@ -58,6 +59,8 @@ These options appear when `save_mode` is set to `"animated"`.
 - PNG and EXR images must have 1 (grayscale), 3 (RGB), or 4 (RGBA) channels; other channel counts are not supported and raise an error.
 - AVIF supports only 1-channel grayscale and 3-channel RGB images; RGBA (alpha) images are not supported and raise an error.
 
+**Note:** The prefix can contain placeholders, which are replaced with values: `%date:yyyy-MM-dd%` with the date, `%Empty Latent Image.width%` with a widget value from another node, and `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` with image size and time values. The date and node-value placeholders are filled in by the ComfyUI interface at queue time, so they expand when the prefix is typed into this field; a prefix that arrives from another node over a link skips that step, so those placeholders stay literal, while the backend still replaces the size and time placeholders. A Primitive node connected directly to this field is the exception: the save node expands the date and node-value placeholders when the prompt is queued, whether or not **Run widget replace on values** is on, so the linked value is not literal in that case.
+
 ## Outputs
 
 | Output Name | Description | Data Type |
@@ -67,4 +70,4 @@ These options appear when `save_mode` is set to `"animated"`.
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SaveImageAdvanced/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `ebbb78aedbfeb48239d900eee2170e04899e2b5b841a720209258f68dd6241f8`
+**Source fingerprint (SHA-256):** `4e8a92c5f1bba35bc4cdf8c858cc9a6fe57cf08436e2dc303d8204c726108216`

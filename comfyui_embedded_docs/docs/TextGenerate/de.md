@@ -2,23 +2,26 @@
 
 Der TextGenerate-Node verwendet ein CLIP-Modell, um Text basierend auf dem Prompt eines Benutzers zu erzeugen. Optional können Bilder, Video oder Audio als zusätzlicher Kontext verwendet werden, um die Textgenerierung zu steuern. Sie können die Länge der Ausgabe steuern, einen Thinking-Modus für unterstützte Modelle aktivieren und wählen, ob zufälliges Sampling mit verschiedenen Einstellungen verwendet oder Text ohne Sampling generiert wird.
 
+**Hinweis:** Dieser Node ist im Quellcode als veraltet markiert.
+
 ## Eingaben
 
 ### Gemeinsame Eingaben
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 | --- | --- | --- | --- | --- |
-| `sampling_mode` | Steuert, ob während der Textgenerierung zufälliges Sampling verwendet wird. Bei Einstellung auf "on" werden zusätzliche Sampling-Parameter verfügbar. Bei Einstellung auf "off" generiert der Node Text ohne zufälliges Sampling. | DYNAMIC_COMBO | Ja | `"on"`<br>`"off"` |
+| `Sampling-Modus` | Steuert, ob während der Textgenerierung zufälliges Sampling verwendet wird. Bei Einstellung auf "on" werden zusätzliche Sampling-Parameter verfügbar. Bei Einstellung auf "off" generiert der Node Text ohne zufälliges Sampling. | DYNAMIC_COMBO | Ja | `"on"`<br>`"off"` |
 | `clip` | Das CLIP-Modell, das zum Tokenisieren des Prompts und zur Textgenerierung verwendet wird. | CLIP | Ja | N/A |
-| `prompt` | Der Text-Prompt, der die Generierung steuert. Dieses Feld unterstützt mehrere Zeilen und dynamische Prompts. Der Standardwert ist eine leere Zeichenkette. | STRING | Ja | N/A |
-| `image` | Ein optionales Bild, das zusammen mit dem Text-Prompt verwendet werden kann, um den generierten Text zu beeinflussen. | IMAGE | Nein | N/A |
-| `video` | Videoframes als Bild-Batch. Es wird von 24 FPS ausgegangen; intern auf 1 FPS unterabgetastet. | IMAGE | Nein | N/A |
-| `audio` | Eine optionale Audioeingabe, die zusammen mit dem Text-Prompt verwendet werden kann, um den generierten Text zu beeinflussen. | AUDIO | Nein | N/A |
-| `max_length` | Die maximale Anzahl an Tokens, die das Modell generiert. Der Standardwert ist 512. | INT | Ja | 1 bis 32768 |
-| `thinking` | Im Thinking-Modus arbeiten, wenn das Modell dies unterstützt. Der Standardwert ist False. | BOOLEAN | Nein | True oder False |
-| `use_default_template` | Verwendet den integrierten System-Prompt/das integrierte Template, falls das Modell eines besitzt. Der Standardwert ist True. Dies ist ein erweiterter Parameter. | BOOLEAN | Nein | True oder False |
+| `Prompt` | Der Text-Prompt, der die Generierung steuert. Dieses Feld unterstützt mehrere Zeilen und dynamische Prompts. Der Standardwert ist eine leere Zeichenkette. | STRING | Ja | N/A |
+| `Bild` | Ein optionales Bild, das zusammen mit dem Text-Prompt verwendet werden kann, um den generierten Text zu beeinflussen. | IMAGE | Nein | N/A |
+| `Video` | Videoframes als Bild-Batch. Es wird von 24 FPS ausgegangen; intern auf die Framerate des Modells unterabgetastet. | IMAGE | Nein | N/A |
+| `Audio` | Eine optionale Audioeingabe, die zusammen mit dem Text-Prompt verwendet werden kann, um den generierten Text zu beeinflussen. | AUDIO | Nein | N/A |
+| `Maximale Länge` | Die maximale Anzahl an Tokens, die das Modell generiert. Der Standardwert ist 512. | INT | Ja | 1 bis 32768 |
+| `Thinking` | Im Thinking-Modus arbeiten, wenn das Modell dies unterstützt. Der Standardwert ist False. | BOOLEAN | Nein | True oder False |
+| `Standardvorlage verwenden` | Verwendet den integrierten System-Prompt/das integrierte Template, falls das Modell eines besitzt. Der Standardwert ist True. Dies ist ein erweiterter Parameter. | BOOLEAN | Nein | True oder False |
 | `mtp` | Spekulatives Decoding mit dem Multi-Token-Prediction-Kopf des Checkpoints. Hat ohne MTP-Gewichte keine Wirkung. `"auto"` passt Draft-Tiefe und -Breite an die beobachteten Token-Übereinstimmungen und die Ausführungskosten an, `"2"` bis `"5"` legen eine konstante Tiefe fest, die `tree`-Modi legen sowohl Breite als auch Tiefe fest. Gesampelte Ausgabe bleibt korrekt verteilt, unterscheidet sich jedoch bei gleichem Seed von der Nicht-MTP-Ausgabe (Standard: `"auto"`). | COMBO | Nein | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Ersetzt den System-Prompt im Chat-Template des Modells. Wird ignoriert, wenn das Standard-Template nicht verwendet wird. Eine STRING-Eingabe verbinden, anstatt im Node zu tippen (Standard: leer). | STRING | Nein | N/A |
+| `model_state` | Setzt die in diesem Modellzustand gehaltene Konversation fort und erweitert sie um diesen Zug. Der Prompt sollte ein einzelner Textzug sein. | MODEL_STATE | Nein | N/A |
 
 ### Sampling-Parameter (wenn `sampling_mode` auf "on" gesetzt ist)
 
@@ -42,8 +45,9 @@ Der TextGenerate-Node verwendet ein CLIP-Modell, um Text basierend auf dem Promp
 | --- | --- | --- |
 | `generated_text` | Der vom Modell generierte Text basierend auf dem Eingabe-Prompt und optionalem Bild, Video oder Audio, wobei jeder Reasoning-Block in die `thinking`-Ausgabe ausgelagert wird. | STRING |
 | `thinking` | Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat. | STRING |
+| `model_state` | Eine Kopie des um diesen Zug erweiterten Eingabezustands; die Eingabe bleibt unverändert. | MODEL_STATE |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

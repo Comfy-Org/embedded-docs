@@ -1,6 +1,6 @@
 # Flux 3 Image
 
-Flux 3 Image, bir istemden FLUX 3 ile görsel üretir veya referans görselleri düzenleyip birleştirir. Ne istediğinizi bir talimat olarak yazın, ardından en fazla 10 referans görsel bağlayın ve istemde bunlara image 1, image 2 vb. olarak başvurun. İstem, üretimden önce yorumlanır ve genişletilir; sonuç, seçtiğiniz en-boy oranı ve çözünürlükte oluşturulur.
+Flux 3 Image, bir istemden FLUX 3 Image ile görsel üretir veya referans görselleri düzenleyip birleştirir. Ne istediğinizi bir talimat olarak yazın, ardından en fazla 10 referans görsel bağlayın ve istemde bunlara image 1, image 2 vb. olarak başvurun. İstem, üretimden önce yorumlanır ve genişletilir; sonuç, seçtiğiniz en-boy oranı ve çözünürlükte oluşturulur.
 
 ## Girdiler
 
@@ -27,9 +27,9 @@ Görüntülenen fiyat `resolution` değerine bağlıdır: 0.75K için $0.05863, 
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `IMAGE` | FLUX 3 sonucundan indirilen üretilmiş görsel. | IMAGE |
+| `IMAGE` | FLUX 3 Image sonucundan indirilen üretilmiş görsel. | IMAGE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3ImageNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `f32a90887227f9ce9e6ed04a76cde452a70f36fb97d8c36d7c55140855c1f593`
+**Source fingerprint (SHA-256):** `2f08ea56a339cce34c634f4a9bc074b39170bf5b0690c29675d1eb5ccf84caad`

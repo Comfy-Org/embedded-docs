@@ -22,9 +22,9 @@ This node upscales a 512-resolution shape latent into high-resolution sparse coo
 
 ## Using a 64-resolution shape latent
 
-The current `Trellis2UpsampleStage` implementation scales coordinates as though the input came from a 32-resolution structure latent. Its four upsampling blocks produce a 512-grid from that input. A 64-resolution latent produces a 1024-grid, so sending it through this node uses mismatched coordinate scales and can corrupt the mesh.
+Four upsampling blocks turn a 32-resolution structure latent into a 512-grid and a 64-resolution structure latent into a 1024-grid. `Trellis2UpsampleStage` uses a fixed coordinate scale of 512; with a 1024-grid, this can quantize coordinates incorrectly and corrupt the mesh.
 
-As a workaround for a 64-resolution workflow, bypass `Trellis2UpsampleStage` and its second shape-sampling pass. Connect the first shape-stage sampler directly to the shape decoder, such as `VaeDecodeShapeTrellis`. This avoids the mismatched rescaling, but also skips the high-resolution upsampling pass, so the output can differ. Direct shape decoding can still produce a very dense mesh; decimate it before memory-intensive mesh operations when needed. This workaround does not guarantee that later texture or baking stages will fit in memory.
+For a 64-resolution workflow, bypass `Trellis2UpsampleStage` and the second shape-sampling pass. Connect the first shape-stage sampler's LATENT output to `VaeDecodeShapeTrellis.samples` and the appropriate TRELLIS.2 VAE to `VaeDecodeShapeTrellis.vae`. Skipping upsampling can change the output. Direct decoding can still produce an extremely dense mesh; decimate it if necessary before memory-intensive operations. Geometry-only testing does not establish successful texture generation, UV processing, or 4K baking. The coordinate mismatch has not been established as the sole cause of the reported out-of-memory error (OOM).
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/en.md)
 

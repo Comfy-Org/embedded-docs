@@ -32,6 +32,8 @@ Lorsque « opus » est sélectionné comme format, le paramètre suivant devient
 
 Remarque : Le paramètre `quality` n'est disponible que lorsque le format correspondant est sélectionné. Lorsque « flac » est sélectionné, aucun paramètre de qualité supplémentaire n'est disponible.
 
+**Remarque :** Le préfixe peut contenir des espaces réservés, remplacés par des valeurs : `%date:yyyy-MM-dd%` par la date, `%Empty Latent Image.width%` par la valeur d'un widget d'un autre nœud, et `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` par des valeurs de temps. Les espaces réservés de date et de valeur de nœud sont remplis par l'interface ComfyUI au moment de la mise en file, ils ne sont donc développés que lorsque le préfixe est saisi dans ce champ ; un préfixe qui arrive d'un autre nœud par un lien ne passe pas par cette étape, donc ces espaces réservés restent littéraux, tandis que le backend remplace toujours ceux de temps. L'exception est un nœud Primitive avec **Run widget replace on values** activé : il développe les espaces réservés de date et de valeur de nœud avant d'envoyer le préfixe, donc la valeur liée n'est plus littérale dans ce cas.
+
 ## Sorties
 
 | Nom de sortie | Description | Type de données |

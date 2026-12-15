@@ -2,6 +2,8 @@
 
 TextGenerate düğümü, kullanıcının istemine dayalı metin oluşturmak için bir CLIP modeli kullanır. Metin oluşturmayı yönlendirmek üzere isteğe bağlı olarak görselleri, videoyu veya sesi ek bağlam olarak kullanabilir. Çıktının uzunluğunu kontrol edebilir, desteklenen modeller için bir düşünme modunu etkinleştirebilir ve çeşitli ayarlarla rastgele örnekleme kullanıp kullanmayacağınızı ya da örnekleme olmadan metin oluşturup oluşturmayacağınızı seçebilirsiniz.
 
+**Not:** Bu düğüm kaynak kodda kullanımdan kaldırılmış olarak işaretlenmiştir.
+
 ## Girdiler
 
 ### Ortak Girdiler
@@ -12,13 +14,14 @@ TextGenerate düğümü, kullanıcının istemine dayalı metin oluşturmak içi
 | `clip` | İstemi tokenize etmek ve metin oluşturmak için kullanılan CLIP modeli. | CLIP | Evet | N/A |
 | `istem` | Oluşturmayı yönlendiren metin istemi. Bu alan birden çok satırı ve dinamik istemleri destekler. Varsayılan değer boş bir dizedir. | STRING | Evet | N/A |
 | `görsel` | Oluşturulan metni etkilemek için metin istemiyle birlikte kullanılabilen isteğe bağlı bir görsel. | IMAGE | Hayır | N/A |
-| `video` | Görüntü yığını olarak video kareleri. 24 FPS olduğu varsayılır; dahili olarak 1 FPS'ye alt örneklenir. | IMAGE | Hayır | N/A |
+| `video` | Görüntü yığını olarak video kareleri. 24 FPS olduğu varsayılır; dahili olarak modelin kare hızına alt örneklenir. | IMAGE | Hayır | N/A |
 | `ses` | Oluşturulan metni etkilemek için metin istemiyle birlikte kullanılabilen isteğe bağlı bir ses girdisi. | AUDIO | Hayır | N/A |
 | `maks_uzunluk` | Modelin oluşturacağı maksimum token sayısı. Varsayılan değer 512'dir. | INT | Evet | 1 - 32768 |
 | `düşünme` | Model destekliyorsa düşünme modunda çalışır. Varsayılan değer False'tur. | BOOLEAN | Hayır | True veya False |
 | `use_default_template` | Modelde varsa yerleşik sistem istemini/şablonunu kullanır. Varsayılan değer True'dur. Bu gelişmiş bir parametredir. | BOOLEAN | Hayır | True veya False |
 | `mtp` | Checkpoint'in çoklu token tahmini başlığıyla spekülatif kod çözme. MTP ağırlıkları olmadan etkisi yoktur. `"auto"` taslak derinliğini ve genişliğini gözlenen token eşleşmelerine ve yürütme maliyetine göre uyarlar, `"2"` ile `"5"` arası sabit bir derinlik uygular, `tree` modları ise hem genişliği hem derinliği sabitler. Örneklenen çıktı doğru dağılımda kalır ancak aynı `seed` için MTP olmayan çıktıdan farklıdır (varsayılan: `"auto"`). | COMBO | Hayır | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Modelin sohbet şablonundaki sistem istemini değiştirir. Varsayılan şablon kullanılmadığında yok sayılır. Düğümde yazmak yerine bir STRING girdisi bağlayın (varsayılan: boş). | STRING | Hayır | N/A |
+| `model_state` | Bu model durumunda tutulan sohbeti sürdürür ve bu turla genişletir. İstem tek bir metin turu olmalıdır. | MODEL_STATE | Hayır | N/A |
 
 ### Örnekleme Parametreleri (`sampling_mode` "on" olduğunda)
 
@@ -42,8 +45,9 @@ TextGenerate düğümü, kullanıcının istemine dayalı metin oluşturmak içi
 | --- | --- | --- |
 | `generated_text` | Model tarafından giriş istemine ve isteğe bağlı görsel, video veya sese dayalı olarak oluşturulan metin; akıl yürütme bloğu `thinking` çıktısına ayrılır. | STRING |
 | `thinking` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi çıkarılmıştır. Model akıl yürütme bloğu üretmediyse boştur. | STRING |
+| `model_state` | Bu turla genişletilmiş giriş durumunun bir kopyası; giriş olduğu gibi kalır. | MODEL_STATE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

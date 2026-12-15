@@ -2,11 +2,13 @@
 
 Tripo: Retopology nimmt ein hochauflösendes 3D-Modell, das von einem früheren Tripo-Node generiert wurde, und erstellt daraus eine niedrig aufgelöste Version mit sauberer Topologie. Es übermittelt das Modell an den Tripo-Retopology-Dienst, wartet auf den Abschluss der Aufgabe, lädt anschließend das fertige Modell herunter und stellt dessen Task-ID für die Verwendung durch andere Tripo-Nodes bereit.
 
+> **Hinweis:** Tripo speichert Aufgabenaufzeichnungen 7 Tage lang auf seinen Servern (gültig ab 1. Dezember 2026). Eine ältere Task-ID lässt sich nicht mehr auflösen, deshalb schlägt das erneute Ausführen eines gespeicherten Workflows nach Ablauf dieser Frist an diesem Node fehl. Führen Sie zum Fortfahren den früheren Tripo-Node erneut aus, um eine neue Task-ID zu erzeugen, oder importieren Sie das bereits heruntergeladene Modell mit **Tripo: Modell importieren** erneut.
+
 ## Eingaben
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `model_task_id` | Task-ID des hochauflösenden Quellmodells. Akzeptiert eine Modell-Task-ID von einem Tripo-Generierungs-Node oder eine Segment-Task-ID von Tripo: Segment Model. | STRING | Ja | Tripo task ID |
+| `model_task_id` | Task-ID des hochauflösenden Quellmodells. Akzeptiert eine Modell-Task-ID von einem Tripo-Generierungs-Node oder eine Segment-Task-ID von Tripo: Segment Model. | STRING | Ja | Tripo-Aufgaben-ID |
 | `face_limit` | Zielanzahl der Flächen: 500–20.000 Dreiecke oder 500–10.000 Quads. -1 überlässt die Wahl Tripo. (Standard: -1) | INT | Ja | -1 (automatisch)<br>500 bis 20.000 (Dreiecke)<br>500 bis 10.000 (Quads) |
 | `quad` | Ausgabe als Quad-Mesh. Tripo liefert Quad-Meshes als FBX, daher erscheint das Ergebnis am FBX-Ausgang und der GLB-Ausgang bleibt leer. (Standard: False) | BOOLEAN | Ja | True<br>False (Standard) |
 | `bake` | Backt die Quelltexturen auf das niedrig aufgelöste Mesh. (Standard: True) | BOOLEAN | Nein | True (Standard)<br>False |

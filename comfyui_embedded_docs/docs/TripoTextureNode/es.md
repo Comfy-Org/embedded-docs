@@ -4,6 +4,8 @@ Este nodo está marcado como obsoleto (legacy) en el código fuente; el nombre p
 
 El nodo Tripo: Texture model (Legacy) añade texturas a un modelo 3D de Tripo existente a través de la API de Tripo. Toma el ID de tarea de un modelo creado por otro nodo de Tripo y devuelve un modelo GLB o FBX texturizado una vez que finaliza el trabajo de texturizado. Puedes controlar los mapas de material, la calidad de textura, la alineación y la semilla, y guiar las texturas con un prompt de texto, una imagen de estilo o imágenes de referencia. Este nodo es una versión legacy de la herramienta de texturizado.
 
+> **Nota:** Tripo conserva los registros de tareas en sus servidores durante 7 días (a partir del 1 de diciembre de 2026). Un ID de tarea más antiguo ya no se puede resolver, por lo que volver a ejecutar un flujo de trabajo guardado después de ese plazo falla en este nodo. Para continuar, ejecute de nuevo el nodo Tripo anterior para crear un ID de tarea nuevo, o vuelva a importar el modelo que ya descargó con **Tripo: Importar modelo**.
+
 ## Entradas
 
 ### Entradas comunes
@@ -17,7 +19,7 @@ El nodo Tripo: Texture model (Legacy) añade texturas a un modelo 3D de Tripo ex
 | `calidad_de_textura` | Calidad de resolución de textura: detailed = texturas HD, extreme = texturas 8K Ultra. (predeterminado: "standard"). Costo aproximado: standard $0.10, detailed $0.20, extreme $0.30. | COMBO | No | "standard"<br>"detailed"<br>"extreme" |
 | `alineación_de_textura` | Método utilizado para alinear las texturas generadas con el modelo. (predeterminado: "original_image") | COMBO | No | "original_image"<br>"geometry" |
 | `texture_prompt` | Guía de texto opcional para el texturizado. Obligatorio en la práctica para modelos importados (Tripo: Import Model), que no llevan una imagen de origen de la que inferir colores. No se puede combinar con imágenes de referencia. (predeterminado: "") | STRING | No | - |
-| `model_version` | Modelo de texturizado: v3.0 para mallas generadas con v3.x, v2.5 para mallas generadas con v2.5. (predeterminado: v3.0_20250812) | COMBO | No | Varias opciones disponibles |
+| `model_version` | Modelo de texturizado: v3.0 para mallas generadas con v3.x. (predeterminado: v3.0-20250812) | COMBO | No | `"v3.0-20250812"` |
 | `style_image` | Imagen de referencia para el estilo artístico de las texturas. Solo se utiliza junto con `texture_prompt`. | IMAGE | No | - |
 | `referencia` | Imágenes de referencia que guían las texturas. No se pueden combinar con `texture_prompt` ni con `style_image`. (predeterminado: "none") | DYNAMIC_COMBO | No | "none"<br>"image"<br>"multiview" |
 | `part_names` | Nombres de partes separados por comas provenientes de Tripo: Segment Model que se van a texturizar. Si está vacío, texturiza cada parte. (predeterminado: "") | STRING | No | - |

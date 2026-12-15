@@ -2,6 +2,8 @@
 
 Questo nodo aggiunge texture a un modello 3D esistente di un flusso di lavoro Tripo, identificato da un ID attività di un passaggio di generazione precedente. Può produrre mappe materiale PBR o una texture a tinta unita, e il risultato può essere guidato da un prompt testuale, un'immagine di stile o immagini di riferimento.
 
+> **Nota:** Tripo conserva i record delle attività sui propri server per 7 giorni (a partire dal 1° dicembre 2026). Un ID attività più vecchio non può più essere risolto, quindi rieseguire un workflow salvato dopo questo intervallo non riesce su questo nodo. Per continuare, eseguite di nuovo il nodo Tripo precedente per creare un nuovo ID attività, oppure reimportate il modello che avete già scaricato con **Tripo: Importa Modello**.
+
 ## Input
 
 ### Input comuni
@@ -10,11 +12,11 @@ Questo nodo aggiunge texture a un modello 3D esistente di un flusso di lavoro Tr
 |-----------|-------------|--------------|--------------|------------|
 | `model_task_id` | ID attività del modello sorgente prodotto da un nodo Tripo precedente (generazione modello o segmentazione modello). | MODEL_TASK_ID / SEGMENT_TASK_ID | Sì | - |
 | `pbr` | Mappe materiale PBR (colore base, metallico, rugosità, normali); disattivato produce una texture a tinta unita. (predefinito: true) | BOOLEAN | No | true<br>false |
-| `texture_seed` | Seed utilizzato per la generazione della texture. (predefinito: 42) Input avanzato. | INT | No | 0 to 2147483647 |
+| `texture_seed` | Seed utilizzato per la generazione della texture. (predefinito: 42) Input avanzato. | INT | No | 0 a 2147483647 |
 | `texture_quality` | Qualità delle texture generate. `detailed` = texture HD, `extreme` = texture 8K Ultra. (predefinito: "standard") Input avanzato. | COMBO | No | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Modalità di allineamento delle texture al modello. (predefinito: "original_image") Input avanzato. | COMBO | No | "original_image"<br>"geometry" |
 | `texture_prompt` | Guida testuale opzionale per la texturizzazione. In pratica richiesto per i modelli importati (Tripo: Import Model), che non hanno un'immagine sorgente da cui dedurre i colori. Non può essere combinato con immagini di riferimento. (predefinito: vuoto) | STRING | No | - |
-| `model_version` | Modello texture: v3.0 per mesh generate con v3.x, v2.5 per mesh generate con v2.5. (predefinito: v3_0_20250812) | COMBO | No | Versioni del modello texture Tripo, predefinito "v3_0_20250812" |
+| `model_version` | Modello texture: v3.0 per mesh generate con v3.x. (predefinito: v3.0-20250812) | COMBO | No | `"v3.0-20250812"` |
 | `style_image` | Immagine di riferimento per lo stile artistico delle texture. Usata solo insieme a `texture_prompt`. | IMAGE | No | - |
 | `reference` | Immagini di riferimento che guidano le texture. Non possono essere combinate con `texture_prompt` o `style_image`. (predefinito: "none") | DYNAMIC_COMBO | No | "none"<br>"image"<br>"multiview" |
 | `part_names` | Nomi delle parti separati da virgola da Tripo: Segment Model da texturizzare. Se vuoto, applica la texture a ogni parte. (predefinito: vuoto) Input avanzato. | STRING | No | - |

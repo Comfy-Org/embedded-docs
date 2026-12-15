@@ -6,19 +6,25 @@ Dieser Node skaliert ein Shape-Latent mit 512-Auflösung in hochauflösende Spar
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `positive` | Das positive Conditioning, an das die Shape-Metadaten der Upsampling-Stufe angehängt werden. | CONDITIONING | Ja | |
-| `negative` | Das negative Conditioning, an das die Shape-Metadaten der Upsampling-Stufe angehängt werden. | CONDITIONING | Ja | |
+| `positiv` | Das positive Conditioning, an das die Shape-Metadaten der Upsampling-Stufe angehängt werden. | CONDITIONING | Ja | |
+| `negativ` | Das negative Conditioning, an das die Shape-Metadaten der Upsampling-Stufe angehängt werden. | CONDITIONING | Ja | |
 | `shape_latent` | Das Shape-Latent mit 512-Auflösung aus dem ersten KSampler der Shape-Stufe. | LATENT | Ja | |
 | `vae` | Der Trellis2-VAE, der verwendet wird, um das Shape-Latent in hochauflösende Sparse-Koordinaten zu dekodieren. | VAE | Ja | |
-| `target_resolution` | Voxel-Auflösung der hochskalierten Shape. Höher = mehr Details, mehr VRAM. Standard: 1024. | INT | Ja | 1024 - 2048 (step 128) |
+| `target_resolution` | Voxel-Auflösung der hochskalierten Shape. Höher = mehr Details, mehr VRAM. Standard: 1024. | INT | Ja | 1024 - 2048 (Schritt: 128) |
 
 ## Ausgaben
 
 | Ausgabename | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `positive` | Positives Conditioning mit angehängten Shape-Metadaten der Upsampling-Stufe. | CONDITIONING |
-| `negative` | Negatives Conditioning mit angehängten Shape-Metadaten der Upsampling-Stufe. | CONDITIONING |
+| `positiv` | Positives Conditioning mit angehängten Shape-Metadaten der Upsampling-Stufe. | CONDITIONING |
+| `negativ` | Negatives Conditioning mit angehängten Shape-Metadaten der Upsampling-Stufe. | CONDITIONING |
 | `latent` | Mit Nullen gefülltes Latent, das für den zweiten Sampling-Durchlauf der Shape-Stufe bei der Zielauflösung vorbereitet wurde und die hochskalierten Koordinaten, Koordinatenanzahlen pro Sample sowie Metadaten zur Koordinatenauflösung enthält. | LATENT |
+
+## Verwendung eines Form-Latents mit Auflösung 64
+
+Vier Upsampling-Blöcke erzeugen aus einem Struktur-Latent mit Auflösung 32 ein 512er-Raster und aus einem mit Auflösung 64 ein 1024er-Raster. `Trellis2UpsampleStage` verwendet eine feste Koordinatenskala von 512. Beim 1024er-Raster kann dies die Koordinaten falsch quantisieren und das Mesh beschädigen.
+
+Überspringen Sie bei einem Workflow mit Auflösung 64 `Trellis2UpsampleStage` und den zweiten Form-Sampling-Durchlauf. Verbinden Sie den LATENT-Ausgang des ersten Form-Samplers mit `VaeDecodeShapeTrellis.samples` und den passenden TRELLIS.2-VAE mit `VaeDecodeShapeTrellis.vae`. Das Überspringen des Upsamplings kann das Ergebnis verändern. Direktes Dekodieren kann weiterhin ein sehr dichtes Mesh erzeugen. Reduzieren Sie es bei Bedarf vor speicherintensiven Operationen. Reine Geometrietests belegen weder Texturerzeugung noch UV-Verarbeitung oder 4K-Baking. Die abweichenden Koordinatenskalen sind nicht als alleinige Ursache des gemeldeten Speichermangels (OOM) nachgewiesen.
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/de.md)
 

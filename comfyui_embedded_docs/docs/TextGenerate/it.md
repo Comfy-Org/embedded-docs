@@ -2,23 +2,26 @@
 
 Il nodo TextGenerate usa un modello CLIP per creare testo basato sul prompt dell'utente. Può facoltativamente usare immagini, video o audio come contesto aggiuntivo per guidare la generazione del testo. Puoi controllare la lunghezza dell'output, abilitare una modalità thinking per i modelli supportati e scegliere se usare il campionamento casuale con varie impostazioni oppure generare testo senza campionamento.
 
+**Nota:** questo nodo è contrassegnato come deprecato nel codice sorgente.
+
 ## Input
 
 ### Input comuni
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `sampling_mode` | Controlla se viene usato il campionamento casuale durante la generazione del testo. Quando è impostato su "on", diventano disponibili parametri di campionamento aggiuntivi. Quando è impostato su "off", il nodo genera testo senza campionamento casuale. | DYNAMIC_COMBO | Sì | `"on"`<br>`"off"` |
+| `modalità_campionamento` | Controlla se viene usato il campionamento casuale durante la generazione del testo. Quando è impostato su "on", diventano disponibili parametri di campionamento aggiuntivi. Quando è impostato su "off", il nodo genera testo senza campionamento casuale. | DYNAMIC_COMBO | Sì | `"on"`<br>`"off"` |
 | `clip` | Il modello CLIP usato per tokenizzare il prompt e generare testo. | CLIP | Sì | N/A |
 | `prompt` | Il prompt testuale che guida la generazione. Questo campo supporta più righe e prompt dinamici. Il valore predefinito è una stringa vuota. | STRING | Sì | N/A |
-| `image` | Un'immagine opzionale che può essere usata insieme al prompt testuale per influenzare il testo generato. | IMAGE | No | N/A |
-| `video` | Fotogrammi video come batch di immagini. Si presume siano a 24 FPS; vengono sottocampionati internamente a 1 FPS. | IMAGE | No | N/A |
+| `immagine` | Un'immagine opzionale che può essere usata insieme al prompt testuale per influenzare il testo generato. | IMAGE | No | N/A |
+| `video` | Fotogrammi video come batch di immagini. Si presume siano a 24 FPS; vengono sottocampionati internamente a la frequenza dei fotogrammi del modello. | IMAGE | No | N/A |
 | `audio` | Un input audio opzionale che può essere usato insieme al prompt testuale per influenzare il testo generato. | AUDIO | No | N/A |
-| `max_length` | Il numero massimo di token che il modello genererà. Il valore predefinito è 512. | INT | Sì | 1 a 32768 |
-| `thinking` | Opera in modalità thinking se il modello la supporta. Il valore predefinito è False. | BOOLEAN | No | True or False |
-| `use_default_template` | Usa il prompt/template di sistema integrato se il modello ne ha uno. Il valore predefinito è True. Questo è un parametro avanzato. | BOOLEAN | No | True or False |
+| `lunghezza_massima` | Il numero massimo di token che il modello genererà. Il valore predefinito è 512. | INT | Sì | 1 a 32768 |
+| `modalità_riflessione` | Opera in modalità thinking se il modello la supporta. Il valore predefinito è False. | BOOLEAN | No | True o False |
+| `usa_template_predefinito` | Usa il prompt/template di sistema integrato se il modello ne ha uno. Il valore predefinito è True. Questo è un parametro avanzato. | BOOLEAN | No | True o False |
 | `mtp` | Decodifica speculativa con la testa multi-token-prediction del checkpoint. Non ha effetto senza pesi MTP. `"auto"` adatta profondità e ampiezza della bozza in base alle corrispondenze di token osservate e al costo di esecuzione, `"2"`–`"5"` fissano una profondità costante, le modalità `tree` fissano sia l'ampiezza sia la profondità. L'output campionato rimane correttamente distribuito ma differisce dall'output non-MTP per lo stesso seed (predefinito: `"auto"`). | COMBO | No | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | Sostituisce il prompt di sistema nel template chat del modello. Viene ignorato quando il template predefinito non viene usato. Collega un input STRING invece di digitare nel nodo (predefinito: vuoto). | STRING | No | N/A |
+| `model_state` | Continua la conversazione conservata in questo stato del modello e la estende con questo turno. Il prompt deve essere un singolo turno di testo. | MODEL_STATE | No | N/A |
 
 ### Parametri di campionamento (quando `sampling_mode` è "on")
 
@@ -42,8 +45,9 @@ Il nodo TextGenerate usa un modello CLIP per creare testo basato sul prompt dell
 | --- | --- | --- |
 | `generated_text` | Il testo generato dal modello in base al prompt di input e all'immagine, video o audio opzionali, con qualsiasi blocco di ragionamento separato nell'output `thinking`. | STRING |
 | `thinking` | Il blocco di ragionamento prodotto dal modello, con il tag di apertura `<think>` rimosso. Vuoto quando il modello non ha prodotto alcun blocco di ragionamento. | STRING |
+| `model_state` | Una copia dello stato di input esteso da questo turno; l'input resta invariato. | MODEL_STATE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

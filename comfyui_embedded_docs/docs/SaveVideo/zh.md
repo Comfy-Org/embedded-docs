@@ -10,8 +10,8 @@ Save Video 节点将输入视频保存到你的 ComfyUI 输出目录。你可以
 | --- | --- | --- | --- | --- |
 | `视频` | 要保存的视频。 | VIDEO | 是 | - |
 | `文件名前缀` | 要保存的文件的前缀。可包含格式化信息，例如 `%date:yyyy-MM-dd%` 或 `%Empty Latent Image.width%`，以包含来自节点的值（默认：`video/ComfyUI`）。 | STRING | 是 | - |
-| `格式` | 输出容器。`auto` 会为 Auto/H.264 使用 MP4，为 AV1 使用 WebM。MP4、MKV 和 WebM 会选择特定容器。选择格式还会决定可用的编解码器选项（默认：`auto`）。 | DYNAMIC_COMBO | 是 | `"auto"`<br>`"mp4"`<br>`"mkv"`<br>`"webm"` |
-| `编码器` | 输出视频编解码器。`auto` 会保留兼容的源流。H.264 和 AV1 重新编码支持 SDR、HDR (HLG) 和 HDR PQ。此选择器嵌套在所选格式下（默认：`auto`）。 | DYNAMIC_COMBO | 否 | `"auto"`<br>`"h264"`<br>`"av1"`（不适用于 `webm` 格式） |
+| `格式` | 输出容器。`auto` 会为 ProRes 使用 MOV，为 AV1 使用 WebM，其余情况使用 MP4。MP4、MKV、WebM 和 MOV 会选择特定容器。选择格式还会决定可用的编解码器选项（默认：`auto`）。 | DYNAMIC_COMBO | 是 | `"auto"`<br>`"mp4"`<br>`"mkv"`<br>`"webm"`<br>`"mov"` |
+| `编码器` | 输出视频编解码器。`auto` 会保留兼容的源流。H.264 和 AV1 重新编码支持 SDR、HDR (HLG) 和 HDR PQ。此选择器嵌套在所选格式下（默认：`auto`）。 | DYNAMIC_COMBO | 否 | `"auto"`<br>`"h264"`<br>`"av1"`（不适用于 `webm` 格式）<br>`"prores"`（仅适用于 `auto`、`mkv` 和 `mov` 格式） |
 
 ### H.264 输入
 
@@ -31,7 +31,9 @@ Save Video 节点将输入视频保存到你的 ComfyUI 输出目录。你可以
 | `encoding` | `auto` 会保留兼容的 AV1 流。`re-encode` 会应用自定义编码选项。 | DYNAMIC_COMBO | 否 | `"auto"`<br>`"re-encode"` |
 | `crf` | 较低的值会产生更高的质量和更大的文件。当 `encoding` 为 `"re-encode"` 时出现（默认：30.0）。 | FLOAT | 否 | 0.0 到 63.0 |
 
-注意：当 `format` 为 `"auto"` 时，保存的容器会自动选择：`av1` 生成 WebM，而 `auto` 和 `h264` 生成 MP4。`webm` 格式仅允许 `auto` 和 `av1` 编解码器。当 `codec` 为 `"auto"` 时，会保留源视频流而不是重新编码。保存的文件使用计数器后缀以避免覆盖现有文件。文件扩展名由解析后的容器决定。除非启动时禁用了元数据保存，否则工作流元数据（提示词和额外节点信息）会嵌入到保存的文件中。
+注意：当 `format` 为 `"auto"` 时，保存的容器会自动选择：`av1` 生成 WebM，`prores` 生成 MOV，而 `auto` 和 `h264` 生成 MP4。`webm` 格式仅允许 `auto` 和 `av1` 编解码器，`mov` 格式仅允许 `prores`。当 `codec` 为 `"auto"` 时，会保留源视频流而不是重新编码。保存的文件使用计数器后缀以避免覆盖现有文件。文件扩展名由解析后的容器决定。除非启动时禁用了元数据保存，否则工作流元数据（提示词和额外节点信息）会嵌入到保存的文件中。
+
+**注意：** 前缀可以包含占位符，它们会被替换为对应的值：`%date:yyyy-MM-dd%` 替换为日期，`%Empty Latent Image.width%` 替换为另一个节点的组件值，`%width%`、`%height%`、`%year%`、`%month%`、`%day%`、`%hour%`、`%minute%`、`%second%` 替换为图像尺寸和时间值。日期与节点值占位符由 ComfyUI 界面在加入队列时填充，因此只有直接把前缀输入该字段时才会展开；通过连线传入的前缀会跳过这一步，因此这些占位符保持原样，而尺寸与时间占位符仍由后端替换。例外是直接连接到该字段的 Primitive 节点：保存节点在排队时展开日期和节点值占位符，与 **Run widget replace on values** 是否启用无关，因此这种情况下链接传入的值不是字面值。
 
 ## 输出
 
@@ -43,4 +45,4 @@ Save Video 节点将输入视频保存到你的 ComfyUI 输出目录。你可以
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/SaveVideo/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `8078f692b5c366447a1b08f351637baff901e489f2389e7a26c945661f75c37a`
+**Source fingerprint (SHA-256):** `b8d3b6191a3e14ee305a7dd848c0988877a0b0ec8963daaff6568092a0939197`

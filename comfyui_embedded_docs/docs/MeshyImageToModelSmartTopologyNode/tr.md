@@ -1,39 +1,47 @@
-# Meshy: Image to Model (Smart Topology)
+# Meshy: Görüntüden Modele (Akıllı Topoloji)
 
-Bu düğüm, Meshy T2.5 ile hedef yüz sayısında bir referans görselden oyun motoruna hazır bir üçgen ağ oluşturur. Topoloji, sonradan desimasyon uygulanmak yerine istenen poligon sayısında oluşturulur; böylece sonuç, ayrı bir yeniden topolojilendirme geçişi olmadan oyun motoruna hazır olur.
+Bu düğüm, bir referans görüntüden hedef yüz sayısında oyuna hazır bir mesh üretir: Meshy T2.5 ile üçgenler, Meshy T3 Preview ile dörtgenler veya üçgenler. Topoloji, sonradan decimate edilmek yerine istenen poligon sayısında oluşturulur; böylece sonuç, ayrı bir retopoloji geçişine gerek kalmadan oyun motoruna hazır olur. Dörtgenler FBX çıktısında korunur; GLB ise üçgenleştirilir.
 
 ## Girdiler
 
-| Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
+| Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Oluşturma için kullanılacak Meshy model sürümü. | COMBO | Evet | `"meshy-t2.5"` |
-| `image` | Modelin oluşturulduğu referans görsel. | IMAGE | Evet | - |
-| `target_polycount` | Oluşturulan ağdaki yaklaşık üçgen sayısı. Varsayılan: 15000. | INT | Evet | 100 - 30000 |
-| `should_texture` | Dokuların oluşturulup oluşturulmayacağını belirler. `"false"` doku aşamasını atlar ve dokusuz bir ağ döndürür. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
-| `enable_pbr` | Temel renge ek olarak PBR Haritaları (metalik, pürüzlülük, normal) oluşturur. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `False`. | BOOLEAN | Hayır | - |
-| `texture_prompt` | Dokulandırma sürecini yönlendirmek için metin istemi. En fazla 800 karakter. `texture_image` ile aynı anda kullanılamaz. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `""` (boş dize). | STRING | Hayır | 1 - 800 karakter |
-| `texture_image` | Dokulandırma süreci için referans görsel. `texture_image` veya `texture_prompt` seçeneklerinden aynı anda yalnızca biri kullanılabilir. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. | IMAGE | Hayır | - |
+| `model` | Model seçici. `"meshy-t2.5"` bir üçgen mesh oluşturur; `"meshy-t3-preview"` dörtgen veya üçgen oluşturur. Bir model seçildiğinde, ilgili girdileri aşağıda görünür. | DYNAMIC_COMBO | Evet | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
+| `görüntü` | Modelin üretildiği referans görüntü. | IMAGE | Evet | - |
+| `hedef_poligon_sayısı` | Oluşturulan mesh'teki yaklaşık yüz sayısı; `"meshy-t3-preview"` ve `"quad"` ile dörtgen sayısını hedefler, dolayısıyla sonuç dörtgen ağırlıklıdır. Varsayılan: 15000. | INT | Evet | 100 ile 30000 arası |
+| `doku_uygula` | Doku üretilip üretilmeyeceğini belirler. `"false"` doku aşamasını atlar ve dokusuz bir mesh döndürür. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
+| `enable_pbr` | Temel renge ek olarak PBR Haritaları (metalik, pürüzlülük, normal) üretir. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `False`. | BOOLEAN | Hayır | - |
+| `texture_prompt` | Dokulandırma sürecine yön vermek için metin istemi. En fazla 800 karakter. `texture_image` ile aynı anda kullanılamaz. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `""` (boş dize). | STRING | Hayır | 1 ile 800 karakter arası |
+| `texture_image` | Dokulandırma süreci için referans görüntü. `texture_image` veya `texture_prompt` değerlerinden yalnızca biri aynı anda kullanılabilir. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. | IMAGE | Hayır | - |
 | `texture_resolution` | Doku çözünürlüğü. Daha yüksek çözünürlükler daha fazla yüzey ayrıntısı yakalar. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. | COMBO | Hayır | `"2k"`<br>`"4k"`<br>`"8k"` |
-| `pose_mode` | Oluşturulan karakterin duruşu. Boş dize, belirli bir duruş istenmediğini belirtir. Bu gelişmiş bir ayardır. Varsayılan: `""` (boş dize). | COMBO | Evet | `""`<br>`"A-pose"`<br>`"T-pose"` |
-| `seed` | Seed, düğümün yeniden çalıştırılıp çalıştırılmayacağını kontrol eder; sonuçlar seed değerinden bağımsız olarak deterministik değildir. Varsayılan: 42. | INT | Evet | 0 - 2147483647 |
+| `poz_modu` | Oluşturulan karakterin duruşu. Boş bir dize belirli bir duruş istenmediğini belirtir. Bu gelişmiş bir ayardır. Varsayılan: `""` (boş dize). | COMBO | Evet | `""`<br>`"A-pose"`<br>`"T-pose"` |
+| `tohum` | Seed, düğümün yeniden çalışıp çalışmayacağını denetler; sonuçlar seed değerinden bağımsız olarak deterministik değildir. Varsayılan: 42. | INT | Evet | 0 ile 2147483647 arası |
+
+### meshy-t3-preview Girdileri
+
+`model` `"meshy-t3-preview"` olarak ayarlandığında kullanılabilir.
+
+| Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
+|-----------|-------------|-----------|----------|-------|
+| `topology` | Oluşturulan mesh'in topolojisi. Dörtgenler FBX çıktısında korunur; GLB ise üçgenleştirilir. `"quad"` ile `target_polycount` dörtgenleri sayar ve 100 ile 15.000 arasıyla sınırlıdır; `"triangle"` ile üçgenleri sayar ve 30.000'e kadar çıkar. Varsayılan: `"quad"`. | COMBO | Evet | `"quad"`<br>`"triangle"` |
 
 **Not:** `enable_pbr`, `texture_prompt`, `texture_image` ve `texture_resolution` girdileri yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir.
 
-**Kısıtlar:**
+**Kısıtlamalar:**
 
-* `target_polycount`, ağın oluşturulduğu üçgen sayısıdır; oluşturma sonrasında uygulanan bir sınır değildir.
-* `should_texture` `"true"` olarak ayarlandığında, `texture_prompt` ve `texture_image` aynı anda kullanılamaz. İkisi de sağlanırsa düğüm bir hata verir.
+* `target_polycount`, mesh'in oluşturulduğu yüz sayısını belirler; üretimden sonra uygulanan bir sınır değildir. `"meshy-t3-preview"` dörtgen modunda dörtgenleri sayar (100 ile 15.000 arası) ve sonuç dörtgen ağırlıklıdır.
+* `should_texture` `"true"` olarak ayarlandığında `texture_prompt` ve `texture_image` aynı anda kullanılamaz. İkisi de sağlanırsa düğüm bir hata verir.
 * `texture_prompt` en fazla 800 karakter uzunluğunda olabilir.
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `meshy_task_id` | Meshy API görevinin benzersiz tanımlayıcısı. | MESHY_TASK_ID |
-| `GLB` | GLB biçiminde oluşturulan 3D model. | FILE3DGLB |
-| `FBX` | FBX biçiminde oluşturulan 3D model. | FILE3DFBX |
+| `meshy_görev_kimliği` | Meshy API görevinin benzersiz tanımlayıcısı. | MESHY_TASK_ID, STRING |
+| `GLB` | Oluşturulan 3B model, GLB biçiminde. | FILE3DGLB |
+| `FBX` | Oluşturulan 3B model, FBX biçiminde. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyImageToModelSmartTopologyNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e78034a591825ec6e105df1942cf501e882ac780cc2584bfa04b424ecc34a02e`
+**Source fingerprint (SHA-256):** `531e634e3604c1eee7b869107900a7fb3ec1742b44de0311e6c827e1699ac5df`

@@ -6,22 +6,23 @@ Der Node Meshy: Rig Model nimmt ein 3D-Modell aus einer vorherigen Meshy-Aufgabe
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `meshy_task_id` | Die eindeutige Aufgaben-ID aus einem vorherigen Meshy-Vorgang (z. B. Text-zu-3D oder Bild-zu-3D), der das zu riggende Modell erzeugt hat. | MESHY_TASK_ID | Ja | N/A |
+| `meshy_task_id` | Die eindeutige Aufgaben-ID aus einem vorherigen Meshy-Vorgang (z. B. Text-zu-3D oder Bild-zu-3D), der das zu riggende Modell erzeugt hat. | MESHY_TASK_ID, STRING | Ja | N/A |
 | `height_meters` | Die ungefähre Höhe des Charaktermodells in Metern. Dies trägt zur Genauigkeit von Skalierung und Rigging bei (Standard: 1,7). | FLOAT | Ja | 0.1 bis 15.0 |
-| `texture_image` | Das UV-entfaltete Basisfarbtextur-Bild des Modells. | IMAGE | Nein | N/A |
+| `texture_image` | Aus Gründen der Abwärtskompatibilität beibehalten: Diese Eingabe wird nicht an die Meshy-API gesendet und beeinflusst das Rigging nicht. | IMAGE | Nein | N/A |
+| `animation_type` | Legt das Skelett fest: `biped` für einen humanoiden Charakter, `quadruped` für ein vierbeiniges Tier. Welche Variante passt, zeigt der Knoten Meshy: Rigging Check. (Standard: "biped") | COMBO | Nein | `"biped"`<br>`"quadruped"` |
 
-**Hinweis:** Der automatische Rigging-Prozess ist derzeit nicht für untexturierte Meshes, nicht humanoide Assets oder humanoide Assets mit unklarer Gliedmaßen- und Körperstruktur geeignet.
+**Hinweis:** Der Dienst gibt an, dass der automatische Rigging-Prozess derzeit nicht für untexturierte Meshes, nicht humanoide Assets oder humanoide Assets mit unklarer Gliedmaßen- und Körperstruktur geeignet ist. `animation_type` wählt das angeforderte Skelett: `biped` für einen humanoiden Charakter und `quadruped` für ein vierbeiniges Tier; der Node Meshy: Rigging Check zeigt, welche Variante zu einem Modell passt.
 
 ## Ausgaben
 
 | Ausgabename | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
 | `model_file` | Eine Legacy-Ausgabe, die nur aus Gründen der Abwärtskompatibilität beibehalten wird und den Dateinamen des GLB-Modells enthält. | STRING |
-| `rig_task_id` | Die eindeutige Aufgaben-ID für diesen Rigging-Vorgang, die verwendet werden kann, um auf das Ergebnis in späteren Meshy-Nodes zu verweisen. | MESHY_RIGGED_TASK_ID |
+| `rig_task_id` | Die eindeutige Aufgaben-ID für diesen Rigging-Vorgang, die verwendet werden kann, um auf das Ergebnis in späteren Meshy-Nodes zu verweisen. | MESHY_RIGGED_TASK_ID, STRING |
 | `GLB` | Das geriggte 3D-Charaktermodell, gespeichert im GLB-Dateiformat. | FILE3DGLB |
 | `FBX` | Das geriggte 3D-Charaktermodell, gespeichert im FBX-Dateiformat. | FILE3DFBX |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyRigModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `6ae79359fa54f36dd2491a952fe54fa56866038758e8cd475a2d2f8e9e47e3b3`
+**Source fingerprint (SHA-256):** `94c7a0095bcb9fd7710619abba497e31b60e8c56b24fb9dd00c071d2015212fe`

@@ -1,6 +1,6 @@
 # Immagine Flux 3
 
-Flux 3 Image genera un'immagine con FLUX 3 a partire da un prompt, oppure modifica e combina immagini di riferimento. Scrivi ciò che desideri come istruzione, poi collega fino a 10 immagini di riferimento e fai riferimento a esse nel prompt come image 1, image 2 e così via. Il prompt viene interpretato ed espanso prima della generazione, e il risultato viene renderizzato con le proporzioni e la risoluzione scelte.
+Flux 3 Image genera un'immagine con FLUX 3 Image a partire da un prompt, oppure modifica e combina immagini di riferimento. Scrivi ciò che desideri come istruzione, poi collega fino a 10 immagini di riferimento e fai riferimento a esse nel prompt come image 1, image 2 e così via. Il prompt viene interpretato ed espanso prima della generazione, e il risultato viene renderizzato con le proporzioni e la risoluzione scelte.
 
 ## Input
 
@@ -27,9 +27,9 @@ Il prezzo visualizzato dipende da `resolution`: $0.05863 a 0.75K, $0.06864 a 1K,
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `IMAGE` | L'immagine generata, scaricata dal risultato di FLUX 3. | IMAGE |
+| `IMAGE` | L'immagine generata, scaricata dal risultato di FLUX 3 Image. | IMAGE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3ImageNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `f32a90887227f9ce9e6ed04a76cde452a70f36fb97d8c36d7c55140855c1f593`
+**Source fingerprint (SHA-256):** `2f08ea56a339cce34c634f4a9bc074b39170bf5b0690c29675d1eb5ccf84caad`

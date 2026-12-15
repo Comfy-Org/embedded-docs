@@ -16,9 +16,15 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `positive` | 已附加放大階段形狀中繼資料的正向條件。 | CONDITIONING |
-| `negative` | 已附加放大階段形狀中繼資料的負向條件。 | CONDITIONING |
+| `正向` | 已附加放大階段形狀中繼資料的正向條件。 | CONDITIONING |
+| `負向` | 已附加放大階段形狀中繼資料的負向條件。 | CONDITIONING |
 | `latent` | 為目標解析度下的第二個形狀階段取樣作業所準備的零填充 latent，帶有上採樣後的座標、每個樣本的座標計數，以及座標解析度中繼資料。 | LATENT |
+
+## 使用解析度為 64 的形狀潛變量
+
+經過四個上採樣區塊，解析度為 32 的結構潛變量會產生 512 格點網格，解析度為 64 的結構潛變量則會產生 1024 格點網格。`Trellis2UpsampleStage` 使用固定為 512 的座標尺度，套用至 1024 網格時可能量化錯誤，並使網格模型損壞。
+
+在解析度為 64 的工作流程中，略過 `Trellis2UpsampleStage` 與第二輪形狀採樣。將第一階段形狀採樣器的 LATENT 輸出連接至 `VaeDecodeShapeTrellis.samples`，並將適用的 TRELLIS.2 VAE 連接至 `VaeDecodeShapeTrellis.vae`。略過上採樣可能改變輸出。直接解碼仍可能產生非常密集的網格，請視需要在執行耗用大量記憶體的操作前減少多邊形數量。只測試幾何無法證實貼圖生成、UV 處理或 4K 烘焙成功。尚未證實座標尺度不符是所回報的記憶體不足 (OOM) 的唯一原因。
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/zh-TW.md)
 

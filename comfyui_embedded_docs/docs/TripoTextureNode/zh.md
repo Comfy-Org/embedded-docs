@@ -4,6 +4,8 @@
 
 Tripo: Texture model (Legacy) 节点通过 Tripo API 为现有的 Tripo 3D 模型添加纹理。它接收由另一个 Tripo 节点创建的模型的 task ID，并在纹理任务完成后返回带纹理的 GLB 或 FBX 模型。你可以控制材质贴图、纹理质量、对齐方式和种子，并可通过文本提示、风格图像或参考图像来引导纹理生成。此节点是纹理工具的旧版版本。
 
+> **注意:** Tripo 仅在其服务器上保留任务记录 7 天（自 2026年12月1日起生效）。超过该期限的任务 ID 将无法再解析，因此在期限之后重新运行已保存的工作流时，会在此节点失败。若要继续，请重新运行先前的 Tripo 节点以创建新的任务 ID，或使用 **Tripo：导入模型** 重新导入您已下载的模型。
+
 ## 输入
 
 ### 通用输入
@@ -17,7 +19,7 @@ Tripo: Texture model (Legacy) 节点通过 Tripo API 为现有的 Tripo 3D 模�
 | `纹理质量` | 纹理分辨率质量：detailed = HD 纹理，extreme = 8K Ultra 纹理。（默认："standard"）。大致费用：standard $0.10，detailed $0.20，extreme $0.30。 | COMBO | 否 | "standard"<br>"detailed"<br>"extreme" |
 | `纹理对齐` | 用于将生成的纹理对齐到模型的方法。（默认："original_image"） | COMBO | 否 | "original_image"<br>"geometry" |
 | `texture_prompt` | 用于纹理生成的可选文本引导。对于导入的模型（Tripo: Import Model）实际上必需，因为这些模型没有可用于推断颜色的源图像。不能与参考图像组合使用。（默认：""） | STRING | 否 | - |
-| `model_version` | 纹理模型：v3.0 用于使用 v3.x 生成的网格，v2.5 用于使用 v2.5 生成的网格。（默认：v3.0_20250812） | COMBO | 否 | 提供多个选项 |
+| `model_version` | 纹理模型：v3.0 用于使用 v3.x 生成的网格。（默认：v3.0-20250812） | COMBO | 否 | `"v3.0-20250812"` |
 | `style_image` | 用于纹理艺术风格的参考图像。仅与 `texture_prompt` 一起使用。 | IMAGE | 否 | - |
 | `reference` | 用于引导纹理的参考图像。不能与 `texture_prompt` 或 `style_image` 组合使用。（默认："none"） | DYNAMIC_COMBO | 否 | "none"<br>"image"<br>"multiview" |
 | `part_names` | 来自 Tripo: Segment Model 的逗号分隔部件名称，用于指定要纹理化的部件。留空则为每个部件生成纹理。（默认：""） | STRING | 否 | - |

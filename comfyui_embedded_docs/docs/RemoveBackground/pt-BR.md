@@ -10,6 +10,7 @@ O nó Remove Background gera uma máscara de primeiro plano que separa o assunto
 |-----------|-------------|-----------|----------|-------|
 | `modelo_remoção_fundo` | Modelo de remoção de fundo usado para gerar a máscara | BACKGROUND_REMOVAL_MODEL | Sim | N/A |
 | `imagem` | Imagem de entrada da qual remover o fundo | IMAGE | Sim | N/A |
+| `resolution` | Tamanho quadrado para o qual a imagem é redimensionada antes da inferência. Use o tamanho com que o modelo foi treinado, por exemplo 1024 para BiRefNet e 2048 para BiRefNet_HR. Opção avançada (valor padrão: 1024). | INT | Não | 256 a 4096 (passo 32) |
 
 ## Saídas
 
@@ -20,4 +21,4 @@ O nó Remove Background gera uma máscara de primeiro plano que separa o assunto
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RemoveBackground/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `75b415acedaeaa1a694aeba2e4b0367524c6878e3e4a1f48b2a62898c68109f9`
+**Source fingerprint (SHA-256):** `d756a39e427266373464f98990c670891be3836ef851709574a00301f87fe0f6`

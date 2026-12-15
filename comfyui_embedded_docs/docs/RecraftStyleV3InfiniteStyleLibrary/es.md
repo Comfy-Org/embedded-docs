@@ -1,14 +1,12 @@
 # Recraft Style - Biblioteca de Estilos Infinita
 
-Por favor traduce la siguiente documentación al español, sin incluir la nota inicial del documento:
-
 Este nodo te permite seleccionar un estilo de la Biblioteca Infinita de Estilos de Recraft utilizando un UUID preexistente. Recupera la información del estilo basándose en el identificador de estilo proporcionado y lo devuelve para usarlo en otros nodos de Recraft.
 
 ## Entradas
 
 | Parámetro | Descripción | Tipo de Dato | Obligatorio | Rango |
 | --- | --- | --- | --- | --- |
-| `style_id` | UUID del estilo de la Biblioteca Infinita de Estilos. | STRING | Sí | Cualquier UUID válido |
+| `id_de_estilo` | UUID del estilo de la Biblioteca Infinita de Estilos. | STRING | Sí | Cualquier UUID válido |
 
 **Nota:** La entrada `style_id` no puede estar vacía. Si se proporciona una cadena vacía, el nodo generará una excepción.
 

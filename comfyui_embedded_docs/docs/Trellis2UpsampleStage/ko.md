@@ -20,6 +20,12 @@
 | `negative` | 업샘플링 스테이지 shape 메타데이터가 첨부된 negative 컨디셔닝입니다. | CONDITIONING |
 | `latent` | 대상 해상도에서 두 번째 shape-stage 샘플링 패스를 위해 준비된 0으로 채워진 latent로, 업샘플링된 좌표, 샘플별 좌표 수, 좌표 해상도 메타데이터를 포함합니다. | LATENT |
 
+## 해상도 64의 형상 잠재 표현 사용
+
+업샘플링 블록 4개를 거치면 해상도 32의 구조 잠재 표현은 512 격자가 되고, 해상도 64의 구조 잠재 표현은 1024 격자가 됩니다. `Trellis2UpsampleStage`는 좌표 스케일을 512로 고정하므로 1024 격자에서는 좌표가 잘못 양자화되어 메시가 손상될 수 있습니다.
+
+해상도 64 워크플로에서는 `Trellis2UpsampleStage`와 두 번째 형상 샘플링을 건너뜁니다. 첫 번째 형상 샘플러의 LATENT 출력을 `VaeDecodeShapeTrellis.samples`에, 적합한 TRELLIS.2 VAE를 `VaeDecodeShapeTrellis.vae`에 연결합니다. 업샘플링을 생략하면 결과가 달라질 수 있습니다. 직접 디코딩해도 메시가 매우 조밀할 수 있으므로 메모리를 많이 쓰는 작업 전에 필요에 따라 폴리곤을 줄이세요. 지오메트리만 테스트해서는 텍스처 생성, UV 처리, 4K 베이킹의 성공 여부를 확인할 수 없습니다. 이 좌표 스케일 불일치가 보고된 메모리 부족(OOM)의 유일한 원인인지는 확인되지 않았습니다.
+
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/ko.md)
 
 ---

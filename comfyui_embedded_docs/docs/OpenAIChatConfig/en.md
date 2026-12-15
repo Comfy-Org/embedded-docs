@@ -2,6 +2,8 @@
 
 The OpenAIChatConfig node defines advanced options that control how the OpenAI Chat Node generates responses. It lets you set the truncation strategy, limit the number of output tokens, provide custom instructions, and choose how much reasoning effort the model should apply before answering.
 
+**Note:** This node is marked as deprecated in the source code.
+
 ## Inputs
 
 | Parameter | Description | Data Type | Required | Range |
@@ -9,7 +11,7 @@ The OpenAIChatConfig node defines advanced options that control how the OpenAI C
 | `truncation` | The truncation strategy to use for the model response. auto: If the context of this response and previous ones exceeds the model's context window size, the model will truncate the response to fit the context window by dropping input items in the middle of the conversation. disabled: If a model response will exceed the context window size for a model, the request will fail with a 400 error (default: "auto") | COMBO | Yes | "auto"<br>"disabled" |
 | `max_output_tokens` | An upper bound for the number of tokens that can be generated for a response, including visible output tokens and reasoning tokens (default: 4096) | INT | No | 16 to 16384 |
 | `instructions` | Instructions for the model on how to generate the response (multiline input supported) | STRING | No | - |
-| `reasoning_effort` | How much the model reasons before answering. "default" leaves the choice to the model. Supported levels differ per model: GPT-6 Astra low-max, GPT-6 Sol/Luna and GPT-5.6 none-max (no minimal), GPT-5.5 none-xhigh, GPT-5.5 Pro medium-xhigh, GPT-5 minimal-high, o-series low-high; GPT-4.1 has no reasoning. Unsupported levels are rejected before the request is sent. (default: "default") | COMBO | No | "default"<br>"none"<br>"minimal"<br>"low"<br>"medium"<br>"high"<br>"xhigh"<br>"max" |
+| `reasoning_effort` | How much the model reasons before answering. "default" leaves the choice to the model. Supported levels differ per model: GPT-6 Astra low-max, GPT-6.1 Sol low-max, GPT-6.1 Terra none-max, GPT-6 Sol/Luna and GPT-5.6 none-max (no minimal), GPT-5.5 none-xhigh, GPT-5.5 Pro medium-xhigh, GPT-5 minimal-high, o-series low-high; GPT-4.1 has no reasoning. Unsupported levels are rejected before the request is sent. (default: "default") | COMBO | No | "default"<br>"none"<br>"minimal"<br>"low"<br>"medium"<br>"high"<br>"xhigh"<br>"max" |
 
 Note: While `top_p` and `temperature` are listed as properties in the API specification, they are not supported for all models and are therefore not exposed as inputs.
 
@@ -24,5 +26,5 @@ Note: While `top_p` and `temperature` are listed as properties in the API specif
 
 
 ---
-**Source fingerprint (SHA-256):** `4237ad464230c464223c184eab38c7d707a29ba5f47da04c2ec2034cd4347207`
+**Source fingerprint (SHA-256):** `ddb2821b1ca54d6a3a701f93c9845e2f08268ab004c8368b98227b408813a7e6`
 

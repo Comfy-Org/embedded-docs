@@ -2,6 +2,8 @@
 
 Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du prompt d'un utilisateur. Il peut éventuellement utiliser des images, des vidéos ou de l'audio comme contexte supplémentaire pour guider la génération de texte. Vous pouvez contrôler la longueur de la sortie, activer un mode de réflexion pour les modèles pris en charge, et choisir d'utiliser un échantillonnage aléatoire avec divers réglages ou de générer du texte sans échantillonnage.
 
+**Remarque :** Ce nœud est marqué comme obsolète dans le code source.
+
 ## Entrées
 
 ### Entrées communes
@@ -12,13 +14,14 @@ Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du 
 | `clip` | Le modèle CLIP utilisé pour tokeniser le prompt et générer du texte. | CLIP | Oui | N/A |
 | `invite` | Le prompt textuel qui guide la génération. Ce champ prend en charge plusieurs lignes et les prompts dynamiques. La valeur par défaut est une chaîne vide. | STRING | Oui | N/A |
 | `image` | Une image facultative pouvant être utilisée avec le prompt textuel pour influencer le texte généré. | IMAGE | Non | N/A |
-| `vidéo` | Trames vidéo sous forme de lot d'images. Supposées être à 24 FPS ; sous-échantillonnées à 1 FPS en interne. | IMAGE | Non | N/A |
+| `vidéo` | Trames vidéo sous forme de lot d'images. Supposées être à 24 FPS ; sous-échantillonnées à la cadence d'images du modèle en interne. | IMAGE | Non | N/A |
 | `audio` | Une entrée audio facultative pouvant être utilisée avec le prompt textuel pour influencer le texte généré. | AUDIO | Non | N/A |
 | `longueur_max` | Nombre maximal de tokens que le modèle générera. La valeur par défaut est 512. | INT | Oui | 1 à 32768 |
 | `réflexion` | Active le mode réflexion si le modèle le prend en charge. La valeur par défaut est False. | BOOLEAN | Non | True ou False |
 | `utiliser le modèle par défaut` | Utilise le prompt système/gabarit intégré si le modèle en possède un. La valeur par défaut est True. Il s'agit d'un paramètre avancé. | BOOLEAN | Non | True ou False |
 | `mtp` | Décodage spéculatif avec la tête de prédiction multi-token du checkpoint. N'a aucun effet sans poids MTP. `"auto"` adapte la profondeur et l'ampleur du brouillon aux correspondances de tokens observées et au coût d'exécution ; `"2"` à `"5"` fixent une profondeur constante ; les modes `tree` fixent à la fois l'ampleur et la profondeur. La sortie échantillonnée reste correctement distribuée mais diffère de la sortie non-MTP pour la même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `invite système` | Remplace l'invite système dans le gabarit de chat du modèle. Ignoré lorsque le gabarit par défaut n'est pas utilisé. Connectez une entrée STRING au lieu de la saisir dans le nœud (par défaut : vide). | STRING | Non | N/A |
+| `model_state` | Poursuit la conversation conservée dans cet état de modèle et l’étend avec ce tour. Le prompt doit être un seul tour de texte. | MODEL_STATE | Non | N/A |
 
 ### Paramètres d'échantillonnage (lorsque `sampling_mode` est défini sur "on")
 
@@ -42,8 +45,9 @@ Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du 
 | --- | --- | --- |
 | `generated_text` | Le texte généré par le modèle en fonction de l'invite d'entrée et éventuellement de l'image, de la vidéo ou de l'audio, tout bloc de raisonnement étant séparé dans la sortie `thinking`. | STRING |
 | `thinking` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement. | STRING |
+| `model_state` | Une copie de l’état d’entrée étendu par ce tour ; l’entrée reste inchangée. | MODEL_STATE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

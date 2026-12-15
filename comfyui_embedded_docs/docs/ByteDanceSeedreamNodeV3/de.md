@@ -1,6 +1,6 @@
-# ByteDance Seedream 4.5 & 5.0
+# ByteDance Seedream 4.5, 5.0 & 5.5
 
-ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild) oder generiert/bearbeitet Bilder, die durch optionale Referenzbilder gesteuert werden, unter Verwendung der Modelle ByteDance Seedream 4.0, 4.5 und 5.0 mit bis zu 4K-Auflösung. Der Node sendet den Prompt und alle Referenzbilder an die ByteDance-API, wartet, bis die Generierungsaufgabe abgeschlossen ist, und gibt den resultierenden Bildtensor oder die resultierenden Tensoren zurück.
+ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild) oder generiert/bearbeitet Bilder, die durch optionale Referenzbilder gesteuert werden, unter Verwendung der Modelle ByteDance Seedream 4.0, 4.5 und 5.0 mit bis zu 4K-Auflösung. Der Node sendet den Prompt und alle Referenzbilder an die ByteDance-API, wartet, bis die Generierungsaufgabe abgeschlossen ist, und gibt den resultierenden Bildtensor oder die resultierenden Tensoren zurück. Die Modellliste umfasst auch Seedream 5.5.
 
 ## Eingaben
 
@@ -8,14 +8,25 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|--------------|----------|--------------|---------|
-| `prompt` | Text-Prompt zum Erstellen oder Bearbeiten eines Bildes. Darf nach dem Entfernen von Leerzeichen nicht leer sein. | STRING | Ja | Mehrzeiliger Text |
-| `model` | Wählt das zu verwendende Seedream-Modell aus. Jedes Modell bietet unten einen eigenen Satz an Unterparametern und Limits. | DYNAMIC_COMBO | Ja | "seedream 5.0 pro"<br>"seedream 5.0 flash"<br>"seedream 5.0 lite"<br>"seedream-4-5-251128"<br>"seedream-4-0-250828" |
+| `Prompt` | Text-Prompt zum Erstellen oder Bearbeiten eines Bildes. Darf nach dem Entfernen von Leerzeichen nicht leer sein. | STRING | Ja | Mehrzeiliger Text |
+| `Modell` | Wählt das zu verwendende Seedream-Modell aus. Jedes Modell bietet unten einen eigenen Satz an Unterparametern und Limits. | DYNAMIC_COMBO | Ja | "seedream 5.5"<br>"seedream 5.0 pro"<br>"seedream 5.0 flash"<br>"seedream 5.0 lite"<br>"seedream-4-5-251128"<br>"seedream-4-0-250828" |
+
+### Seedream 5.5 Eingaben (seedream 5.5)
+
+| Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
+|-----------|--------------|----------|--------------|---------|
+| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie `Custom`, um die Breite und Höhe unten zu verwenden. Standard: "(2K) Auto". `Auto` lässt das Modell das Seitenverhältnis wählen: Es behält normalerweise die Form eines einzelnen Referenzbilds bei, andernfalls wählt es eines, das zum Prompt passt. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
+| `width` | Benutzerdefinierte Breite für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 240 bis 11520 (Schrittweite 2) |
+| `height` | Benutzerdefinierte Höhe für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 240 bis 11520 (Schrittweite 2) |
+| `background` | `auto` entscheidet anhand des Prompts und liefert Transparenz vor allem für Sticker und Logos; `opaque` liefert nie Transparenz; `transparent` passt am besten, wenn der Prompt ein freigestelltes Motiv beschreibt. Standard: `"auto"`. | COMBO | Nein | `"auto"`<br>`"opaque"`<br>`"transparent"` |
+| `seed` | Seed für die Generierung. Standard: 42. | INT | Nein | 0 bis 2147483647 |
+| `watermark` | Legt fest, ob dem Bild ein Wasserzeichen „AI generated“ hinzugefügt wird. Standard: false. | BOOLEAN | Nein | true / false |
 
 ### Seedream 5.0 Pro Eingaben (seedream 5.0 pro)
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|--------------|----------|--------------|---------|
-| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie Custom, um die unten angegebene Breite und Höhe zu verwenden. Standard: erste empfohlene Voreinstellung für dieses Modell. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"Custom" |
+| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie `Custom`, um die Breite und Höhe unten zu verwenden. Standard: "(1K) Auto". `Auto` lässt das Modell das Seitenverhältnis wählen: Es behält normalerweise die Form eines einzelnen Referenzbilds bei, andernfalls wählt es eines, das zum Prompt passt. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Benutzerdefinierte Breite für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `height` | Benutzerdefinierte Höhe für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `prompt_optimization` | Prompt-Optimierungsmodus, wenn Referenzbilder bereitgestellt werden: 'standard' liefert höhere Qualität, 'fast' eine kürzere Generierungszeit. Standard: "standard". | COMBO | Nein | "standard"<br>"fast" |
@@ -27,7 +38,7 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|--------------|----------|--------------|---------|
-| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie Custom, um die unten angegebene Breite und Höhe zu verwenden. Standard: erste empfohlene Voreinstellung für dieses Modell. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"Custom" |
+| `size_preset` | Wählen Sie eine empfohlene Größe. Wählen Sie `Custom`, um die Breite und Höhe unten zu verwenden. Standard: "(1K) Auto". `Auto` lässt das Modell das Seitenverhältnis wählen: Es behält normalerweise die Form eines einzelnen Referenzbilds bei, andernfalls wählt es eines, das zum Prompt passt. | COMBO | Nein | Modellspezifische empfohlene Größen-Voreinstellungen<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Benutzerdefinierte Breite für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `height` | Benutzerdefinierte Höhe für das Bild. Der Wert wird nur verwendet, wenn `size_preset` auf `Custom` gesetzt ist. Standard: 2048. | INT | Nein | 1024 bis 4514 (Schrittweite 2) |
 | `seed` | Seed für die Generierung. Standard: 42. | INT | Nein | 0 bis 2147483647 |
@@ -90,6 +101,7 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 - `max_images` und `fail_on_partial` sind nur bei Seedream 5.0 Lite, Seedream 4.5 und Seedream 4.0 verfügbar; Seedream 5.0 Pro und Seedream 5.0 Flash fordern immer ein einzelnes Bild an.
 - Auflösungsanforderungen (Breite x Höhe):
   - Seedream 5.0 Pro und Seedream 5.0 Flash: zwischen 0,92 MP (921.600 Pixel) und 4,62 MP (4.624.220 Pixel).
+  - Seedream 5.5: zwischen 0,92 MP (921.600 Pixel) und 8,29 MP (8.294.400 Pixel).
   - Seedream 5.0 Lite und Seedream 4.5: mindestens 3,68 MP (3.686.400 Pixel).
   - Seedream 4.0: mindestens 0,92 MP (921.600 Pixel).
   - Seedream 5.0 Lite, Seedream 4.5 und Seedream 4.0: höchstens 16,78 MP (16.777.216 Pixel).
@@ -103,4 +115,4 @@ ByteDance Seedream 4.5 & 5.0 erzeugt Bilder aus einem Text-Prompt (Text-zu-Bild)
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `1c1f40b202ccbb3e0f73cd072170e1c16b833e007f26e63505b54c42b004a8a6`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`

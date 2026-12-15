@@ -9,7 +9,7 @@ Questo nodo continua una clip video esistente con FLUX 3: la nuova clip prosegue
 | `video` | La clip da continuare. Le clip con area superiore a 3840x2160 pixel vengono ridimensionate verso il basso per adattarsi. | VIDEO | Sì | Singola clip video |
 | `prompt` | Cosa deve mostrare la continuazione; il prompt viene interpretato ed espanso prima della generazione. (predefinito: "") | STRING | Sì | Testo non vuoto (minimo 1 carattere) |
 | `aspect_ratio` | Rapporto d'aspetto dell'output. 'auto' ne seleziona uno dal prompt e dagli input. (predefinito: "auto") | COMBO | Sì | "auto" (predefinito)<br>Più opzioni predefinite |
-| `duration` | Durata della clip in secondi. 'auto' adatta la durata al contenuto. (predefinito: "auto") | COMBO | Sì | "auto" (predefinito)<br>Valori numerici in secondi |
+| `duration` | Durata della clip in secondi. 'auto' adatta la durata al contenuto. (predefinito: "auto") | COMBO | Sì | "auto" (predefinito)<br>da 5 a 15 secondi |
 | `resolution` | Risoluzione dell'output. (predefinito: "720p") | COMBO | Sì | "720p" (predefinito)<br>"1080p"<br>"1440p"<br>"2160p" |
 | `generate_audio` | Genera audio sincronizzato (ambiente, parlato, effetti). Disattivato produce un video senza traccia audio. (predefinito: true) | BOOLEAN | Sì | true<br>false |
 | `safety_tolerance` | Tolleranza di moderazione, 0 è la più rigorosa. Le richieste che inviano immagini o video sono limitate a 2 indipendentemente da quanto impostato qui. (parametro avanzato, predefinito: 2) | INT | Sì | 0 - 4 (massimo effettivo: 2 per richieste video) |
@@ -33,4 +33,4 @@ Questo nodo continua una clip video esistente con FLUX 3: la nuova clip prosegue
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3VideoContinuationNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `112004aa664617ce23adba425705327898a1f7632c8d3e8fa4f9ae3e7620776b`
+**Source fingerprint (SHA-256):** `deb50bbe97c75ee6f2eece9723cb5e220d2c8bfd2f108556a25d402517cfc134`

@@ -2,14 +2,16 @@
 
 הצומת OpenAIChatConfig מגדיר אפשרויות מתקדמות השולטות באופן שבו צומת OpenAI Chat מייצר תגובות. הוא מאפשר לך להגדיר את אסטרטגיית הקיצוץ, להגביל את מספר אסימוני הפלט, לספק הוראות מותאמות אישית ולבחור כמה מאמץ הסקה המודל יפעיל לפני שיענה.
 
+**הערה:** צומת זה מסומן כמיושן בקוד המקור.
+
 ## קלטים
 
 | פרמטר | תיאור | סוג נתונים | נדרש | טווח |
 |-----------|-------------|-----------|----------|-------|
 | `truncation` | אסטרטגיית הקיצוץ לשימוש בתגובת המודל. auto: אם ההקשר של תגובה זו ושל תגובות קודמות חורג מגודל חלון ההקשר של המודל, המודל יקצר את התגובה כך שתתאים לחלון ההקשר על ידי השמטת פריטי קלט מאמצע השיחה. disabled: אם תגובת מודל תחרוג מגודל חלון ההקשר של המודל, הבקשה תיכשל עם שגיאת 400 (ברירת מחדל: "auto") | COMBO | כן | "auto"<br>"disabled" |
-| `max_output_tokens` | גבול עליון למספר האסימונים שניתן לייצר עבור תגובה, כולל אסימוני פלט גלויים ואסימוני הסקה (ברירת מחדל: 4096) | INT | לא | 16 to 16384 |
+| `max_output_tokens` | גבול עליון למספר האסימונים שניתן לייצר עבור תגובה, כולל אסימוני פלט גלויים ואסימוני הסקה (ברירת מחדל: 4096) | INT | לא | 16 עד 16384 |
 | `instructions` | הוראות למודל כיצד לייצר את התגובה (קלט רב-שורתי נתמך) | STRING | לא | - |
-| `reasoning_effort` | כמה המודל מבצע הסקה לפני שהוא עונה. "default" משאיר את הבחירה למודל. הרמות הנתמכות שונות בין מודלים: GPT-6 Astra low-max, GPT-6 Sol/Luna ו-GPT-5.6 none-max (ללא minimal), GPT-5.5 none-xhigh, GPT-5.5 Pro medium-xhigh, GPT-5 minimal-high, o-series low-high; ל-GPT-4.1 אין הסקה. רמות שאינן נתמכות נדחות לפני שהבקשה נשלחת. (ברירת מחדל: "default") | COMBO | לא | "default"<br>"none"<br>"minimal"<br>"low"<br>"medium"<br>"high"<br>"xhigh"<br>"max" |
+| `reasoning_effort` | כמה המודל מבצע הסקה לפני שהוא עונה. "default" משאיר את הבחירה למודל. הרמות הנתמכות שונות בין מודלים: GPT-6 Astra low-max, GPT-6.1 Sol low-max, GPT-6.1 Terra none-max, GPT-6 Sol/Luna ו-GPT-5.6 none-max (ללא minimal), GPT-5.5 none-xhigh, GPT-5.5 Pro medium-xhigh, GPT-5 minimal-high, o-series low-high; ל-GPT-4.1 אין הסקה. רמות שאינן נתמכות נדחות לפני שהבקשה נשלחת. (ברירת מחדל: "default") | COMBO | לא | "default"<br>"none"<br>"minimal"<br>"low"<br>"medium"<br>"high"<br>"xhigh"<br>"max" |
 
 הערה: אף ש-`top_p` ו-`temperature` מופיעים כמאפיינים במפרט ה-API, הם אינם נתמכים בכל המודלים ולכן אינם חשופים כקלטים.
 
@@ -22,4 +24,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatConfig/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `4237ad464230c464223c184eab38c7d707a29ba5f47da04c2ec2034cd4347207`
+**Source fingerprint (SHA-256):** `ddb2821b1ca54d6a3a701f93c9845e2f08268ab004c8368b98227b408813a7e6`

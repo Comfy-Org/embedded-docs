@@ -10,6 +10,7 @@ Remove Background 節點會產生前景遮罩，將輸入影像中的主要主�
 |-----------|-------------|-----------|----------|-------|
 | `bg_removal_model` | 用於產生遮罩的背景移除模型 | BACKGROUND_REMOVAL_MODEL | 是 | N/A |
 | `圖像` | 要移除背景的輸入影像 | IMAGE | 是 | N/A |
+| `resolution` | 推論前將圖像縮放到的正方形尺寸。請使用模型訓練時的尺寸，例如 BiRefNet 用 1024，BiRefNet_HR 用 2048。進階選項（預設值：1024）。 | INT | 否 | 256 至 4096（步進值：32） |
 
 ## 輸出
 
@@ -20,4 +21,4 @@ Remove Background 節點會產生前景遮罩，將輸入影像中的主要主�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RemoveBackground/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `75b415acedaeaa1a694aeba2e4b0367524c6878e3e4a1f48b2a62898c68109f9`
+**Source fingerprint (SHA-256):** `d756a39e427266373464f98990c670891be3836ef851709574a00301f87fe0f6`

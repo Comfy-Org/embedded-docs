@@ -1,6 +1,6 @@
 # Rigenera mesh (DC a banda stretta)
 
-Remesh Mesh ricostruisce una mesh con una tassellatura pulita e uniforme campionando un campo di distanza a banda stretta attorno alla superficie originale ed estraendolo con Dual Contouring. Questo normalizza topologie disordinate, non-manifold o auto-intersecanti ed è pensato per essere eseguito prima di Decimate Mesh per raggiungere un numero esatto di facce. L'elaborazione viene eseguita sul dispositivo di calcolo attivo e la mesh di output rimane saldata.
+Remesh Mesh ricostruisce una mesh con una tassellatura pulita e uniforme campionando un campo di distanza a banda stretta attorno alla superficie originale ed estraendolo con Dual Contouring. Questo normalizza topologie disordinate, non-manifold o auto-intersecanti ed è pensato per essere eseguito prima di Decimate Mesh per raggiungere un numero esatto di facce. L'elaborazione viene eseguita sul dispositivo di calcolo attivo e la mesh di output rimane saldata. Prima dell'estrazione, se il valore assoluto di una coordinata di vertice supera 0.51, o il lato più lungo del bounding box è inferiore a 0.5, la mesh viene adattata al cubo [-0.5, 0.5] e poi riportata alla scala originale.
 
 ## Input
 
@@ -9,7 +9,7 @@ Remesh Mesh ricostruisce una mesh con una tassellatura pulita e uniforme campion
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
 | `mesh` | La mesh di input da rimagliare. | MESH | Sì | — |
-| `resolution` | Risoluzione della griglia voxel (densità di output). 256 ~ 100k facce, 512 ~ 1M. Per un numero esatto di facce, proseguire con Decimate Mesh. (predefinito: 512) | INT | Sì | 32 - 2048 |
+| `risoluzione` | Risoluzione della griglia voxel (densità di output). 256 ~ 100k facce, 512 ~ 1M. Per un numero esatto di facce, proseguire con Decimate Mesh. (predefinito: 512) | INT | Sì | 32 - 2048 |
 | `sign_mode` | Modalità di estrazione della superficie. "udf" è robusta per input disordinati/non-manifold; "sdf" produce una superficie singola pulita con recupero di feature nette tramite QEF (Quadratic Error Function), ma richiede un winding coerente. "solid" costruisce un unico solido stagno da un input disordinato: un taglio di grafo globale interno/esterno (CelloCut) rimuove i doppi gusci e chiude i fori piccoli. Più lento. Selezionando una modalità si rivelano le relative sotto-opzioni. (predefinito: "udf") | DYNAMIC_COMBO | Sì | "udf"<br>"sdf"<br>"solid" |
 | `band` | Larghezza della banda stretta in unità voxel. In modalità UDF applica anche un offset alla superficie. In modalità solid è il raggio di chiusura: le pieghe vengono arrotondate e le fessure colmate a questa dimensione, e la superficie si trova mezzo voxel all'esterno. (avanzato, predefinito: 1.0) | FLOAT | Sì | 0.5 - 4.0 |
 | `project_back` | Interpola linearmente i vertici verso la superficie originale (0 = DC puro, 1 = agganciato). (avanzato, predefinito: 0.0) | FLOAT | Sì | 0.0 - 1.0 |
@@ -57,4 +57,4 @@ Nota: l'opzione `qef` ha un valore predefinito diverso a seconda della modalità
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/RemeshMesh/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `d2869c681e0485f5946a53f0582188ded2183ecd741ea1ff6a591932b18b5abe`
+**Source fingerprint (SHA-256):** `3d164c3177ac427025ab8dd33df7bc2afe8c10f15c45a477b2f79bf34967124f`

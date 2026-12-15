@@ -2,6 +2,8 @@
 
 이 노드는 이전 생성 단계의 작업 ID로 식별되는 Tripo 워크플로의 기존 3D 모델에 텍스처를 추가합니다. PBR 재질 맵 또는 단색 텍스처를 생성할 수 있으며, 결과는 텍스트 프롬프트, 스타일 이미지 또는 참조 이미지로 안내할 수 있습니다.
 
+> **참고:** Tripo는 서버에 작업 기록을 7일 동안 보관합니다(2026년 12월 1일부터). 그보다 오래된 작업 ID는 더 이상 확인할 수 없으므로, 이 기간이 지난 뒤 저장된 워크플로를 다시 실행하면 이 노드에서 실패합니다. 계속하려면 이전 Tripo 노드를 다시 실행하여 새 작업 ID를 만들거나, 이미 다운로드한 모델을 **Tripo: Import Model**로 다시 가져오십시오.
+
 ## 입력
 
 ### 공통 입력
@@ -14,7 +16,7 @@
 | `texture_quality` | 생성된 텍스처의 품질입니다. `detailed` = HD 텍스처, `extreme` = 8K Ultra 텍스처입니다. (기본값: "standard") 고급 입력입니다. | COMBO | 아니요 | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | 텍스처가 모델에 정렬되는 방식입니다. (기본값: "original_image") 고급 입력입니다. | COMBO | 아니요 | "original_image"<br>"geometry" |
 | `texture_prompt` | 텍스처링을 위한 선택적 텍스트 안내입니다. 색상을 추론할 소스 이미지가 없는 가져온 모델(Tripo: Import Model)에는 실제로 필요합니다. 참조 이미지와 함께 사용할 수 없습니다. (기본값: 비어 있음) | STRING | 아니요 | - |
-| `model_version` | 텍스처 모델: v3.x로 생성된 메시에는 v3.0, v2.5로 생성된 메시에는 v2.5를 사용합니다. (기본값: v3_0_20250812) | COMBO | 아니요 | Tripo 텍스처 모델 버전, 기본값 "v3_0_20250812" |
+| `model_version` | 텍스처 모델: v3.x로 생성된 메시에는 v3.0을 사용합니다. (기본값: v3.0-20250812) | COMBO | 아니요 | `"v3.0-20250812"` |
 | `style_image` | 텍스처의 예술적 스타일을 위한 참조 이미지입니다. `texture_prompt`와 함께 사용할 때만 적용됩니다. | IMAGE | 아니요 | - |
 | `reference` | 텍스처를 안내하는 참조 이미지입니다. `texture_prompt` 또는 `style_image`와 함께 사용할 수 없습니다. (기본값: "none") | DYNAMIC_COMBO | 아니요 | "none"<br>"image"<br>"multiview" |
 | `part_names` | 텍스처링할 Tripo: Segment Model의 부품 이름을 쉼표로 구분한 목록입니다. 비워 두면 모든 부품에 텍스처를 적용합니다. (기본값: 비어 있음) 고급 입력입니다. | STRING | 아니요 | - |

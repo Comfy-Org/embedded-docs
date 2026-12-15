@@ -1,6 +1,6 @@
-# ByteDance Seedream 4.5 & 5.0
+# ByteDance Seedream 4.5, 5.0 & 5.5
 
-ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kullanarak 4K çözünürlüğe kadar bir metin isteminden görüntü üretir (metinden görüntüye) veya isteğe bağlı referans görüntülerle yönlendirilen görüntüler üretir/düzenler. Düğüm, istemi ve varsa referans görüntüleri ByteDance API'sine gönderir, üretim görevinin tamamlanmasını bekler ve elde edilen görüntü tensörünü veya tensörlerini döndürür.
+ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kullanarak 4K çözünürlüğe kadar bir metin isteminden görüntü üretir (metinden görüntüye) veya isteğe bağlı referans görüntülerle yönlendirilen görüntüler üretir/düzenler. Düğüm, istemi ve varsa referans görüntüleri ByteDance API'sine gönderir, üretim görevinin tamamlanmasını bekler ve elde edilen görüntü tensörünü veya tensörlerini döndürür. Model listesi artık Seedream 5.5'i de içeriyor.
 
 ## Girdiler
 
@@ -9,13 +9,24 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
 | `prompt` | Görüntü oluşturmak veya düzenlemek için metin istemi. Boşluklar kırpıldıktan sonra boş olmamalıdır. | STRING | Evet | Çok satırlı metin |
-| `model` | Kullanılacak Seedream modelini seçer. Her model aşağıda kendi alt parametrelerini ve sınırlarını sunar. | DYNAMIC_COMBO | Evet | "seedream 5.0 pro"<br>"seedream 5.0 flash"<br>"seedream 5.0 lite"<br>"seedream-4-5-251128"<br>"seedream-4-0-250828" |
+| `model` | Kullanılacak Seedream modelini seçer. Her model aşağıda kendi alt parametrelerini ve sınırlarını sunar. | DYNAMIC_COMBO | Evet | "seedream 5.5"<br>"seedream 5.0 pro"<br>"seedream 5.0 flash"<br>"seedream 5.0 lite"<br>"seedream-4-5-251128"<br>"seedream-4-0-250828" |
+
+### Seedream 5.5 Girdileri (seedream 5.5)
+
+| Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
+|-----------|-------------|-----------|----------|-------|
+| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(2K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
+| `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 11520 (adım 2) |
+| `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 240 - 11520 (adım 2) |
+| `background` | `auto` isteme göre karar verir ve şeffaflığı çoğunlukla çıkartma ve logolarda döndürür; `opaque` hiç şeffaflık döndürmez; `transparent` istem yalıtılmış bir özne tanımladığında en iyi sonucu verir. Varsayılan: `"auto"`. | COMBO | Hayır | `"auto"`<br>`"opaque"`<br>`"transparent"` |
+| `seed` | Üretim için kullanılacak seed. Varsayılan: 42. | INT | Hayır | 0 - 2147483647 |
+| `watermark` | Görüntüye "AI generated" filigranı eklenip eklenmeyeceği. Varsayılan: false. | BOOLEAN | Hayır | true / false |
 
 ### Seedream 5.0 Pro Girdileri (seedream 5.0 pro)
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için Custom seçin. Varsayılan: bu model için ilk önerilen ön ayar. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"Custom" |
+| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(1K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `prompt_optimization` | Referans görüntüler sağlandığında istem optimizasyonu modu: 'standard' daha yüksek kalite, 'fast' daha kısa üretim süresi verir. Varsayılan: "standard". | COMBO | Hayır | "standard"<br>"fast" |
@@ -27,7 +38,7 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 
 | Parametre | Açıklama | Veri Türü | Zorunlu | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için Custom seçin. Varsayılan: bu model için ilk önerilen ön ayar. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"Custom" |
+| `size_preset` | Önerilen bir boyut seçin. Aşağıdaki genişlik ve yüksekliği kullanmak için `Custom` seçeneğini seçin. Varsayılan: "(1K) Auto". `Auto`, en boy oranını modelin seçmesine izin verir: genellikle tek bir referans görselin şeklini korur, aksi takdirde isteme uyan bir oran seçer. | COMBO | Hayır | Modele özel önerilen boyut ön ayarları<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Görüntü için özel genişlik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `height` | Görüntü için özel yükseklik. Değer yalnızca `size_preset` `Custom` olarak ayarlandığında çalışır. Varsayılan: 2048. | INT | Hayır | 1024 - 4514 (adım 2) |
 | `seed` | Üretim için kullanılacak seed. Varsayılan: 42. | INT | Hayır | 0 - 2147483647 |
@@ -89,7 +100,8 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 - `prompt_optimization` yalnızca Seedream 5.0 Pro'da kullanılabilir.
 - `max_images` ve `fail_on_partial` yalnızca Seedream 5.0 Lite, Seedream 4.5 ve Seedream 4.0'da kullanılabilir; Seedream 5.0 Pro ve Seedream 5.0 Flash her zaman tek bir görüntü ister.
 - Çözünürlük gereksinimleri (genişlik x yükseklik):
-  - Seedream 5.0 Pro ve Seedream 5.0 Flash: 0.92MP (921,600 piksel) ile 4.62MP (4,624,220 piksel) arasında.
+  - Seedream 5.0 Pro ve Seedream 5.0 Flash: 0,92 MP (921.600 piksel) ile 4,62 MP (4.624.220 piksel) arasında.
+  - Seedream 5.5: 0,92 MP (921.600 piksel) ile 8,29 MP (8.294.400 piksel) arasında.
   - Seedream 5.0 Lite ve Seedream 4.5: en az 3.68MP (3,686,400 piksel).
   - Seedream 4.0: en az 0.92MP (921,600 piksel).
   - Seedream 5.0 Lite, Seedream 4.5 ve Seedream 4.0: en fazla 16.78MP (16,777,216 piksel).
@@ -103,4 +115,4 @@ ByteDance Seedream 4.5 & 5.0, ByteDance Seedream 4.0, 4.5 ve 5.0 modellerini kul
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `1c1f40b202ccbb3e0f73cd072170e1c16b833e007f26e63505b54c42b004a8a6`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`

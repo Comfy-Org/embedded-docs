@@ -2,6 +2,8 @@
 
 This node adds textures to an existing 3D model from a Tripo workflow, identified by a task ID from a previous generation step. It can produce PBR material maps or a plain color texture, and the result can be guided by a text prompt, a style image, or reference images.
 
+> **Note:** Tripo keeps task records on its servers for 7 days (effective December 1, 2026). A task ID older than that can no longer be resolved, so rerunning a saved workflow after the window fails at this node. To continue, run the earlier Tripo node again to create a fresh task ID, or re-import the model you already downloaded with **Tripo: Import Model**.
+
 ## Inputs
 
 ### Common Inputs
@@ -14,7 +16,7 @@ This node adds textures to an existing 3D model from a Tripo workflow, identifie
 | `texture_quality` | Quality of the generated textures. `detailed` = HD textures, `extreme` = 8K Ultra textures. (default: "standard") Advanced input. | COMBO | No | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | How the textures are aligned to the model. (default: "original_image") Advanced input. | COMBO | No | "original_image"<br>"geometry" |
 | `texture_prompt` | Optional text guidance for texturing. Required in practice for imported models (Tripo: Import Model), which carry no source image to infer colors from. Cannot be combined with reference images. (default: empty) | STRING | No | - |
-| `model_version` | Texture model: v3.0 for meshes generated with v3.x, v2.5 for meshes generated with v2.5. (default: v3_0_20250812) | COMBO | No | Tripo texture model versions, default "v3_0_20250812" |
+| `model_version` | Texture model: v3.0 for meshes generated with v3.x. (default: v3.0-20250812) | COMBO | No | `"v3.0-20250812"` |
 | `style_image` | Reference image for the artistic style of the textures. Only used together with `texture_prompt`. | IMAGE | No | - |
 | `reference` | Reference images guiding the textures. Cannot be combined with `texture_prompt` or `style_image`. (default: "none") | DYNAMIC_COMBO | No | "none"<br>"image"<br>"multiview" |
 | `part_names` | Comma-separated part names from Tripo: Segment Model to texture. Empty textures every part. (default: empty) Advanced input. | STRING | No | - |

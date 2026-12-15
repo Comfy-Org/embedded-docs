@@ -52,8 +52,14 @@ VALID_TYPES = {
     "MODEL", "MODEL_PATCH", "IMAGE", "MASK", "LATENT", "CONDITIONING", "CLIP", "VAE",
     "STRING", "INT", "FLOAT", "BOOLEAN", "COMBO", "DYNAMIC_COMBO", "AUDIO", "VIDEO",
     "BOUNDING_BOX", "FILE3D", "FILE3DGLB", "FILE3DFBX", "PROMPT", "EXTRA_PNGINFO",
+    # Other single-format 3D file handles (IO.File3DOBJ / File3DSTL / File3DUSDZ),
+    # e.g. the OBJ, STL and USDZ outputs of Meshy: Image to Relief.
+    "FILE3DOBJ", "FILE3DSTL", "FILE3DUSDZ",
     "WEBCAM", "GUIDER", "SAMPLER", "SIGMAS", "NOISE", "ANY", "PK_HOOK", "MESH",
     "AUTO_TRIGGER", "IC_LORA_PARAMETERS", "MODEL_TASK_ID", "IMAGE_TASK_ID",
+    # Optical flow model handle (io.Custom("OPTICAL_FLOW")) shared by the Optical
+    # Flow model loader and the nodes that follow its motion.
+    "OPTICAL_FLOW",
     # Array inputs/outputs (e.g. IO.Array.Input for Create Bounding Boxes output).
     "ARRAY",
     # Custom (IO.Custom) widget types used by partner nodes, e.g. Recraft Controls.
@@ -64,9 +70,15 @@ VALID_TYPES = {
     # Latent operation handles passed between the latent operation nodes
     # (e.g. the `operation` output of LatentOperationBlend).
     "LATENT_OPERATION",
+    # Latent upscale model handle (IO.LatentUpscaleModel.Input), e.g. the
+    # MiniMax H3 latent upscaler node.
+    "LATENT_UPSCALE_MODEL",
     # Custom voice handle emitted by Fish Audio Voice Selector and consumed by
     # Fish Audio Text to Speech (IO.Custom(FISHAUDIO_VOICE)).
     "FISHAUDIO_VOICE",
+    # Breeze voice handle (IO.Custom(BREEZE_VOICE)) shared by the Breeze voice
+    # selector and the voice-creation nodes that feed Breeze Text to Speech.
+    "BREEZE_VOICE",
     # Color picker widget (IO.Color.Input, io_type COLOR), e.g. the fill color
     # of Pad Image.
     "COLOR",
@@ -76,8 +88,20 @@ VALID_TYPES = {
     "AUTOGROW",
     # Vector output of the Ideogram Vector nodes (IO.SVG.Output).
     "SVG",
-    # Task handle emitted by the Meshy nodes (IO.Custom("MESHY_TASK_ID")).
+    # Task handle emitted by the Meshy nodes (IO.Custom("MESHY_TASK_ID")) and the
+    # rigged handle those nodes pass on (IO.Custom("MESHY_RIGGED_TASK_ID")).
     "MESHY_TASK_ID",
+    "MESHY_RIGGED_TASK_ID",
+    # Camera info handle (IO.Load3DCamera.Input, io_type LOAD3D_CAMERA),
+    # e.g. the optional `camera_info` of MiniMax H3 Max Camera Control.
+    "LOAD3D_CAMERA",
+    # File handle emitted by OpenAI ChatGPT Input Files (IO.Custom("OPENAI_INPUT_FILES")),
+    # consumed by the `files` input of the OpenAI ChatGPT nodes.
+    "OPENAI_INPUT_FILES",
+    # Model state handle (io.ModelState -> io_type MODEL_STATE): a writable
+    # conversation state such as an LLM's KV cache, carried by Generate Text
+    # and the Load / Save Model State nodes.
+    "MODEL_STATE",
 }
 
 ROW_RE = re.compile(r"^\|")
@@ -138,7 +162,10 @@ def validate(body: str, node_name: str) -> list[str]:
             name, _desc, dtype, required = cells[0], cells[1], cells[2], cells[3]
             if not name.startswith("`") or not name.endswith("`"):
                 problems.append(f"input name not backticked: {name!r}")
-            if dtype.strip() not in VALID_TYPES:
+            # A port may accept several schema types (IO.Custom("A,STRING")), which the
+            # docs render as a comma-separated cell. Every token must be a schema name.
+            bad_types = [t.strip() for t in dtype.split(",") if t.strip() not in VALID_TYPES]
+            if bad_types:
                 problems.append(f"input {name} has non-schema data type: {dtype!r}")
             if required not in ("Yes", "No"):
                 problems.append(f"input {name} Required must be Yes/No, got {required!r}")

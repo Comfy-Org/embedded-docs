@@ -2,6 +2,8 @@
 
 Este nó adiciona texturas a um modelo 3D existente de um fluxo de trabalho Tripo, identificado por um ID de tarefa de uma etapa de geração anterior. Ele pode produzir mapas de material PBR ou uma textura de cor sólida, e o resultado pode ser orientado por um prompt de texto, uma imagem de estilo ou imagens de referência.
 
+> **Nota:** O Tripo mantém os registros de tarefas em seus servidores por 7 dias (a partir de 1º de dezembro de 2026). Um ID de tarefa mais antigo não pode mais ser resolvido, então executar novamente um fluxo de trabalho salvo depois desse prazo falha neste nó. Para continuar, execute o nó Tripo anterior outra vez para criar um novo ID de tarefa, ou importe novamente o modelo que você já baixou com **Tripo: Importar Modelo**.
+
 ## Entradas
 
 ### Entradas comuns
@@ -14,7 +16,7 @@ Este nó adiciona texturas a um modelo 3D existente de um fluxo de trabalho Trip
 | `texture_quality` | Qualidade das texturas geradas. `detailed` = texturas HD, `extreme` = texturas 8K Ultra. (padrão: "standard") Entrada avançada. | COMBO | Não | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Como as texturas são alinhadas ao modelo. (padrão: "original_image") Entrada avançada. | COMBO | Não | "original_image"<br>"geometry" |
 | `texture_prompt` | Orientação textual opcional para texturização. Obrigatório na prática para modelos importados (Tripo: Import Model), que não possuem imagem de origem para inferir cores. Não pode ser combinado com imagens de referência. (padrão: vazio) | STRING | Não | - |
-| `model_version` | Modelo de textura: v3.0 para malhas geradas com v3.x, v2.5 para malhas geradas com v2.5. (padrão: v3_0_20250812) | COMBO | Não | Versões do modelo de textura Tripo, padrão "v3_0_20250812" |
+| `model_version` | Modelo de textura: v3.0 para malhas geradas com v3.x. (padrão: v3.0-20250812) | COMBO | Não | `"v3.0-20250812"` |
 | `style_image` | Imagem de referência para o estilo artístico das texturas. Usada apenas junto com `texture_prompt`. | IMAGE | Não | - |
 | `reference` | Imagens de referência que orientam as texturas. Não pode ser combinado com `texture_prompt` ou `style_image`. (padrão: "none") | DYNAMIC_COMBO | Não | "none"<br>"image"<br>"multiview" |
 | `part_names` | Nomes de partes separados por vírgula do Tripo: Segment Model a serem texturizadas. Vazio texturiza todas as partes. (padrão: vazio) Entrada avançada. | STRING | Não | - |

@@ -1,6 +1,6 @@
 # Flux 3 Image
 
-Flux 3 Image 會根據提示詞使用 FLUX 3 生成影像，或編輯並組合參考影像。將您想要的內容寫成指示，然後連接最多 10 張參考影像，並在提示詞中以 image 1、image 2 等方式指稱它們。提示詞會在生成前被解讀與擴充，結果會以您選擇的長寬比與解析度渲染。
+Flux 3 Image 會根據提示詞使用 FLUX 3 Image 生成影像，或編輯並組合參考影像。將您想要的內容寫成指示，然後連接最多 10 張參考影像，並在提示詞中以 image 1、image 2 等方式指稱它們。提示詞會在生成前被解讀與擴充，結果會以您選擇的長寬比與解析度渲染。
 
 ## 輸入
 
@@ -27,9 +27,9 @@ Flux 3 Image 會根據提示詞使用 FLUX 3 生成影像，或編輯並組合�
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `IMAGE` | 生成的影像，從 FLUX 3 結果下載。 | IMAGE |
+| `IMAGE` | 生成的影像，從 FLUX 3 Image 結果下載。 | IMAGE |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3ImageNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `f32a90887227f9ce9e6ed04a76cde452a70f36fb97d8c36d7c55140855c1f593`
+**Source fingerprint (SHA-256):** `2f08ea56a339cce34c634f4a9bc074b39170bf5b0690c29675d1eb5ccf84caad`

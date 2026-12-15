@@ -2,6 +2,8 @@
 
 TextGenerate 节点使用 CLIP 模型根据用户提示词生成文本。它可以选择性地使用图像、视频或音频作为额外上下文来引导文本生成。你可以控制输出长度，为支持的模型启用思考模式，并选择使用带有各种设置的随机采样，还是不使用采样生成文本。
 
+**注意：** 此节点在源代码中已被标记为弃用。
+
 ## 输入
 
 ### 通用输入
@@ -12,13 +14,14 @@ TextGenerate 节点使用 CLIP 模型根据用户提示词生成文本。它可�
 | `clip` | 用于对提示词进行分词并生成文本的 CLIP 模型。 | CLIP | 是 | N/A |
 | `提示词` | 用于引导生成的文本提示词。此字段支持多行和动态提示词。默认值为空字符串。 | STRING | 是 | N/A |
 | `图像` | 可选图像，可与文本提示词一起使用，以影响生成的文本。 | IMAGE | 否 | N/A |
-| `视频` | 以图像批次形式提供的视频帧。假定为 24 FPS；内部会下采样到 1 FPS。 | IMAGE | 否 | N/A |
+| `视频` | 以图像批次形式提供的视频帧。假定为 24 FPS；内部会下采样到 模型的帧率。 | IMAGE | 否 | N/A |
 | `音频` | 可选音频输入，可与文本提示词一起使用，以影响生成的文本。 | AUDIO | 否 | N/A |
 | `最大长度` | 模型将生成的最大 token 数量。默认值为 512。 | INT | 是 | 1 至 32768 |
-| `思考模式` | 如果模型支持，则在思考模式下运行。默认值为 False。 | BOOLEAN | 否 | True or False |
-| `use_default_template` | 如果模型有内置系统提示词/模板，则使用它。默认值为 True。这是一个高级参数。 | BOOLEAN | 否 | True or False |
+| `思考模式` | 如果模型支持，则在思考模式下运行。默认值为 False。 | BOOLEAN | 否 | True 或 False |
+| `use_default_template` | 如果模型有内置系统提示词/模板，则使用它。默认值为 True。这是一个高级参数。 | BOOLEAN | 否 | True 或 False |
 | `mtp` | 使用 checkpoint 的多 token 预测头进行投机解码。没有 MTP 权重时没有效果。`"auto"` 会根据观察到的 token 匹配情况和执行开销自适应草稿深度与广度，`"2"` 到 `"5"` 固定草稿深度，`tree` 模式则同时固定广度与深度。采样输出仍保持正确分布，但在相同 `seed` 下会与非 MTP 输出不同（默认值：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `系统提示词` | 替换模型聊天模板中的系统提示词。未使用默认模板时会被忽略。以 STRING 输入连接，而不是在节点中输入（默认值：空）。 | STRING | 否 | N/A |
+| `model_state` | 延续此模型状态中保存的对话，并用本轮内容将其扩展。提示词应为单轮文本。 | MODEL_STATE | 否 | N/A |
 
 ### 采样参数（当 `sampling_mode` 为 "on" 时）
 
@@ -42,8 +45,9 @@ TextGenerate 节点使用 CLIP 模型根据用户提示词生成文本。它可�
 | --- | --- | --- |
 | `generated_text` | 模型根据输入提示词以及可选图像、视频或音频生成的文本，推理块会单独输出到 `thinking`。 | STRING |
 | `thinking` | 模型产生的推理块，已移除开头的 `<think>` 标签。模型未产生推理块时为空。 | STRING |
+| `model_state` | 本轮扩展后的输入状态副本；输入本身保持不变。 | MODEL_STATE |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `e0854b0ce5a41e195a2634f4739c22c7dd0df1f2309cb8a02b506b8791bf3bee`
+**Source fingerprint (SHA-256):** `8a8c86f54d3187eddddb8fe5280630fd79299ecfc16ec194e6b54a7eda8b0899`

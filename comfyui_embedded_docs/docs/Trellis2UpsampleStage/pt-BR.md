@@ -20,6 +20,12 @@ Este nó faz upscale de um latent de forma com resolução 512 para coordenadas 
 | `negative` | Condicionamento negativo com os metadados de forma do estágio de upsampling anexados. | CONDITIONING |
 | `latent` | Latent preenchido com zeros, preparado para a segunda passagem de amostragem do estágio de forma na resolução alvo, carregando as coordenadas ampliadas, as contagens de coordenadas por amostra e os metadados de resolução de coordenadas. | LATENT |
 
+## Uso de um latente de forma com resolução 64
+
+Quatro blocos de upsampling transformam um latente de estrutura de resolução 32 em uma grade de 512 e um de resolução 64 em uma grade de 1024. `Trellis2UpsampleStage` usa uma escala fixa de coordenadas de 512; numa grade de 1024, isso pode quantizar as coordenadas incorretamente e corromper a malha.
+
+Em um fluxo com resolução 64, pule `Trellis2UpsampleStage` e a segunda etapa de amostragem da forma. Conecte a saída LATENT do primeiro amostrador de forma a `VaeDecodeShapeTrellis.samples` e o VAE TRELLIS.2 apropriado a `VaeDecodeShapeTrellis.vae`. Pular o upsampling pode alterar o resultado. A decodificação direta ainda pode gerar uma malha muito densa; reduza seus polígonos se necessário antes das operações que exigem muita memória. Testes apenas de geometria não validam a geração de texturas, o processamento UV ou o baking em 4K. A diferença de escala não foi comprovada como a única causa do erro de falta de memória (OOM) relatado.
+
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/pt-BR.md)
 
 ---

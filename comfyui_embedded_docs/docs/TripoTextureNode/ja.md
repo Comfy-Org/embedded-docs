@@ -4,6 +4,8 @@
 
 Tripo: Texture model (Legacy) ノードは、Tripo API を通じて既存の Tripo 3D モデルにテクスチャを追加します。別の Tripo ノードで作成されたモデルのタスク ID を受け取り、テクスチャジョブが完了すると、テクスチャ付きの GLB または FBX モデルを返します。マテリアルマップ、テクスチャ品質、アラインメント、シードを制御でき、テキストプロンプト、スタイル画像、または参照画像でテクスチャを誘導できます。このノードはテクスチャツールのレガシー版です。
 
+> **注記:** Tripo はタスクの記録をサーバー上に 7 日間保持します（2026 年 12 月 1 日以降）。それより古いタスク ID は解決できなくなるため、保存したワークフローをこの期間の後に再実行すると、このノードで失敗します。続けるには、前段の Tripo ノードをもう一度実行して新しいタスク ID を作成するか、すでにダウンロードしたモデルを **Tripo: Import Model** で再インポートしてください。
+
 ## 入力
 
 ### 共通入力
@@ -17,7 +19,7 @@ Tripo: Texture model (Legacy) ノードは、Tripo API を通じて既存の Tri
 | `texture_quality` | テクスチャ解像度の品質: detailed = HD テクスチャ、extreme = 8K Ultra テクスチャ。（デフォルト: "standard"）。おおよそのコスト: standard $0.10、detailed $0.20、extreme $0.30。 | COMBO | いいえ | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | 生成されたテクスチャをモデルに整列させる方法。（デフォルト: "original_image"） | COMBO | いいえ | "original_image"<br>"geometry" |
 | `texture_prompt` | テクスチャリング用の任意のテキストガイダンス。色を推論する元画像を持たないインポート済みモデル（Tripo: Import Model）では、実質的に必須です。参照画像と併用できません。（デフォルト: ""） | STRING | いいえ | - |
-| `model_version` | テクスチャモデル: v3.0 は v3.x で生成されたメッシュ用、v2.5 は v2.5 で生成されたメッシュ用です。（デフォルト: v3.0_20250812） | COMBO | いいえ | 複数のオプションが利用可能 |
+| `model_version` | テクスチャモデル: v3.0 は v3.x で生成されたメッシュ用です。（デフォルト: v3.0-20250812） | COMBO | いいえ | `"v3.0-20250812"` |
 | `style_image` | テクスチャの芸術的スタイル用の参照画像。`texture_prompt` と組み合わせてのみ使用されます。 | IMAGE | いいえ | - |
 | `reference` | テクスチャを誘導する参照画像。`texture_prompt` または `style_image` と併用できません。（デフォルト: "none"） | DYNAMIC_COMBO | いいえ | "none"<br>"image"<br>"multiview" |
 | `part_names` | テクスチャを適用する、Tripo: Segment Model からのカンマ区切りのパーツ名。空の場合、すべてのパーツにテクスチャを適用します。（デフォルト: ""） | STRING | いいえ | - |

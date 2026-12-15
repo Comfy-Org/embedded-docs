@@ -1,6 +1,6 @@
-# ByteDance Seedream 4.5 y 5.0
+# ByteDance Seedream 4.5, 5.0 y 5.5
 
-ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (texto a imagen) o generan/editan imágenes guiadas por imágenes de referencia opcionales, usando los modelos ByteDance Seedream 4.0, 4.5 y 5.0 a una resolución de hasta 4K. El nodo envía el prompt y las imágenes de referencia opcionales a la API de ByteDance, espera a que finalice la tarea de generación y devuelve el tensor o los tensores de imagen resultantes.
+ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (texto a imagen) o generan/editan imágenes guiadas por imágenes de referencia opcionales, usando los modelos ByteDance Seedream 4.0, 4.5 y 5.0 a una resolución de hasta 4K. El nodo envía el prompt y las imágenes de referencia opcionales a la API de ByteDance, espera a que finalice la tarea de generación y devuelve el tensor o los tensores de imagen resultantes. La lista de modelos también incluye Seedream 5.5.
 
 ## Entradas
 
@@ -9,13 +9,24 @@ ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (t
 | Parámetro | Descripción | Tipo de datos | Requerido | Rango |
 |-----------|-------------|-----------|----------|-------|
 | `prompt` | Prompt de texto para crear o editar una imagen. No debe estar vacío después de eliminar los espacios en blanco. | STRING | Sí | Texto multilínea |
-| `modelo` | Selecciona el modelo Seedream que se usará. Cada modelo expone su propio conjunto de subparámetros y límites a continuación. | DYNAMIC_COMBO | Sí | "seedream 5.0 pro"<br>"seedream 5.0 flash"<br>"seedream 5.0 lite"<br>"seedream-4-5-251128"<br>"seedream-4-0-250828" |
+| `modelo` | Selecciona el modelo Seedream que se usará. Cada modelo expone su propio conjunto de subparámetros y límites a continuación. | DYNAMIC_COMBO | Sí | "seedream 5.5"<br>"seedream 5.0 pro"<br>"seedream 5.0 flash"<br>"seedream 5.0 lite"<br>"seedream-4-5-251128"<br>"seedream-4-0-250828" |
+
+### Entradas de Seedream 5.5 (seedream 5.5)
+
+| Parámetro | Descripción | Tipo de datos | Requerido | Rango |
+|-----------|-------------|-----------|----------|-------|
+| `size_preset` | Elige un tamaño recomendado. Selecciona `Custom` para usar el ancho y el alto indicados a continuación. Predeterminado: "(2K) Auto". `Auto` deja que el modelo elija la relación de aspecto: normalmente mantiene la forma de una única imagen de referencia; en caso contrario, elige la que mejor se ajuste al prompt. | COMBO | No | Ajustes preestablecidos de tamaño recomendados específicos del modelo<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
+| `width` | Ancho personalizado para la imagen. El valor solo funciona si `size_preset` está establecido en `Custom`. Predeterminado: 2048. | INT | No | 240 a 11520 (paso 2) |
+| `height` | Alto personalizado para la imagen. El valor solo funciona si `size_preset` está establecido en `Custom`. Predeterminado: 2048. | INT | No | 240 a 11520 (paso 2) |
+| `background` | `auto` lo decide a partir del prompt y devuelve transparencia sobre todo para pegatinas y logotipos; `opaque` nunca devuelve transparencia; `transparent` funciona mejor cuando el prompt describe un sujeto aislado. Predeterminado: `"auto"`. | COMBO | No | `"auto"`<br>`"opaque"`<br>`"transparent"` |
+| `seed` | Semilla que se usará para la generación. Predeterminado: 42. | INT | No | 0 a 2147483647 |
+| `watermark` | Indica si se debe agregar una marca de agua "AI generated" a la imagen. Predeterminado: false. | BOOLEAN | No | true / false |
 
 ### Entradas de Seedream 5.0 Pro (seedream 5.0 pro)
 
 | Parámetro | Descripción | Tipo de datos | Requerido | Rango |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Elija un tamaño recomendado. Seleccione Custom para usar el ancho y el alto a continuación. Predeterminado: primer ajuste preestablecido recomendado para este modelo. | COMBO | No | Ajustes preestablecidos de tamaño recomendados específicos del modelo<br>"Custom" |
+| `size_preset` | Elige un tamaño recomendado. Selecciona `Custom` para usar el ancho y el alto indicados a continuación. Predeterminado: "(1K) Auto". `Auto` deja que el modelo elija la relación de aspecto: normalmente mantiene la forma de una única imagen de referencia; en caso contrario, elige la que mejor se ajuste al prompt. | COMBO | No | Ajustes preestablecidos de tamaño recomendados específicos del modelo<br>"(1K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Ancho personalizado para la imagen. El valor solo funciona si `size_preset` está establecido en `Custom`. Predeterminado: 2048. | INT | No | 1024 a 4514 (paso 2) |
 | `height` | Alto personalizado para la imagen. El valor solo funciona si `size_preset` está establecido en `Custom`. Predeterminado: 2048. | INT | No | 1024 a 4514 (paso 2) |
 | `prompt_optimization` | Modo de optimización del prompt cuando se proporcionan imágenes de referencia: 'standard' ofrece mayor calidad, 'fast' un tiempo de generación más corto. Predeterminado: "standard". | COMBO | No | "standard"<br>"fast" |
@@ -27,7 +38,7 @@ ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (t
 
 | Parámetro | Descripción | Tipo de datos | Requerido | Rango |
 |-----------|-------------|-----------|----------|-------|
-| `size_preset` | Elija un tamaño recomendado. Seleccione Custom para usar el ancho y el alto a continuación. Predeterminado: primer ajuste preestablecido recomendado para este modelo. | COMBO | No | Ajustes preestablecidos de tamaño recomendados específicos del modelo<br>"Custom" |
+| `size_preset` | Elige un tamaño recomendado. Selecciona `Custom` para usar el ancho y el alto indicados a continuación. Predeterminado: "(1K) Auto". `Auto` deja que el modelo elija la relación de aspecto: normalmente mantiene la forma de una única imagen de referencia; en caso contrario, elige la que mejor se ajuste al prompt. | COMBO | No | Ajustes preestablecidos de tamaño recomendados específicos del modelo<br>"(1K) Auto"<br>"(1.5K) Auto"<br>"(2K) Auto"<br>"Custom" |
 | `width` | Ancho personalizado para la imagen. El valor solo funciona si `size_preset` está establecido en `Custom`. Predeterminado: 2048. | INT | No | 1024 a 4514 (paso 2) |
 | `height` | Alto personalizado para la imagen. El valor solo funciona si `size_preset` está establecido en `Custom`. Predeterminado: 2048. | INT | No | 1024 a 4514 (paso 2) |
 | `seed` | Semilla que se usará para la generación. Predeterminado: 42. | INT | No | 0 a 2147483647 |
@@ -89,10 +100,11 @@ ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (t
 - `prompt_optimization` solo está disponible en Seedream 5.0 Pro.
 - `max_images` y `fail_on_partial` solo están disponibles en Seedream 5.0 Lite, Seedream 4.5 y Seedream 4.0; Seedream 5.0 Pro y Seedream 5.0 Flash siempre solicitan una sola imagen.
 - Requisitos de resolución (ancho x alto):
-  - Seedream 5.0 Pro y Seedream 5.0 Flash: entre 0.92MP (921,600 píxeles) y 4.62MP (4,624,220 píxeles).
-  - Seedream 5.0 Lite y Seedream 4.5: al menos 3.68MP (3,686,400 píxeles).
-  - Seedream 4.0: al menos 0.92MP (921,600 píxeles).
-  - Seedream 5.0 Lite, Seedream 4.5 y Seedream 4.0: como máximo 16.78MP (16,777,216 píxeles).
+  - Seedream 5.0 Pro y Seedream 5.0 Flash: entre 0,92 MP (921 600 píxeles) y 4,62 MP (4 624 220 píxeles).
+  - Seedream 5.5: entre 0,92 MP (921 600 píxeles) y 8,29 MP (8 294 400 píxeles).
+  - Seedream 5.0 Lite y Seedream 4.5: al menos 3,68 MP (3 686 400 píxeles).
+  - Seedream 4.0: al menos 0,92 MP (921 600 píxeles).
+  - Seedream 5.0 Lite, Seedream 4.5 y Seedream 4.0: como máximo 16,78 MP (16 777 216 píxeles).
 
 ## Salidas
 
@@ -103,4 +115,4 @@ ByteDance Seedream 4.5 y 5.0 generan imágenes a partir de un prompt de texto (t
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDanceSeedreamNodeV3/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `1c1f40b202ccbb3e0f73cd072170e1c16b833e007f26e63505b54c42b004a8a6`
+**Source fingerprint (SHA-256):** `503ff3c137d4c7c65d11d6c0087b94cc80234524d7540d9118d27f7644f5dfbc`

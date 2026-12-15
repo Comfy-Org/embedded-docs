@@ -9,7 +9,7 @@ Ce nœud prolonge un clip vidéo existant avec FLUX 3 : le nouveau clip reprend 
 | `vidéo` | Le clip à prolonger. Les clips de plus de 3840x2160 pixels de surface sont réduits pour tenir. | VIDEO | Oui | Clip vidéo unique |
 | `prompt` | Ce que la suite doit montrer ; le prompt est interprété et développé avant la génération. (par défaut : "") | STRING | Oui | Texte non vide (minimum 1 caractère) |
 | `rapport d'aspect` | Format d'image de sortie. 'auto' en sélectionne un à partir du prompt et des entrées. (par défaut : "auto") | COMBO | Oui | "auto" (par défaut)<br>Plusieurs options prédéfinies |
-| `durée` | Durée du clip en secondes. 'auto' adapte la durée au contenu. (par défaut : "auto") | COMBO | Oui | "auto" (par défaut)<br>Valeurs numériques en secondes |
+| `durée` | Durée du clip en secondes. 'auto' adapte la durée au contenu. (par défaut : "auto") | COMBO | Oui | "auto" (par défaut)<br>5 à 15 secondes |
 | `résolution` | Résolution de sortie. (par défaut : "720p") | COMBO | Oui | "720p" (par défaut)<br>"1080p"<br>"1440p"<br>"2160p" |
 | `générer l'audio` | Générer un audio synchronisé (ambiance, voix, effets). Désactivé produit une vidéo sans piste audio. (par défaut : true) | BOOLEAN | Oui | true<br>false |
 | `tolérance de sécurité` | Tolérance de modération, 0 est la plus stricte. Les requêtes qui envoient des images ou une vidéo sont plafonnées à 2 quelle que soit la valeur définie ici. (paramètre avancé, par défaut : 2) | INT | Oui | 0 - 4 (maximum effectif : 2 pour les requêtes vidéo) |
@@ -33,4 +33,4 @@ Ce nœud prolonge un clip vidéo existant avec FLUX 3 : le nouveau clip reprend 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Flux3VideoContinuationNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `112004aa664617ce23adba425705327898a1f7632c8d3e8fa4f9ae3e7620776b`
+**Source fingerprint (SHA-256):** `deb50bbe97c75ee6f2eece9723cb5e220d2c8bfd2f108556a25d402517cfc134`

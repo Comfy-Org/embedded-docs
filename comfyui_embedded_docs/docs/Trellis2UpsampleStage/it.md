@@ -6,8 +6,8 @@ Questo nodo esegue l'upscaling di un latent della forma a risoluzione 512 in coo
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `positive` | Il condizionamento positivo a cui vengono collegati i metadati della forma della fase di upsampling. | CONDITIONING | Sì | |
-| `negative` | Il condizionamento negativo a cui vengono collegati i metadati della forma della fase di upsampling. | CONDITIONING | Sì | |
+| `positivo` | Il condizionamento positivo a cui vengono collegati i metadati della forma della fase di upsampling. | CONDITIONING | Sì | |
+| `negativo` | Il condizionamento negativo a cui vengono collegati i metadati della forma della fase di upsampling. | CONDITIONING | Sì | |
 | `shape_latent` | Il latent della forma a risoluzione 512 prodotto dal primo KSampler della fase della forma. | LATENT | Sì | |
 | `vae` | Il VAE Trellis2 utilizzato per decodificare il latent della forma in coordinate sparse ad alta risoluzione. | VAE | Sì | |
 | `target_resolution` | Risoluzione voxel della forma sottoposta a upsampling. Più alta = più dettagli, più VRAM. Predefinito: 1024. | INT | Sì | 1024 - 2048 (passo 128) |
@@ -16,9 +16,15 @@ Questo nodo esegue l'upscaling di un latent della forma a risoluzione 512 in coo
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `positive` | Condizionamento positivo con i metadati della forma della fase di upsampling collegati. | CONDITIONING |
-| `negative` | Condizionamento negativo con i metadati della forma della fase di upsampling collegati. | CONDITIONING |
+| `positivo` | Condizionamento positivo con i metadati della forma della fase di upsampling collegati. | CONDITIONING |
+| `negativo` | Condizionamento negativo con i metadati della forma della fase di upsampling collegati. | CONDITIONING |
 | `latent` | Latent riempito di zeri preparato per il secondo passaggio di campionamento della fase della forma alla risoluzione target, che trasporta le coordinate sottoposte a upsampling, i conteggi di coordinate per campione e i metadati di risoluzione delle coordinate. | LATENT |
+
+## Uso di un latente di forma a risoluzione 64
+
+Quattro blocchi di sovracampionamento trasformano un latente di struttura a risoluzione 32 in una griglia da 512 e uno a risoluzione 64 in una griglia da 1024. `Trellis2UpsampleStage` usa una scala fissa delle coordinate pari a 512: con una griglia da 1024 può quantizzare male le coordinate e danneggiare la mesh.
+
+Per un flusso a risoluzione 64, salta `Trellis2UpsampleStage` e il secondo passaggio di campionamento della forma. Collega l’uscita LATENT del primo campionatore della forma a `VaeDecodeShapeTrellis.samples` e il VAE TRELLIS.2 appropriato a `VaeDecodeShapeTrellis.vae`. Saltare il sovracampionamento può cambiare il risultato. La decodifica diretta può comunque produrre una mesh molto densa: semplificala se necessario prima delle operazioni che richiedono molta memoria. I test sulla sola geometria non confermano il funzionamento della generazione di texture, dell’elaborazione UV o del baking 4K. Non è stato dimostrato che la discrepanza tra le scale sia l’unica causa dell’errore di memoria esaurita (OOM) segnalato.
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/it.md)
 

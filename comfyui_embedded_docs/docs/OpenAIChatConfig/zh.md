@@ -2,6 +2,8 @@
 
 OpenAIChatConfig 节点定义用于控制 OpenAI Chat 节点如何生成响应的高级选项。它允许你设置截断策略、限制输出 token 数量、提供自定义指令，并选择模型在回答前应投入多少推理力度。
 
+**注意：** 此节点在源代码中已被标记为弃用。
+
 ## 输入
 
 | 参数 | 描述 | 数据类型 | 必需 | 范围 |
@@ -9,7 +11,7 @@ OpenAIChatConfig 节点定义用于控制 OpenAI Chat 节点如何生成响应�
 | `截断` | 用于模型响应的截断策略。auto：如果本次响应及之前响应的上下文超过模型的上下文窗口大小，模型将通过丢弃对话中间的输入项来截断响应，以适配上下文窗口。disabled：如果模型响应将超过模型的上下文窗口大小，请求将失败并返回 400 错误（默认值："auto"） | COMBO | 是 | "auto"<br>"disabled" |
 | `Token输出上限` | 一次响应可生成的 token 数上限，包括可见输出 token 和推理 token（默认值：4096） | INT | 否 | 16 到 16384 |
 | `指令` | 给模型关于如何生成响应的指令（支持多行输入） | STRING | 否 | - |
-| `reasoning_effort` | 模型在回答前投入多少推理力度。"default" 表示由模型自行选择。各模型支持的级别不同：GPT-6 Astra：low-max；GPT-6 Sol/Luna 和 GPT-5.6：none-max（无 minimal）；GPT-5.5：none-xhigh；GPT-5.5 Pro：medium-xhigh；GPT-5：minimal-high；o-series：low-high；GPT-4.1 不支持推理。不支持的级别会在发送请求前被拒绝。（默认值："default"） | COMBO | 否 | "default"<br>"none"<br>"minimal"<br>"low"<br>"medium"<br>"high"<br>"xhigh"<br>"max" |
+| `reasoning_effort` | 模型在回答前投入多少推理力度。"default" 表示由模型自行选择。各模型支持的级别不同：GPT-6 Astra：low-max；GPT-6.1 Sol：low-max；GPT-6.1 Terra：none-max；GPT-6 Sol/Luna 和 GPT-5.6：none-max（无 minimal）；GPT-5.5：none-xhigh；GPT-5.5 Pro：medium-xhigh；GPT-5：minimal-high；o-series：low-high；GPT-4.1 不支持推理。不支持的级别会在发送请求前被拒绝。（默认值："default"） | COMBO | 否 | "default"<br>"none"<br>"minimal"<br>"low"<br>"medium"<br>"high"<br>"xhigh"<br>"max" |
 
 注意：虽然 `top_p` 和 `temperature` 在 API 规范中列为属性，但它们并非所有模型都支持，因此未作为输入暴露。
 
@@ -22,4 +24,4 @@ OpenAIChatConfig 节点定义用于控制 OpenAI Chat 节点如何生成响应�
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatConfig/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `4237ad464230c464223c184eab38c7d707a29ba5f47da04c2ec2034cd4347207`
+**Source fingerprint (SHA-256):** `ddb2821b1ca54d6a3a701f93c9845e2f08268ab004c8368b98227b408813a7e6`

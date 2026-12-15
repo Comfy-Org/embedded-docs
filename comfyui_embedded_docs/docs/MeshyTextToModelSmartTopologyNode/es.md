@@ -1,31 +1,39 @@
-# Meshy: Text to Model (Smart Topology)
+# Meshy: Texto a modelo (topología inteligente)
 
-Este nodo genera una malla triangular lista para juegos con un recuento objetivo de caras usando Meshy T2.5. La topología se construye con el recuento de polígonos solicitado en lugar de decimarse después, por lo que el resultado está listo para un motor de juegos sin una pasada de retopología separada.
+Este nodo genera una malla lista para juegos a partir de un prompt de texto con un recuento de caras objetivo: triángulos con Meshy T2.5 y cuadriláteros o triángulos con Meshy T3 Preview. La topología se construye con el recuento de polígonos solicitado en lugar de decimarse después, por lo que el resultado está listo para un motor de juegos sin una pasada de retopología independiente. Los cuadriláteros se conservan en la salida FBX; el GLB se triangula.
 
 ## Entradas
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `model` | La versión del modelo Meshy que se utilizará para la generación. | COMBO | Sí | `"meshy-t2.5"` |
+| `modelo` | Selector de modelo. `"meshy-t2.5"` construye una malla de triángulos; `"meshy-t3-preview"` construye cuadriláteros o triángulos. Al seleccionar un modelo se muestran sus entradas a continuación. | DYNAMIC_COMBO | Sí | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `prompt` | La descripción de texto del modelo 3D que se va a generar. | STRING | Sí | 1 a 800 caracteres |
-| `target_polycount` | Número aproximado de triángulos en la malla generada. Predeterminado: 15000. | INT | Sí | 100 a 30000 |
-| `pose_mode` | La pose del personaje generado. Una cadena vacía solicita que no se aplique una pose específica. Esta es una configuración avanzada. Predeterminado: `""` (cadena vacía). | COMBO | Sí | `""`<br>`"A-pose"`<br>`"T-pose"` |
-| `seed` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. Predeterminado: 42. | INT | Sí | 0 a 2147483647 |
+| `recuento_de_polígonos_objetivo` | Número aproximado de caras de la malla generada; con `"meshy-t3-preview"` y `"quad"`, apunta al número de cuadriláteros, por lo que el resultado es dominante en cuadriláteros. Predeterminado: 15000. | INT | Sí | 100 a 30000 |
+| `modo de pose` | La pose del personaje generado. Una cadena vacía solicita ninguna pose específica. Esta es una configuración avanzada. Predeterminado: `""` (cadena vacía). | COMBO | Sí | `""`<br>`"A-pose"`<br>`"T-pose"` |
+| `semilla` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. Predeterminado: 42. | INT | Sí | 0 a 2147483647 |
+
+### Entradas de meshy-t3-preview
+
+Disponible cuando `model` está configurado como `"meshy-t3-preview"`.
+
+| Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
+|-----------|-------------|---------------|-------------|-------|
+| `topology` | Topología de la malla generada. Los cuadriláteros se conservan en la salida FBX; el GLB se triangula. Con `"quad"`, `target_polycount` cuenta cuadriláteros y está limitado a 100 a 15000; con `"triangle"` cuenta triángulos hasta 30,000. Predeterminado: `"quad"`. | COMBO | Sí | `"quad"`<br>`"triangle"` |
 
 **Restricciones:**
 
-* El `prompt` debe contener entre 1 y 800 caracteres.
-* `target_polycount` es el número de triángulos con el que se construye la malla, no un límite aplicado después de la generación.
+* El prompt debe contener entre 1 y 800 caracteres.
+* `target_polycount` establece el número de caras con el que se construye la malla, no un límite aplicado después de la generación. En el modo quad de `"meshy-t3-preview"` cuenta cuadriláteros (100 a 15000) y el resultado es dominante en cuadriláteros.
 
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `meshy_task_id` | El identificador único de la tarea de la API de Meshy. | MESHY_TASK_ID |
+| `meshy_task_id` | El identificador único de la tarea de la API de Meshy. | MESHY_TASK_ID, STRING |
 | `GLB` | El modelo 3D generado en formato GLB. | FILE3DGLB |
 | `FBX` | El modelo 3D generado en formato FBX. | FILE3DFBX |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/MeshyTextToModelSmartTopologyNode/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `9fcdc846a4ba39cf3d099629637fbb0cf6d9c8d65bcee8aff5ec6ac5c76b6af3`
+**Source fingerprint (SHA-256):** `3095a4eb4c4a63228dabf15d82b4aa59344e01391dc1d9646528dfe15f269698`

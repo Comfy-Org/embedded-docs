@@ -13,6 +13,8 @@ O nó também recebe duas entradas ocultas, `prompt` e `extra_pnginfo`, que são
 
 O nome do arquivo para cada imagem salva é montado a partir de `filename_prefix`, um placeholder opcional `%batch_num%` que é substituído pela posição da imagem no lote, e um contador de cinco dígitos, por exemplo `ComfyUI_00001_.png`. As imagens são gravadas com nível 4 de compressão PNG.
 
+**Nota:** O prefixo pode conter marcadores de posição, que são substituídos por valores: `%date:yyyy-MM-dd%` pela data, `%Empty Latent Image.width%` pelo valor de um widget de outro nó, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` pelo tamanho da imagem e valores de tempo. Os marcadores de data e de valor de nó são preenchidos pela interface do ComfyUI no momento da fila, então só se expandem quando o prefixo é digitado neste campo; um prefixo que chega de outro nó por um link não passa por essa etapa, então esses marcadores permanecem literais, enquanto o backend continua substituindo os de tamanho e de tempo. A exceção é um nó Primitive com **Run widget replace on values** ativado: ele expande os espaços reservados de data e de valor de nó antes de enviar o prefixo, então o valor vinculado deixa de ser literal nesse caso.
+
 ## Saídas
 
 | Nome da Saída | Descrição | Tipo de Dados |

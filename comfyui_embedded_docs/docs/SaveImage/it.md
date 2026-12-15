@@ -6,12 +6,14 @@ Il nodo SaveImage salva le immagini di input come file PNG nella directory di ou
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `images` | Le immagini da salvare. | IMAGE | Sì | - |
-| `filename_prefix` | Il prefisso per il file da salvare. Può includere informazioni di formattazione come `%date:yyyy-MM-dd%` o `%Empty Latent Image.width%` per includere valori dai nodi (predefinito: "ComfyUI"). | STRING | Sì | - |
+| `immagini` | Le immagini da salvare. | IMAGE | Sì | - |
+| `prefisso_nome_file` | Il prefisso per il file da salvare. Può includere informazioni di formattazione come `%date:yyyy-MM-dd%` o `%Empty Latent Image.width%` per includere valori dai nodi (predefinito: "ComfyUI"). | STRING | Sì | - |
 
 Il nodo riceve anche due input nascosti, `prompt` e `extra_pnginfo`, che vengono popolati automaticamente da ComfyUI con il prompt del workflow e informazioni PNG aggiuntive. Quando i metadati sono abilitati, queste informazioni vengono incorporate come metadati testuali in ciascun file PNG salvato.
 
 Il nome del file per ciascuna immagine salvata viene costruito a partire da `filename_prefix`, un segnaposto opzionale `%batch_num%` che viene sostituito con la posizione dell'immagine nel batch, e un contatore a cinque cifre, ad esempio `ComfyUI_00001_.png`. Le immagini vengono scritte con livello di compressione PNG 4.
+
+**Nota:** Il prefisso può contenere segnaposto, che vengono sostituiti con dei valori: `%date:yyyy-MM-dd%` con la data, `%Empty Latent Image.width%` con il valore di un widget di un altro nodo, e `%width%`, `%height%`, `%year%`, `%month%`, `%day%`, `%hour%`, `%minute%`, `%second%` con le dimensioni dell'immagine e i valori di tempo. I segnaposto della data e del valore del nodo vengono compilati dall'interfaccia di ComfyUI al momento dell'accodamento, quindi si espandono solo quando il prefisso viene digitato in questo campo; un prefisso che arriva da un altro nodo tramite un collegamento salta questo passaggio, quindi questi segnaposto restano letterali, mentre il backend sostituisce comunque quelli di dimensione e tempo. L'eccezione è un nodo Primitive con **Run widget replace on values** attivo: espande i segnaposto della data e del valore del nodo prima di inviare il prefisso, quindi il valore collegato non resta letterale in quel caso.
 
 ## Output
 

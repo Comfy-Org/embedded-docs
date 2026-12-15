@@ -2,6 +2,8 @@
 
 Dieser Node fügt einem vorhandenen 3D-Modell aus einem Tripo-Workflow Texturen hinzu, das über eine Task-ID aus einem vorherigen Generierungsschritt identifiziert wird. Er kann PBR-Materialkarten oder eine einfarbige Textur erzeugen; das Ergebnis kann durch einen Textprompt, ein Stilbild oder Referenzbilder gesteuert werden.
 
+> **Hinweis:** Tripo speichert Aufgabenaufzeichnungen 7 Tage lang auf seinen Servern (gültig ab 1. Dezember 2026). Eine ältere Task-ID lässt sich nicht mehr auflösen, deshalb schlägt das erneute Ausführen eines gespeicherten Workflows nach Ablauf dieser Frist an diesem Node fehl. Führen Sie zum Fortfahren den früheren Tripo-Node erneut aus, um eine neue Task-ID zu erzeugen, oder importieren Sie das bereits heruntergeladene Modell mit **Tripo: Modell importieren** erneut.
+
 ## Eingaben
 
 ### Gemeinsame Eingaben
@@ -14,7 +16,7 @@ Dieser Node fügt einem vorhandenen 3D-Modell aus einem Tripo-Workflow Texturen 
 | `texture_quality` | Qualität der generierten Texturen. `detailed` = HD-Texturen, `extreme` = 8K-Ultra-Texturen. (Standard: "standard") Erweiterte Eingabe. | COMBO | Nein | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Wie die Texturen am Modell ausgerichtet werden. (Standard: "original_image") Erweiterte Eingabe. | COMBO | Nein | "original_image"<br>"geometry" |
 | `texture_prompt` | Optionale Textanleitung für die Texturierung. In der Praxis erforderlich für importierte Modelle (Tripo: Import Model), die kein Quellbild besitzen, aus dem Farben abgeleitet werden können. Kann nicht mit Referenzbildern kombiniert werden. (Standard: leer) | STRING | Nein | - |
-| `model_version` | Texturmodell: v3.0 für Meshes, die mit v3.x generiert wurden, v2.5 für Meshes, die mit v2.5 generiert wurden. (Standard: v3_0_20250812) | COMBO | Nein | Tripo-Texturmodellversionen, Standard "v3_0_20250812" |
+| `model_version` | Texturmodell: v3.0 für Meshes, die mit v3.x generiert wurden. (Standard: v3.0-20250812) | COMBO | Nein | `"v3.0-20250812"` |
 | `style_image` | Referenzbild für den künstlerischen Stil der Texturen. Wird nur zusammen mit `texture_prompt` verwendet. | IMAGE | Nein | - |
 | `reference` | Referenzbilder, die die Texturen lenken. Kann nicht mit `texture_prompt` oder `style_image` kombiniert werden. (Standard: "none") | DYNAMIC_COMBO | Nein | "none"<br>"image"<br>"multiview" |
 | `part_names` | Kommagetrennte Teilnamen aus „Tripo: Segment Model“, die texturiert werden sollen. Leer texturiert jeden Teil. (Standard: leer) Erweiterte Eingabe. | STRING | Nein | - |

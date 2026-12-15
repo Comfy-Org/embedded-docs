@@ -4,6 +4,8 @@ This node is marked as deprecated (legacy) in the source; the display name is "T
 
 The Tripo: Texture model (Legacy) node adds textures to an existing Tripo 3D model through the Tripo API. It takes the task ID of a model created by another Tripo node and returns a textured GLB or FBX model once the texture job finishes. You can control the material maps, texture quality, alignment, and seed, and guide the textures with a text prompt, a style image, or reference images. This node is a legacy version of the texture tool.
 
+> **Note:** Tripo keeps task records on its servers for 7 days (effective December 1, 2026). A task ID older than that can no longer be resolved, so rerunning a saved workflow after the window fails at this node. To continue, run the earlier Tripo node again to create a fresh task ID, or re-import the model you already downloaded with **Tripo: Import Model**.
+
 ## Inputs
 
 ### Common Inputs
@@ -17,7 +19,7 @@ The Tripo: Texture model (Legacy) node adds textures to an existing Tripo 3D mod
 | `texture_quality` | Texture resolution quality: detailed = HD textures, extreme = 8K Ultra textures. (default: "standard"). Approximate cost: standard $0.10, detailed $0.20, extreme $0.30. | COMBO | No | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Method used to align the generated textures to the model. (default: "original_image") | COMBO | No | "original_image"<br>"geometry" |
 | `texture_prompt` | Optional text guidance for texturing. Required in practice for imported models (Tripo: Import Model), which carry no source image to infer colors from. Cannot be combined with reference images. (default: "") | STRING | No | - |
-| `model_version` | Texture model: v3.0 for meshes generated with v3.x, v2.5 for meshes generated with v2.5. (default: v3.0_20250812) | COMBO | No | Multiple options available |
+| `model_version` | Texture model: v3.0 for meshes generated with v3.x. (default: v3.0-20250812) | COMBO | No | `"v3.0-20250812"` |
 | `style_image` | Reference image for the artistic style of the textures. Only used together with `texture_prompt`. | IMAGE | No | - |
 | `reference` | Reference images guiding the textures. Cannot be combined with `texture_prompt` or `style_image`. (default: "none") | DYNAMIC_COMBO | No | "none"<br>"image"<br>"multiview" |
 | `part_names` | Comma-separated part names from Tripo: Segment Model to texture. Empty textures every part. (default: "") | STRING | No | - |
