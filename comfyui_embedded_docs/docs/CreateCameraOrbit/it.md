@@ -26,7 +26,7 @@ Disponibile quando `poles` è impostato su `"tilted top and bottom"`.
 
 | Nome output | Descrizione | Tipo di dati |
 | --- | --- | --- |
-| `camera_info` | L'elenco di camere della rig, nell'ordine dell'orbita seguito dalle viste ai poli. | LOAD3D_CAMERA |
+| `camera_info` | L'elenco di camere della rig: per ogni camera di input, le sue camere d'orbita seguite dalle sue viste ai poli. | LOAD3D_CAMERA |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/it.md)
 

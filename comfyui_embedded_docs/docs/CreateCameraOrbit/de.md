@@ -26,7 +26,7 @@ Verfügbar, wenn `poles` auf `"tilted top and bottom"` gesetzt ist.
 
 | Ausgabename | Beschreibung | Datentyp |
 | --- | --- | --- |
-| `camera_info` | Die Kameraliste des Rigs, in Umlaufreihenfolge gefolgt von den Polansichten. | LOAD3D_CAMERA |
+| `camera_info` | Die Kameraliste des Rigs: für jede Eingabekamera folgen auf ihre Umlaufkameras ihre Polansichten. | LOAD3D_CAMERA |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/de.md)
 

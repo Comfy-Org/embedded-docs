@@ -8,7 +8,7 @@ Este nodo genera una malla lista para juegos a partir de una imagen de referenci
 |-----------|-------------|---------------|-------------|-------|
 | `modelo` | Selector de modelo. `"meshy-t2.5"` construye una malla de triángulos; `"meshy-t3-preview"` construye cuadriláteros o triángulos. Al seleccionar un modelo se muestran sus entradas a continuación. | DYNAMIC_COMBO | Sí | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `imagen` | Imagen de referencia a partir de la cual se genera el modelo. | IMAGE | Sí | - |
-| `recuento_de_polígonos_objetivo` | Número aproximado de caras en la malla generada; con `"meshy-t3-preview"` y `"quad"`, apunta al número de cuadriláteros, por lo que el resultado es predominantemente de cuadriláteros. Predeterminado: 15000. | INT | Sí | 100 a 30000 |
+| `recuento_de_polígonos_objetivo` | Número aproximado de caras en la malla generada; con `"meshy-t3-preview"` y `"quad"`, apunta al número de cuadriláteros, por lo que el resultado es predominantemente de cuadriláteros. Predeterminado: 15000. | INT | Sí | 100 a 30000 (triángulo)<br>100 a 15000 (cuadrilátero) |
 | `debe_texturizar` | Determina si se generan texturas. `"false"` omite la fase de texturizado y devuelve una malla sin textura. | DYNAMIC_COMBO | Sí | `"true"`<br>`"false"` |
 | `enable_pbr` | Genera mapas PBR (metálico, rugosidad, normal) además del color base. Esta entrada solo está disponible cuando `should_texture` se establece en `"true"`. Predeterminado: `False`. | BOOLEAN | No | - |
 | `texture_prompt` | Indicación de texto para guiar el proceso de texturizado. Máximo 800 caracteres. No se puede usar al mismo tiempo que `texture_image`. Esta entrada solo está disponible cuando `should_texture` se establece en `"true"`. Predeterminado: `""` (cadena vacía). | STRING | No | 1 a 800 caracteres |
@@ -23,7 +23,7 @@ Disponible cuando `model` se establece en `"meshy-t3-preview"`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `topology` | Topología de la malla generada. Los cuadriláteros se conservan en la salida FBX; el GLB se triangula. Con `"quad"`, `target_polycount` cuenta cuadriláteros y está limitado a 100 a 15000; con `"triangle"`, cuenta triángulos hasta 30,000. Predeterminado: `"quad"`. | COMBO | Sí | `"quad"`<br>`"triangle"` |
+| `topology` | Topología de la malla generada. Los cuadriláteros se conservan en la salida FBX; el GLB se triangula. Con `"quad"`, `target_polycount` cuenta cuadriláteros y está limitado a 100 a 15000; con `"triangle"`, cuenta triángulos hasta 30000. Predeterminado: `"quad"`. | COMBO | Sí | `"quad"`<br>`"triangle"` |
 
 **Nota:** Las entradas `enable_pbr`, `texture_prompt`, `texture_image` y `texture_resolution` solo están disponibles cuando `should_texture` se establece en `"true"`.
 

@@ -8,7 +8,7 @@ Ce nœud génère un maillage prêt pour le jeu à partir d'une image de référ
 |-----------|-------------|-----------------|--------|-------|
 | `modèle` | Sélecteur de modèle. `"meshy-t2.5"` construit un maillage triangulaire ; `"meshy-t3-preview"` construit des quads ou des triangles. La sélection d'un modèle révèle ses entrées ci-dessous. | DYNAMIC_COMBO | Oui | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `image` | L'image de référence à partir de laquelle le modèle est généré. | IMAGE | Oui | - |
-| `target_polycount` | Nombre approximatif de faces dans le maillage généré ; avec `"meshy-t3-preview"` et `"quad"`, il cible le nombre de quads, de sorte que le résultat est à dominante de quads. Par défaut : 15000. | INT | Oui | 100 à 30000 |
+| `target_polycount` | Nombre approximatif de faces dans le maillage généré ; avec `"meshy-t3-preview"` et `"quad"`, il cible le nombre de quads, de sorte que le résultat est à dominante de quads. Par défaut : 15000. | INT | Oui | 100 à 30000 (triangle)<br>100 à 15000 (quad) |
 | `should_texture` | Détermine si les textures sont générées. `"false"` ignore la phase de texturation et renvoie un maillage non texturé. | DYNAMIC_COMBO | Oui | `"true"`<br>`"false"` |
 | `enable_pbr` | Génère des cartes PBR (métallique, rugosité, normale) en plus de la couleur de base. Cette entrée n'est disponible que lorsque `should_texture` est défini sur `"true"`. Par défaut : `False`. | BOOLEAN | Non | - |
 | `texture_prompt` | Invite textuelle pour guider le processus de texturation. 800 caractères maximum. Ne peut pas être utilisée en même temps que `texture_image`. Cette entrée n'est disponible que lorsque `should_texture` est défini sur `"true"`. Par défaut : `""` (chaîne vide). | STRING | Non | 1 à 800 caractères |

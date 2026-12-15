@@ -8,7 +8,7 @@ This node generates a game-ready mesh from a text prompt at a target face count:
 |-----------|-------------|-----------|----------|-------|
 | `model` | Model selector. `"meshy-t2.5"` builds a triangle mesh; `"meshy-t3-preview"` builds quads or triangles. Selecting a model reveals its inputs below. | DYNAMIC_COMBO | Yes | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `prompt` | The text description of the 3D model to generate. | STRING | Yes | 1 to 800 characters |
-| `target_polycount` | Approximate number of faces in the generated mesh; with `"meshy-t3-preview"` and `"quad"`, it targets the number of quads, so the result is quad-dominant. Default: 15000. | INT | Yes | 100 to 30000 |
+| `target_polycount` | Approximate number of faces in the generated mesh; with `"meshy-t3-preview"` and `"quad"`, it targets the number of quads, so the result is quad-dominant. Default: 15000. | INT | Yes | 100 to 30000 (triangle)<br>100 to 15000 (quad) |
 | `pose_mode` | The pose of the generated character. An empty string requests no specific pose. This is an advanced setting. Default: `""` (empty string). | COMBO | Yes | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. Default: 42. | INT | Yes | 0 to 2147483647 |
 

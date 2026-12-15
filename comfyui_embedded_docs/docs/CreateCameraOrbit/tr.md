@@ -26,7 +26,7 @@
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `camera_info` | Düzeneğin kamera listesi; yörünge sırasıyla ve ardından kutup görünümleriyle. | LOAD3D_CAMERA |
+| `camera_info` | Düzeneğin kamera listesi: her giriş kamerası için önce yörünge kameraları, ardından o kameranın kutup görünümleri gelir. | LOAD3D_CAMERA |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/tr.md)
 
