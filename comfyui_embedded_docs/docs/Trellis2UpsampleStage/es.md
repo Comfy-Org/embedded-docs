@@ -22,7 +22,7 @@ Este nodo escala un latente de forma de resolución 512 a coordenadas dispersas 
 
 ## Uso de un latente de forma de resolución 64
 
-Cuatro bloques de escalado convierten un latente de estructura de resolución 32 en una rejilla de 512 y uno de resolución 64 en una rejilla de 1024. `Trellis2UpsampleStage` usa una escala de coordenadas fija de 512; con una rejilla de 1024, esto puede cuantizar mal las coordenadas y dañar la malla.
+El decodificador de estructura proporciona una rejilla de vóxeles de resolución 32 o 64. `Trellis2ShapeStage` usa esa rejilla para preparar la primera pasada de muestreo de forma. `Trellis2UpsampleStage` aplica cuatro bloques de escalado al latente de forma generado por el primer muestreador, dando una rejilla de 512 a partir de una resolución de 32 o una de 1024 a partir de una resolución de 64. El nodo usa una escala de coordenadas fija de 512; con una rejilla de 1024, esto puede cuantizar mal las coordenadas y dañar la malla.
 
 En un flujo de resolución 64, omita `Trellis2UpsampleStage` y la segunda pasada de muestreo de forma. Conecte la salida LATENT del primer muestreador de la etapa de forma a `VaeDecodeShapeTrellis.samples` y el VAE de TRELLIS.2 adecuado a `VaeDecodeShapeTrellis.vae`. Omitir el escalado puede cambiar el resultado. La decodificación directa aún puede producir una malla muy densa; decímela si es necesario antes de operaciones que consuman mucha memoria. Las pruebas limitadas a la geometría no demuestran que funcionen la generación de texturas, el procesamiento UV o el horneado en 4K. No se ha demostrado que la discrepancia de coordenadas sea la única causa del error de falta de memoria (OOM) comunicado.
 

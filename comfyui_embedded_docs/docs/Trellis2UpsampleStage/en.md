@@ -22,7 +22,7 @@ This node upscales a 512-resolution shape latent into high-resolution sparse coo
 
 ## Using a 64-resolution shape latent
 
-Four upsampling blocks turn a 32-resolution structure latent into a 512-grid and a 64-resolution structure latent into a 1024-grid. `Trellis2UpsampleStage` uses a fixed coordinate scale of 512; with a 1024-grid, this can quantize coordinates incorrectly and corrupt the mesh.
+The structure decoder supplies a voxel grid at resolution 32 or 64. `Trellis2ShapeStage` uses that grid to prepare the first shape-sampling pass. `Trellis2UpsampleStage` applies four upsampling blocks to the shape latent produced by that first sampler, yielding a 512-grid from resolution 32 or a 1024-grid from resolution 64. The node uses a fixed coordinate scale of 512; on the 1024-grid, this can quantize coordinates incorrectly and corrupt the mesh.
 
 For a 64-resolution workflow, bypass `Trellis2UpsampleStage` and the second shape-sampling pass. Connect the first shape-stage sampler's LATENT output to `VaeDecodeShapeTrellis.samples` and the appropriate TRELLIS.2 VAE to `VaeDecodeShapeTrellis.vae`. Skipping upsampling can change the output. Direct decoding can still produce an extremely dense mesh; decimate it if necessary before memory-intensive operations. Geometry-only testing does not establish successful texture generation, UV processing, or 4K baking. The coordinate mismatch has not been established as the sole cause of the reported out-of-memory error (OOM).
 

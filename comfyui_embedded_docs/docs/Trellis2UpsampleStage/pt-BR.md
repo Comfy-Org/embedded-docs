@@ -22,7 +22,7 @@ Este nó faz upscale de um latent de forma com resolução 512 para coordenadas 
 
 ## Uso de um latente de forma com resolução 64
 
-Quatro blocos de upsampling transformam um latente de estrutura de resolução 32 em uma grade de 512 e um de resolução 64 em uma grade de 1024. `Trellis2UpsampleStage` usa uma escala fixa de coordenadas de 512; numa grade de 1024, isso pode quantizar as coordenadas incorretamente e corromper a malha.
+O decodificador de estrutura fornece uma grade de voxels com resolução 32 ou 64. `Trellis2ShapeStage` usa essa grade para preparar a primeira etapa de amostragem da forma. `Trellis2UpsampleStage` aplica quatro blocos de upsampling ao latente de forma produzido pelo primeiro amostrador, gerando uma grade de 512 a partir da resolução 32 ou de 1024 a partir da resolução 64. O nó usa uma escala fixa de coordenadas de 512; numa grade de 1024, isso pode quantizar as coordenadas incorretamente e corromper a malha.
 
 Em um fluxo com resolução 64, pule `Trellis2UpsampleStage` e a segunda etapa de amostragem da forma. Conecte a saída LATENT do primeiro amostrador de forma a `VaeDecodeShapeTrellis.samples` e o VAE TRELLIS.2 apropriado a `VaeDecodeShapeTrellis.vae`. Pular o upsampling pode alterar o resultado. A decodificação direta ainda pode gerar uma malha muito densa; reduza seus polígonos se necessário antes das operações que exigem muita memória. Testes apenas de geometria não validam a geração de texturas, o processamento UV ou o baking em 4K. A diferença de escala não foi comprovada como a única causa do erro de falta de memória (OOM) relatado.
 

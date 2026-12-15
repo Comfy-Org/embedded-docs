@@ -22,7 +22,7 @@ Dieser Node skaliert ein Shape-Latent mit 512-Auflösung in hochauflösende Spar
 
 ## Verwendung eines Form-Latents mit Auflösung 64
 
-Vier Upsampling-Blöcke erzeugen aus einem Struktur-Latent mit Auflösung 32 ein 512er-Raster und aus einem mit Auflösung 64 ein 1024er-Raster. `Trellis2UpsampleStage` verwendet eine feste Koordinatenskala von 512. Beim 1024er-Raster kann dies die Koordinaten falsch quantisieren und das Mesh beschädigen.
+Der Strukturdecoder liefert ein Voxelraster mit Auflösung 32 oder 64. `Trellis2ShapeStage` verwendet dieses Raster, um den ersten Form-Sampling-Durchlauf vorzubereiten. `Trellis2UpsampleStage` wendet vier Upsampling-Blöcke auf das Form-Latent aus diesem ersten Sampler an. So entsteht bei Auflösung 32 ein 512er-Raster und bei Auflösung 64 ein 1024er-Raster. Der Knoten verwendet eine feste Koordinatenskala von 512. Beim 1024er-Raster kann dies die Koordinaten falsch quantisieren und das Mesh beschädigen.
 
 Überspringen Sie bei einem Workflow mit Auflösung 64 `Trellis2UpsampleStage` und den zweiten Form-Sampling-Durchlauf. Verbinden Sie den LATENT-Ausgang des ersten Form-Samplers mit `VaeDecodeShapeTrellis.samples` und den passenden TRELLIS.2-VAE mit `VaeDecodeShapeTrellis.vae`. Das Überspringen des Upsamplings kann das Ergebnis verändern. Direktes Dekodieren kann weiterhin ein sehr dichtes Mesh erzeugen. Reduzieren Sie es bei Bedarf vor speicherintensiven Operationen. Reine Geometrietests belegen weder Texturerzeugung noch UV-Verarbeitung oder 4K-Baking. Die abweichenden Koordinatenskalen sind nicht als alleinige Ursache des gemeldeten Speichermangels (OOM) nachgewiesen.
 

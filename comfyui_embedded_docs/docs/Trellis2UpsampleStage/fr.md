@@ -22,7 +22,7 @@ Ce nœud suréchantillonne un latent de forme en résolution 512 en coordonnées
 
 ## Utilisation d’un latent de forme de résolution 64
 
-Quatre blocs de suréchantillonnage transforment un latent de structure de résolution 32 en une grille de 512 et un latent de résolution 64 en une grille de 1024. `Trellis2UpsampleStage` utilise une échelle de coordonnées fixe de 512 : sur une grille de 1024, la quantification peut être incorrecte et endommager le maillage.
+Le décodeur de structure fournit une grille de voxels de résolution 32 ou 64. `Trellis2ShapeStage` utilise cette grille pour préparer la première passe d’échantillonnage de forme. `Trellis2UpsampleStage` applique quatre blocs de suréchantillonnage au latent de forme produit par le premier échantillonneur, ce qui donne une grille de 512 à partir d’une résolution de 32 ou une grille de 1024 à partir d’une résolution de 64. Le nœud utilise une échelle de coordonnées fixe de 512 : sur la grille de 1024, la quantification peut être incorrecte et endommager le maillage.
 
 Dans un flux de travail de résolution 64, contournez `Trellis2UpsampleStage` et la seconde passe d’échantillonnage de forme. Reliez la sortie LATENT du premier échantillonneur de forme à `VaeDecodeShapeTrellis.samples` et le VAE TRELLIS.2 approprié à `VaeDecodeShapeTrellis.vae`. Omettre le suréchantillonnage peut modifier le résultat. Le décodage direct peut néanmoins produire un maillage très dense ; simplifiez-le au besoin avant toute opération gourmande en mémoire. Les essais limités à la géométrie ne valident ni la génération de textures, ni le traitement UV, ni le baking 4K. Il n’est pas établi que l’écart d’échelle soit l’unique cause du manque de mémoire (OOM) signalé.
 

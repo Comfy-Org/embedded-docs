@@ -22,7 +22,7 @@ Bu düğüm, 512 çözünürlüklü bir şekil latentini yüksek çözünürlük
 
 ## 64 çözünürlüklü şekil latentinin kullanımı
 
-Dört yukarı örnekleme bloğu, 32 çözünürlüklü yapı latentinden 512’lik, 64 çözünürlüklü yapı latentinden ise 1024’lük bir ızgara oluşturur. `Trellis2UpsampleStage` koordinat ölçeğini 512’de sabit tutar; bu, 1024’lük ızgarada hatalı koordinat nicemlemesine ve ağın bozulmasına yol açabilir.
+Yapı kod çözücüsü 32 veya 64 çözünürlüklü bir voksel ızgarası sağlar. `Trellis2ShapeStage` bu ızgarayı ilk şekil örnekleme geçişini hazırlamak için kullanır. `Trellis2UpsampleStage`, ilk örnekleyicinin ürettiği şekil latentine dört yukarı örnekleme bloğu uygular; 32 çözünürlükten 512’lik, 64 çözünürlükten ise 1024’lük bir ızgara elde edilir. Düğüm koordinat ölçeğini 512’de sabit tutar; bu, 1024’lük ızgarada hatalı koordinat nicemlemesine ve ağın bozulmasına yol açabilir.
 
 64 çözünürlüklü iş akışında `Trellis2UpsampleStage` düğümünü ve ikinci şekil örnekleme geçişini atlayın. İlk şekil örnekleyicisinin LATENT çıkışını `VaeDecodeShapeTrellis.samples` girişine, uygun TRELLIS.2 VAE’yi ise `VaeDecodeShapeTrellis.vae` girişine bağlayın. Yukarı örneklemeyi atlamak sonucu değiştirebilir. Doğrudan çözümleme yine çok yoğun bir ağ üretebilir; yoğun bellek kullanan işlemlerden önce gerekirse poligon sayısını azaltın. Yalnızca geometri testi, doku üretiminin, UV işlemenin veya 4K bake işleminin başarılı olduğunu göstermez. Koordinat ölçeği uyuşmazlığının bildirilen bellek yetersizliği (OOM) hatasının tek nedeni olduğu kanıtlanmamıştır.
 
