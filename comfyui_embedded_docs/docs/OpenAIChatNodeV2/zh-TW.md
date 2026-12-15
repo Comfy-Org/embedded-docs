@@ -6,7 +6,7 @@
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `model` | 用於產生回應的模型。每個模型會提供其支援的 `reasoning_effort` 等級（預設：`"gpt-6.2-sol"`）。 | DYNAMIC_COMBO | 是 | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | 用於產生回應的模型。每個模型會提供其支援的 `reasoning_effort` 等級（預設：`"gpt-6.2-sol"`）。 | DYNAMIC_COMBO | 是 | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | 提供給模型的文字輸入（預設：空字串）。 | STRING | 是 | - |
 | `images` | 可擴充插槽：連接 1 至 16 個項目（`image_1`、`image_2`、...）。可選的一或多張影像，用作模型的上下文。 每個插槽可接收一個批次，批次中的每張影像都會傳送。 | IMAGE | 否 | 0 至 16 個影像輸入 |
 | `files` | 可選的一或多個檔案，用作模型的上下文。接受來自 OpenAI ChatGPT Input Files 節點的輸入。 | OPENAI_INPUT_FILES | 否 | - |
@@ -17,7 +17,7 @@
 
 ### 各模型的推理強度等級
 
-- `gpt-6.2-sol`、`gpt-6.2-astra`、`gpt-6-astra`、`gpt-6.1-sol`：`"low"`、`"medium"`、`"high"`、`"xhigh"`、`"max"`，預設 `"medium"`。
+- `gpt-6.2-sol`、`gpt-6.3-astra`、`gpt-6.2-astra`、`gpt-6-astra`、`gpt-6.1-sol`：`"low"`、`"medium"`、`"high"`、`"xhigh"`、`"max"`，預設 `"medium"`。
 - `gpt-6.1-terra`、`gpt-6-sol`、`gpt-6-luna`、`gpt-5.6-sol`、`gpt-5.6-terra`、`gpt-5.6-luna`：`"none"`、`"low"`、`"medium"`、`"high"`、`"xhigh"`、`"max"`，預設 `"medium"`。
 - `gpt-5.5-pro`：`"medium"`、`"high"`、`"xhigh"`，預設 `"high"`。
 - `gpt-5.5`：`"none"`、`"low"`、`"medium"`、`"high"`、`"xhigh"`，預設 `"medium"`。
@@ -38,4 +38,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`

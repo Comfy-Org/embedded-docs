@@ -6,7 +6,7 @@
 
 | پارامتر | توضیحات | نوع داده | الزامی | محدوده |
 |-----------|-------------|-----------|----------|-------|
-| `model` | مدلی که برای تولید پاسخ استفاده می‌شود. هر مدل سطوح `reasoning_effort` را که پشتیبانی می‌کند نمایش می‌دهد (پیش‌فرض: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | بله | `"gpt-6.2-sol"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
+| `model` | مدلی که برای تولید پاسخ استفاده می‌شود. هر مدل سطوح `reasoning_effort` را که پشتیبانی می‌کند نمایش می‌دهد (پیش‌فرض: `"gpt-6.2-sol"`). | DYNAMIC_COMBO | بله | `"gpt-6.2-sol"`<br>`"gpt-6.3-astra"`<br>`"gpt-6.2-astra"`<br>`"gpt-6-astra"`<br>`"gpt-6.1-sol"`<br>`"gpt-6.1-terra"`<br>`"gpt-6-sol"`<br>`"gpt-6-luna"`<br>`"gpt-5.6-sol"`<br>`"gpt-5.6-terra"`<br>`"gpt-5.6-luna"`<br>`"gpt-5.5-pro"`<br>`"gpt-5.5"` |
 | `prompt` | ورودی متنی به مدل (پیش‌فرض: رشته خالی). | STRING | بله | - |
 | `images` | جایگاه قابل‌افزایش: 1..16 مورد را متصل کنید (`image_1`، `image_2`، ...). تصویر(های) اختیاری که به‌عنوان زمینه برای مدل استفاده می‌شود. هر جایگاه می‌تواند یک batch دریافت کند و هر تصویر در آن batch ارسال می‌شود. | IMAGE | خیر | 0 تا 16 ورودی تصویر |
 | `files` | فایل(های) اختیاری که به‌عنوان زمینه برای مدل استفاده می‌شود. ورودی‌هایی را از گره OpenAI ChatGPT Input Files می‌پذیرد. | OPENAI_INPUT_FILES | خیر | - |
@@ -17,7 +17,7 @@
 
 ### سطوح تلاش استدلال برای هر مدل
 
-- `gpt-6.2-sol`، `gpt-6.2-astra`، `gpt-6-astra`، `gpt-6.1-sol`: `"low"`، `"medium"`، `"high"`، `"xhigh"`، `"max"`، پیش‌فرض `"medium"`.
+- `gpt-6.2-sol`، `gpt-6.3-astra`، `gpt-6.2-astra`، `gpt-6-astra`، `gpt-6.1-sol`: `"low"`، `"medium"`، `"high"`، `"xhigh"`، `"max"`، پیش‌فرض `"medium"`.
 - `gpt-6.1-terra`، `gpt-6-sol`، `gpt-6-luna`، `gpt-5.6-sol`، `gpt-5.6-terra`، `gpt-5.6-luna`: `"none"`، `"low"`، `"medium"`، `"high"`، `"xhigh"`، `"max"`، پیش‌فرض `"medium"`.
 - `gpt-5.5-pro`: `"medium"`، `"high"`، `"xhigh"`، پیش‌فرض `"high"`.
 - `gpt-5.5`: `"none"`، `"low"`، `"medium"`، `"high"`، `"xhigh"`، پیش‌فرض `"medium"`.
@@ -38,4 +38,4 @@
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/OpenAIChatNodeV2/fa.md)
 
 ---
-**Source fingerprint (SHA-256):** `129c13a6c7b76d142c0a23234ab5e707a1dd39a99055974277d46a39593aa7ba`
+**Source fingerprint (SHA-256):** `dcaa016f38707cafacfddd118c3fe617ea389b903e0bdc02e547e904250bf4d5`
