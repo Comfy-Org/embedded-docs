@@ -40,8 +40,8 @@ Bu düğüm, Comfy API aracılığıyla Google'ın Gemini Nano Banana 3 modeliyl
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `images` | Oluşturulan veya düzenlenen görüntü ya da görüntüler. Aynı boyuttaki görüntüler tek bir toplu iş olarak çıkar; boyutlar farklı olduğunda her görüntü ayrı ayrı çıkar ve sonraki düğümler her görüntü için bir kez çalışır. | IMAGE |
-| `text` | Model tarafından döndürülen metin. Örneğin `response_modalities` `IMAGE` olarak ayarlandığında olduğu gibi, metin döndürülmediğinde boştur. | STRING |
+| `görüntüler` | Oluşturulan veya düzenlenen görüntü ya da görüntüler. Aynı boyuttaki görüntüler tek bir toplu iş olarak çıkar; boyutlar farklı olduğunda her görüntü ayrı ayrı çıkar ve sonraki düğümler her görüntü için bir kez çalışır. | IMAGE |
+| `metin` | Model tarafından döndürülen metin. Örneğin `response_modalities` `IMAGE` olarak ayarlandığında olduğu gibi, metin döndürülmediğinde boştur. | STRING |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/tr.md)
 

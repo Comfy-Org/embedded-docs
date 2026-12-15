@@ -40,8 +40,8 @@ Este nó gera ou edita imagens com o modelo Gemini Nano Banana 3 do Google por m
 
 | Nome de saída | Descrição | Tipo de dados |
 |-------------|-------------|-----------|
-| `images` | A imagem ou imagens geradas ou editadas. Imagens do mesmo tamanho saem como um único lote; quando os tamanhos diferem, cada imagem sai separadamente e os próximos nós são executados uma vez por imagem. | IMAGE |
-| `text` | Texto retornado pelo modelo. Vazio quando nenhum texto é retornado, como quando `response_modalities` está definido como `IMAGE`. | STRING |
+| `imagens` | A imagem ou imagens geradas ou editadas. Imagens do mesmo tamanho saem como um único lote; quando os tamanhos diferem, cada imagem sai separadamente e os próximos nós são executados uma vez por imagem. | IMAGE |
+| `texto` | Texto retornado pelo modelo. Vazio quando nenhum texto é retornado, como quando `response_modalities` está definido como `IMAGE`. | STRING |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/pt-BR.md)
 

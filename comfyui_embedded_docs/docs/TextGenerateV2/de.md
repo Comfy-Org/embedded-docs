@@ -41,8 +41,8 @@ Der Generate Text Node verwendet ein CLIP-Modell, um aus einem Prompt Text zu er
 
 | Ausgabename | Beschreibung | Datentyp |
 | --- | --- | --- |
-| `generated_text` | Der vom Modell generierte Text, wobei ein etwaiger Reasoning-Block in die Ausgabe `thinking` abgetrennt wird. | STRING |
-| `thinking` | Der vom Modell erzeugte Reasoning-Block mit entferntem öffnendem `<think>`-Tag. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat. | STRING |
+| `Generierter Text` | Der vom Modell generierte Text, wobei ein etwaiger Reasoning-Block in die Ausgabe `thinking` abgetrennt wird. | STRING |
+| `Denken` | Der vom Modell erzeugte Reasoning-Block mit entferntem öffnendem `<think>`-Tag. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat. | STRING |
 | `model_state` | Eine Kopie des Eingabestatus, erweitert um diesen Turn; die Eingabe bleibt unverändert. | MODEL_STATE |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/de.md)

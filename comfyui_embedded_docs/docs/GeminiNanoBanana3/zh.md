@@ -40,8 +40,8 @@
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `images` | 生成或编辑后的图像（一张或多张）。相同尺寸的图像作为一批输出；当尺寸不同时，每张图像分别输出，后续节点对每张图像运行一次。 | IMAGE |
-| `text` | 模型返回的文本。未返回文本时为空，例如当 `response_modalities` 设置为 `IMAGE` 时。 | STRING |
+| `图像` | 生成或编辑后的图像（一张或多张）。相同尺寸的图像作为一批输出；当尺寸不同时，每张图像分别输出，后续节点对每张图像运行一次。 | IMAGE |
+| `文本` | 模型返回的文本。未返回文本时为空，例如当 `response_modalities` 设置为 `IMAGE` 时。 | STRING |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/zh.md)
 

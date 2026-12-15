@@ -41,7 +41,7 @@ Ce nœud génère ou modifie des images avec le modèle Gemini Nano Banana 3 de 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
 | `images` | L'image ou les images générées ou modifiées. Les images de même taille sortent en un seul lot ; lorsque les tailles diffèrent, chaque image sort séparément et les nœuds suivants s'exécutent une fois par image. | IMAGE |
-| `text` | Texte renvoyé par le modèle. Vide lorsqu'aucun texte n'est renvoyé, par exemple lorsque `response_modalities` est défini sur `IMAGE`. | STRING |
+| `texte` | Texte renvoyé par le modèle. Vide lorsqu'aucun texte n'est renvoyé, par exemple lorsque `response_modalities` est défini sur `IMAGE`. | STRING |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/fr.md)
 

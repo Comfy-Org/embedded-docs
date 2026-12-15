@@ -41,8 +41,8 @@ El nodo Generate Text usa un modelo CLIP para producir texto a partir de un prom
 
 | Nombre de salida | Descripción | Tipo de datos |
 | --- | --- | --- |
-| `generated_text` | El texto que generó el modelo, con cualquier bloque de razonamiento separado en la salida `thinking`. | STRING |
-| `thinking` | El bloque de razonamiento que produjo el modelo, con la etiqueta de apertura `<think>` eliminada. Vacío cuando el modelo no produjo ningún bloque de razonamiento. | STRING |
+| `texto generado` | El texto que generó el modelo, con cualquier bloque de razonamiento separado en la salida `thinking`. | STRING |
+| `razonamiento` | El bloque de razonamiento que produjo el modelo, con la etiqueta de apertura `<think>` eliminada. Vacío cuando el modelo no produjo ningún bloque de razonamiento. | STRING |
 | `model_state` | Una copia del estado de entrada ampliada con este turno; la entrada se deja tal como estaba. | MODEL_STATE |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/es.md)

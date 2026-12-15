@@ -40,8 +40,8 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `images` | 產生或編輯後的影像（可能為一張或多張）。相同尺寸的影像會以單一批次輸出；尺寸不同時，每張影像會分別輸出，且後續節點會針對每張影像執行一次。 | IMAGE |
-| `text` | 模型傳回的文字。未傳回文字時為空，例如將 `response_modalities` 設為 `IMAGE` 時。 | STRING |
+| `影像` | 產生或編輯後的影像（可能為一張或多張）。相同尺寸的影像會以單一批次輸出；尺寸不同時，每張影像會分別輸出，且後續節點會針對每張影像執行一次。 | IMAGE |
+| `文字` | 模型傳回的文字。未傳回文字時為空，例如將 `response_modalities` 設為 `IMAGE` 時。 | STRING |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/zh-TW.md)
 

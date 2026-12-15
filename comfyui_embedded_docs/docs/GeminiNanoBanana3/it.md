@@ -40,8 +40,8 @@ Questo nodo genera o modifica immagini con il modello Gemini Nano Banana 3 di Go
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|-----------|
-| `images` | L'immagine o le immagini generate o modificate. Le immagini della stessa dimensione vengono restituite in un unico batch; quando le dimensioni differiscono, ciascuna immagine viene restituita separatamente e i nodi successivi vengono eseguiti una volta per immagine. | IMAGE |
-| `text` | Testo restituito dal modello. Vuoto quando non viene restituito testo, ad esempio quando `response_modalities` è impostato su `IMAGE`. | STRING |
+| `immagini` | L'immagine o le immagini generate o modificate. Le immagini della stessa dimensione vengono restituite in un unico batch; quando le dimensioni differiscono, ciascuna immagine viene restituita separatamente e i nodi successivi vengono eseguiti una volta per immagine. | IMAGE |
+| `testo` | Testo restituito dal modello. Vuoto quando non viene restituito testo, ad esempio quando `response_modalities` è impostato su `IMAGE`. | STRING |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/it.md)
 

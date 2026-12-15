@@ -41,9 +41,9 @@ Generate Text ノードは CLIP モデルを使用して、プロンプトから
 
 | 出力名 | 説明 | データ型 |
 | --- | --- | --- |
-| `generated_text` | モデルが生成したテキストです。推論ブロックがある場合は `thinking` 出力に分離されます。 | STRING |
-| `thinking` | モデルが生成した推論ブロックです。開始タグ `<think>` は除去されています。モデルが推論ブロックを生成しなかった場合は空です。 | STRING |
-| `model_state` | 今回のターンで拡張された入力状態のコピーです。入力自体は変更されません。 | MODEL_STATE |
+| `生成テキスト` | モデルが生成したテキストです。推論ブロックがある場合は `thinking` 出力に分離されます。 | STRING |
+| `思考` | モデルが生成した推論ブロックです。開始タグ `<think>` は除去されています。モデルが推論ブロックを生成しなかった場合は空です。 | STRING |
+| `モデル状態` | 今回のターンで拡張された入力状態のコピーです。入力自体は変更されません。 | MODEL_STATE |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/ja.md)
 

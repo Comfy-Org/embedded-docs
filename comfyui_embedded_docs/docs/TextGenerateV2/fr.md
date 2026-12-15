@@ -41,9 +41,9 @@ Le nœud Generate Text utilise un modèle CLIP pour produire du texte à partir 
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `generated_text` | Le texte généré par le modèle, avec tout bloc de raisonnement séparé dans la sortie `thinking`. | STRING |
-| `thinking` | Le bloc de raisonnement produit par le modèle, avec la balise d'ouverture `<think>` supprimée. Vide lorsque le modèle n'a produit aucun bloc de raisonnement. | STRING |
-| `model_state` | Une copie de l'état d'entrée étendue par ce tour ; l'entrée reste telle qu'elle était. | MODEL_STATE |
+| `texte généré` | Le texte généré par le modèle, avec tout bloc de raisonnement séparé dans la sortie `thinking`. | STRING |
+| `réflexion` | Le bloc de raisonnement produit par le modèle, avec la balise d'ouverture `<think>` supprimée. Vide lorsque le modèle n'a produit aucun bloc de raisonnement. | STRING |
+| `état du modèle` | Une copie de l'état d'entrée étendue par ce tour ; l'entrée reste telle qu'elle était. | MODEL_STATE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/fr.md)
 

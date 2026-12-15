@@ -41,8 +41,8 @@ O nó Generate Text usa um modelo CLIP para produzir texto a partir de um prompt
 
 | Nome da Saída | Descrição | Tipo de Dados |
 | --- | --- | --- |
-| `generated_text` | O texto que o modelo gerou, com qualquer bloco de raciocínio separado na saída `thinking`. | STRING |
-| `thinking` | O bloco de raciocínio que o modelo produziu, com a tag de abertura `<think>` removida. Vazio quando o modelo não produziu bloco de raciocínio. | STRING |
+| `texto_gerado` | O texto que o modelo gerou, com qualquer bloco de raciocínio separado na saída `thinking`. | STRING |
+| `raciocínio` | O bloco de raciocínio que o modelo produziu, com a tag de abertura `<think>` removida. Vazio quando o modelo não produziu bloco de raciocínio. | STRING |
 | `model_state` | Uma cópia do estado de entrada estendida por este turno; a entrada permanece como estava. | MODEL_STATE |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/pt-BR.md)

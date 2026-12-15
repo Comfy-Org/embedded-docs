@@ -41,8 +41,8 @@ The Generate Text düğümü, bir istemden metin üretmek için CLIP modeli kull
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `generated_text` | Modelin oluşturduğu metin; varsa akıl yürütme bloğu `thinking` çıktısına ayrılmıştır. | STRING |
-| `thinking` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi kaldırılmıştır. Model bir akıl yürütme bloğu üretmediğinde boştur. | STRING |
+| `Oluşturulan metin` | Modelin oluşturduğu metin; varsa akıl yürütme bloğu `thinking` çıktısına ayrılmıştır. | STRING |
+| `Düşünme` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi kaldırılmıştır. Model bir akıl yürütme bloğu üretmediğinde boştur. | STRING |
 | `model_state` | Bu tur ile genişletilmiş girdi durumunun bir kopyası; girdi olduğu gibi bırakılır. | MODEL_STATE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/tr.md)

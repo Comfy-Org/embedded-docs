@@ -40,8 +40,8 @@ Dieser Node erzeugt oder bearbeitet Bilder mit Googles Gemini Nano Banana 3-Mode
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `images` | Das erzeugte oder bearbeitete Bild bzw. die Bilder. Bilder gleicher Größe werden als ein Batch ausgegeben; wenn die Größen abweichen, wird jedes Bild separat ausgegeben und die nachfolgenden Nodes laufen einmal pro Bild. | IMAGE |
-| `text` | Vom Modell zurückgegebener Text. Leer, wenn kein Text zurückgegeben wird, beispielsweise wenn `response_modalities` auf `IMAGE` gesetzt ist. | STRING |
+| `Bilder` | Das erzeugte oder bearbeitete Bild bzw. die Bilder. Bilder gleicher Größe werden als ein Batch ausgegeben; wenn die Größen abweichen, wird jedes Bild separat ausgegeben und die nachfolgenden Nodes laufen einmal pro Bild. | IMAGE |
+| `Text` | Vom Modell zurückgegebener Text. Leer, wenn kein Text zurückgegeben wird, beispielsweise wenn `response_modalities` auf `IMAGE` gesetzt ist. | STRING |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiNanoBanana3/de.md)
 

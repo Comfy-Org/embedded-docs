@@ -41,8 +41,8 @@ Generate Text 節點使用 CLIP 模型從提示詞產生文字。與較舊的單
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `generated_text` | 模型產生的文字，任何推理區塊會分離到 `thinking` 輸出中。 | STRING |
-| `thinking` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。當模型未產生推理區塊時為空。 | STRING |
+| `生成文字` | 模型產生的文字，任何推理區塊會分離到 `thinking` 輸出中。 | STRING |
+| `思考` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。當模型未產生推理區塊時為空。 | STRING |
 | `model_state` | 由此輪延伸的輸入狀態副本；輸入保持原樣。 | MODEL_STATE |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/zh-TW.md)
