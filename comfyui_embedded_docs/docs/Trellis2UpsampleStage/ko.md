@@ -1,32 +1,40 @@
 # Trellis2 업샘플 스테이지
 
-이 노드는 shape latent를 고해상도 희소 좌표로 업스케일하고, 대상 해상도에서 두 번째 shape-stage 샘플링 패스를 준비합니다. 생성 중 모델이 사용할 수 있도록 컨디셔닝에 스테이지별 메타데이터를 첨부합니다.
+이 노드는 목표 해상도에서 두 번째 형상 샘플링을 준비합니다. 첫 번째 샘플링에서 얻은 형상 잠재 표현을 바탕으로 희소 좌표 격자의 해상도를 높이고 컨디셔닝에 해당 단계의 메타데이터를 추가합니다.
 
 ## 입력
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
-| `positive` | 업샘플링 스테이지 shape 메타데이터가 첨부되는 positive 컨디셔닝입니다. | CONDITIONING | 예 | |
-| `negative` | 업샘플링 스테이지 shape 메타데이터가 첨부되는 negative 컨디셔닝입니다. | CONDITIONING | 예 | |
-| `shape_latent` | 첫 번째 shape-stage KSampler에서 출력된 shape latent입니다. | LATENT | 예 | |
-| `vae` | shape latent를 고해상도 희소 좌표로 디코딩하는 데 사용되는 Trellis2 VAE입니다. | VAE | 예 | |
-| `target_resolution` | 업샘플링된 shape의 복셀 해상도입니다. 높을수록 더 많은 디테일과 더 많은 VRAM을 사용합니다. 기본값: 1024. | INT | 예 | 1024 - 2048 (단계: 128) |
+| `positive` | 업샘플링 단계의 형상 메타데이터가 첨부되는 긍정 컨디셔닝입니다. | CONDITIONING | 예 | |
+| `negative` | 업샘플링 단계의 형상 메타데이터가 첨부되는 부정 컨디셔닝입니다. | CONDITIONING | 예 | |
+| `shape_latent` | 형상 단계에서 처음 사용한 `KSampler`의 LATENT 출력입니다. | LATENT | 예 | |
+| `vae` | 형상 잠재 표현을 희소 좌표로 디코딩하는 TRELLIS.2 형상용 VAE입니다. | VAE | 예 | |
+| `target_resolution` | 업샘플링한 형상의 복셀 해상도입니다. 값이 높을수록 더 세밀하게 표현할 수 있지만 VRAM 사용량도 늘어납니다. 기본값은 1024입니다. | INT | 예 | 1024 - 2048 (단계: 128) |
 
 ## 출력
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `positive` | 업샘플링 스테이지 shape 메타데이터가 첨부된 positive 컨디셔닝입니다. | CONDITIONING |
-| `negative` | 업샘플링 스테이지 shape 메타데이터가 첨부된 negative 컨디셔닝입니다. | CONDITIONING |
-| `latent` | 대상 해상도에서 두 번째 shape-stage 샘플링 패스를 위해 준비된 0으로 채워진 latent로, 업샘플링된 좌표, 샘플별 좌표 수, 좌표 해상도 메타데이터를 포함합니다. | LATENT |
+| `positive` | 업샘플링 단계의 형상 메타데이터가 첨부된 긍정 컨디셔닝입니다. | CONDITIONING |
+| `negative` | 업샘플링 단계의 형상 메타데이터가 첨부된 부정 컨디셔닝입니다. | CONDITIONING |
+| `latent` | 두 번째 형상 샘플링을 위해 0으로 초기화한 잠재 표현입니다. 양자화된 좌표, 샘플별 좌표 수, 격자의 명목 해상도가 포함됩니다. | LATENT |
 
-## 해상도 64의 형상 잠재 표현 사용
+## 구조 해상도가 64일 때의 우회 방법
 
-구조 디코더는 해상도 32 또는 64의 복셀 격자를 제공합니다. `Trellis2ShapeStage`는 이 격자로 첫 번째 형상 샘플링을 준비합니다. `Trellis2UpsampleStage`는 첫 번째 샘플러가 생성한 형상 잠재 표현에 업샘플링 블록 4개를 적용해, 해상도 32에서는 512 격자를, 해상도 64에서는 1024 격자를 생성합니다. 이 노드는 좌표 스케일을 512로 고정하므로 1024 격자에서는 좌표가 잘못 양자화되어 메시가 손상될 수 있습니다. 512와 1024는 중간 희소 좌표 격자의 크기이며, 반환되는 잠재 표현의 격자 크기가 아닙니다. ComfyUI v0.43.1에서 반환되는 잠재 표현에는 명목 좌표 격자 해상도가 `target_resolution // 16`으로 기록됩니다(예: 1024 → 64).
+`VaeDecodeStructureTrellis2`는 해상도가 32 또는 64인 복셀 격자를 생성합니다. `Trellis2ShapeStage`는 이 격자로 첫 번째 형상 샘플링을 준비합니다. `Trellis2UpsampleStage`는 이때 얻은 형상 잠재 표현에 업샘플링 블록 4개를 적용합니다. 블록마다 해상도가 두 배로 늘어나므로 중간 단계의 희소 좌표 격자 해상도는 32에서 512로, 또는 64에서 1024로 높아집니다.
 
-해상도 64 워크플로에서는 `Trellis2UpsampleStage`와 두 번째 형상 샘플링을 건너뜁니다. 첫 번째 형상 샘플러의 LATENT 출력을 `VaeDecodeShapeTrellis.samples`에, 적합한 TRELLIS.2 VAE를 `VaeDecodeShapeTrellis.vae`에 연결합니다. 업샘플링을 생략하면 결과가 달라질 수 있습니다. 직접 디코딩해도 메시가 매우 조밀할 수 있으므로 메모리를 많이 쓰는 작업 전에 필요에 따라 폴리곤을 줄이세요. 지오메트리만 테스트해서는 텍스처 생성, UV 처리, 4K 베이킹의 성공 여부를 확인할 수 없습니다. 이 좌표 스케일 불일치가 보고된 메모리 부족(OOM)의 유일한 원인인지는 확인되지 않았습니다.
+ComfyUI v0.43.1에서는 입력 좌표 스케일을 512로 고정해 좌표를 양자화합니다. 해상도가 1024인 격자에서는 좌표가 예상 범위를 벗어나 메시가 손상될 수 있습니다. 반환되는 잠재 표현에는 격자의 명목 해상도가 `target_resolution // 16`으로 기록됩니다(목표 해상도가 1024이면 64).
+
+1. `Trellis2UpsampleStage`와 두 번째 형상 샘플링을 건너뜁니다.
+2. 형상 단계에서 처음 사용한 `KSampler`의 LATENT 출력을 `VaeDecodeShapeTrellis.samples`에 직접 연결합니다.
+3. 동일한 TRELLIS.2 형상용 VAE를 `VaeDecodeStructureTrellis2.vae`와 `VaeDecodeShapeTrellis.vae`에 모두 연결합니다.
+
+업샘플링을 생략하면 결과가 달라질 수 있습니다. 직접 디코딩해도 매우 조밀한 메시가 생성될 수 있습니다. 필요하면 메모리를 많이 사용하는 작업 전에 폴리곤 수를 줄이세요.
+
+지오메트리만 테스트했습니다. 텍스처 생성, UV 처리, 4K 베이킹은 테스트하지 않았으며 이 과정에서 여전히 메모리가 부족할 수 있습니다. 보고된 메모리 부족(OOM) 오류가 좌표 스케일 불일치만으로 발생했다고 단정할 수는 없습니다.
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Trellis2UpsampleStage/ko.md)
 
 ---
-**Source fingerprint (SHA-256):** `0582579bfab487718d69789de508a5ec243d98a0e06ad7165c406154a64677d6`
+**Source fingerprint (SHA-256):** `3a5f762a069731d7cc18fe60de3e65ebed3248d55b609e8767b640c1c7e203b8`
