@@ -30,7 +30,7 @@ Dieser Node erzeugt oder bearbeitet Bilder mit Googles Gemini Nano Banana 3-Mode
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
 | `width` | Ausgabebreite in Pixeln. (Standard: 1536) | INT | Ja | 512 bis 5632 (Schritt 32) |
-| `height` | Ausgabebreite in Pixeln. (Standard: 1024) | INT | Ja | 512 bis 5632 (Schritt 32) |
+| `height` | Ausgabehöhe in Pixeln. (Standard: 1024) | INT | Ja | 512 bis 5632 (Schritt 32) |
 
 **Hinweis:** Bei der Auflösung `custom` darf Breite × Höhe 2048 × 2048 Pixel nicht überschreiten, und das Seitenverhältnis darf 8:1 nicht überschreiten. Größen, die eine dieser Grenzen überschreiten, lösen einen Fehler aus.
 
