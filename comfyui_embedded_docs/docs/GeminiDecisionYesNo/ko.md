@@ -6,9 +6,9 @@
 
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 |-----------|-------------|-----------|----------|-------|
-| `모델` | 사용할 모델입니다(기본값: `"gemini-decision-1"`). | COMBO | 예 | `"gemini-decision-1"` |
+| `모델` | 사용할 모델입니다(기본값: `"gemini-decision-2"`). | COMBO | 예 | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `질문` | 연결된 대상에 대해 묻는 예/아니요 질문이며, 최대 5000자입니다. 「예」에 해당하는 경우에 수행할 작업이 되도록 질문하세요(기본값: "Is there a person in the image?"). | STRING | 예 | 1~5000자 |
-| `임곗값` | `result`가 true가 되는 "yes"의 확률 임계값입니다. 명확한 yes 답변은 약 0.85~0.92의 점수를 받으므로, 0.9 이상으로 설정하면 그러한 답변을 많이 거부합니다(기본값: 0.5). | FLOAT | 예 | 0.01 ~ 0.99 (단계: 0.01) |
+| `임곗값` | `result`가 true가 되는 "yes"의 확률 임계값입니다. 명확한 yes 답변은 gemini-decision-2에서 약 0.97~0.99, gemini-decision-1에서 약 0.85~0.92의 점수를 받습니다(기본값: 0.5). | FLOAT | 예 | 0.01 ~ 0.99 (단계: 0.01) |
 | `이미지` | 질문할 이미지로, 확장 가능한 슬롯(`image_1` ... `image_16`)에 걸쳐 최대 16개까지 지정할 수 있습니다. 배치된 이미지는 이미지마다 한 번씩 집계됩니다. | IMAGE | 아니요 | 최대 16개 이미지 |
 | `오디오` | 질문할 오디오 클립입니다. | AUDIO | 아니요 | - |
 | `비디오` | 질문할 비디오 클립입니다. | VIDEO | 아니요 | - |
@@ -27,4 +27,4 @@
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/ko.md)
 
 ---
-**Source fingerprint (SHA-256):** `0339031baf5648609b82526bed97ce8744986878bcbb706dcd3aa79a7370d83f`
+**Source fingerprint (SHA-256):** `6404025d0fa3a3fb12a95c4c64c47b7631585c67586bed598d61923ef7be45c2`

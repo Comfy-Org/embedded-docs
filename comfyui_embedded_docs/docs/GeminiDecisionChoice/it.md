@@ -6,7 +6,7 @@ Scegli una delle tue opzioni per il testo, le immagini, l'audio o il video che c
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `modello` | Modello da utilizzare (predefinito: `"gemini-decision-1"`). | COMBO | Sì | `"gemini-decision-1"` |
+| `modello` | Modello da utilizzare (predefinito: `"gemini-decision-2"`). | COMBO | Sì | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `domanda` | La domanda a cui rispondono le opzioni, fino a 5000 caratteri (predefinito: "What style is the image?"). | STRING | Sì | 1 a 5000 caratteri |
 | `opzioni` | Un'opzione per riga, usata esattamente come digitata, fino a 128 caratteri ciascuna. Aggiungi un'opzione come `other` per input che non rientrano in nessuna di esse (predefinito: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Sì | 2 a 255 opzioni |
 | `immagini` | Immagini da classificare, fino a 16 tramite gli slot espandibili (`image_1` ... `image_16`). Un'immagine in batch conta una volta per immagine. | IMAGE | No | Fino a 16 immagini |
@@ -27,4 +27,4 @@ Fornisci almeno 2 e al massimo 255 opzioni e non elencarne nessuna due volte; in
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `200c63a9197cd95ba0a21da88c5f3117014b37b0651541094a775219381afe43`
+**Source fingerprint (SHA-256):** `4cc3e94ad826f54783241aa4cd85f20428c51e8ab8def7b4bcbc707d437b91a8`

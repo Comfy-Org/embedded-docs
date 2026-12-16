@@ -6,9 +6,9 @@ Faça uma pergunta de sim/não sobre o texto, imagens, áudio ou vídeo que voc�
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `modelo` | Modelo a usar (padrão: `"gemini-decision-1"`). | COMBO | Sim | `"gemini-decision-1"` |
+| `modelo` | Modelo a usar (padrão: `"gemini-decision-2"`). | COMBO | Sim | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `pergunta` | A pergunta de sim/não sobre o que está conectado, com até 5000 caracteres. Faça a pergunta de modo que "sim" seja o caso sobre o qual você age (padrão: "Is there a person in the image?"). | STRING | Sim | 1 a 5000 caracteres |
-| `limiar` | Probabilidade de "sim" na qual `result` se torna True. Respostas claras de "sim" têm pontuação de cerca de 0.85 a 0.92, então 0.9 ou mais rejeita muitas delas (padrão: 0.5). | FLOAT | Sim | 0.01 a 0.99 (passo 0.01) |
+| `limiar` | Probabilidade de "sim" na qual `result` se torna True. Respostas claras de "sim" têm pontuação de cerca de 0.97 a 0.99 com gemini-decision-2 e de cerca de 0.85 a 0.92 com gemini-decision-1 (padrão: 0.5). | FLOAT | Sim | 0.01 a 0.99 (passo 0.01) |
 | `imagens` | Imagens sobre as quais perguntar, até 16 nos slots expansíveis (`image_1` ... `image_16`). Uma imagem em lote é contada uma vez por imagem. | IMAGE | Não | Até 16 imagens |
 | `áudio` | Clipe de áudio sobre o qual perguntar. | AUDIO | Não | - |
 | `vídeo` | Clipe de vídeo sobre o qual perguntar. | VIDEO | Não | - |
@@ -27,4 +27,4 @@ Conecte pelo menos um de `text`, `images`, `audio` ou `video`; o nó gera um err
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `0339031baf5648609b82526bed97ce8744986878bcbb706dcd3aa79a7370d83f`
+**Source fingerprint (SHA-256):** `6404025d0fa3a3fb12a95c4c64c47b7631585c67586bed598d61923ef7be45c2`

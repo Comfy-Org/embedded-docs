@@ -6,9 +6,9 @@
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `模型` | 要使用的模型（預設：`"gemini-decision-1"`）。 | COMBO | 是 | `"gemini-decision-1"` |
+| `模型` | 要使用的模型（預設：`"gemini-decision-2"`）。 | COMBO | 是 | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `問題` | 關於所連接內容的是非題，最多 5000 個字元。請將問題設計成「yes」代表您要採取行動的情況（預設："Is there a person in the image?"）。 | STRING | 是 | 1 至 5000 個字元 |
-| `閾值` | 當「yes」的機率達到此值時，`result` 會變為 True。明確的「yes」答案分數約為 0.85 至 0.92，因此 0.9 以上會拒絕其中許多答案（預設：0.5）。 | FLOAT | 是 | 0.01 至 0.99（步進值：0.01） |
+| `閾值` | 當「yes」的機率達到此值時，`result` 會變為 True。使用 gemini-decision-2 時明確的「yes」答案分數約為 0.97 至 0.99，使用 gemini-decision-1 時約為 0.85 至 0.92（預設：0.5）。 | FLOAT | 是 | 0.01 至 0.99（步進值：0.01） |
 | `影像` | 要提問的影像，最多可在可擴充插槽（`image_1` ... `image_16`）中提供 16 張。批次影像中的每一張影像各計為一次。 | IMAGE | 否 | 最多 16 張影像 |
 | `音訊` | 要提問的音訊片段。 | AUDIO | 否 | - |
 | `影片` | 要提問的影片片段。 | VIDEO | 否 | - |
@@ -27,4 +27,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `0339031baf5648609b82526bed97ce8744986878bcbb706dcd3aa79a7370d83f`
+**Source fingerprint (SHA-256):** `6404025d0fa3a3fb12a95c4c64c47b7631585c67586bed598d61923ef7be45c2`

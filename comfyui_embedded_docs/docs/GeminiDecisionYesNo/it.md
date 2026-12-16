@@ -6,9 +6,9 @@ Poni una domanda sì/no riguardo al testo, alle immagini, all'audio o al video c
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `modello` | Modello da usare (predefinito: `"gemini-decision-1"`). | COMBO | Sì | `"gemini-decision-1"` |
+| `modello` | Modello da usare (predefinito: `"gemini-decision-2"`). | COMBO | Sì | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `domanda` | La domanda sì/no su ciò che è collegato, fino a 5000 caratteri. Formulala in modo che `"yes"` corrisponda al caso su cui agisci (predefinito: "Is there a person in the image?"). | STRING | Sì | 1 a 5000 caratteri |
-| `soglia` | Probabilità di `"yes"` alla quale `result` diventa True. Le risposte chiaramente affermative ottengono un punteggio di circa 0.85-0.92, quindi 0.9 o più ne rifiuta molte (predefinito: 0.5). | FLOAT | Sì | 0.01 a 0.99 (passo 0.01) |
+| `soglia` | Probabilità di `"yes"` alla quale `result` diventa True. Le risposte chiaramente affermative ottengono un punteggio di circa 0.97-0.99 con gemini-decision-2 e circa 0.85-0.92 con gemini-decision-1 (predefinito: 0.5). | FLOAT | Sì | 0.01 a 0.99 (passo 0.01) |
 | `immagini` | Immagini su cui porre la domanda, fino a 16 complessive tramite gli slot espandibili (`image_1` ... `image_16`). Un'immagine in batch conta una volta per immagine. | IMAGE | No | Fino a 16 immagini |
 | `audio` | Clip audio su cui porre la domanda. | AUDIO | No | - |
 | `video` | Clip video su cui porre la domanda. | VIDEO | No | - |
@@ -27,4 +27,4 @@ Collega almeno uno tra `text`, `images`, `audio` o `video`; il nodo genera un er
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `0339031baf5648609b82526bed97ce8744986878bcbb706dcd3aa79a7370d83f`
+**Source fingerprint (SHA-256):** `6404025d0fa3a3fb12a95c4c64c47b7631585c67586bed598d61923ef7be45c2`

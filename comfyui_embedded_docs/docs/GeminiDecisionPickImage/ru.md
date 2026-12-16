@@ -6,7 +6,7 @@
 
 | Параметр | Описание | Тип данных | Обязательный | Диапазон |
 |-----------|-------------|-----------|----------|-------|
-| `модель` | Модель для использования (по умолчанию: `"gemini-decision-1"`). | COMBO | Да | `"gemini-decision-1"` |
+| `модель` | Модель для использования (по умолчанию: `"gemini-decision-2"`). | COMBO | Да | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `вопрос` | Какое изображение выбрать (по умолчанию: "Which image best matches the prompt in text? If there is no text, which image has the best quality?"). | STRING | Да | от 1 до 5000 символов |
 | `изображения` | Изображения для выбора в виде пакета или одного пакета кадров. | IMAGE | Да | от 2 до 64 изображений |
 | `текст` | Текст, к которому относится вопрос, например промпт, по которому были созданы изображения, до 20000 символов. | STRING | Нет | До 20000 символов |
@@ -23,4 +23,4 @@
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/ru.md)
 
 ---
-**Source fingerprint (SHA-256):** `55eb604923cb66b42f23f37d0c710a97033cc2c5d95880d45397bba10e44dab0`
+**Source fingerprint (SHA-256):** `cca94f4065d6e418d0858a3e36eb2b2f8a60a69ee748c871dfb2c1a1c10bbbbe`

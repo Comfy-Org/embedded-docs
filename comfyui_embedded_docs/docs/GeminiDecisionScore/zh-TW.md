@@ -6,9 +6,9 @@
 
 | 參數 | 描述 | 資料類型 | 必要 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `模型` | 要使用的模型（預設：`"gemini-decision-1"`）。 | COMBO | 是 | `"gemini-decision-1"` |
+| `模型` | 要使用的模型（預設：`"gemini-decision-2"`）。 | COMBO | 是 | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `問題` | 要評分的內容，並說明 1 與 10 分別代表什麼（預設："Rate the technical quality of the image from 1 (worst) to 10 (best)."）。 | STRING | 是 | 1 至 5000 個字元 |
-| `閾值` | 當分數至少達到此值時，`result` 為 true。乾淨、清晰的影像約得分 7 至 8，嚴重損壞的影像約 3 至 5（預設：6.0）。 | FLOAT | 是 | 1.0 至 10.0（步進值：0.1） |
+| `閾值` | 當分數至少達到此值時，`result` 為 true。乾淨、清晰的影像約得分 7 至 8.5，嚴重損壞的影像約 2 至 5（預設：6.0）。 | FLOAT | 是 | 1.0 至 10.0（步進值：0.1） |
 | `影像` | 要評分的影像，透過可擴充的插槽（`image_1` ... `image_16`）最多可達 16 張。批次中的每張影像各計一次。 | IMAGE | 否 | 最多 16 張影像 |
 | `音訊` | 要評分的音訊片段。 | AUDIO | 否 | - |
 | `影片` | 要評分的影片片段。 | VIDEO | 否 | - |
@@ -26,4 +26,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `9b0a68cc7f29b1d4d23e23e051a008f34932aac6d1fe1a16e45a0e70b4df412f`
+**Source fingerprint (SHA-256):** `bc87f1fe5dc5108d5719bb0d66b179157f57521e723865ca33c80bbbdd0c387a`

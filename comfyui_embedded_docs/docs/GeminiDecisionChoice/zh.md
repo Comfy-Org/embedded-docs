@@ -6,7 +6,7 @@
 
 | 参数 | 描述 | 数据类型 | 必需 | 范围 |
 |-----------|-------------|-----------|----------|-------|
-| `模型` | 要使用的模型（默认：`"gemini-decision-1"`）。 | COMBO | 是 | `"gemini-decision-1"` |
+| `模型` | 要使用的模型（默认：`"gemini-decision-2"`）。 | COMBO | 是 | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `问题` | 选项所回答的问题，最多 5000 个字符（默认：“What style is the image?”）。 | STRING | 是 | 1 到 5000 个字符 |
 | `选项` | 每行一个选项，按输入原样使用，每个最多 128 个字符。为不适合任何选项的输入添加一个选项，例如 `other`（默认：`photo`、`illustration`、`3d render`、`anime`、`sketch`、`other`）。 | STRING | 是 | 2 到 255 个选项 |
 | `图像` | 要分类的图像，在可增长槽位（`image_1` ... `image_16`）中最多 16 张。批处理图像按每张图像计一次。 | IMAGE | 否 | 最多 16 张图像 |
@@ -27,4 +27,4 @@
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/zh.md)
 
 ---
-**Source fingerprint (SHA-256):** `200c63a9197cd95ba0a21da88c5f3117014b37b0651541094a775219381afe43`
+**Source fingerprint (SHA-256):** `4cc3e94ad826f54783241aa4cd85f20428c51e8ab8def7b4bcbc707d437b91a8`

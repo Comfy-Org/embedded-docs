@@ -6,7 +6,7 @@
 
 | المعامل | الوصف | نوع البيانات | مطلوب | النطاق |
 |-----------|-------------|-----------|----------|-------|
-| `النموذج` | النموذج المستخدم (افتراضي: `"gemini-decision-1"`). | COMBO | نعم | `"gemini-decision-1"` |
+| `النموذج` | النموذج المستخدم (افتراضي: `"gemini-decision-2"`). | COMBO | نعم | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `السؤال` | الصورة التي يجب اختيارها (افتراضي: "Which image best matches the prompt in text? If there is no text, which image has the best quality?"). | STRING | نعم | 1 إلى 5000 حرف |
 | `الصور` | الصور التي يمكن الاختيار منها، على شكل دفعة أو دفعة واحدة من الإطارات. | IMAGE | نعم | 2 إلى 64 صورة |
 | `النص` | النص الذي يتعلق به السؤال، مثل النص التوجيهي الذي أُنشئت منه الصور، حتى 20000 حرف. | STRING | لا | حتى 20000 حرف |
@@ -23,4 +23,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `55eb604923cb66b42f23f37d0c710a97033cc2c5d95880d45397bba10e44dab0`
+**Source fingerprint (SHA-256):** `cca94f4065d6e418d0858a3e36eb2b2f8a60a69ee748c871dfb2c1a1c10bbbbe`

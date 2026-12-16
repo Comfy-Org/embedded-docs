@@ -6,7 +6,7 @@
 
 | پارامتر | توضیحات | نوع داده | الزامی | محدوده |
 |-----------|-------------|-----------|----------|-------|
-| `model` | مدل مورد استفاده (پیش‌فرض: `"gemini-decision-1"`). | COMBO | بله | `"gemini-decision-1"` |
+| `model` | مدل مورد استفاده (پیش‌فرض: `"gemini-decision-2"`). | COMBO | بله | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `question` | تصویری که باید انتخاب شود (پیش‌فرض: "Which image best matches the prompt in text? If there is no text, which image has the best quality?"). | STRING | بله | 1 تا 5000 نویسه |
 | `images` | تصاویری که باید از میان آن‌ها انتخاب شود، به‌صورت یک دسته یا یک دستهٔ واحد از فریم‌ها. | IMAGE | بله | 2 تا 64 تصویر |
 | `text` | متنی که پرسش دربارهٔ آن است، مانند پرامپتی که تصاویر از آن ساخته شده‌اند، تا 20000 نویسه. | STRING | خیر | تا 20000 نویسه |
@@ -23,4 +23,4 @@
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/fa.md)
 
 ---
-**Source fingerprint (SHA-256):** `55eb604923cb66b42f23f37d0c710a97033cc2c5d95880d45397bba10e44dab0`
+**Source fingerprint (SHA-256):** `cca94f4065d6e418d0858a3e36eb2b2f8a60a69ee748c871dfb2c1a1c10bbbbe`
