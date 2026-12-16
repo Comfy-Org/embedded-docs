@@ -8,7 +8,7 @@ This node generates a game-ready mesh from a reference image at a target face co
 |-----------|-------------|-----------|----------|-------|
 | `model` | Model selector. `"meshy-t2.5"` builds a triangle mesh; `"meshy-t3-preview"` builds quads or triangles. Selecting a model reveals its inputs below. | DYNAMIC_COMBO | Yes | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `image` | The reference image the model is generated from. | IMAGE | Yes | - |
-| `target_polycount` | Approximate number of faces in the generated mesh; with `"meshy-t3-preview"` and `"quad"`, it targets the number of quads, so the result is quad-dominant. Default: 15000. | INT | Yes | 100 to 30000 |
+| `target_polycount` | Approximate number of faces in the generated mesh; with `"meshy-t3-preview"` and `"quad"`, it targets the number of quads, so the result is quad-dominant. Default: 15000. | INT | Yes | 100 to 30000 (triangle)<br>100 to 15000 (quad) |
 | `should_texture` | Determines whether textures are generated. `"false"` skips the texture phase and returns an untextured mesh. | DYNAMIC_COMBO | Yes | `"true"`<br>`"false"` |
 | `enable_pbr` | Generate PBR Maps (metallic, roughness, normal) in addition to the base color. This input is only available when `should_texture` is set to `"true"`. Default: `False`. | BOOLEAN | No | - |
 | `texture_prompt` | Text prompt to guide the texturing process. Maximum 800 characters. Cannot be used at the same time as `texture_image`. This input is only available when `should_texture` is set to `"true"`. Default: `""` (empty string). | STRING | No | 1 to 800 characters |

@@ -26,7 +26,7 @@
 
 | 出力名 | 説明 | データ型 |
 | --- | --- | --- |
-| `camera_info` | リグのカメラリストです。オービット順に並び、その後にポールビューが続きます。 | LOAD3D_CAMERA |
+| `camera_info` | リグのカメラリストです。各入力カメラについて、そのオービットカメラに続いてそのポールビューが並びます。 | LOAD3D_CAMERA |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/ja.md)
 

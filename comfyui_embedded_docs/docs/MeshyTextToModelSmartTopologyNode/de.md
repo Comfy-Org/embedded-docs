@@ -8,7 +8,7 @@ Dieser Node generiert aus einem Text-Prompt ein Game-Engine-taugliches Mesh mit 
 |-----------|-------------|-----------|----------|-------|
 | `Modell` | Modellauswahl. `"meshy-t2.5"` erzeugt ein Dreiecks-Mesh; `"meshy-t3-preview"` erzeugt Quads oder Dreiecke. Die Auswahl eines Modells blendet seine Eingaben unten ein. | DYNAMIC_COMBO | Ja | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `Prompt` | Die Textbeschreibung des zu generierenden 3D-Modells. | STRING | Ja | 1 bis 800 Zeichen |
-| `Ziel-Polycount` | Ungefähre Anzahl der Flächen im generierten Mesh; bei `"meshy-t3-preview"` und `"quad"` zielt sie auf die Anzahl der Quads ab, sodass das Ergebnis quad-dominant ist. Standard: 15000. | INT | Ja | 100 bis 30000 |
+| `Ziel-Polycount` | Ungefähre Anzahl der Flächen im generierten Mesh; bei `"meshy-t3-preview"` und `"quad"` zielt sie auf die Anzahl der Quads ab, sodass das Ergebnis quad-dominant ist. Standard: 15000. | INT | Ja | 100 bis 30000 (Dreieck)<br>100 bis 15000 (Quad) |
 | `Pose-Modus` | Die Pose des generierten Charakters. Ein leerer String fordert keine bestimmte Pose an. Dies ist eine erweiterte Einstellung. Standard: `""` (leerer String). | COMBO | Ja | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `Seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht deterministisch. Standard: 42. | INT | Ja | 0 bis 2147483647 |
 

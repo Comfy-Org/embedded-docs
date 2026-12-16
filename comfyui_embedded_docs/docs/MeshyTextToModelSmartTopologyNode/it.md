@@ -8,7 +8,7 @@ Questo nodo genera una mesh pronta per il gioco da un prompt testuale a un numer
 |-----------|-------------|--------------|--------------|------------|
 | `modello` | Selettore di modello. `"meshy-t2.5"` costruisce una mesh a triangoli; `"meshy-t3-preview"` costruisce quad o triangoli. La selezione di un modello rivela i relativi input di seguito. | DYNAMIC_COMBO | Sì | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `prompt` | La descrizione testuale del modello 3D da generare. | STRING | Sì | Da 1 a 800 caratteri |
-| `target_polycount` | Numero approssimativo di facce nella mesh generata; con `"meshy-t3-preview"` e `"quad"`, punta al numero di quad, quindi il risultato è a dominanza di quad. Predefinito: 15000. | INT | Sì | Da 100 a 30000 |
+| `target_polycount` | Numero approssimativo di facce nella mesh generata; con `"meshy-t3-preview"` e `"quad"`, punta al numero di quad, quindi il risultato è a dominanza di quad. Predefinito: 15000. | INT | Sì | 100 a 30000 (triangolo)<br>100 a 15000 (quad) |
 | `modalità posa` | La posa del personaggio generato. Una stringa vuota non richiede una posa specifica. Questa è un'impostazione avanzata. Predefinito: `""` (stringa vuota). | COMBO | Sì | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `seme` | Il seed controlla se il nodo deve essere rieseguito; i risultati sono non deterministici indipendentemente dal seed. Predefinito: 42. | INT | Sì | Da 0 a 2147483647 |
 

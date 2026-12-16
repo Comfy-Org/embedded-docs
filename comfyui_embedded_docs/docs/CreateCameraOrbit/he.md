@@ -26,7 +26,7 @@
 
 | שם פלט | תיאור | סוג נתונים |
 | --- | --- | --- |
-| `camera_info` | רשימת המצלמות של המערך, לפי סדר ההקפה ואחריה תצוגות הקטבים. | LOAD3D_CAMERA |
+| `camera_info` | רשימת המצלמות של המערך: עבור כל מצלמת קלט, מצלמות ההקפה שלה ואחריהן תצוגות הקטבים שלה. | LOAD3D_CAMERA |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/he.md)
 

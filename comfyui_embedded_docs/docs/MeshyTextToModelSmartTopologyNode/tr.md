@@ -8,7 +8,7 @@ Bu düğüm, bir metin isteminden hedef yüz sayısında oyuna hazır bir ağ ol
 |-----------|-------------|-----------|----------|-------|
 | `model` | Model seçici. `"meshy-t2.5"` bir üçgen ağ oluşturur; `"meshy-t3-preview"` dörtgen veya üçgen oluşturur. Bir model seçildiğinde ilgili girdiler aşağıda görünür. | DYNAMIC_COMBO | Evet | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `istem` | Oluşturulacak 3B modelin metin açıklaması. | STRING | Evet | 1 ile 800 karakter arası |
-| `hedef_poligon_sayısı` | Oluşturulan ağdaki yaklaşık yüz sayısı; `"meshy-t3-preview"` ve `"quad"` ile dörtgen sayısını hedefler, bu nedenle sonuç dörtgen ağırlıklıdır. Varsayılan: 15000. | INT | Evet | 100 ile 30000 arası |
+| `hedef_poligon_sayısı` | Oluşturulan ağdaki yaklaşık yüz sayısı; `"meshy-t3-preview"` ve `"quad"` ile dörtgen sayısını hedefler, bu nedenle sonuç dörtgen ağırlıklıdır. Varsayılan: 15000. | INT | Evet | 100 ile 30000 arası (üçgen)<br>100 ile 15000 arası (dörtgen) |
 | `pose_mode` | Oluşturulan karakterin pozu. Boş bir dize, belirli bir poz istenmediğini belirtir. Bu gelişmiş bir ayardır. Varsayılan: `""` (boş dize). | COMBO | Evet | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `tohum` | `seed`, düğümün yeniden çalışıp çalışmayacağını kontrol eder; sonuçlar seed değerine bakılmaksızın deterministik değildir. Varsayılan: 42. | INT | Evet | 0 ile 2147483647 arası |
 

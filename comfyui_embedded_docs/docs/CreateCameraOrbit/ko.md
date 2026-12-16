@@ -26,7 +26,7 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 | --- | --- | --- |
-| `camera_info` | 리그의 카메라 목록으로, 궤도 순서에 이어 극점 뷰가 나열됩니다. | LOAD3D_CAMERA |
+| `camera_info` | 리그의 카메라 목록으로, 각 입력 카메라마다 궤도 카메라에 이어 해당 극점 뷰가 나열됩니다. | LOAD3D_CAMERA |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/ko.md)
 

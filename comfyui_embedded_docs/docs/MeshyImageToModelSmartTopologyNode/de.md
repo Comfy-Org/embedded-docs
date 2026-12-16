@@ -8,7 +8,7 @@ Dieser Node erzeugt aus einem Referenzbild ein spielfertiges Mesh mit einer Ziel
 |-----------|-------------|-----------|----------|-------|
 | `Modell` | Modellauswahl. `"meshy-t2.5"` erstellt ein Dreiecksmesh; `"meshy-t3-preview"` erstellt Quads oder Dreiecke. Die Auswahl eines Modells blendet die zugehörigen Eingaben unten ein. | DYNAMIC_COMBO | Ja | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `Bild` | Das Referenzbild, aus dem das Modell generiert wird. | IMAGE | Ja | - |
-| `Ziel-Polycount` | Ungefähre Anzahl der Flächen im generierten Mesh; bei `"meshy-t3-preview"` und `"quad"` zielt der Wert auf die Anzahl der Quads ab, sodass das Ergebnis quad-dominiert ist. Standard: 15000. | INT | Ja | 100 bis 30000 |
+| `Ziel-Polycount` | Ungefähre Anzahl der Flächen im generierten Mesh; bei `"meshy-t3-preview"` und `"quad"` zielt der Wert auf die Anzahl der Quads ab, sodass das Ergebnis quad-dominiert ist. Standard: 15000. | INT | Ja | 100 bis 30000 (Dreieck)<br>100 bis 15000 (Quad) |
 | `Textur anwenden` | Bestimmt, ob Texturen generiert werden. `"false"` überspringt die Texturphase und gibt ein untexturiertes Mesh zurück. | DYNAMIC_COMBO | Ja | `"true"`<br>`"false"` |
 | `enable_pbr` | Generiert PBR-Maps (Metallic, Roughness, Normal) zusätzlich zur Grundfarbe. Diese Eingabe ist nur verfügbar, wenn `should_texture` auf `"true"` gesetzt ist. Standard: `False`. | BOOLEAN | Nein | - |
 | `texture_prompt` | Text-Prompt zur Steuerung des Texturierungsprozesses. Maximal 800 Zeichen. Kann nicht gleichzeitig mit `texture_image` verwendet werden. Diese Eingabe ist nur verfügbar, wenn `should_texture` auf `"true"` gesetzt ist. Standard: `""` (leerer String). | STRING | Nein | 1 bis 800 Zeichen |

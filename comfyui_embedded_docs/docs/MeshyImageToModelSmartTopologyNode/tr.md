@@ -8,7 +8,7 @@ Bu düğüm, bir referans görüntüden hedef yüz sayısında oyuna hazır bir 
 |-----------|-------------|-----------|----------|-------|
 | `model` | Model seçici. `"meshy-t2.5"` bir üçgen mesh oluşturur; `"meshy-t3-preview"` dörtgen veya üçgen oluşturur. Bir model seçildiğinde, ilgili girdileri aşağıda görünür. | DYNAMIC_COMBO | Evet | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `görüntü` | Modelin üretildiği referans görüntü. | IMAGE | Evet | - |
-| `hedef_poligon_sayısı` | Oluşturulan mesh'teki yaklaşık yüz sayısı; `"meshy-t3-preview"` ve `"quad"` ile dörtgen sayısını hedefler, dolayısıyla sonuç dörtgen ağırlıklıdır. Varsayılan: 15000. | INT | Evet | 100 ile 30000 arası |
+| `hedef_poligon_sayısı` | Oluşturulan mesh'teki yaklaşık yüz sayısı; `"meshy-t3-preview"` ve `"quad"` ile dörtgen sayısını hedefler, dolayısıyla sonuç dörtgen ağırlıklıdır. Varsayılan: 15000. | INT | Evet | 100 ile 30000 arası (üçgen)<br>100 ile 15000 arası (dörtgen) |
 | `doku_uygula` | Doku üretilip üretilmeyeceğini belirler. `"false"` doku aşamasını atlar ve dokusuz bir mesh döndürür. | DYNAMIC_COMBO | Evet | `"true"`<br>`"false"` |
 | `enable_pbr` | Temel renge ek olarak PBR Haritaları (metalik, pürüzlülük, normal) üretir. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `False`. | BOOLEAN | Hayır | - |
 | `texture_prompt` | Dokulandırma sürecine yön vermek için metin istemi. En fazla 800 karakter. `texture_image` ile aynı anda kullanılamaz. Bu girdi yalnızca `should_texture` `"true"` olarak ayarlandığında kullanılabilir. Varsayılan: `""` (boş dize). | STRING | Hayır | 1 ile 800 karakter arası |

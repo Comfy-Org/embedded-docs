@@ -8,7 +8,7 @@ Ce nœud génère un maillage prêt pour le jeu à partir d'une invite textuelle
 |-----------|-------------|-----------------|-------------|-------|
 | `modèle` | Sélecteur de modèle. `"meshy-t2.5"` construit un maillage triangulaire ; `"meshy-t3-preview"` construit des quads ou des triangles. La sélection d'un modèle révèle ses entrées ci-dessous. | DYNAMIC_COMBO | Oui | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `invite` | La description textuelle du modèle 3D à générer. | STRING | Oui | 1 à 800 caractères |
-| `target_polycount` | Nombre approximatif de faces dans le maillage généré ; avec `"meshy-t3-preview"` et `"quad"`, cela cible le nombre de quads, le résultat est donc à dominante de quads. Par défaut : 15000. | INT | Oui | 100 à 30000 |
+| `target_polycount` | Nombre approximatif de faces dans le maillage généré ; avec `"meshy-t3-preview"` et `"quad"`, cela cible le nombre de quads, le résultat est donc à dominante de quads. Par défaut : 15000. | INT | Oui | 100 à 30000 (triangle)<br>100 à 15000 (quad) |
 | `mode de pose` | La pose du personnage généré. Une chaîne vide ne demande aucune pose spécifique. Il s'agit d'un paramètre avancé. Par défaut : `""` (chaîne vide). | COMBO | Oui | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `graine` | La graine contrôle si le nœud doit être réexécuté ; les résultats ne sont pas déterministes quelle que soit la graine. Par défaut : 42. | INT | Oui | 0 à 2147483647 |
 

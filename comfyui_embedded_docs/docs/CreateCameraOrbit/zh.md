@@ -26,7 +26,7 @@
 
 | 输出名称 | 描述 | 数据类型 |
 | --- | --- | --- |
-| `camera_info` | 该绑定的相机列表，按环绕顺序排列，随后是极点视图。 | LOAD3D_CAMERA |
+| `camera_info` | 该绑定的相机列表：每个输入相机依次排列其环绕相机，随后是该相机的极点视图。 | LOAD3D_CAMERA |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/CreateCameraOrbit/zh.md)
 

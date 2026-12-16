@@ -8,7 +8,7 @@ Este nodo genera una malla lista para juegos a partir de un prompt de texto con 
 |-----------|-------------|---------------|-------------|-------|
 | `modelo` | Selector de modelo. `"meshy-t2.5"` construye una malla de triángulos; `"meshy-t3-preview"` construye cuadriláteros o triángulos. Al seleccionar un modelo se muestran sus entradas a continuación. | DYNAMIC_COMBO | Sí | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `prompt` | La descripción de texto del modelo 3D que se va a generar. | STRING | Sí | 1 a 800 caracteres |
-| `recuento_de_polígonos_objetivo` | Número aproximado de caras de la malla generada; con `"meshy-t3-preview"` y `"quad"`, apunta al número de cuadriláteros, por lo que el resultado es dominante en cuadriláteros. Predeterminado: 15000. | INT | Sí | 100 a 30000 |
+| `recuento_de_polígonos_objetivo` | Número aproximado de caras de la malla generada; con `"meshy-t3-preview"` y `"quad"`, apunta al número de cuadriláteros, por lo que el resultado es dominante en cuadriláteros. Predeterminado: 15000. | INT | Sí | 100 a 30000 (triángulo)<br>100 a 15000 (cuadrilátero) |
 | `modo de pose` | La pose del personaje generado. Una cadena vacía solicita ninguna pose específica. Esta es una configuración avanzada. Predeterminado: `""` (cadena vacía). | COMBO | Sí | `""`<br>`"A-pose"`<br>`"T-pose"` |
 | `semilla` | La semilla controla si el nodo debe volver a ejecutarse; los resultados no son deterministas independientemente de la semilla. Predeterminado: 42. | INT | Sí | 0 a 2147483647 |
 
@@ -18,7 +18,7 @@ Disponible cuando `model` está configurado como `"meshy-t3-preview"`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|---------------|-------------|-------|
-| `topology` | Topología de la malla generada. Los cuadriláteros se conservan en la salida FBX; el GLB se triangula. Con `"quad"`, `target_polycount` cuenta cuadriláteros y está limitado a 100 a 15000; con `"triangle"` cuenta triángulos hasta 30,000. Predeterminado: `"quad"`. | COMBO | Sí | `"quad"`<br>`"triangle"` |
+| `topology` | Topología de la malla generada. Los cuadriláteros se conservan en la salida FBX; el GLB se triangula. Con `"quad"`, `target_polycount` cuenta cuadriláteros y está limitado a 100 a 15000; con `"triangle"` cuenta triángulos hasta 30000. Predeterminado: `"quad"`. | COMBO | Sí | `"quad"`<br>`"triangle"` |
 
 **Restricciones:**
 

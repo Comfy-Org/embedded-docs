@@ -8,7 +8,7 @@ Questo nodo genera una mesh pronta per il gioco a partire da un'immagine di rife
 |-----------|-------------|--------------|--------------|-------|
 | `modello` | Selettore del modello. `"meshy-t2.5"` costruisce una mesh di triangoli; `"meshy-t3-preview"` costruisce quad o triangoli. Selezionando un modello vengono mostrati di seguito i relativi input. | DYNAMIC_COMBO | Sì | `"meshy-t2.5"`<br>`"meshy-t3-preview"` |
 | `immagine` | L'immagine di riferimento da cui viene generato il modello. | IMAGE | Sì | - |
-| `target_polycount` | Numero approssimativo di facce nella mesh generata; con `"meshy-t3-preview"` e `"quad"`, indica il numero di quad, quindi il risultato è a prevalenza di quad. Predefinito: 15000. | INT | Sì | 100 a 30000 |
+| `target_polycount` | Numero approssimativo di facce nella mesh generata; con `"meshy-t3-preview"` e `"quad"`, indica il numero di quad, quindi il risultato è a prevalenza di quad. Predefinito: 15000. | INT | Sì | 100 a 30000 (triangolo)<br>100 a 15000 (quad) |
 | `should_texture` | Determina se vengono generate le texture. `"false"` salta la fase di texturing e restituisce una mesh non texturizzata. | DYNAMIC_COMBO | Sì | `"true"`<br>`"false"` |
 | `enable_pbr` | Genera PBR Maps (metallic, roughness, normal) oltre al colore di base. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `False`. | BOOLEAN | No | - |
 | `texture_prompt` | Prompt testuale per guidare il processo di texturing. Massimo 800 caratteri. Non può essere usato contemporaneamente a `texture_image`. Questo input è disponibile solo quando `should_texture` è impostato su `"true"`. Predefinito: `""` (stringa vuota). | STRING | No | 1 a 800 caratteri |
