@@ -1,6 +1,6 @@
 # Kling 4.5 Draft to Final
 
-Rendert einen Kling 4.5 480p-Entwurf als dasselbe Video in 1080p mit denselben Aufnahmen, derselben Bewegung und demselben Audio. Geben Sie die `draft_id`-Ausgabe eines Kling 4.5 Text to Video- oder Image to Video-Laufs mit 480p oder eine eingefügte Entwurfs-ID an. Jeder Lauf wird erneut zum 1080p-Tarif für die Länge des Entwurfs abgerechnet.
+Rendert einen Kling-4.5-480p-Entwurf als dasselbe Video in 1080p, mit denselben Aufnahmen, derselben Bewegung und demselben Audio. Geben Sie die Ausgabe `draft_id` eines 480p-Kling-4.5-Text-zu-Video- oder Bild-zu-Video-Laufs an oder eine eingefügte Entwurfs-ID. Jeder Lauf wird erneut zum 1080p-Tarif für die Länge des Entwurfs abgerechnet.
 
 ## Eingaben
 
@@ -8,7 +8,7 @@ Rendert einen Kling 4.5 480p-Entwurf als dasselbe Video in 1080p mit denselben A
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Modellauswahl. `"kling-4.5-preview"` finalisiert Entwürfe mit 1080p. Bei Auswahl eines Modells werden die zugehörigen Eingaben unten angezeigt. | DYNAMIC_COMBO | Ja | `"kling-4.5-preview"` |
+| `model` | Modellauswahl. `"kling-4.5-preview"` finalisiert Entwürfe mit 1080p. Die Auswahl eines Modells blendet die zugehörigen Eingaben unten ein. | DYNAMIC_COMBO | Ja | `"kling-4.5-preview"` |
 
 ### kling-4.5-preview Eingaben
 
@@ -16,13 +16,13 @@ Diese Eingaben erscheinen, wenn `model` auf `"kling-4.5-preview"` gesetzt ist.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `draft_id` | Die `draft_id`-Ausgabe eines Kling 4.5 Text to Video- oder Image to Video-Laufs mit 480p oder eine eingefügte Entwurfs-ID. Legen Sie die Seed-Steuerung dieses Nodes vor dem Generieren des Entwurfs auf fest; eine Änderung der Steuerung danach stellt den überprüften Seed nicht wieder her, sodass der nächste Lauf einen neuen Entwurf generiert, anstatt den überprüften wiederzuverwenden. Ein Entwurf kann 14 Tage lang finalisiert werden. Standard: leerer String. | STRING | Ja | - |
+| `draft_id` | Die Ausgabe `draft_id` eines Kling-4.5-Text-zu-Video- oder Bild-zu-Video-Laufs mit 480p oder eine eingefügte Entwurfs-ID. Setzen Sie die Seed-Steuerung dieses Text-zu-Video- oder Bild-zu-Video-Nodes vor dem Generieren des Entwurfs auf fest; eine nachträgliche Änderung der Steuerung stellt den überprüften Seed nicht wieder her, sodass der nächste Lauf einen neuen Entwurf erzeugt, anstatt den von Ihnen überprüften erneut zu verwenden. Nur ein Entwurf, den dieses Konto in den letzten 14 Tagen generiert hat, kann finalisiert werden. Standard: leerer String. | STRING | Ja | - |
 | `resolution` | Auflösung des gerenderten finalen Videos. Kling 4.5 Draft to Final rendert ausschließlich 1080p. | COMBO | Ja | `"1080p"` |
 
 **Einschränkungen und Verhalten:**
 
-* Die `draft_id` muss eine nicht leere Zeichenkette sein.
-* Ein Entwurf kann 14 Tage nach seiner Erstellung finalisiert werden.
+* Die `draft_id` muss ein nicht leerer String sein.
+* Nur ein Entwurf, der vom aktuellen Konto in den letzten 14 Tagen generiert wurde, kann finalisiert werden.
 
 ## Ausgaben
 
