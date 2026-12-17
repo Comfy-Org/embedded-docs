@@ -20,8 +20,8 @@ Conecta al menos uno de `text`, `images`, `audio` o `video`; el nodo genera un e
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `result` | Verdadero cuando la puntuación es al menos `threshold`; en caso contrario, falso. | BOOLEAN |
-| `score` | La calificación de 1 a 10. | FLOAT |
+| `resultado` | Verdadero cuando la puntuación es al menos `threshold`; en caso contrario, falso. | BOOLEAN |
+| `puntuación` | La calificación de 1 a 10. | FLOAT |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/es.md)
 

@@ -17,8 +17,8 @@ El nodo necesita de 2 a 64 imágenes y genera un error con una sola imagen. Cone
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `index` | Posición de la imagen elegida en el lote, empezando en 0. | INT |
-| `confidence` | Confianza en la selección, entre 0 y 1. | FLOAT |
+| `índice` | Posición de la imagen elegida en el lote, empezando en 0. | INT |
+| `confianza` | Confianza en la selección, entre 0 y 1. | FLOAT |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/es.md)
 

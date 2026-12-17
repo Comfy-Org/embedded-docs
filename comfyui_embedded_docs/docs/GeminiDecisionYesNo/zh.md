@@ -20,9 +20,9 @@
 
 | 输出名 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `result` | 当 "yes" 的概率达到 `threshold` 时为 true，否则为 false。 | BOOLEAN |
-| `answer` | 判定结果，为字符串 `"yes"` 或 `"no"`，遵循与 `result` 相同的 `threshold`。 | STRING |
-| `probability` | "yes" 的概率，介于 0 和 1 之间。 | FLOAT |
+| `结果` | 当 "yes" 的概率达到 `threshold` 时为 true，否则为 false。 | BOOLEAN |
+| `答案` | 判定结果，为字符串 `"yes"` 或 `"no"`，遵循与 `result` 相同的 `threshold`。 | STRING |
+| `概率` | "yes" 的概率，介于 0 和 1 之间。 | FLOAT |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/zh.md)
 

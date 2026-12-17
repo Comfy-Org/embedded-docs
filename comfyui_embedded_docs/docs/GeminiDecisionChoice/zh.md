@@ -20,9 +20,9 @@
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `choice` | 被选中的选项，与 `options` 中所写完全一致。 | STRING |
-| `option_index` | 被选中选项在 `options` 中的位置，从 0 开始。 | INT |
-| `confidence` | 对该选择的置信度，介于 0 和 1 之间。 | FLOAT |
+| `选择` | 被选中的选项，与 `options` 中所写完全一致。 | STRING |
+| `选项索引` | 被选中选项在 `options` 中的位置，从 0 开始。 | INT |
+| `置信度` | 对该选择的置信度，介于 0 和 1 之间。 | FLOAT |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/zh.md)
 

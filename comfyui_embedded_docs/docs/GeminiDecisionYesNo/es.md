@@ -20,9 +20,9 @@ Conecta al menos uno de `text`, `images`, `audio` o `video`; el nodo genera un e
 
 | Nombre de salida | Descripción | Tipo de dato |
 |------------------|-------------|--------------|
-| `result` | Verdadero cuando la probabilidad de "sí" alcanza `threshold`, falso en caso contrario. | BOOLEAN |
-| `answer` | El veredicto como la cadena `"yes"` o `"no"`, siguiendo el mismo `threshold` que `result`. | STRING |
-| `probability` | Probabilidad de "sí" entre 0 y 1. | FLOAT |
+| `resultado` | Verdadero cuando la probabilidad de "sí" alcanza `threshold`, falso en caso contrario. | BOOLEAN |
+| `respuesta` | El veredicto como la cadena `"yes"` o `"no"`, siguiendo el mismo `threshold` que `result`. | STRING |
+| `probabilidad` | Probabilidad de "sí" entre 0 y 1. | FLOAT |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/es.md)
 
