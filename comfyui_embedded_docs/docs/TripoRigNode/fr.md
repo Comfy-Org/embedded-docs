@@ -20,7 +20,7 @@ Ce nœud prend un modèle 3D Tripo existant et en crée une version riggée, c'e
 
 **Remarque :** Le nœud s'attend à ce que Tripo renvoie un fichier GLB ou FBX. Si Tripo renvoie un autre type de fichier, le nœud génère une erreur.
 
-**Remarque :** Seule la sortie correspondant à `out_format` est alimentée : `GLB` lorsque `out_format` vaut « glb », et `FBX` lorsque `out_format` vaut « fbx ». L'autre sortie 3D est vide.
+**Remarque :** Les sorties `GLB` et `FBX` contiennent le même fichier, au format défini par `out_format`.
 
 ## Sorties
 
@@ -28,10 +28,10 @@ Ce nœud prend un modèle 3D Tripo existant et en crée une version riggée, c'e
 |---------------|-------------|-----------------|
 | `model_file` | Le nom du fichier de modèle riggé généré (ID de tâche plus extension de format). Conservé uniquement pour la compatibilité ascendante. | STRING |
 | `rig task_id` | L'ID de tâche pour suivre le processus de génération du rig. | RIG_TASK_ID |
-| `GLB` | Le modèle riggé sous forme de fichier 3D GLB. Alimenté lorsque `out_format` vaut « glb ». | FILE3DGLB |
-| `FBX` | Le modèle riggé sous forme de fichier 3D FBX. Alimenté lorsque `out_format` vaut « fbx ». | FILE3DFBX |
+| `GLB` | Le modèle riggé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DGLB |
+| `FBX` | Le modèle riggé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DFBX |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRigNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `b9c1b6d27b6278bcee4fc22e11c11e65cd22ea92cab3fc6c74f84d3deb2024d6`
+**Source fingerprint (SHA-256):** `ad7293b092c2a722e15d509ac359c4591d078e022445b54398e7f3de3f61f969`

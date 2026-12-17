@@ -20,7 +20,7 @@
 
 **הערה:** הצומת מצפה ש-Tripo יחזיר קובץ GLB או FBX. אם Tripo מחזיר סוג קובץ אחר, הצומת מעלה שגיאה.
 
-**הערה:** רק הפלט המתאים ל-`out_format` מאוכלס: `GLB` כאשר `out_format` הוא "glb", ו-`FBX` כאשר `out_format` הוא "fbx". פלט התלת-ממד האחר ריק.
+**הערה:** שתי היציאות `GLB` ו-`FBX` נושאות את אותו קובץ, בפורמט שנקבע על ידי `out_format`.
 
 ## פלטים
 
@@ -28,10 +28,10 @@
 |-------------|-------------|-----------|
 | `model_file` | שם קובץ המודל עם הריג שנוצר (מזהה משימה בתוספת סיומת הפורמט). נשמר רק לצורכי תאימות לאחור. | STRING |
 | `rig task_id` | מזהה המשימה למעקב אחר תהליך יצירת הריג. | RIG_TASK_ID |
-| `GLB` | המודל עם הריג כקובץ GLB תלת-ממדי. מאוכלס כאשר `out_format` הוא "glb". | FILE3DGLB |
-| `FBX` | המודל עם הריג כקובץ FBX תלת-ממדי. מאוכלס כאשר `out_format` הוא "fbx". | FILE3DFBX |
+| `GLB` | המודל עם הריג בפורמט שנקבע על ידי `out_format`. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DGLB |
+| `FBX` | המודל עם הריג בפורמט שנקבע על ידי `out_format`. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DFBX |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRigNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `b9c1b6d27b6278bcee4fc22e11c11e65cd22ea92cab3fc6c74f84d3deb2024d6`
+**Source fingerprint (SHA-256):** `ad7293b092c2a722e15d509ac359c4591d078e022445b54398e7f3de3f61f969`

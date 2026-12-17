@@ -16,11 +16,11 @@ Tripo: Smart UV riesegue l'unwrap delle UV di un modello e rimappa le sue textur
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|-----------|
 | `model task_id` | ID dell'attività UV completata. Può essere passato ad altri nodi Tripo, ad esempio Tripo: Texture. | MODEL_TASK_ID |
-| `GLB` | Il modello su cui è stato rieseguito l'unwrap in formato GLB. Vuoto quando il modello di origine è FBX. | FILE_3D_GLB |
-| `FBX` | Il modello su cui è stato rieseguito l'unwrap in formato FBX. Popolato solo quando il modello di origine è FBX, ad esempio una mesh quad. | FILE_3D_FBX |
+| `GLB` | Il modello nel formato del modello di origine: FBX se l'origine è FBX, ad esempio una mesh quad, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE_3D_GLB |
+| `FBX` | Il modello nel formato del modello di origine: FBX se l'origine è FBX, ad esempio una mesh quad, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE_3D_FBX |
 | `UV atlas` | Il layout UV renderizzato del modello come immagine. | IMAGE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `55c9352c7c8129fa7a4f99f803bdc6db112830454e7d9566fa734063cb283532`
+**Source fingerprint (SHA-256):** `97351560ee1d174d69ab6a785231bb4419727aa58c824623aa1b2a073a3aa0eb`

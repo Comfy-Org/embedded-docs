@@ -20,7 +20,7 @@ Bu düğüm, mevcut bir Tripo 3D modelini alır ve onun iskeletli bir sürümün
 
 **Not:** Düğüm, Tripo'nun bir GLB veya FBX dosyası döndürmesini bekler. Tripo başka bir dosya türü döndürürse düğüm hata verir.
 
-**Not:** Yalnızca `out_format` ile eşleşen çıktı doldurulur: `out_format` "glb" olduğunda `GLB`, "fbx" olduğunda `FBX`. Diğer 3D çıktısı boştur.
+**Not:** `GLB` ve `FBX` çıkışlarının ikisi de aynı dosyayı taşır; biçim `out_format` ile belirlenir.
 
 ## Çıktılar
 
@@ -28,10 +28,10 @@ Bu düğüm, mevcut bir Tripo 3D modelini alır ve onun iskeletli bir sürümün
 |-------------|-------------|-----------|
 | `model_file` | Oluşturulan iskeletli model dosyası adı (görev kimliği artı biçim uzantısı). Yalnızca geriye dönük uyumluluk için tutulur. | STRING |
 | `rig task_id` | Rig oluşturma sürecini izlemek için görev kimliği. | RIG_TASK_ID |
-| `GLB` | İskeletli modelin GLB 3D dosyası olarak hâli. `out_format` "glb" olduğunda doldurulur. | FILE3DGLB |
-| `FBX` | İskeletli modelin FBX 3D dosyası olarak hâli. `out_format` "fbx" olduğunda doldurulur. | FILE3DFBX |
+| `GLB` | `out_format` ile belirlenen biçimde iskeletli model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DGLB |
+| `FBX` | `out_format` ile belirlenen biçimde iskeletli model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRigNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `b9c1b6d27b6278bcee4fc22e11c11e65cd22ea92cab3fc6c74f84d3deb2024d6`
+**Source fingerprint (SHA-256):** `ad7293b092c2a722e15d509ac359c4591d078e022445b54398e7f3de3f61f969`

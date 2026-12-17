@@ -25,10 +25,10 @@ TripoRetargetNode מחיל אנימציה מוגדרת מראש על מודל ת
 |-------------|-------------|-----------|
 | `model_file` | קובץ המודל התלת-ממדי המונפש שנוצר (לצורך תאימות לאחור בלבד). | STRING |
 | `retarget task_id` | מזהה המשימה למעקב אחר פעולת הרטרגוט. | RETARGET_TASK_ID |
-| `GLB` | המודל התלת-ממדי המונפש בפורמט GLB. מאוכלס כאשר `out_format` הוא glb. | FILE3DGLB |
-| `FBX` | המודל התלת-ממדי המונפש בפורמט FBX. מאוכלס כאשר `out_format` הוא fbx. | FILE3DFBX |
+| `GLB` | המודל התלת-ממדי המונפש בפורמט שנקבע על ידי `out_format`. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DGLB |
+| `FBX` | המודל התלת-ממדי המונפש בפורמט שנקבע על ידי `out_format`. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DFBX |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`

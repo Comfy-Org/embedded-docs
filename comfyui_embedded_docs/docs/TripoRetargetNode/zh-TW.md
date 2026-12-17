@@ -25,10 +25,10 @@
 |-------------|-------------|-----------|
 | `model_file` | 產生的動畫 3D 模型檔案（僅供回溯相容使用）。 | STRING |
 | `retarget task_id` | 用於追蹤重新定向操作的任務 ID。 | RETARGET_TASK_ID |
-| `GLB` | GLB 格式的動畫 3D 模型。當 `out_format` 為 glb 時填入。 | FILE3DGLB |
-| `FBX` | FBX 格式的動畫 3D 模型。當 `out_format` 為 fbx 時填入。 | FILE3DFBX |
+| `GLB` | 動畫後的 3D 模型，格式由 `out_format` 設定。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
+| `FBX` | 動畫後的 3D 模型，格式由 `out_format` 設定。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`

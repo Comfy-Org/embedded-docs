@@ -25,10 +25,10 @@ Remarque : Les animations du groupe `preset:*` fonctionnent avec les deux modèl
 |---------------|-------------|-----------------|
 | `model_file` | Le fichier de modèle 3D animé généré (uniquement pour la rétrocompatibilité). | STRING |
 | `retarget task_id` | L'ID de tâche pour le suivi de l'opération de retargeting. | RETARGET_TASK_ID |
-| `GLB` | Le modèle 3D animé au format GLB. Renseigné lorsque `out_format` vaut glb. | FILE3DGLB |
-| `FBX` | Le modèle 3D animé au format FBX. Renseigné lorsque `out_format` vaut fbx. | FILE3DFBX |
+| `GLB` | Le modèle 3D animé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DGLB |
+| `FBX` | Le modèle 3D animé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DFBX |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`

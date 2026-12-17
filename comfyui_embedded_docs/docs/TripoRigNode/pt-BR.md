@@ -20,7 +20,7 @@ Este nó recebe um modelo 3D Tripo existente e cria uma versão com rig dele, ou
 
 **Nota:** O nó espera que a Tripo retorne um arquivo GLB ou FBX. Se a Tripo retornar qualquer outro tipo de arquivo, o nó gera um erro.
 
-**Nota:** Somente a saída correspondente a `out_format` é preenchida: `GLB` quando `out_format` é "glb", e `FBX` quando `out_format` é "fbx". A outra saída 3D fica vazia.
+**Nota:** As saídas `GLB` e `FBX` trazem o mesmo arquivo, no formato definido por `out_format`.
 
 ## Saídas
 
@@ -28,10 +28,10 @@ Este nó recebe um modelo 3D Tripo existente e cria uma versão com rig dele, ou
 |-------------|-------------|-----------|
 | `model_file` | O nome do arquivo do modelo com rig gerado (ID da tarefa mais extensão de formato). Mantido apenas para compatibilidade com versões anteriores. | STRING |
 | `rig task_id` | O ID da tarefa para acompanhar o processo de geração de rig. | RIG_TASK_ID |
-| `GLB` | O modelo com rig como um arquivo 3D GLB. Preenchido quando `out_format` é "glb". | FILE3DGLB |
-| `FBX` | O modelo com rig como um arquivo 3D FBX. Preenchido quando `out_format` é "fbx". | FILE3DFBX |
+| `GLB` | O modelo com rig no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo com rig no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRigNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `b9c1b6d27b6278bcee4fc22e11c11e65cd22ea92cab3fc6c74f84d3deb2024d6`
+**Source fingerprint (SHA-256):** `ad7293b092c2a722e15d509ac359c4591d078e022445b54398e7f3de3f61f969`
