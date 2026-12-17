@@ -6,7 +6,7 @@ Bağladığınız metin, görsel, ses veya video için kendi seçeneklerinizden 
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Kullanılacak model (varsayılan: `"gemini-decision-1"`). | COMBO | Evet | `"gemini-decision-1"` |
+| `model` | Kullanılacak model (varsayılan: `"gemini-decision-2"`). | COMBO | Evet | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `question` | Seçeneklerin yanıtladığı soru, en fazla 5000 karakter (varsayılan: "What style is the image?"). | STRING | Evet | 1 ile 5000 karakter arası |
 | `options` | Her satırda bir seçenek, tam olarak yazıldığı gibi kullanılır, her biri en fazla 128 karakter. Hiçbirine uymayan girdiler için `other` gibi bir seçenek ekleyin (varsayılan: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Evet | 2 ile 255 seçenek arası |
 | `images` | Sınıflandırılacak görseller; büyütülebilir yuvalar (`image_1` ... `image_16`) boyunca en fazla 16 görsel. Toplu işlenmiş bir görsel, her görsel için bir kez sayılır. | IMAGE | Hayır | 16 görsele kadar |
@@ -27,4 +27,4 @@ En az 2, en fazla 255 seçenek verin ve hiçbirini iki kez listelemeyin; aksi ha
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `200c63a9197cd95ba0a21da88c5f3117014b37b0651541094a775219381afe43`
+**Source fingerprint (SHA-256):** `4cc3e94ad826f54783241aa4cd85f20428c51e8ab8def7b4bcbc707d437b91a8`

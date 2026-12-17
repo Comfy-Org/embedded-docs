@@ -6,7 +6,7 @@
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 |-----------|-------------|-----------|----------|-------|
-| `模型` | 要使用的模型（預設：`"gemini-decision-1"`）。 | COMBO | 是 | `"gemini-decision-1"` |
+| `模型` | 要使用的模型（預設：`"gemini-decision-2"`）。 | COMBO | 是 | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `問題` | 選項要回答的問題，最多 5000 個字元（預設："What style is the image?"）。 | STRING | 是 | 1 至 5000 個字元 |
 | `選項` | 每行一個選項，依輸入原樣使用，每個最多 128 個字元。為不符合任何選項的輸入新增如 `other` 的選項（預設：`photo`、`illustration`、`3d render`、`anime`、`sketch`、`other`）。 | STRING | 是 | 2 至 255 個選項 |
 | `影像` | 要分類的影像，跨可擴充的插槽（`image_1` ... `image_16`）最多 16 張。批次影像中的每張影像各計一次。 | IMAGE | 否 | 最多 16 張影像 |
@@ -20,11 +20,11 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `choice` | 所選的選項，與 `options` 中撰寫的內容完全相同。 | STRING |
-| `option_index` | 所選選項在 `options` 中的位置，從 0 開始。 | INT |
-| `confidence` | 對此選擇的信心程度，介於 0 與 1 之間。 | FLOAT |
+| `選擇` | 所選的選項，與 `options` 中撰寫的內容完全相同。 | STRING |
+| `選項索引` | 所選選項在 `options` 中的位置，從 0 開始。 | INT |
+| `信心程度` | 對此選擇的信心程度，介於 0 與 1 之間。 | FLOAT |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `200c63a9197cd95ba0a21da88c5f3117014b37b0651541094a775219381afe43`
+**Source fingerprint (SHA-256):** `4cc3e94ad826f54783241aa4cd85f20428c51e8ab8def7b4bcbc707d437b91a8`

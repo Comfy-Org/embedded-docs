@@ -6,7 +6,7 @@
 
 | פרמטר | תיאור | סוג נתונים | נדרש | טווח |
 |-----------|-------------|-----------|----------|-------|
-| `מודל` | המודל לשימוש (ברירת מחדל: `"gemini-decision-1"`). | COMBO | כן | `"gemini-decision-1"` |
+| `מודל` | המודל לשימוש (ברירת מחדל: `"gemini-decision-2"`). | COMBO | כן | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `שאלה` | איזו תמונה לבחור (ברירת מחדל: "Which image best matches the prompt in text? If there is no text, which image has the best quality?"). | STRING | כן | 1 עד 5000 תווים |
 | `תמונות` | התמונות שמהן לבחור, כאצווה או כאצווה בודדת של פריימים. | IMAGE | כן | 2 עד 64 תמונות |
 | `טקסט` | הטקסט שהשאלה עוסקת בו, כגון הפרומפט שממנו נוצרו התמונות, עד 20000 תווים. | STRING | לא | עד 20000 תווים |
@@ -17,10 +17,10 @@
 
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
-| `index` | מיקום התמונה שנבחרה באצווה, החל מ-0. | INT |
-| `confidence` | רמת הביטחון בבחירה, בין 0 ל-1. | FLOAT |
+| `אינדקס` | מיקום התמונה שנבחרה באצווה, החל מ-0. | INT |
+| `ביטחון` | רמת הביטחון בבחירה, בין 0 ל-1. | FLOAT |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `55eb604923cb66b42f23f37d0c710a97033cc2c5d95880d45397bba10e44dab0`
+**Source fingerprint (SHA-256):** `cca94f4065d6e418d0858a3e36eb2b2f8a60a69ee748c871dfb2c1a1c10bbbbe`
