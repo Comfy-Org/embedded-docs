@@ -20,9 +20,9 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `result` | "yes"일 확률이 `threshold`에 도달하면 true이고, 그렇지 않으면 false입니다. | BOOLEAN |
-| `answer` | `result`와 동일한 `threshold`를 따르는 판정 결과이며, 문자열 `"yes"` 또는 `"no"`입니다. | STRING |
-| `probability` | "yes"일 확률로, 0에서 1 사이의 값입니다. | FLOAT |
+| `결과` | "yes"일 확률이 `threshold`에 도달하면 true이고, 그렇지 않으면 false입니다. | BOOLEAN |
+| `답변` | `result`와 동일한 `threshold`를 따르는 판정 결과이며, 문자열 `"yes"` 또는 `"no"`입니다. | STRING |
+| `확률` | "yes"일 확률로, 0에서 1 사이의 값입니다. | FLOAT |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/ko.md)
 

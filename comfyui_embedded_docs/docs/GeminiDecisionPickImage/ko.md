@@ -17,8 +17,8 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `index` | 배치에서 선택된 이미지의 위치이며 0부터 시작합니다. | INT |
-| `confidence` | 선택에 대한 신뢰도이며 0과 1 사이입니다. | FLOAT |
+| `인덱스` | 배치에서 선택된 이미지의 위치이며 0부터 시작합니다. | INT |
+| `신뢰도` | 선택에 대한 신뢰도이며 0과 1 사이입니다. | FLOAT |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/ko.md)
 

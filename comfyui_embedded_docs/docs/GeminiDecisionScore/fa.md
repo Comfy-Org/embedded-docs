@@ -20,8 +20,8 @@
 
 | نام خروجی | توضیحات | نوع داده |
 |-------------|-------------|-----------|
-| `result` | زمانی true است که امتیاز حداقل برابر `threshold` باشد؛ در غیر این صورت false. | BOOLEAN |
-| `score` | امتیاز از 1 تا 10. | FLOAT |
+| `نتیجه` | زمانی true است که امتیاز حداقل برابر `threshold` باشد؛ در غیر این صورت false. | BOOLEAN |
+| `امتیاز` | امتیاز از 1 تا 10. | FLOAT |
 
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/fa.md)
 

@@ -20,8 +20,8 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `result` | 점수가 `threshold` 이상이면 true이고, 그렇지 않으면 false입니다. | BOOLEAN |
-| `score` | 1부터 10까지의 평가 점수입니다. | FLOAT |
+| `결과` | 점수가 `threshold` 이상이면 true이고, 그렇지 않으면 false입니다. | BOOLEAN |
+| `점수` | 1부터 10까지의 평가 점수입니다. | FLOAT |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/ko.md)
 

@@ -20,9 +20,9 @@
 
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
-| `choice` | האפשרות שנבחרה, בדיוק כפי שנכתבה ב-`options`. | STRING |
+| `בחירה` | האפשרות שנבחרה, בדיוק כפי שנכתבה ב-`options`. | STRING |
 | `option_index` | מיקום האפשרות שנבחרה ב-`options`, החל מ-0. | INT |
-| `confidence` | רמת הביטחון בבחירה, בין 0 ל-1. | FLOAT |
+| `ביטחון` | רמת הביטחון בבחירה, בין 0 ל-1. | FLOAT |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/he.md)
 

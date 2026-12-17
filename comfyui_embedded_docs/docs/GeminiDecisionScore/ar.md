@@ -20,8 +20,8 @@
 
 | اسم المخرج | الوصف | نوع البيانات |
 |-------------|-------------|-----------|
-| `result` | True عندما تكون الدرجة لا تقل عن `threshold`، وإلا false. | BOOLEAN |
-| `score` | التقييم من 1 إلى 10. | FLOAT |
+| `النتيجة` | True عندما تكون الدرجة لا تقل عن `threshold`، وإلا false. | BOOLEAN |
+| `الدرجة` | التقييم من 1 إلى 10. | FLOAT |
 
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/ar.md)
 

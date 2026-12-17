@@ -20,9 +20,9 @@
 
 | نام خروجی | توضیحات | نوع داده |
 |-------------|-------------|-----------|
-| `result` | زمانی true است که احتمال «بله» به `threshold` برسد، در غیر این صورت false است. | BOOLEAN |
-| `answer` | نتیجه به‌صورت رشتهٔ `"yes"` یا `"no"`، با پیروی از همان `threshold` مربوط به `result`. | STRING |
-| `probability` | احتمال «بله» بین 0 و 1. | FLOAT |
+| `نتیجه` | زمانی true است که احتمال «بله» به `threshold` برسد، در غیر این صورت false است. | BOOLEAN |
+| `پاسخ` | نتیجه به‌صورت رشتهٔ `"yes"` یا `"no"`، با پیروی از همان `threshold` مربوط به `result`. | STRING |
+| `احتمال` | احتمال «بله» بین 0 و 1. | FLOAT |
 
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/fa.md)
 

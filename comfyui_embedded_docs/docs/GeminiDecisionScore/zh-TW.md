@@ -20,8 +20,8 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `result` | 當分數至少達到 `threshold` 時為 true，否則為 false。 | BOOLEAN |
-| `score` | 1 到 10 的評分。 | FLOAT |
+| `結果` | 當分數至少達到 `threshold` 時為 true，否則為 false。 | BOOLEAN |
+| `分數` | 1 到 10 的評分。 | FLOAT |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/zh-TW.md)
 

@@ -17,8 +17,8 @@ Il nodo richiede da 2 a 64 immagini e genera un errore con una singola immagine.
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|--------------|
-| `index` | Posizione dell'immagine selezionata nel batch, a partire da 0. | INT |
-| `confidence` | Confidenza nella scelta, tra 0 e 1. | FLOAT |
+| `indice` | Posizione dell'immagine selezionata nel batch, a partire da 0. | INT |
+| `confidenza` | Confidenza nella scelta, tra 0 e 1. | FLOAT |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/it.md)
 

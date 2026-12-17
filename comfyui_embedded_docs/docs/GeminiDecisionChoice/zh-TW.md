@@ -20,9 +20,9 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `choice` | 所選的選項，與 `options` 中撰寫的內容完全相同。 | STRING |
-| `option_index` | 所選選項在 `options` 中的位置，從 0 開始。 | INT |
-| `confidence` | 對此選擇的信心程度，介於 0 與 1 之間。 | FLOAT |
+| `選擇` | 所選的選項，與 `options` 中撰寫的內容完全相同。 | STRING |
+| `選項索引` | 所選選項在 `options` 中的位置，從 0 開始。 | INT |
+| `信心程度` | 對此選擇的信心程度，介於 0 與 1 之間。 | FLOAT |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/zh-TW.md)
 

@@ -20,9 +20,9 @@ Bağladığınız metin, görüntü, ses veya video hakkında evet/hayır sorusu
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `result` | "yes" olasılığı `threshold` değerine ulaştığında true, aksi halde false. | BOOLEAN |
-| `answer` | `result` ile aynı `threshold` değerini izleyen, `"yes"` veya `"no"` dizesi olarak karar. | STRING |
-| `probability` | "yes" olasılığı, 0 ile 1 arasında. | FLOAT |
+| `sonuç` | "yes" olasılığı `threshold` değerine ulaştığında true, aksi halde false. | BOOLEAN |
+| `yanıt` | `result` ile aynı `threshold` değerini izleyen, `"yes"` veya `"no"` dizesi olarak karar. | STRING |
+| `olasılık` | "yes" olasılığı, 0 ile 1 arasında. | FLOAT |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/tr.md)
 

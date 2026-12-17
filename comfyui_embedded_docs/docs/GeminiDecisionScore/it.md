@@ -20,8 +20,8 @@ Collega almeno uno tra `text`, `images`, `audio` o `video`; il nodo genera un er
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `result` | True quando il punteggio è almeno `threshold`, altrimenti false. | BOOLEAN |
-| `score` | La valutazione da 1 a 10. | FLOAT |
+| `risultato` | True quando il punteggio è almeno `threshold`, altrimenti false. | BOOLEAN |
+| `punteggio` | La valutazione da 1 a 10. | FLOAT |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/it.md)
 

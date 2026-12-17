@@ -20,9 +20,9 @@ Connectez au moins l’un des éléments `text`, `images`, `audio` ou `video` ; 
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `result` | Vrai lorsque la probabilité de « yes » atteint `threshold`, faux sinon. | BOOLEAN |
-| `answer` | Le verdict sous forme de chaîne `"yes"` ou `"no"`, en suivant le même `threshold` que `result`. | STRING |
-| `probability` | Probabilité de « yes » entre 0 et 1. | FLOAT |
+| `résultat` | Vrai lorsque la probabilité de « yes » atteint `threshold`, faux sinon. | BOOLEAN |
+| `réponse` | Le verdict sous forme de chaîne `"yes"` ou `"no"`, en suivant le même `threshold` que `result`. | STRING |
+| `probabilité` | Probabilité de « yes » entre 0 et 1. | FLOAT |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/fr.md)
 

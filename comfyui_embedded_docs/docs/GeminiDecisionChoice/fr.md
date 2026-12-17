@@ -20,9 +20,9 @@ Indiquez au moins 2 options et au plus 255 options, sans en lister aucune deux f
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `choice` | L'option choisie, exactement telle qu'elle a été écrite dans `options`. | STRING |
+| `choix` | L'option choisie, exactement telle qu'elle a été écrite dans `options`. | STRING |
 | `option_index` | Position de l'option choisie dans `options`, en commençant à 0. | INT |
-| `confidence` | Confiance accordée au choix, entre 0 et 1. | FLOAT |
+| `confiance` | Confiance accordée au choix, entre 0 et 1. | FLOAT |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/fr.md)
 

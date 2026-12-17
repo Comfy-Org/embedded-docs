@@ -20,9 +20,9 @@
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `result` | 「yes」の確率が `threshold` に達した場合に true、それ以外は false になります。 | BOOLEAN |
-| `answer` | 判定結果を文字列 `"yes"` または `"no"` で表したもので、`result` と同じ `threshold` に従います。 | STRING |
-| `probability` | 0～1 の間の「yes」の確率です。 | FLOAT |
+| `結果` | 「yes」の確率が `threshold` に達した場合に true、それ以外は false になります。 | BOOLEAN |
+| `回答` | 判定結果を文字列 `"yes"` または `"no"` で表したもので、`result` と同じ `threshold` に従います。 | STRING |
+| `確率` | 0～1 の間の「yes」の確率です。 | FLOAT |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/ja.md)
 

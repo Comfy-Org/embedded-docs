@@ -20,9 +20,9 @@ Verbinden Sie mindestens eines von `text`, `images`, `audio` oder `video`; der N
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `result` | Wahr, wenn die Wahrscheinlichkeit für „Ja“ den Wert `threshold` erreicht, andernfalls falsch. | BOOLEAN |
-| `answer` | Das Urteil als Zeichenkette `"yes"` oder `"no"`, wobei derselbe `threshold` wie bei `result` gilt. | STRING |
-| `probability` | Wahrscheinlichkeit für „Ja“ zwischen 0 und 1. | FLOAT |
+| `Ergebnis` | Wahr, wenn die Wahrscheinlichkeit für „Ja“ den Wert `threshold` erreicht, andernfalls falsch. | BOOLEAN |
+| `Antwort` | Das Urteil als Zeichenkette `"yes"` oder `"no"`, wobei derselbe `threshold` wie bei `result` gilt. | STRING |
+| `Wahrscheinlichkeit` | Wahrscheinlichkeit für „Ja“ zwischen 0 und 1. | FLOAT |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/de.md)
 

@@ -20,9 +20,9 @@
 
 | שם פלט | תיאור | סוג נתונים |
 |---------|--------|------------|
-| `result` | True כאשר ההסתברות ל־"yes" מגיעה ל־`threshold`, אחרת false. | BOOLEAN |
-| `answer` | ההכרעה כמחרוזת `"yes"` או `"no"`, לפי אותו `threshold` כמו `result`. | STRING |
-| `probability` | ההסתברות ל־"yes" בין 0 ל-1. | FLOAT |
+| `תוצאה` | True כאשר ההסתברות ל־"yes" מגיעה ל־`threshold`, אחרת false. | BOOLEAN |
+| `תשובה` | ההכרעה כמחרוזת `"yes"` או `"no"`, לפי אותו `threshold` כמו `result`. | STRING |
+| `הסתברות` | ההסתברות ל־"yes" בין 0 ל-1. | FLOAT |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/he.md)
 

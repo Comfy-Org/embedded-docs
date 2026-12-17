@@ -20,8 +20,8 @@ Bağladığınız metni, görüntüleri, sesi veya videoyu 1'den 10'a kadar puan
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `result` | Puan en az `threshold` olduğunda true, aksi halde false. | BOOLEAN |
-| `score` | 1'den 10'a kadar puan. | FLOAT |
+| `sonuç` | Puan en az `threshold` olduğunda true, aksi halde false. | BOOLEAN |
+| `puan` | 1'den 10'a kadar puan. | FLOAT |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/tr.md)
 

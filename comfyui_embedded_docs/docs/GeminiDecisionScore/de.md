@@ -20,8 +20,8 @@ Verbinden Sie mindestens eines von `text`, `images`, `audio` oder `video`; der N
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `result` | True, wenn die Punktzahl mindestens `threshold` entspricht, andernfalls false. | BOOLEAN |
-| `score` | Die Bewertung von 1 bis 10. | FLOAT |
+| `Ergebnis` | True, wenn die Punktzahl mindestens `threshold` entspricht, andernfalls false. | BOOLEAN |
+| `Score` | Die Bewertung von 1 bis 10. | FLOAT |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/de.md)
 

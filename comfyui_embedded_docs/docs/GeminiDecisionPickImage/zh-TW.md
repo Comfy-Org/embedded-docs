@@ -17,8 +17,8 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `index` | 所選影像在批次中的位置，從 0 開始。 | INT |
-| `confidence` | 對所選結果的信心程度，介於 0 與 1 之間。 | FLOAT |
+| `索引` | 所選影像在批次中的位置，從 0 開始。 | INT |
+| `信心程度` | 對所選結果的信心程度，介於 0 與 1 之間。 | FLOAT |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/zh-TW.md)
 

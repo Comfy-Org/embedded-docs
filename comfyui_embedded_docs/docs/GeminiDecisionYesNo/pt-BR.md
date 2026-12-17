@@ -20,9 +20,9 @@ Conecte pelo menos um de `text`, `images`, `audio` ou `video`; o nó gera um err
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `result` | True quando a probabilidade de "sim" atinge `threshold`, False caso contrário. | BOOLEAN |
-| `answer` | O veredito como a string `"yes"` ou `"no"`, seguindo o mesmo `threshold` de `result`. | STRING |
-| `probability` | Probabilidade de "sim" entre 0 e 1. | FLOAT |
+| `resultado` | True quando a probabilidade de "sim" atinge `threshold`, False caso contrário. | BOOLEAN |
+| `resposta` | O veredito como a string `"yes"` ou `"no"`, seguindo o mesmo `threshold` de `result`. | STRING |
+| `probabilidade` | Probabilidade de "sim" entre 0 e 1. | FLOAT |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/pt-BR.md)
 

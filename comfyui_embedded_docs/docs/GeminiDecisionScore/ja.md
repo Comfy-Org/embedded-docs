@@ -20,8 +20,8 @@
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `result` | スコアが `threshold` 以上の場合に true、それ以外の場合は false です。 | BOOLEAN |
-| `score` | 1～10 の評価値です。 | FLOAT |
+| `結果` | スコアが `threshold` 以上の場合に true、それ以外の場合は false です。 | BOOLEAN |
+| `スコア` | 1～10 の評価値です。 | FLOAT |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/ja.md)
 

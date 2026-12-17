@@ -20,9 +20,9 @@
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `choice` | 選択されたオプションです。`options` に記述されたとおりの値です。 | STRING |
-| `option_index` | `options` 内での選択されたオプションの位置です。0 から始まります。 | INT |
-| `confidence` | 選択に対する信頼度です。0～1 の範囲です。 | FLOAT |
+| `選択` | 選択されたオプションです。`options` に記述されたとおりの値です。 | STRING |
+| `選択肢インデックス` | `options` 内での選択されたオプションの位置です。0 から始まります。 | INT |
+| `信頼度` | 選択に対する信頼度です。0～1 の範囲です。 | FLOAT |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/ja.md)
 

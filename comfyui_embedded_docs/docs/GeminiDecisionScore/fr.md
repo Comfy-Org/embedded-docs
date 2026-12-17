@@ -20,7 +20,7 @@ Connectez au moins l’un des éléments `text`, `images`, `audio` ou `video` ; 
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `result` | True lorsque le score est au moins égal à `threshold`, sinon False. | BOOLEAN |
+| `résultat` | True lorsque le score est au moins égal à `threshold`, sinon False. | BOOLEAN |
 | `score` | La note de 1 à 10. | FLOAT |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/fr.md)

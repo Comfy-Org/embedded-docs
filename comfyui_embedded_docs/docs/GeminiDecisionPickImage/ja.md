@@ -17,8 +17,8 @@
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `index` | バッチ内で選択された画像の位置（0 から開始）。 | INT |
-| `confidence` | 選択に対する信頼度（0～1）。 | FLOAT |
+| `インデックス` | バッチ内で選択された画像の位置（0 から開始）。 | INT |
+| `信頼度` | 選択に対する信頼度（0～1）。 | FLOAT |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/ja.md)
 

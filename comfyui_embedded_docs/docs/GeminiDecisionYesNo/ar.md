@@ -20,9 +20,9 @@
 
 | اسم المخرج | الوصف | نوع البيانات |
 |-------------|-------------|-----------|
-| `result` | True عندما يبلغ احتمال "نعم" قيمة `threshold`، وFalse بخلاف ذلك. | BOOLEAN |
-| `answer` | الحكم كسلسلة نصية `"yes"` أو `"no"`، وفقًا لنفس `threshold` المستخدم في `result`. | STRING |
-| `probability` | احتمال "نعم" بين 0 و1. | FLOAT |
+| `النتيجة` | True عندما يبلغ احتمال "نعم" قيمة `threshold`، وFalse بخلاف ذلك. | BOOLEAN |
+| `الإجابة` | الحكم كسلسلة نصية `"yes"` أو `"no"`، وفقًا لنفس `threshold` المستخدم في `result`. | STRING |
+| `الاحتمال` | احتمال "نعم" بين 0 و1. | FLOAT |
 
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionYesNo/ar.md)
 

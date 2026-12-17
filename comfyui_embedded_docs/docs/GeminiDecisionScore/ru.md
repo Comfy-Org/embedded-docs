@@ -20,8 +20,8 @@
 
 | Имя выхода | Описание | Тип данных |
 |-------------|-------------|-----------|
-| `result` | True, когда оценка не меньше `threshold`, иначе false. | BOOLEAN |
-| `score` | Оценка от 1 до 10. | FLOAT |
+| `результат` | True, когда оценка не меньше `threshold`, иначе false. | BOOLEAN |
+| `оценка` | Оценка от 1 до 10. | FLOAT |
 
 > Эта документация была создана с помощью ИИ. Если вы обнаружите ошибки или у вас есть предложения по улучшению, пожалуйста, внесите свой вклад! [Редактировать на GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/ru.md)
 

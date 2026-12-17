@@ -18,7 +18,7 @@ Le nœud nécessite de 2 à 64 images et renvoie une erreur pour une seule image
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
 | `index` | Position de l'image choisie dans le lot, en commençant à 0. | INT |
-| `confidence` | Confiance dans la sélection, entre 0 et 1. | FLOAT |
+| `confiance` | Confiance dans la sélection, entre 0 et 1. | FLOAT |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionPickImage/fr.md)
 

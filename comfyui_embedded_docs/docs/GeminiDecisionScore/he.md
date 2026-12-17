@@ -20,8 +20,8 @@
 
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
-| `result` | True כאשר הציון הוא לפחות `threshold`, אחרת False. | BOOLEAN |
-| `score` | הדירוג מ-1 עד 10. | FLOAT |
+| `תוצאה` | True כאשר הציון הוא לפחות `threshold`, אחרת False. | BOOLEAN |
+| `ציון` | הדירוג מ-1 עד 10. | FLOAT |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/he.md)
 
