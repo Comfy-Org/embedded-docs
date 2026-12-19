@@ -16,11 +16,11 @@ O nó Tripo: Image to Model transforma uma única imagem de referência em um mo
 | `texture_quality` | detailed = texturas HD, extreme = texturas Ultra 8K (padrão: "standard"). | COMBO | Não | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Como as texturas são alinhadas na geometria gerada (padrão: "original_image"). | COMBO | Não | "original_image"<br>"geometry" |
 | `face_limit` | Número máximo de faces. -1 permite que a Tripo escolha de forma adaptativa (cerca de 1.4M de faces na v3.1, 1.9M na v3.5; com geometria detalhada, 2M e 4.7M). A Tripo aplica limites silenciosamente: malhas quad em 150.000 (padrão: -1). | INT | Não | -1 a 5000000 |
-| `quad` | Saída de malha quad. A Tripo entrega malhas quad como FBX, então o resultado chega na saída FBX e a saída GLB permanece vazia (padrão: false). | BOOLEAN | Não | true<br>false |
+| `quad` | Saída de malha quad. O Tripo entrega malhas quad como FBX. (padrão: false) | BOOLEAN | Não | true<br>false |
 | `geometry_quality` | O nível de qualidade da geometria gerada (padrão: "standard"). | COMBO | Não | "standard"<br>"detailed" |
 | `smart_low_poly` | Malha low-poly com topologia limpa e de estilo artesanal (500-20.000 faces, quad 500-10.000). Melhor para objetos simples; objetos complexos podem falhar (padrão: false). | BOOLEAN | Não | true<br>false |
 | `auto_size` | Dimensiona modelos com textura para seu tamanho real em metros. A Tripo armazena o tamanho como a transformação de cena do modelo e o incorpora quando o modelo é convertido, recebe rig ou passa por retargeting; ignorado sem textura (padrão: true). | BOOLEAN | Não | true<br>false |
-| `upscale` | Aumenta a escala da imagem de entrada antes da geração (no Text to Model, a imagem de conceito gerada). Ganho grande para imagens abaixo de cerca de 256 px, pequeno acima disso. Somente com `model_version` v3.5-20261108. | BOOLEAN | Não | true<br>false |
+| `aumentar resolução` | Aumenta a escala da imagem de entrada antes da geração (no Text to Model, a imagem de conceito gerada). Ganho grande para imagens abaixo de cerca de 256 px, pequeno acima disso. Somente com `model_version` v3.5-20261108. | BOOLEAN | Não | true<br>false |
 
 **Observações:**
 
@@ -34,9 +34,9 @@ O nó Tripo: Image to Model transforma uma única imagem de referência em um mo
 
 | Nome da saída | Descrição | Tipo de dados |
 |-------------|-------------|-----------|
-| `model task_id` | O ID da tarefa Tripo do trabalho de geração. | MODEL_TASK_ID |
-| `GLB` | O modelo gerado como um arquivo GLB. Vazio quando `quad` está habilitado. | FILE3DGLB |
-| `FBX` | O modelo gerado como um arquivo FBX. Preenchido apenas quando `quad` está habilitado. | FILE3DFBX |
+| `task_id do modelo` | O ID da tarefa Tripo do trabalho de geração. | MODEL_TASK_ID |
+| `GLB` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/pt-BR.md)
 

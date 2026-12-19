@@ -17,11 +17,11 @@ Genera modelli 3D in modo sincrono basandosi su una singola immagine usando l'AP
 | `qualità texture` | Livello di qualità per la generazione delle texture: `detailed` = texture HD, `extreme` = texture Ultra 8K. (predefinito: `"standard"`) | COMBO | No | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `allineamento texture` | Metodo di allineamento per la mappatura delle texture. (predefinito: `"original_image"`) | COMBO | No | `"original_image"`<br>`"geometry"` |
 | `limite facce` | Numero massimo di facce. -1 lascia che Tripo scelga in modo adattivo (circa 1.4M facce su v3.1, 1.9M su v3.5; con geometria dettagliata 2M e 4.7M). Tripo applica limiti silenziosamente: mesh quad a 150.000. (predefinito: -1) | INT | No | da -1 a 5000000 |
-| `quad` | Output mesh quad. Tripo fornisce le mesh quad come FBX, quindi il risultato arriva sull'output FBX e l'output GLB rimane vuoto. (predefinito: False) | BOOLEAN | No | True<br>False |
+| `quad` | Output mesh a quad. Tripo fornisce le mesh a quad come FBX. (predefinito: False) | BOOLEAN | No | True<br>False |
 | `qualità geometria` | Livello di qualità per la generazione della geometria. (predefinito: `"standard"`) | COMBO | No | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | Mesh low-poly con topologia pulita in stile artigianale (500-20.000 facce, quad 500-10.000). Ideale per soggetti semplici; quelli complessi potrebbero fallire. (predefinito: False) | BOOLEAN | No | True<br>False |
 | `auto_size` | Ridimensiona i modelli con texture alla loro dimensione reale in metri. Tripo memorizza la dimensione come trasformazione di scena del modello e la incorpora quando il modello viene convertito, sottoposto a rig o retargeting; ignorato senza texture. (predefinito: True) | BOOLEAN | No | True<br>False |
-| `upscale` | Esegui l'upscale dell'immagine di input prima della generazione (su Text to Model, l'immagine concept generata). Guadagno elevato per immagini sotto circa 256 px, limitato al di sopra. Solo con `model_version` v3.5-20261108. | BOOLEAN | No | True<br>False |
+| `aumenta risoluzione` | Esegui l'upscale dell'immagine di input prima della generazione (su Text to Model, l'immagine concept generata). Guadagno elevato per immagini sotto circa 256 px, limitato al di sopra. Solo con `model_version` v3.5-20261108. | BOOLEAN | No | True<br>False |
 
 Nota: `image` è obbligatorio; se manca, il nodo genera un RuntimeError. Quando `texture` è False, il modello contiene solo geometria e `pbr` viene forzato a False. Quando `smart_low_poly` è abilitato, `face_limit` deve essere compreso tra 500 e 20.000 per le mesh triangolari, oppure tra 500 e 10.000 quando è abilitato anche `quad`; se il limite non è valido, il nodo genera un ValueError. Impostando `face_limit` a -1 (il valore predefinito) non viene inviato alcun limite esplicito di facce all'API, lasciando che Tripo scelga in modo adattivo.
 
@@ -29,10 +29,10 @@ Nota: `image` è obbligatorio; se manca, il nodo genera un RuntimeError. Quando 
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|-----------|
-| `model_file` | Il file del modello 3D generato (solo per compatibilità con le versioni precedenti). | STRING |
-| `model task_id` | L'ID dell'attività per monitorare il processo di generazione del modello. | MODEL_TASK_ID |
-| `GLB` | Il modello 3D generato in formato GLB. Vuoto quando `quad` è abilitato. | FILE3DGLB |
-| `FBX` | Il modello 3D generato in formato FBX. Popolato solo quando `quad` è abilitato. | FILE3DFBX |
+| `file modello` | Il file del modello 3D generato (solo per compatibilità con le versioni precedenti). | STRING |
+| `task_id modello` | L'ID dell'attività per monitorare il processo di generazione del modello. | MODEL_TASK_ID |
+| `GLB` | Il modello come lo restituisce Tripo: FBX quando `quad` è abilitato, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE3DGLB |
+| `FBX` | Il modello come lo restituisce Tripo: FBX quando `quad` è abilitato, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE3DFBX |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNode/it.md)
 
