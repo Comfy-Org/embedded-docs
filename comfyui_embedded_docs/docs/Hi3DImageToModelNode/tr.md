@@ -46,7 +46,7 @@ Hi3D v3.0 ile tek bir görüntüden 3D model oluşturun. Bir kademe seçin: Flas
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-----------|----------|-----------|
-| `model_3d` | Seçilen biçimde oluşturulan 3D model. | FILE3D |
+| `3b_model` | Seçilen biçimde oluşturulan 3D model. | FILE3D |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DImageToModelNode/tr.md)
 

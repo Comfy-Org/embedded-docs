@@ -1,7 +1,5 @@
 # Hi3D : Vues multiples vers modèle
 
-## Overview
-
 Construisez un modèle 3D à partir d'une vue de face, plus éventuellement des vues de dos, de gauche et de droite avec Hi3D v3.0. Les angles supplémentaires complètent les surfaces qu'une seule image ne peut pas montrer. Les paliers Quality et Master définissent le nombre de faces du maillage final, et le résultat est un unique fichier GLB ou STL.
 
 ## Entrées

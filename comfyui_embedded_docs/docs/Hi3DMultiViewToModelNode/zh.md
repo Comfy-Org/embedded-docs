@@ -40,7 +40,7 @@
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `model_3d` | 以所选格式生成的 3D 模型。 | FILE3D |
+| `三维模型` | 以所选格式生成的 3D 模型。 | FILE3D |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DMultiViewToModelNode/zh.md)
 

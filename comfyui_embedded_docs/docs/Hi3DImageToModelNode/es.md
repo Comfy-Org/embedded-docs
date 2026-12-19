@@ -46,7 +46,7 @@ Genera un modelo 3D a partir de una sola imagen con Hi3D v3.0. Elige un nivel: F
 
 | Nombre de salida | Descripción | Tipo de dato |
 |------------------|-------------|--------------|
-| `model_3d` | El modelo 3D generado en el formato seleccionado. | FILE3D |
+| `modelo_3d` | El modelo 3D generado en el formato seleccionado. | FILE3D |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DImageToModelNode/es.md)
 

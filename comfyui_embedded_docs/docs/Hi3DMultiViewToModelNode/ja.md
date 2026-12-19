@@ -40,7 +40,7 @@ Hi3D v3.0 を使用して、正面ビューとオプションの背面・左・�
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `model_3d` | 選択した形式で生成された 3D モデル。 | FILE3D |
+| `3Dモデル` | 選択した形式で生成された 3D モデル。 | FILE3D |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/Hi3DMultiViewToModelNode/ja.md)
 
