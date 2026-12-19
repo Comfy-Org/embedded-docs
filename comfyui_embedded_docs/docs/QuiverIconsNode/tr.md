@@ -1,6 +1,6 @@
 # Quiver Icon Set
 
-Quiver AI kullanarak tek bir ortak stil özetinden uyumlu bir ikon SVG'leri seti oluşturun. Her satıra bir konu listeleyin, görünümü bir kez açıklayın; düğüm her konu için konuların listelendiği sırayla bir SVG döndürür. İsteğe bağlı stil referans görselleri, kaydedilmiş bir stil kimliği ve stil bileşenleri (renkler, kontur genişliği, çizgi ucu, dolgu stili) ikonların çalıştırmalar arasında tutarlı kalmasını sağlar.
+Quiver AI kullanarak tek bir ortak stil özetinden uyumlu bir ikon SVG'leri seti oluşturun. Her satıra bir konu listeleyin, görünümü bir kez açıklayın; düğüm başarıyla çizilen her konu için konuların listelendiği sırayla bir SVG döndürür. İsteğe bağlı stil referans görselleri, kaydedilmiş bir stil kimliği ve stil bileşenleri (renkler, kontur genişliği, çizgi ucu, dolgu stili) ikonların çalıştırmalar arasında tutarlı kalmasını sağlar.
 
 ## Girdiler
 
@@ -8,7 +8,7 @@ Quiver AI kullanarak tek bir ortak stil özetinden uyumlu bir ikon SVG'leri seti
 |-----------|-------------|-----------|----------|-------|
 | `style_reference_images` | Genişletilebilir yuva: setin stilini kopyalayacağı bir veya daha fazla isteğe bağlı mevcut ikonu (`ref_1`, `ref_2`, ...) bağlayın. | IMAGE | Hayır | 0 ile 14 görsel arası |
 | `subjects` | Her satıra bir ikon konusu, en fazla 9. Konular birbirinden farklı olmalıdır; boş satırlar yok sayılır. | STRING | Evet | Çok satırlı metin |
-| `model` | Seti çizmek için kullanılacak model. `"arrow-2.5-telos"` yapı hakkında daha fazla akıl yürütür ve karmaşık ikonlarda ayrıntıyı daha iyi korur, neredeyse aynı fiyata. (varsayılan: `"arrow-2.5"`) | COMBO | Evet | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
+| `model` | Seti çizmek için kullanılacak model. `"arrow-2.5-telos"` yapı hakkında daha fazla akıl yürütür ve karmaşık ikonlarda ayrıntıyı daha iyi korur, yaklaşık %50 daha yüksek fiyata. (varsayılan: `"arrow-2.5"`) | COMBO | Evet | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
 | `style_prompt` | Setteki her ikonun paylaştığı görünüm; kontur kalınlığı, çizgi uçları, köşeler, renk ve kullanılacak ayrıntı miktarı gibi. (varsayılan: boş) | STRING | Hayır | Çok satırlı metin |
 | `style_ref` | Önceki bir çalıştırmadan kaydedilmiş stil kimliği; yeni konuları aynı stilde çizmek için. Aşağıdaki stil istemi, referans görselleri ve stil bileşenlerine göre önceliklidir. (varsayılan: boş) | STRING | Hayır | - |
 | `save_style` | Quiver'dan bu çalıştırmanın stilini kaydetmesini ve kimliğini döndürmesini isteyin, böylece sonraki çalıştırmalar seti genişletebilir. Quiver kuruluşunuzun depolama ilkesine tabidir. (varsayılan: False) | BOOLEAN | Hayır | `True`<br>`False` |
@@ -26,7 +26,7 @@ Quiver AI kullanarak tek bir ortak stil özetinden uyumlu bir ikon SVG'leri seti
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `SVG` | Her konu için, konuların listelendiği sırayla bir SVG. | SVG |
+| `SVG` | Başarıyla çizilen her konu için, konuların listelendiği sırayla bir SVG. | SVG |
 | `style_ref` | `save_style` istendiğinde ve Quiver kaydettiğinde kaydedilen stil kimliği. Aynı stilde konu eklemek için bunu `style_ref` alanına geri besleyin. | STRING |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/QuiverIconsNode/tr.md)

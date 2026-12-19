@@ -1,6 +1,6 @@
 # Quiver Icon Set
 
-Générez un ensemble coordonné d'icônes SVG à partir d'un même brief de style avec Quiver AI. Listez un sujet par ligne, décrivez l'apparence une seule fois, et le nœud renvoie un SVG par sujet dans l'ordre où les sujets ont été listés. Des images de référence de style facultatives, un identifiant de style enregistré et les widgets de style (couleurs, épaisseur du trait, terminaison de ligne, style de remplissage) permettent de garder les icônes cohérentes d'une exécution à l'autre.
+Générez un ensemble coordonné d'icônes SVG à partir d'un même brief de style avec Quiver AI. Listez un sujet par ligne, décrivez l'apparence une seule fois, et le nœud renvoie un SVG par sujet réussi dans l'ordre où les sujets ont été listés. Des images de référence de style facultatives, un identifiant de style enregistré et les widgets de style (couleurs, épaisseur du trait, terminaison de ligne, style de remplissage) permettent de garder les icônes cohérentes d'une exécution à l'autre.
 
 ## Entrées
 
@@ -8,7 +8,7 @@ Générez un ensemble coordonné d'icônes SVG à partir d'un même brief de sty
 |-----------|-------------|-----------------|--------|-------|
 | `style_reference_images` | Emplacement extensible : connectez une ou plusieurs icônes existantes facultatives (`ref_1`, `ref_2`, ...) dont le style est copié par l'ensemble. | IMAGE | Non | 0 à 14 images |
 | `subjects` | Un sujet d'icône par ligne, jusqu'à 9. Les sujets doivent être différents les uns des autres ; les lignes vides sont ignorées. | STRING | Oui | Texte multiligne |
-| `model` | Modèle utilisé pour dessiner l'ensemble. `"arrow-2.5-telos"` raisonne davantage sur la structure et conserve mieux les détails sur les icônes complexes, pour un prix à peu près identique. (par défaut : `"arrow-2.5"`) | COMBO | Oui | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
+| `model` | Modèle utilisé pour dessiner l'ensemble. `"arrow-2.5-telos"` raisonne davantage sur la structure et conserve mieux les détails sur les icônes complexes, pour un prix supérieur d'environ 50 %. (par défaut : `"arrow-2.5"`) | COMBO | Oui | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
 | `style_prompt` | L'apparence partagée par chaque icône de l'ensemble, comme l'épaisseur du trait, les extrémités de ligne, les coins, la couleur et le niveau de détail à utiliser. (par défaut : vide) | STRING | Non | Texte multiligne |
 | `style_ref` | Un identifiant de style enregistré lors d'une exécution précédente, pour dessiner de nouveaux sujets dans ce même style. A priorité sur le prompt de style, les images de référence et les widgets de style ci-dessous. (par défaut : vide) | STRING | Non | - |
 | `save_style` | Demander à Quiver d'enregistrer le style de cette exécution et de renvoyer son identifiant, afin que les exécutions ultérieures puissent étendre l'ensemble. Soumis à la politique de stockage de votre organisation Quiver. (par défaut : False) | BOOLEAN | Non | `True`<br>`False` |
@@ -26,7 +26,7 @@ Générez un ensemble coordonné d'icônes SVG à partir d'un même brief de sty
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `SVG` | Un SVG par sujet, dans l'ordre dans lequel les sujets ont été listés. | SVG |
+| `SVG` | Un SVG par sujet réussi, dans l'ordre dans lequel les sujets ont été listés. | SVG |
 | `style_ref` | L'identifiant de style enregistré, lorsque `save_style` en a demandé un et que Quiver l'a enregistré. Réinjectez-le dans `style_ref` pour ajouter des sujets dans le même style. | STRING |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/QuiverIconsNode/fr.md)

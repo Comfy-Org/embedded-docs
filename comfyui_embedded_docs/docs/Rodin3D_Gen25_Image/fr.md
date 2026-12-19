@@ -21,7 +21,7 @@ Ce nœud génère un modèle 3D à partir d'une à cinq images de référence à
 | `addon_highpack` | Indique s'il faut générer une version haute densité de polygones du modèle en plus de la version standard. | BOOLEAN | Oui | True / False |
 | `largeur_boîte` | La largeur de la boîte englobante du modèle généré en centimètres. | INT | Oui | 1 à 1000 |
 | `hauteur_boîte` | La hauteur de la boîte englobante du modèle généré en centimètres. | INT | Oui | 1 à 1000 |
-| `longueur_boîte` | La longueur de la boîte englobante du modèle généré en centimètres. | INT | Oui | 1 à 300 |
+| `longueur_boîte` | La longueur de la boîte englobante du modèle généré en centimètres. | INT | Oui | 1 à 1000 |
 | `hauteur_cm` | La hauteur du modèle généré en centimètres. | INT | Oui | 1 à 300 |
 
 **Remarque sur le nombre d'images :** Le nœud accepte entre 1 et 5 images. Si vous fournissez un lot d'images (par exemple, un lot de 4 images), chaque image du lot est traitée comme une image d'entrée distincte. Fournir plus de 5 images entraînera une erreur.

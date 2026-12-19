@@ -1,6 +1,6 @@
 # Quiver Icon Set
 
-Generate a coordinated set of icon SVGs from one shared style brief using Quiver AI. List one subject per line, describe the look once, and the node returns one SVG per subject in the order the subjects were listed. Optional style reference images, a saved style id, and the style widgets (colors, stroke width, line cap, fill style) keep the icons consistent across runs.
+Generate a coordinated set of icon SVGs from one shared style brief using Quiver AI. List one subject per line, describe the look once, and the node returns one SVG per successful subject in the order the subjects were listed. Optional style reference images, a saved style id, and the style widgets (colors, stroke width, line cap, fill style) keep the icons consistent across runs.
 
 ## Inputs
 
@@ -8,7 +8,7 @@ Generate a coordinated set of icon SVGs from one shared style brief using Quiver
 |-----------|-------------|-----------|----------|-------|
 | `style_reference_images` | Growable slot: connect one or more optional existing icons (`ref_1`, `ref_2`, ...) whose style the set copies. | IMAGE | No | 0 to 14 images |
 | `subjects` | One icon subject per line, up to 9. Subjects must differ from each other; blank lines are ignored. | STRING | Yes | Multiline text |
-| `model` | Model to draw the set with. `"arrow-2.5-telos"` reasons more about structure and holds detail better on complex icons, for about the same price. (default: `"arrow-2.5"`) | COMBO | Yes | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
+| `model` | Model to draw the set with. `"arrow-2.5-telos"` reasons more about structure and holds detail better on complex icons, for about 50% more. (default: `"arrow-2.5"`) | COMBO | Yes | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
 | `style_prompt` | The look shared by every icon in the set, such as stroke weight, line ends, corners, colour and how much detail to use. (default: empty) | STRING | No | Multiline text |
 | `style_ref` | A saved style id from an earlier run, to draw new subjects in that same style. Takes precedence over the style prompt, reference images and the style widgets below. (default: empty) | STRING | No | - |
 | `save_style` | Ask Quiver to save this run's style and return its id, so later runs can extend the set. Subject to your Quiver organization's storage policy. (default: False) | BOOLEAN | No | `True`<br>`False` |
@@ -26,7 +26,7 @@ Generate a coordinated set of icon SVGs from one shared style brief using Quiver
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
-| `SVG` | One SVG per subject, in the order the subjects were listed. | SVG |
+| `SVG` | One SVG per successful subject, in the order the subjects were listed. | SVG |
 | `style_ref` | The saved style id, when `save_style` asked for one and Quiver saved it. Feed it back into `style_ref` to add subjects in the same style. | STRING |
 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/QuiverIconsNode/en.md)

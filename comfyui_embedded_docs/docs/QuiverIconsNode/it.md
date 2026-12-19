@@ -1,6 +1,6 @@
 # Quiver Icon Set
 
-Genera un set coordinato di icone SVG a partire da un unico brief di stile condiviso utilizzando Quiver AI. Elenca un soggetto per riga, descrivi l'aspetto una sola volta e il nodo restituisce un SVG per soggetto nell'ordine in cui i soggetti sono stati elencati. Immagini di riferimento di stile facoltative, un id di stile salvato e i widget di stile (colori, larghezza del tratto, estremità della linea, stile di riempimento) mantengono le icone coerenti tra un'esecuzione e l'altra.
+Genera un set coordinato di icone SVG a partire da un unico brief di stile condiviso utilizzando Quiver AI. Elenca un soggetto per riga, descrivi l'aspetto una sola volta e il nodo restituisce un SVG per soggetto riuscito nell'ordine in cui i soggetti sono stati elencati. Immagini di riferimento di stile facoltative, un id di stile salvato e i widget di stile (colori, larghezza del tratto, estremità della linea, stile di riempimento) mantengono le icone coerenti tra un'esecuzione e l'altra.
 
 ## Input
 
@@ -8,7 +8,7 @@ Genera un set coordinato di icone SVG a partire da un unico brief di stile condi
 |-----------|-------------|--------------|--------------|------------|
 | `style_reference_images` | Slot espandibile: collega una o più icone esistenti facoltative (`ref_1`, `ref_2`, ...) di cui il set copia lo stile. | IMAGE | No | 0 a 14 immagini |
 | `subjects` | Un soggetto per icona per riga, fino a 9. I soggetti devono essere diversi tra loro; le righe vuote vengono ignorate. | STRING | Sì | Testo multiriga |
-| `model` | Modello con cui disegnare il set. `"arrow-2.5-telos"` analizza maggiormente la struttura e mantiene meglio i dettagli nelle icone complesse, a un prezzo più o meno equivalente. (predefinito: `"arrow-2.5"`) | COMBO | Sì | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
+| `model` | Modello con cui disegnare il set. `"arrow-2.5-telos"` analizza maggiormente la struttura e mantiene meglio i dettagli nelle icone complesse, a un prezzo superiore di circa il 50%. (predefinito: `"arrow-2.5"`) | COMBO | Sì | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
 | `style_prompt` | L'aspetto condiviso da ogni icona del set, come spessore del tratto, terminali delle linee, angoli, colore e livello di dettaglio da utilizzare. (predefinito: vuoto) | STRING | No | Testo multiriga |
 | `style_ref` | Un id di stile salvato da un'esecuzione precedente, per disegnare nuovi soggetti con lo stesso stile. Ha la precedenza sul prompt di stile, sulle immagini di riferimento e sui widget di stile riportati di seguito. (predefinito: vuoto) | STRING | No | - |
 | `save_style` | Chiedi a Quiver di salvare lo stile di questa esecuzione e restituirne l'id, così che le esecuzioni successive possano estendere il set. Soggetto alla politica di archiviazione della tua organizzazione Quiver. (predefinito: False) | BOOLEAN | No | `True`<br>`False` |
@@ -26,7 +26,7 @@ Genera un set coordinato di icone SVG a partire da un unico brief di stile condi
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|--------------|
-| `SVG` | Un SVG per soggetto, nell'ordine in cui i soggetti sono stati elencati. | SVG |
+| `SVG` | Un SVG per soggetto riuscito, nell'ordine in cui i soggetti sono stati elencati. | SVG |
 | `style_ref` | L'id di stile salvato, quando `save_style` lo ha richiesto e Quiver lo ha salvato. Reintroducilo in `style_ref` per aggiungere soggetti con lo stesso stile. | STRING |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/QuiverIconsNode/it.md)

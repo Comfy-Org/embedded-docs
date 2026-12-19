@@ -1,6 +1,6 @@
 # Quiver Icon Set
 
-Erzeugen Sie mit Quiver AI ein abgestimmtes Set von Icon-SVGs aus einer gemeinsamen Stilvorgabe. Listen Sie ein Motiv pro Zeile auf, beschreiben Sie das Aussehen einmal, und der Node gibt ein SVG pro Motiv in der Reihenfolge zurück, in der die Motive aufgeführt wurden. Optionale Stilreferenzbilder, eine gespeicherte Stil-ID und die Stil-Widgets (Farben, Strichstärke, Linienenden, Füllstil) halten die Icons über mehrere Ausführungen hinweg konsistent.
+Erzeugen Sie mit Quiver AI ein abgestimmtes Set von Icon-SVGs aus einer gemeinsamen Stilvorgabe. Listen Sie ein Motiv pro Zeile auf, beschreiben Sie das Aussehen einmal, und der Node gibt ein SVG pro erfolgreich gezeichnetem Motiv in der Reihenfolge zurück, in der die Motive aufgeführt wurden. Optionale Stilreferenzbilder, eine gespeicherte Stil-ID und die Stil-Widgets (Farben, Strichstärke, Linienenden, Füllstil) halten die Icons über mehrere Ausführungen hinweg konsistent.
 
 ## Eingaben
 
@@ -8,7 +8,7 @@ Erzeugen Sie mit Quiver AI ein abgestimmtes Set von Icon-SVGs aus einer gemeinsa
 |-----------|-------------|-----------|----------|-------|
 | `style_reference_images` | Erweiterbarer Slot: Verbinden Sie ein oder mehrere optionale vorhandene Icons (`ref_1`, `ref_2`, ...), deren Stil das Set übernimmt. | IMAGE | Nein | 0 bis 14 Bilder |
 | `subjects` | Ein Icon-Motiv pro Zeile, bis zu 9. Motive müssen sich voneinander unterscheiden; leere Zeilen werden ignoriert. | STRING | Ja | Mehrzeiliger Text |
-| `model` | Modell, mit dem das Set gezeichnet wird. `"arrow-2.5-telos"` analysiert die Struktur genauer und hält Details bei komplexen Icons besser, bei ungefähr gleichem Preis. (Standard: `"arrow-2.5"`) | COMBO | Ja | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
+| `model` | Modell, mit dem das Set gezeichnet wird. `"arrow-2.5-telos"` analysiert die Struktur genauer und hält Details bei komplexen Icons besser, bei ungefähr 50 % höherem Preis. (Standard: `"arrow-2.5"`) | COMBO | Ja | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
 | `style_prompt` | Das Aussehen, das alle Icons im Set gemeinsam haben, wie Strichstärke, Linienenden, Ecken, Farbe und Detailgrad. (Standard: leer) | STRING | Nein | Mehrzeiliger Text |
 | `style_ref` | Eine gespeicherte Stil-ID aus einer früheren Ausführung, um neue Motive im selben Stil zu zeichnen. Hat Vorrang vor dem Stil-Prompt, den Referenzbildern und den Stil-Widgets unten. (Standard: leer) | STRING | Nein | - |
 | `save_style` | Bitten Sie Quiver, den Stil dieser Ausführung zu speichern und seine ID zurückzugeben, damit spätere Ausführungen das Set erweitern können. Unterliegt der Speicherrichtlinie Ihrer Quiver-Organisation. (Standard: False) | BOOLEAN | Nein | `True`<br>`False` |
@@ -26,7 +26,7 @@ Erzeugen Sie mit Quiver AI ein abgestimmtes Set von Icon-SVGs aus einer gemeinsa
 
 | Ausgabename | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `SVG` | Ein SVG pro Motiv, in der Reihenfolge, in der die Motive aufgeführt wurden. | SVG |
+| `SVG` | Ein SVG pro erfolgreich gezeichnetem Motiv, in der Reihenfolge, in der die Motive aufgeführt wurden. | SVG |
 | `style_ref` | Die gespeicherte Stil-ID, wenn `save_style` eine angefordert hat und Quiver sie gespeichert hat. Geben Sie sie wieder in `style_ref` ein, um Motive im selben Stil hinzuzufügen. | STRING |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/QuiverIconsNode/de.md)

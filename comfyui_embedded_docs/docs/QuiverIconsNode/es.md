@@ -1,6 +1,6 @@
 # Quiver Icon Set
 
-Genera un conjunto coordinado de iconos SVG a partir de una misma especificación de estilo usando Quiver AI. Enumera un tema por línea, describe el aspecto una sola vez y el nodo devuelve un SVG por tema en el orden en que se enumeraron los temas. Las imágenes de referencia de estilo opcionales, un id de estilo guardado y los widgets de estilo (colores, ancho de trazo, terminación de línea, estilo de relleno) mantienen los iconos coherentes entre ejecuciones.
+Genera un conjunto coordinado de iconos SVG a partir de una misma especificación de estilo usando Quiver AI. Enumera un tema por línea, describe el aspecto una sola vez y el nodo devuelve un SVG por tema dibujado correctamente en el orden en que se enumeraron los temas. Las imágenes de referencia de estilo opcionales, un id de estilo guardado y los widgets de estilo (colores, ancho de trazo, terminación de línea, estilo de relleno) mantienen los iconos coherentes entre ejecuciones.
 
 ## Entradas
 
@@ -8,7 +8,7 @@ Genera un conjunto coordinado de iconos SVG a partir de una misma especificació
 |-----------|-------------|---------------|-------------|-------|
 | `style_reference_images` | Ranura ampliable: conecta uno o más iconos existentes opcionales (`ref_1`, `ref_2`, ...) cuyo estilo copia el conjunto. | IMAGE | No | 0 a 14 imágenes |
 | `subjects` | Un tema de icono por línea, hasta 9. Los temas deben ser distintos entre sí; las líneas en blanco se ignoran. | STRING | Sí | Texto multilínea |
-| `model` | Modelo con el que dibujar el conjunto. `"arrow-2.5-telos"` razona más sobre la estructura y conserva mejor el detalle en iconos complejos, por aproximadamente el mismo precio. (predeterminado: `"arrow-2.5"`) | COMBO | Sí | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
+| `model` | Modelo con el que dibujar el conjunto. `"arrow-2.5-telos"` razona más sobre la estructura y conserva mejor el detalle en iconos complejos, por aproximadamente un 50 % más. (predeterminado: `"arrow-2.5"`) | COMBO | Sí | `"arrow-2.5"`<br>`"arrow-2.5-telos"` |
 | `style_prompt` | El aspecto compartido por todos los iconos del conjunto, como el grosor del trazo, las terminaciones de línea, las esquinas, el color y cuánto detalle usar. (predeterminado: vacío) | STRING | No | Texto multilínea |
 | `style_ref` | Un id de estilo guardado de una ejecución anterior, para dibujar nuevos temas con ese mismo estilo. Tiene prioridad sobre el prompt de estilo, las imágenes de referencia y los widgets de estilo de abajo. (predeterminado: vacío) | STRING | No | - |
 | `save_style` | Pide a Quiver que guarde el estilo de esta ejecución y devuelva su id, para que ejecuciones posteriores puedan ampliar el conjunto. Sujeto a la política de almacenamiento de tu organización de Quiver. (predeterminado: False) | BOOLEAN | No | `True`<br>`False` |
@@ -26,7 +26,7 @@ Genera un conjunto coordinado de iconos SVG a partir de una misma especificació
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `SVG` | Un SVG por tema, en el orden en que se enumeraron los temas. | SVG |
+| `SVG` | Un SVG por tema dibujado correctamente, en el orden en que se enumeraron los temas. | SVG |
 | `style_ref` | El id de estilo guardado, cuando `save_style` lo solicitó y Quiver lo guardó. Vuelve a introducirlo en `style_ref` para añadir temas con el mismo estilo. | STRING |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/QuiverIconsNode/es.md)
