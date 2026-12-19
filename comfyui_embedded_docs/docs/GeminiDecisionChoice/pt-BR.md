@@ -6,7 +6,7 @@ Escolha uma das suas próprias opções para o texto, as imagens, o áudio ou o 
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Faixa |
 |-----------|-------------|-----------|----------|-------|
-| `modelo` | Modelo a usar (padrão: `"gemini-decision-1"`). | COMBO | Sim | `"gemini-decision-1"` |
+| `modelo` | Modelo a usar (padrão: `"gemini-decision-2"`). | COMBO | Sim | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `pergunta` | A pergunta que as opções respondem, com até 5000 caracteres (padrão: "What style is the image?"). | STRING | Sim | 1 a 5000 caracteres |
 | `opções` | Uma opção por linha, usada exatamente como digitada, com até 128 caracteres cada. Adicione uma opção como `other` para entradas que não se encaixem em nenhuma delas (padrão: `photo`, `illustration`, `3d render`, `anime`, `sketch`, `other`). | STRING | Sim | 2 a 255 opções |
 | `imagens` | Imagens a classificar, até 16 nos slots expansíveis (`image_1` ... `image_16`). Uma imagem em lote conta uma vez para cada imagem. | IMAGE | Não | Até 16 imagens |
@@ -20,11 +20,11 @@ Forneça pelo menos 2 e no máximo 255 opções, e não repita nenhuma delas; ca
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `choice` | A opção escolhida, exatamente como foi escrita em `options`. | STRING |
-| `option_index` | Posição da opção escolhida em `options`, começando em 0. | INT |
-| `confidence` | Nível de confiança na escolha, entre 0 e 1. | FLOAT |
+| `escolha` | A opção escolhida, exatamente como foi escrita em `options`. | STRING |
+| `índice_da_opção` | Posição da opção escolhida em `options`, começando em 0. | INT |
+| `confiança` | Nível de confiança na escolha, entre 0 e 1. | FLOAT |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionChoice/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `200c63a9197cd95ba0a21da88c5f3117014b37b0651541094a775219381afe43`
+**Source fingerprint (SHA-256):** `4cc3e94ad826f54783241aa4cd85f20428c51e8ab8def7b4bcbc707d437b91a8`

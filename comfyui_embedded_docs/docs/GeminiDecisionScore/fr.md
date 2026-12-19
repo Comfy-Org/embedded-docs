@@ -6,9 +6,9 @@
 
 | Paramètre | Description | Type de données | Requis | Plage |
 |-----------|-------------|-----------------|--------|-------|
-| `modèle` | Modèle à utiliser (par défaut : `"gemini-decision-1"`). | COMBO | Oui | `"gemini-decision-1"` |
+| `modèle` | Modèle à utiliser (par défaut : `"gemini-decision-2"`). | COMBO | Oui | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `question` | Ce qu’il faut évaluer, en précisant ce que signifient 1 et 10 (par défaut : « Rate the technical quality of the image from 1 (worst) to 10 (best). »). | STRING | Oui | 1 à 5000 caractères |
-| `seuil` | `result` vaut True lorsque le score est au moins égal à cette valeur. Des images nettes et bien définies obtiennent environ 7 à 8, des images fortement endommagées environ 3 à 5 (par défaut : 6.0). | FLOAT | Oui | 1.0 à 10.0 (pas : 0.1) |
+| `seuil` | `result` vaut True lorsque le score est au moins égal à cette valeur. Des images nettes et bien définies obtiennent environ 7 à 8.5, des images fortement endommagées environ 2 à 5 (par défaut : 6.0). | FLOAT | Oui | 1.0 à 10.0 (pas : 0.1) |
 | `images` | Images à évaluer, jusqu’à 16 réparties entre les emplacements extensibles (`image_1` ... `image_16`). Une image faisant partie d’un lot compte une fois par image. | IMAGE | Non | Jusqu’à 16 images |
 | `audio` | Clip audio à évaluer. | AUDIO | Non | - |
 | `vidéo` | Clip vidéo à évaluer. | VIDEO | Non | - |
@@ -20,10 +20,10 @@ Connectez au moins l’un des éléments `text`, `images`, `audio` ou `video` ; 
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `result` | True lorsque le score est au moins égal à `threshold`, sinon False. | BOOLEAN |
+| `résultat` | True lorsque le score est au moins égal à `threshold`, sinon False. | BOOLEAN |
 | `score` | La note de 1 à 10. | FLOAT |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `9b0a68cc7f29b1d4d23e23e051a008f34932aac6d1fe1a16e45a0e70b4df412f`
+**Source fingerprint (SHA-256):** `bc87f1fe5dc5108d5719bb0d66b179157f57521e723865ca33c80bbbdd0c387a`

@@ -6,9 +6,9 @@ Valuta da 1 a 10 il testo, le immagini, l'audio o il video che colleghi e ottien
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
-| `modello` | Modello da usare (predefinito: `"gemini-decision-1"`). | COMBO | Sì | `"gemini-decision-1"` |
+| `modello` | Modello da usare (predefinito: `"gemini-decision-2"`). | COMBO | Sì | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `domanda` | Cosa valutare, indicando cosa significano 1 e 10 (predefinito: "Rate the technical quality of the image from 1 (worst) to 10 (best)."). | STRING | Sì | 1 a 5000 caratteri |
-| `soglia` | `result` è true quando il punteggio è almeno questo valore. Le immagini pulite e nitide ottengono circa da 7 a 8, quelle molto danneggiate circa da 3 a 5 (predefinito: 6.0). | FLOAT | Sì | 1.0 a 10.0 (passo 0.1) |
+| `soglia` | `result` è true quando il punteggio è almeno questo valore. Le immagini pulite e nitide ottengono circa da 7 a 8.5, quelle molto danneggiate circa da 2 a 5 (predefinito: 6.0). | FLOAT | Sì | 1.0 a 10.0 (passo 0.1) |
 | `immagini` | Immagini da valutare, fino a 16 tramite gli slot espandibili (`image_1` ... `image_16`). Un'immagine inviata in batch conta una volta per ciascuna immagine. | IMAGE | No | Fino a 16 immagini |
 | `audio` | Clip audio da valutare. | AUDIO | No | - |
 | `video` | Clip video da valutare. | VIDEO | No | - |
@@ -20,10 +20,10 @@ Collega almeno uno tra `text`, `images`, `audio` o `video`; il nodo genera un er
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `result` | True quando il punteggio è almeno `threshold`, altrimenti false. | BOOLEAN |
-| `score` | La valutazione da 1 a 10. | FLOAT |
+| `risultato` | True quando il punteggio è almeno `threshold`, altrimenti false. | BOOLEAN |
+| `punteggio` | La valutazione da 1 a 10. | FLOAT |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `9b0a68cc7f29b1d4d23e23e051a008f34932aac6d1fe1a16e45a0e70b4df412f`
+**Source fingerprint (SHA-256):** `bc87f1fe5dc5108d5719bb0d66b179157f57521e723865ca33c80bbbdd0c387a`

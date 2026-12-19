@@ -15,7 +15,7 @@ Generate Text 節點使用 CLIP 模型從提示詞產生文字。與較舊的單
 | `sampling_mode` | `on` 對輸出進行取樣並顯示下方的取樣參數。`off` 以貪婪方式產生，不使用隨機取樣。 | DYNAMIC_COMBO | 是 | `"on"`<br>`"off"` |
 | `思考` | 若模型支援，則以思考模式運作（預設：False）。 | BOOLEAN | 否 | True 或 False |
 | `use_default_template` | 若模型有內建的系統提示詞或聊天範本，則使用它（預設：True）。進階參數。 | BOOLEAN | 否 | True 或 False |
-| `mtp` | 推測解碼。`"auto"` 在可用時使用自適應原生 MTP，並根據觀察到的 token 匹配和執行成本調整草稿深度與廣度，`"2"` 至 `"5"` 固定常數草稿深度，而 `tree` 模式同時固定廣度和深度。`"dflash8"` 和 `"dflash16"` 固定內建的 DFlash 驗證寬度，`"dflash auto"` 在兩者之間自適應。`"off"` 使用一般產生方式。沒有 MTP 權重時無效。對於相同的種子，取樣輸出與一般產生不同（預設：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"dflash8"`<br>`"dflash16"`<br>`"dflash auto"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
+| `mtp` | 推測解碼。`"auto"` 在可用時使用自適應原生 MTP，並根據觀察到的 token 匹配和執行成本調整草稿深度與廣度，`"2"` 至 `"5"` 固定常數草稿深度，而 `tree` 模式同時固定廣度和深度。`"dflash8"` 和 `"dflash16"` 固定內建的 DFlash 驗證寬度，`"dflash auto"` 在兩者之間自適應。`"off"` 使用一般產生方式。原生 MTP 模式在沒有 MTP 權重的檢查點上無效。`"dflash8"`、`"dflash16"` 和 `"dflash auto"` 需要帶有 DFlash 草稿模型（drafter）的檢查點，沒有時會報錯（即使沒有原生 MTP 頭，DFlash 草稿模型也能運作）；`"dflash16"` 還需要支援 16 行驗證的後端。對於相同的種子，取樣輸出與一般產生不同（預設：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"dflash8"`<br>`"dflash16"`<br>`"dflash auto"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `system_prompt` | 替換模型聊天範本中的系統提示詞。未使用預設範本時忽略。請連接 STRING 輸入而非在節點中輸入（預設：空）。 | STRING | 否 | - |
 | `model_state` | 延續此模型狀態所持有的對話，並以此輪延伸。提示詞應為單一文字輪次。 | MODEL_STATE | 否 | - |
 

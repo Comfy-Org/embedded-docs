@@ -6,9 +6,9 @@ Classifique de 1 a 10 o texto, as imagens, o áudio ou o vídeo que você conect
 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
-| `modelo` | Modelo a ser usado (padrão: `"gemini-decision-1"`). | COMBO | Sim | `"gemini-decision-1"` |
+| `modelo` | Modelo a ser usado (padrão: `"gemini-decision-2"`). | COMBO | Sim | `"gemini-decision-2"`<br>`"gemini-decision-1"` |
 | `pergunta` | O que deve ser classificado, indicando o que significam 1 e 10 (padrão: "Rate the technical quality of the image from 1 (worst) to 10 (best)."). | STRING | Sim | 1 a 5000 caracteres |
-| `limiar` | `result` é verdadeiro quando a pontuação é pelo menos este valor. Imagens limpas e nítidas pontuam cerca de 7 a 8; imagens muito danificadas, cerca de 3 a 5 (padrão: 6.0). | FLOAT | Sim | 1.0 a 10.0 (passo 0.1) |
+| `limiar` | `result` é verdadeiro quando a pontuação é pelo menos este valor. Imagens limpas e nítidas pontuam cerca de 7 a 8.5; imagens muito danificadas, cerca de 2 a 5 (padrão: 6.0). | FLOAT | Sim | 1.0 a 10.0 (passo 0.1) |
 | `imagens` | Imagens a serem classificadas, até 16 nos slots expansíveis (`image_1` ... `image_16`). Uma imagem em lote conta uma vez por imagem. | IMAGE | Não | Até 16 imagens |
 | `áudio` | Clipe de áudio a ser classificado. | AUDIO | Não | - |
 | `vídeo` | Clipe de vídeo a ser classificado. | VIDEO | Não | - |
@@ -20,10 +20,10 @@ Conecte pelo menos um entre `text`, `images`, `audio` ou `video`; o nó gera um 
 
 | Nome da saída | Descrição | Tipo de dados |
 |-------------|-------------|-----------|
-| `result` | Verdadeiro quando a pontuação é pelo menos `threshold`, caso contrário, falso. | BOOLEAN |
-| `score` | A classificação de 1 a 10. | FLOAT |
+| `resultado` | Verdadeiro quando a pontuação é pelo menos `threshold`, caso contrário, falso. | BOOLEAN |
+| `pontuação` | A classificação de 1 a 10. | FLOAT |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/GeminiDecisionScore/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `9b0a68cc7f29b1d4d23e23e051a008f34932aac6d1fe1a16e45a0e70b4df412f`
+**Source fingerprint (SHA-256):** `bc87f1fe5dc5108d5719bb0d66b179157f57521e723865ca33c80bbbdd0c387a`
