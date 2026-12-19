@@ -6,7 +6,7 @@
 
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
-| `draft_task_id` | 以 Seedance 2.5 Draft 模型執行 Seedance 2.5 節點所產生的 `draft_task_id` 輸出，或貼上的草稿任務 ID。當您重新執行產生該草稿的節點時，請將其 `seed` 控制項設為固定，否則下一次執行會產生新的草稿，而不是重複使用您已檢閱的草稿。 | STRING | 是 | - |
+| `draft_task_id` | 以 Seedance 2.5 Draft 模型執行 Seedance 節點所產生的 `draft_task_id` 輸出，或貼上的草稿任務 ID。當您重新執行產生該草稿的節點時，請將其 `seed` 控制項設為固定，否則下一次執行會產生新的草稿，而不是重複使用您已檢閱的草稿。 | STRING | 是 | - |
 | `浮水印` | 是否要在影片中加入浮水印。預設為 False。此為進階設定。 | BOOLEAN | 否 | True 或 False |
 | `解析度` | 最終影片的解析度。要渲染 4k，值必須是小寫的 `"4k"`。預設：`"1080p"`。 | COMBO | 否 | `"1080p"`<br>`"4k"` |
 
@@ -21,4 +21,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2DraftToFinalVideoNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `757f1330775554d654012daa83880c3a2fbcee5b0a9efe0a2d2650f940962be6`
+**Source fingerprint (SHA-256):** `f3e0831f434a186756cf6af18afa92a8b448e4c184fb2695ccce93c690e84abe`

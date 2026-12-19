@@ -13,7 +13,7 @@ Questo nodo utilizza l'API Hunyuan3D Pro di Tencent per generare un modello 3D d
 | `immagine_posteriore` | Un'immagine opzionale del lato posteriore dell'oggetto per la generazione multi-vista. Deve avere dimensioni minime di 128x128 pixel. | IMAGE | No | - |
 | `numero_facce` | Il numero obiettivo di facce per il modello 3D generato (predefinito: 500000). | INT | Sì | 3000 - 1500000 |
 | `tipo_generazione` | Il tipo di modello 3D da generare. Selezionando un'opzione vengono rivelati ulteriori parametri correlati. | DYNAMICCOMBO | Sì | `"Normal"`<br>`"LowPoly"`<br>`"Geometry"` |
-| `generate_type.pbr` | Abilita la generazione di materiali PBR (Physically Based Rendering). Questo parametro è visibile solo quando `generate_type` è impostato su "Normal" o "LowPoly" (predefinito: False). | BOOLEAN | No | - |
+| `pbr` | Abilita la generazione di materiali PBR (Physically Based Rendering). Questo parametro è visibile solo quando `generate_type` è impostato su "Normal" o "LowPoly" (predefinito: False). | BOOLEAN | No | - |
 | `generate_type.polygon_type` | Il tipo di poligono da utilizzare per la mesh. Questo parametro è visibile solo quando `generate_type` è impostato su "LowPoly". | COMBO | No | `"triangle"`<br>`"quadrilateral"` |
 | `seme` | Un valore di seed per il processo di generazione. Il seed controlla se il nodo deve essere rieseguito; i risultati non sono deterministici indipendentemente dal seed (predefinito: 0). | INT | Sì | 0 - 2147483647 |
 
@@ -23,15 +23,15 @@ Questo nodo utilizza l'API Hunyuan3D Pro di Tencent per generare un modello 3D d
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|-----------|
-| `model_file` | Un output legacy per la compatibilità con le versioni precedenti. | STRING |
+| `file_modello` | Un output legacy per la compatibilità con le versioni precedenti. | STRING |
 | `GLB` | Il modello 3D generato nel formato file GLB (Binary GL Transmission Format). | FILE3DGLB |
-| `OBJ` | Il modello 3D generato nel formato file OBJ (Wavefront). | FILE3DOBJ |
-| `texture_image` | L'immagine di texture per il modello 3D generato. | IMAGE |
-| `optional_metallic` | La mappa metallica per i materiali PBR. Restituisce un'immagine nera se non disponibile. | IMAGE |
-| `optional_normal` | La mappa delle normali per i materiali PBR. Restituisce un'immagine nera se non disponibile. | IMAGE |
-| `optional_roughness` | La mappa di rugosità per i materiali PBR. Restituisce un'immagine nera se non disponibile. | IMAGE |
+| `OBJ` | Il modello 3D generato nel formato file OBJ (Wavefront). Quando l'API non restituisce alcun file OBJ, l'output contiene invece il file GLB. | FILE3DOBJ |
+| `immagine_texture` | L'immagine di texture per il modello 3D generato. | IMAGE |
+| `metallico_opzionale` | La mappa metallica per i materiali PBR. Restituisce un'immagine nera se non disponibile. | IMAGE |
+| `normale_opzionale` | La mappa delle normali per i materiali PBR. Restituisce un'immagine nera se non disponibile. | IMAGE |
+| `ruvidità_opzionale` | La mappa di rugosità per i materiali PBR. Restituisce un'immagine nera se non disponibile. | IMAGE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentImageToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `fe422cfa714dbff7cd5dabb286d93d59afe9a01daf711ca09ebcf47ef100a52e`
+**Source fingerprint (SHA-256):** `dcf627a30c7680f652e158b54d73bdcaff56321134940cc36630342f3d34d52a`

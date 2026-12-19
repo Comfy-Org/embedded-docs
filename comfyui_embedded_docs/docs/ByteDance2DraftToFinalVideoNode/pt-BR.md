@@ -6,7 +6,7 @@ Este nó renderiza o vídeo final de um Seedance 2.5 Draft em 1080p ou 4k. Um dr
 
 | Parâmetro | Descrição | Tipo de Dados | Obrigatório | Intervalo |
 | --- | --- | --- | --- | --- |
-| `draft_task_id` | A saída `draft_task_id` de um nó Seedance 2.5 executado com o modelo Seedance 2.5 Draft, ou um ID de tarefa de draft colado. Ao executar novamente o nó produtor, defina seu controle de seed como fixo, caso contrário, a próxima execução gerará um novo draft em vez de reutilizar o que você revisou. | STRING | Sim | - |
+| `draft_task_id` | A saída `draft_task_id` de um nó Seedance executado com o modelo Seedance 2.5 Draft, ou um ID de tarefa de draft colado. Ao executar novamente o nó produtor, defina seu controle de seed como fixo, caso contrário, a próxima execução gerará um novo draft em vez de reutilizar o que você revisou. | STRING | Sim | - |
 | `watermark` | Se deve adicionar uma marca d'água ao vídeo. O padrão é False. Esta é uma configuração avançada. | BOOLEAN | Não | True ou False |
 | `resolução` | Resolução do vídeo final. Para 4k, use exatamente o valor em minúsculas `"4k"`. Padrão: `"1080p"`. | COMBO | Não | `"1080p"`<br>`"4k"` |
 
@@ -21,4 +21,4 @@ Este nó renderiza o vídeo final de um Seedance 2.5 Draft em 1080p ou 4k. Um dr
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2DraftToFinalVideoNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `757f1330775554d654012daa83880c3a2fbcee5b0a9efe0a2d2650f940962be6`
+**Source fingerprint (SHA-256):** `f3e0831f434a186756cf6af18afa92a8b448e4c184fb2695ccce93c690e84abe`

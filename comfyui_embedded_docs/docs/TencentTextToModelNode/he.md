@@ -22,10 +22,10 @@
 |-------------|-------------|-----------|
 | `model_file` | פלט מיושן לתאימות לאחור. | STRING |
 | `GLB` | מודל התלת-ממד שנוצר בפורמט קובץ GLB. | FILE3DGLB |
-| `OBJ` | מודל התלת-ממד שנוצר בפורמט קובץ OBJ. | FILE3DOBJ |
+| `OBJ` | המודל התלת-ממדי הנוצר בפורמט קובץ OBJ. כאשר ה-API אינו מחזיר קובץ OBJ, הפלט נושא את קובץ ה-GLB במקום. | FILE3DOBJ |
 | `texture_image` | תמונת הטקסטורה שחולצה מקובץ ה-OBJ שנוצר, אם קיימת. | IMAGE |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `8110b6a70cdd26d5d0dcb791e654a6292895693e25076b982951c65f787422d6`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`

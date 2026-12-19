@@ -52,7 +52,7 @@
 
 ## Kısıtlar ve Sınırlamalar
 
-- `min_tokens` değerinden kısa diziler, `dense_blocks` içinde listelenen bloklar ve `start_percent` ile `end_percent` aralığının dışındaki örnekleme adımları, Model Attention Backend düğümü tarafından seçilen yoğun model dikkat arka ucuna geri döner.
+- `min_tokens` değerinden kısa diziler, `dense_blocks` içinde listelenen bloklar, `start_percent` ile `end_percent` aralığının dışındaki örnekleme adımları ve Kesintisiz Döşeme etkin olan çalıştırmalar, Model Attention Backend düğümü tarafından seçilen yoğun model dikkat arka ucuna geri döner.
 - `spark-attn` veya `vsa` yöntemi seçildiğinde `extra_tokens` yok sayılır: spark-attn bu token'ları seçilmemiş blokların satır başına özetiyle değiştirir ve VSA ağırlıkları kendi seyrek desenlerine göre eğitilmiştir. VSA için bir ileti günlüğe kaydedilir.
 - `vsa` yöntemi bir MiniMax-H3 veya PAN2 modeli gerektirir; başka herhangi bir model hata verir. Modelde `to_gate_compress` katmanları yoksa ince aşama kaba dal olmadan çalışır ve bir uyarı günlüğe kaydedilir.
 - Blok indekslerini bildirmeyen modellerde `dense_blocks` yok sayılır; `verbose` etkinleştirildiğinde bu durum günlüğe not edilir.
@@ -61,4 +61,4 @@
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

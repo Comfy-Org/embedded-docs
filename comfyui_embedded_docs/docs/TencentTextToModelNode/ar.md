@@ -22,10 +22,10 @@
 | --- | --- | --- |
 | `ملف النموذج` | مخرج قديم للتوافق مع الإصدارات السابقة. | STRING |
 | `GLB` | النموذج ثلاثي الأبعاد المُنشأ بتنسيق ملف GLB. | FILE3DGLB |
-| `OBJ` | النموذج ثلاثي الأبعاد المُنشأ بتنسيق ملف OBJ. | FILE3DOBJ |
+| `OBJ` | النموذج ثلاثي الأبعاد المُولَّد بصيغة ملف OBJ. عندما لا تُرجع واجهة برمجة التطبيقات ملف OBJ، يحمل المخرج ملف GLB بدلاً من ذلك. | FILE3DOBJ |
 | `texture_image` | صورة النسيج المستخرجة من ملف OBJ المُنشأ، إن وجدت. | IMAGE |
 
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `e35f5165941cc7761639dd72e78141326d37d5e169be9a0e326afcbcdc572b7d`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`

@@ -22,10 +22,10 @@ Ce nœud utilise l'API Hunyuan3D Pro de Tencent pour générer un modèle 3D à 
 | --- | --- | --- |
 | `fichier_modèle` | Une sortie héritée pour la rétrocompatibilité. | STRING |
 | `GLB` | Le modèle 3D généré au format de fichier GLB. | FILE3DGLB |
-| `OBJ` | Le modèle 3D généré au format de fichier OBJ. | FILE3DOBJ |
+| `OBJ` | Le modèle 3D généré au format de fichier OBJ. Lorsque l'API ne renvoie aucun fichier OBJ, la sortie contient le fichier GLB à la place. | FILE3DOBJ |
 | `texture_image` | L'image de texture extraite du fichier OBJ généré, si disponible. | IMAGE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e35f5165941cc7761639dd72e78141326d37d5e169be9a0e326afcbcdc572b7d`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`

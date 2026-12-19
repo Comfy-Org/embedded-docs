@@ -52,7 +52,7 @@ Le nœud **Block Sparse Attention** modifie un modèle afin que ses couches d'at
 
 ## Contraintes et limitations
 
-- Les séquences plus courtes que `min_tokens`, les blocs listés dans `dense_blocks` et les étapes d'échantillonnage en dehors de la fenêtre `start_percent` à `end_percent` reviennent au backend d'attention dense du modèle sélectionné par le nœud Model Attention Backend.
+- Les séquences plus courtes que `min_tokens`, les blocs listés dans `dense_blocks`, les étapes d'échantillonnage en dehors de la fenêtre `start_percent` à `end_percent` et les exécutions avec Pavage sans raccord actif reviennent au backend d'attention dense du modèle sélectionné par le nœud Model Attention Backend.
 - `extra_tokens` est ignoré lorsque la méthode `spark-attn` ou `vsa` est sélectionnée : spark-attn remplace ces tokens par le résumé par ligne des blocs non sélectionnés, et les poids VSA ont été entraînés pour leur motif parcimonieux. Un message est consigné dans le journal pour VSA.
 - La méthode `vsa` nécessite un modèle MiniMax-H3 ou PAN2 ; tout autre modèle déclenche une erreur. Si le modèle ne dispose pas des couches `to_gate_compress`, l'étape fine s'exécute sans la branche grossière et un avertissement est consigné dans le journal.
 - `dense_blocks` est ignoré pour les modèles qui ne signalent pas d'indices de blocs, ce qui est indiqué dans le journal lorsque `verbose` est activé.
@@ -61,4 +61,4 @@ Le nœud **Block Sparse Attention** modifie un modèle afin que ses couches d'at
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

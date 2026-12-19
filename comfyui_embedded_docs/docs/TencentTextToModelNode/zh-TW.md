@@ -22,10 +22,10 @@
 | --- | --- | --- |
 | `模型檔案` | 為向後相容性保留的舊版輸出。 | STRING |
 | `GLB` | 以 GLB 檔案格式生成的 3D 模型。 | FILE3DGLB |
-| `OBJ` | 以 OBJ 檔案格式生成的 3D 模型。 | FILE3DOBJ |
+| `OBJ` | 以 OBJ 檔案格式生成的 3D 模型。當 API 未傳回 OBJ 檔案時，此輸出會改為攜帶 GLB 檔案。 | FILE3DOBJ |
 | `texture_image` | 從生成的 OBJ 檔案中提取的紋理影像（如果有的話）。 | IMAGE |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `e35f5165941cc7761639dd72e78141326d37d5e169be9a0e326afcbcdc572b7d`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`
