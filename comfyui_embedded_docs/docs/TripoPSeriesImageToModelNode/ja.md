@@ -15,7 +15,7 @@ Tripo の P2 モデルを使用して、単一画像からクリーンなトポ�
 | パラメータ | 説明 | データ型 | 必須 | 範囲 |
 | --- | --- | --- | --- | --- |
 | `model.image` | モデルの生成元となる画像。 | IMAGE | はい | - |
-| `quad` | クアッド主体のメッシュを FBX として返します。オフの場合は三角形メッシュを GLB として返します （デフォルト: False）。 | BOOLEAN | はい | True/False |
+| `quad` | クアッド主体のメッシュを FBX として返します。オフの場合は三角形メッシュを GLB として返します（デフォルト: False） | BOOLEAN | はい | True/False |
 | `face_limit` | 目標フェイス数。`-1` の場合、Tripo が選択します。`model.quad` が有効な場合、制限は48～25,000、それ以外は48～50,000です（デフォルト: -1）。 | INT | はい | -1、または 48〜50000 |
 | `texture` | ベースカラーテクスチャの解像度: standard は2K、detailed は4K、extreme は8Kです。`"none"` はテクスチャなしのメッシュを返します（デフォルト: `"standard"`）。 | COMBO | はい | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | ベースカラーにメタリック、ラフネス、ノーマルマップを追加します。`model.texture` が `"none"` の場合は無視されます（デフォルト: True）。 | BOOLEAN | はい | True/False |

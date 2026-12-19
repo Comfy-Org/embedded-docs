@@ -18,7 +18,7 @@
 | `model.image_left` | 왼쪽 뷰(90°), 대상 자체의 왼쪽 면입니다. | IMAGE | 아니요 | - |
 | `model.image_back` | 후면 뷰(180°)입니다. | IMAGE | 아니요 | - |
 | `model.image_right` | 오른쪽 뷰(270°), 대상 자체의 오른쪽 면입니다. | IMAGE | 아니요 | - |
-| `쿼드` | 쿼드 중심 메시를 FBX로 반환합니다. 끄면 삼각형 메시를 GLB로 반환합니다 (기본값: False). | BOOLEAN | 예 | True/False |
+| `쿼드` | 쿼드 중심 메시를 FBX로 반환합니다. 끄면 삼각형 메시를 GLB로 반환합니다 (기본값: False) | BOOLEAN | 예 | True/False |
 | `face_limit` | 목표 면 수입니다. `-1`은 Tripo가 선택하도록 합니다. `model.quad`가 활성화된 경우 제한은 48~25,000이고, 그렇지 않으면 48~50,000입니다(기본값: -1). | INT | 예 | -1 또는 48~50000 |
 | `텍스처` | 베이스 컬러 텍스처 해상도입니다. standard는 2K, detailed는 4K, extreme은 8K입니다. `"none"`은 텍스처 없는 메시를 반환합니다(기본값: `"standard"`). | COMBO | 예 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 베이스 컬러에 메탈릭, 러프니스 및 노멀 맵을 추가합니다. `model.texture`가 `"none"`일 때는 무시됩니다(기본값: True). | BOOLEAN | 예 | True/False |

@@ -18,7 +18,7 @@
 | `model.image_left` | 左視圖 (90°)，即主體本身的左側。 | IMAGE | 否 | - |
 | `model.image_back` | 背面視圖 (180°)。 | IMAGE | 否 | - |
 | `model.image_right` | 右視圖 (270°)，即主體本身的右側。 | IMAGE | 否 | - |
-| `quad` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
+| `quad` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False） | BOOLEAN | 是 | True/False |
 | `face_limit` | 目標面數。`-1` 讓 Tripo 自行選擇。啟用 `model.quad` 時，上限為 48 到 25,000；否則為 48 到 50,000（預設：-1）。 | INT | 是 | -1，或 48 至 50000 |
 | `紋理` | 基礎顏色貼圖解析度：standard 為 2K、detailed 為 4K、extreme 為 8K。`"none"` 會傳回無貼圖網格（預設：`"standard"`）。 | COMBO | 是 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 為基礎顏色加入金屬度、粗糙度與法線貼圖。當 `model.texture` 為 `"none"` 時忽略（預設：True）。 | BOOLEAN | 是 | True/False |

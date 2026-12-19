@@ -15,7 +15,7 @@ Tripo의 P2 모델을 사용하여 단일 이미지로부터 깔끔한 토폴로
 | 매개변수 | 설명 | 데이터 타입 | 필수 | 범위 |
 | --- | --- | --- | --- | --- |
 | `model.image` | 모델을 생성하는 데 사용할 이미지입니다. | IMAGE | 예 | - |
-| `쿼드` | 쿼드 중심 메시를 FBX로 반환합니다. 끄면 삼각형 메시를 GLB로 반환합니다 (기본값: False). | BOOLEAN | 예 | True/False |
+| `쿼드` | 쿼드 중심 메시를 FBX로 반환합니다. 끄면 삼각형 메시를 GLB로 반환합니다 (기본값: False) | BOOLEAN | 예 | True/False |
 | `face_limit` | 목표 면 수입니다. `-1`은 Tripo가 선택하도록 합니다. `model.quad`가 활성화된 경우 제한은 48~25,000이며, 그렇지 않으면 48~50,000입니다(기본값: -1). | INT | 예 | -1 또는 48 ~ 50000 |
 | `텍스처` | 기본 색상 텍스처 해상도: standard는 2K, detailed는 4K, extreme은 8K입니다. `"none"`은 텍스처가 없는 메시를 반환합니다(기본값: `"standard"`). | COMBO | 예 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 기본 색상에 메탈릭, 러프니스 및 노멀 맵을 추가합니다. `model.texture`가 `"none"`일 때는 무시됩니다(기본값: True). | BOOLEAN | 예 | True/False |

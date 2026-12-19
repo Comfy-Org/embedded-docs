@@ -15,7 +15,7 @@
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
 | `model.image` | 用來生成模型的影像。 | IMAGE | 是 | - |
-| `quad` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
+| `quad` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False） | BOOLEAN | 是 | True/False |
 | `face_limit` | 目標面數。`-1` 讓 Tripo 自行選擇。啟用 `model.quad` 時，限制為 48 到 25,000；否則為 48 到 50,000（預設：-1）。 | INT | 是 | -1，或 48 至 50000 |
 | `紋理` | 基礎顏色紋理解析度：standard 為 2K，detailed 為 4K，extreme 為 8K。`"none"` 會傳回無紋理的網格（預設：`"standard"`）。 | COMBO | 是 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 將金屬度、粗糙度和法線貼圖加入基礎顏色。當 `model.texture` 為 `"none"` 時忽略（預設：True）。 | BOOLEAN | 是 | True/False |

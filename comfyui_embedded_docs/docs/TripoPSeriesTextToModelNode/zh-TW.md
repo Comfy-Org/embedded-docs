@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | `提示詞` | 要生成之 3D 模型的文字描述。不得為空，最多 1024 個字元（預設：空）。 | STRING | 是 | 最多 1024 個字元 |
 | `negative_prompt` | 要避免在生成模型中出現之內容的文字描述（預設：空）。 | STRING | 否 | 最多 255 個字元 |
-| `四邊形` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
+| `四邊形` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False） | BOOLEAN | 是 | True/False |
 | `face_limit` | 目標面數。`-1` 讓 Tripo 自行選擇。啟用 `model.quad` 時，限制為 48 到 25,000，否則為 48 到 50,000（預設：-1）。 | INT | 是 | -1，或 48 到 50000 |
 | `紋理` | 基礎顏色貼圖解析度：standard 為 2K、detailed 為 4K、extreme 為 8K。`"none"` 會傳回無貼圖網格（預設：`"standard"`）。 | COMBO | 是 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 為基礎顏色加入金屬度、粗糙度與法線貼圖。當 `model.texture` 為 `"none"` 時忽略（預設：True）。 | BOOLEAN | 是 | True/False |

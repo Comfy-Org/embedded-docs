@@ -18,7 +18,7 @@ Tripo の P2 モデルを使用して、同じ被写体の複数ビューから�
 | `model.image_left` | 左ビュー（90°）、被写体自身の左側。 | IMAGE | いいえ | - |
 | `model.image_back` | 背面ビュー（180°）。 | IMAGE | いいえ | - |
 | `model.image_right` | 右ビュー（270°）、被写体自身の右側。 | IMAGE | いいえ | - |
-| `quad` | クアッド主体のメッシュを FBX として返します。オフの場合は三角形メッシュを GLB として返します （デフォルト: False）。 | BOOLEAN | はい | True/False |
+| `quad` | クアッド主体のメッシュを FBX として返します。オフの場合は三角形メッシュを GLB として返します（デフォルト: False） | BOOLEAN | はい | True/False |
 | `face_limit` | 目標フェイス数。`-1` にすると Tripo が選択します。`model.quad` が有効な場合、制限は 48～25,000、それ以外は 48～50,000 です（デフォルト: -1）。 | INT | はい | -1、または 48〜50000 |
 | `テクスチャ` | ベースカラーテクスチャの解像度。standard は 2K、detailed は 4K、extreme は 8K です。`"none"` はテクスチャなしのメッシュを返します（デフォルト: `"standard"`）。 | COMBO | はい | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | ベースカラーにメタリック、ラフネス、ノーマルマップを追加します。`model.texture` が `"none"` の場合は無視されます（デフォルト: True）。 | BOOLEAN | はい | True/False |
