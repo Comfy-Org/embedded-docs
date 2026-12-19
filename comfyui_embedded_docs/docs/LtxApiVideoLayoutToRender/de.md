@@ -11,7 +11,7 @@ Rendern Sie ein 3D-Layout, beispielsweise einen Clay-Render oder einen Viewport-
 | `video` | Das Layout-Video. Muss mit 20 bis 60 Bildern pro Sekunde laufen, 2 bis 385 Frames enthalten, eine lange Seite von höchstens 1920 Pixeln und eine kurze Seite von mindestens 512 Pixeln haben. | VIDEO | Ja | — |
 | `look` | Der erste Frame des Layouts, gerendert im finalen Look, beispielsweise mit einem Bildbearbeitungsmodell. Er wird mittig auf das Video zugeschnitten, und ein Look, der eine andere Szene zeigt, ersetzt den Inhalt des Layouts. Verbinden Sie genau ein Bild; ein Batch wird abgelehnt. | IMAGE | Ja | — |
 | `keyframes` | Wie viele weitere gerenderte Layout-Frames an den Clip angeheftet werden sollen. Bei Auswahl einer Anzahl werden darunter entsprechend viele `image_N` / `frame_N`-Paare eingeblendet. | DYNAMIC_COMBO | Ja | `"0"`<br>`"1"`<br>`"2"`<br>`"3"` |
-| `prompt` | Beschreiben Sie den Render. Das Look-Bild bestimmt das Ergebnis, daher funktioniert der Standard, wenn er zum Layout passt. Hier genannte Objekte können erscheinen, selbst wenn das Layout keine enthält. Darf nicht leer sein. (Standard: "Das Layout im Look der Referenz rendern.") | STRING | Ja | 1 bis 5000 Zeichen |
+| `prompt` | Beschreiben Sie den Render. Das Look-Bild bestimmt das Ergebnis, daher funktioniert der Standard, wenn er zum Layout passt. Hier genannte Objekte können erscheinen, selbst wenn das Layout keine enthält. Darf nicht leer sein. (Standard: "Render the layout in the look of the reference.") | STRING | Ja | 1 bis 5000 Zeichen |
 | `seed` | Der Seed bestimmt, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind ungeachtet des Seeds nicht deterministisch. (Standard: 42) | INT | Ja | 0 bis 4294967295 |
 
 ### Keyframe-Eingaben

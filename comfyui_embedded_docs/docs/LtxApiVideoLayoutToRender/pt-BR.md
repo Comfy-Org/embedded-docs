@@ -11,7 +11,7 @@ Renderize um layout 3D, como um render de argila ou um playblast de viewport, co
 | `video` | O vídeo do layout. Deve rodar a 20 a 60 quadros por segundo, conter de 2 a 385 quadros e ter o lado maior de no máximo 1920 pixels e o lado menor de pelo menos 512 pixels. | VIDEO | Sim | — |
 | `look` | O primeiro quadro do layout renderizado com a aparência final, por exemplo, com um modelo de edição de imagem. Ele é recortado centralmente para o vídeo, e uma aparência que mostra outra cena substitui o conteúdo do layout. Conecte exatamente uma imagem; um lote é rejeitado. | IMAGE | Sim | — |
 | `keyframes` | Quantos outros quadros renderizados do layout devem ser fixados ao clipe. Selecionar uma contagem revela essa quantidade de pares `image_N` / `frame_N` abaixo. | DYNAMIC_COMBO | Sim | `"0"`<br>`"1"`<br>`"2"`<br>`"3"` |
-| `prompt` | Descreva a renderização. A imagem de aparência conduz o resultado, então o padrão funciona quando corresponde ao layout. Objetos nomeados aqui podem aparecer mesmo que o layout não tenha nenhum. Não pode ficar vazio. (padrão: "Renderize o layout com a aparência da referência.") | STRING | Sim | 1 a 5000 caracteres |
+| `prompt` | Descreva a renderização. A imagem de aparência conduz o resultado, então o padrão funciona quando corresponde ao layout. Objetos nomeados aqui podem aparecer mesmo que o layout não tenha nenhum. Não pode ficar vazio. (padrão: "Render the layout in the look of the reference.") | STRING | Sim | 1 a 5000 caracteres |
 | `seed` | A seed determina se o nó deve ser executado novamente; os resultados são não determinísticos independentemente da seed. (padrão: 42) | INT | Sim | 0 a 4294967295 |
 
 ### Entradas de quadros-chave
