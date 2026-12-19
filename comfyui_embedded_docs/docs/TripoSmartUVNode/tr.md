@@ -16,11 +16,11 @@ Tripo: Smart UV, bir modelin UV'lerini yeniden açar ve dokularını, rig ve ani
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
 | `model task_id` | Tamamlanan UV görevinin görev kimliği. Örneğin Tripo: Texture gibi diğer Tripo düğümlerine aktarılabilir. | MODEL_TASK_ID |
-| `GLB` | GLB biçiminde yeniden UV açımı yapılmış model. Kaynak model FBX olduğunda boştur. | FILE_3D_GLB |
-| `FBX` | FBX biçiminde yeniden UV açımı yapılmış model. Yalnızca kaynak model FBX olduğunda doldurulur, örneğin bir dörtgen ağ (quad mesh). | FILE_3D_FBX |
-| `UV atlas` | Modelin UV düzeninin görüntü olarak oluşturulmuş hali. | IMAGE |
+| `GLB` | Model, kaynak modelin biçimindedir: kaynak FBX ise (örneğin dörtgen ağ) FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE_3D_GLB |
+| `FBX` | Model, kaynak modelin biçimindedir: kaynak FBX ise (örneğin dörtgen ağ) FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE_3D_FBX |
+| `UV atlası` | Modelin UV düzeninin görüntü olarak oluşturulmuş hali. | IMAGE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `55c9352c7c8129fa7a4f99f803bdc6db112830454e7d9566fa734063cb283532`
+**Source fingerprint (SHA-256):** `97351560ee1d174d69ab6a785231bb4419727aa58c824623aa1b2a073a3aa0eb`

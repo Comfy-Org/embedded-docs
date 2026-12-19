@@ -20,18 +20,18 @@
 
 **注意：** 節點預期 Tripo 回傳 GLB 或 FBX 檔案。若 Tripo 回傳任何其他檔案類型，節點會引發錯誤。
 
-**注意：** 只有與 `out_format` 相符的輸出會被填入：當 `out_format` 為 "glb" 時為 `GLB`，當 `out_format` 為 "fbx" 時為 `FBX`。另一個 3D 輸出會是空的。
+**注意：** `GLB` 和 `FBX` 兩個輸出帶有相同的檔案，格式由 `out_format` 設定。
 
 ## 輸出
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model_file` | 產生的綁定模型檔案名稱（任務 ID 加上格式副檔名）。僅為向後相容而保留。 | STRING |
-| `rig task_id` | 用於追蹤綁定生成流程的任務 ID。 | RIG_TASK_ID |
-| `GLB` | 綁定後的模型，格式為 GLB 3D 檔案。當 `out_format` 為 "glb" 時填入。 | FILE3DGLB |
-| `FBX` | 綁定後的模型，格式為 FBX 3D 檔案。當 `out_format` 為 "fbx" 時填入。 | FILE3DFBX |
+| `模型檔案` | 產生的綁定模型檔案名稱（任務 ID 加上格式副檔名）。僅為向後相容而保留。 | STRING |
+| `綁定任務 ID` | 用於追蹤綁定生成流程的任務 ID。 | RIG_TASK_ID |
+| `GLB` | 綁定後的模型，格式由 `out_format` 設定。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
+| `FBX` | 綁定後的模型，格式由 `out_format` 設定。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRigNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `b9c1b6d27b6278bcee4fc22e11c11e65cd22ea92cab3fc6c74f84d3deb2024d6`
+**Source fingerprint (SHA-256):** `ad7293b092c2a722e15d509ac359c4591d078e022445b54398e7f3de3f61f969`

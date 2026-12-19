@@ -15,12 +15,12 @@ Tripo: Smart UV redéploie les UV d'un modèle et remappe ses textures, son rig 
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `model task_id` | ID de tâche de la tâche UV terminée. Peut être transmis à d'autres nœuds Tripo, par exemple Tripo: Texture. | MODEL_TASK_ID |
-| `GLB` | Le modèle avec UV redéployés au format GLB. Vide lorsque le modèle source est FBX. | FILE_3D_GLB |
-| `FBX` | Le modèle avec UV redéployés au format FBX. Rempli uniquement lorsque le modèle source est FBX, par exemple un maillage quad. | FILE_3D_FBX |
-| `UV atlas` | La disposition UV rendue du modèle sous forme d'image. | IMAGE |
+| `task_id du modèle` | ID de tâche de la tâche UV terminée. Peut être transmis à d'autres nœuds Tripo, par exemple Tripo: Texture. | MODEL_TASK_ID |
+| `GLB` | Le modèle au format du modèle source : FBX si la source est FBX, par exemple un maillage quad, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FILE_3D_GLB |
+| `FBX` | Le modèle au format du modèle source : FBX si la source est FBX, par exemple un maillage quad, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FILE_3D_FBX |
+| `Atlas UV` | La disposition UV rendue du modèle sous forme d'image. | IMAGE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `55c9352c7c8129fa7a4f99f803bdc6db112830454e7d9566fa734063cb283532`
+**Source fingerprint (SHA-256):** `97351560ee1d174d69ab6a785231bb4419727aa58c824623aa1b2a073a3aa0eb`

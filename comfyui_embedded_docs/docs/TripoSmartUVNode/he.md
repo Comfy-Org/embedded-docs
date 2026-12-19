@@ -16,11 +16,11 @@ Tripo: Smart UV מבצע פריסת UV מחדש של מודל וממפה מחד�
 | שם פלט | תיאור | סוג נתון |
 |-------------|-------------|-----------|
 | `model task_id` | מזהה המשימה של משימת ה-UV שהסתיימה. ניתן להעבירו לצמתי Tripo אחרים, לדוגמה Tripo: Texture. | MODEL_TASK_ID |
-| `GLB` | המודל לאחר פריסת UV מחדש בפורמט GLB. ריק כאשר מודל המקור הוא FBX. | FILE_3D_GLB |
-| `FBX` | המודל לאחר פריסת UV מחדש בפורמט FBX. מאוכלס רק כאשר מודל המקור הוא FBX, לדוגמה רשת של מרובעים (quad mesh). | FILE_3D_FBX |
-| `UV atlas` | פריסת ה-UV המרונדרת של המודל כתמונה. | IMAGE |
+| `GLB` | המודל בפורמט של מודל המקור: FBX כאשר המקור הוא FBX, למשל רשת של מרובעים, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE_3D_GLB |
+| `FBX` | המודל בפורמט של מודל המקור: FBX כאשר המקור הוא FBX, למשל רשת של מרובעים, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE_3D_FBX |
+| `אטלס UV` | פריסת ה-UV המרונדרת של המודל כתמונה. | IMAGE |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `55c9352c7c8129fa7a4f99f803bdc6db112830454e7d9566fa734063cb283532`
+**Source fingerprint (SHA-256):** `97351560ee1d174d69ab6a785231bb4419727aa58c824623aa1b2a073a3aa0eb`
