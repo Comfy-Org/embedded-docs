@@ -16,7 +16,7 @@ Tripo: Image to Model 节点使用 Tripo 的图像到模型服务，将单张参
 | `纹理质量` | detailed = HD 纹理，extreme = 8K Ultra 纹理（默认："standard"）。 | COMBO | 否 | "standard"<br>"detailed"<br>"extreme" |
 | `纹理对齐` | 纹理在生成几何体上的对齐方式（默认："original_image"）。 | COMBO | 否 | "original_image"<br>"geometry" |
 | `面数上限` | 最大面数。-1 让 Tripo 自适应选择（v3.1 上约 1.4M 个面，v3.5 上约 1.9M 个面；使用细节几何时分别为 2M 和 4.7M 个面）。Tripo 会静默限制：四边面网格为 150,000（默认：-1）。 | INT | 否 | -1 到 5000000 |
-| `四边形` | 四边形网格输出。Tripo 以 FBX 格式提供四边形网格。（默认：false）。 | BOOLEAN | 否 | true<br>false |
+| `四边形` | 四边形网格输出。Tripo 以 FBX 格式提供四边形网格。（默认：false） | BOOLEAN | 否 | true<br>false |
 | `几何质量` | 生成几何体的质量级别（默认："standard"）。 | COMBO | 否 | "standard"<br>"detailed" |
 | `智能低模` | 具有干净、手工风格拓扑的低多边形网格（500-20,000 面，四边面为 500-10,000）。最适合简单主体；复杂主体可能会失败（默认：false）。 | BOOLEAN | 否 | true<br>false |
 | `自动尺寸` | 将带纹理的模型缩放到其真实世界尺寸（以米为单位）。Tripo 会将该尺寸存储为模型的场景变换，并在模型转换、绑定或重定向时烘焙进去；未启用纹理时忽略（默认：true）。 | BOOLEAN | 否 | true<br>false |

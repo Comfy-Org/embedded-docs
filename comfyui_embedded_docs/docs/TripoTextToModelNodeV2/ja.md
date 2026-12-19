@@ -16,7 +16,7 @@ Tripoサービスを使用して、テキスト記述から3Dモデルを生成�
 | `texture_seed` | テクスチャ生成用のシード値（デフォルト: 42）。 | INT | いいえ | 0～2147483647 |
 | `texture_quality` | テクスチャの詳細レベル（デフォルト: "standard"）。"detailed" = HDテクスチャ、"extreme" = 8K Ultraテクスチャ。 | COMBO | いいえ | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `face_limit` | 最大フェイス数。-1 を指定すると、Tripoが適応的に選択します（v3.1で約1.4M面、v3.5で1.9M面。詳細ジオメトリでは2M面および4.7M面）。Tripoは通知なしでクランプします: quadメッシュでは150,000（デフォルト: -1）。 | INT | いいえ | -1～5000000 |
-| `quad` | 四角形メッシュ出力。Tripo は四角形メッシュを FBX として提供します。（デフォルト: False）。 | BOOLEAN | いいえ | True<br>False |
+| `quad` | 四角形メッシュ出力。Tripo は四角形メッシュを FBX として提供します。（デフォルト: False） | BOOLEAN | いいえ | True<br>False |
 | `geometry_quality` | ジオメトリの詳細レベル（デフォルト: "standard"）。 | COMBO | いいえ | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | クリーンで手作り風のトポロジーを持つローポリメッシュ（500～20,000フェイス、quadでは500～10,000）。単純な被写体に最適ですが、複雑なものは失敗する可能性があります（デフォルト: False）。 | BOOLEAN | いいえ | True<br>False |
 | `auto_size` | テクスチャ付きモデルを実世界のサイズ（メートル）にスケーリングします。Tripoはサイズをモデルのシーントランスフォームとして保存し、モデルが変換、リギング、またはリターゲットされるときにベイクします。テクスチャがない場合は無視されます（デフォルト: True）。 | BOOLEAN | いいえ | True<br>False |

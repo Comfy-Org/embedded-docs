@@ -16,7 +16,7 @@
 | `texture_seed` | 材質生成的種子值（預設：42）。 | INT | 否 | 0 到 2147483647 |
 | `texture_quality` | 材質細節等級（預設："standard"）。"detailed" = HD 材質，"extreme" = 8K Ultra 材質。 | COMBO | 否 | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `face_limit` | 最大面數。-1 讓 Tripo 自適應選擇（v3.1 約 1.4M 面，v3.5 約 1.9M 面；搭配精細幾何時則為 2M 與 4.7M 面）。Tripo 會靜默限制：四邊形網格為 150,000（預設：-1）。 | INT | 否 | -1 到 5000000 |
-| `quad` | 四邊形網格輸出。Tripo 會以 FBX 格式提供四邊形網格。（預設：False）。 | BOOLEAN | 否 | True<br>False |
+| `quad` | 四邊形網格輸出。Tripo 會以 FBX 格式提供四邊形網格。（預設：False） | BOOLEAN | 否 | True<br>False |
 | `geometry_quality` | 幾何細節等級（預設："standard"）。 | COMBO | 否 | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | 具有乾淨、手工風格拓撲的低多邊形網格（500-20,000 面，四邊形 500-10,000）。最適合簡單主體；複雜主體可能會失敗（預設：False）。 | BOOLEAN | 否 | True<br>False |
 | `auto_size` | 將有材質的模型縮放到其真實世界尺寸（以公尺為單位）。Tripo 會將尺寸儲存為模型的場景變換，並在模型轉換、綁定或重新定向時烘烤進去；沒有材質時會被忽略（預設：True）。 | BOOLEAN | 否 | True<br>False |

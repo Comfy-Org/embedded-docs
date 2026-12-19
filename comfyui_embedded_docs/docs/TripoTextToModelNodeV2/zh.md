@@ -16,7 +16,7 @@
 | `texture_seed` | 纹理生成的种子值（默认：42）。 | INT | 否 | 0 到 2147483647 |
 | `texture_quality` | 纹理细节级别（默认：`"standard"`）。`"detailed"` = HD 纹理，`"extreme"` = 8K Ultra 纹理。 | COMBO | 否 | `"standard"`<br>`"detailed"`<br>`"extreme"` |
 | `face_limit` | 最大面数。-1 让 Tripo 自适应选择（v3.1 上约 1.4M 个面，v3.5 上约 1.9M 个面；使用细节几何时分别为 2M 和 4.7M 个面）。Tripo 会静默限制：`quad` 网格为 150,000（默认：-1）。 | INT | 否 | -1 到 5000000 |
-| `quad` | 四边形网格输出。Tripo 以 FBX 格式提供四边形网格。（默认：False）。 | BOOLEAN | 否 | True<br>False |
+| `quad` | 四边形网格输出。Tripo 以 FBX 格式提供四边形网格。（默认：False） | BOOLEAN | 否 | True<br>False |
 | `geometry_quality` | 几何细节级别（默认：`"standard"`）。 | COMBO | 否 | `"standard"`<br>`"detailed"` |
 | `smart_low_poly` | 具有干净、手工风格拓扑的低多边形网格（500-20,000 面，`quad` 为 500-10,000）。最适合简单主体；复杂主体可能会失败（默认：False）。 | BOOLEAN | 否 | True<br>False |
 | `auto_size` | 将带纹理模型缩放为其真实世界尺寸（米）。Tripo 将尺寸存储为模型的场景变换，并在模型转换、绑定或重定向时将其烘焙进去；没有纹理时忽略（默认：True）。 | BOOLEAN | 否 | True<br>False |
