@@ -27,7 +27,7 @@ Dieser Node nimmt ein vorhandenes Tripo-3D-Modell und erstellt eine geriggte Ver
 | Ausgabenname | Beschreibung | Datentyp |
 |--------------|--------------|----------|
 | `model_file` | Der Dateiname des generierten geriggten Modells (Task-ID plus Formatendung). Nur aus Gründen der Abwärtskompatibilität beibehalten. | STRING |
-| `rig task_id` | Die Task-ID zur Verfolgung des Rig-Generierungsprozesses. | RIG_TASK_ID |
+| `Rig task_id` | Die Task-ID zur Verfolgung des Rig-Generierungsprozesses. | RIG_TASK_ID |
 | `GLB` | Das geriggte Modell im von `out_format` vorgegebenen Format. GLB und FBX enthalten dieselbe Datei. | FILE3DGLB |
 | `FBX` | Das geriggte Modell im von `out_format` vorgegebenen Format. GLB und FBX enthalten dieselbe Datei. | FILE3DFBX |
 

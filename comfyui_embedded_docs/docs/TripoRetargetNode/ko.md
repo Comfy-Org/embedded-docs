@@ -23,8 +23,8 @@ TripoRetargetNode는 기존 리깅된 3D 모델에 프리셋 애니메이션을 
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `model_file` | 생성된 애니메이션 3D 모델 파일입니다(하위 호환성 전용). | STRING |
-| `retarget task_id` | 리타게팅 작업을 추적하기 위한 작업 ID입니다. | RETARGET_TASK_ID |
+| `모델 파일` | 생성된 애니메이션 3D 모델 파일입니다(하위 호환성 전용). | STRING |
+| `리타겟 task_id` | 리타게팅 작업을 추적하기 위한 작업 ID입니다. | RETARGET_TASK_ID |
 | `GLB` | `out_format`으로 지정한 형식의 애니메이션 3D 모델입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FILE3DGLB |
 | `FBX` | `out_format`으로 지정한 형식의 애니메이션 3D 모델입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FILE3DFBX |
 

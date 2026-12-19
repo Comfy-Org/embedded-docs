@@ -26,8 +26,8 @@ Questo nodo prende un modello 3D Tripo esistente e ne crea una versione riggata,
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `model_file` | Il nome del file del modello riggato generato (ID attività più estensione del formato). Mantenuto solo per compatibilità con le versioni precedenti. | STRING |
-| `rig task_id` | L'ID attività per tracciare il processo di generazione del rig. | RIG_TASK_ID |
+| `file modello` | Il nome del file del modello riggato generato (ID attività più estensione del formato). Mantenuto solo per compatibilità con le versioni precedenti. | STRING |
+| `ID task rig` | L'ID attività per tracciare il processo di generazione del rig. | RIG_TASK_ID |
 | `GLB` | Il modello riggato nel formato impostato da `out_format`. Le uscite GLB e FBX contengono lo stesso file. | FILE3DGLB |
 | `FBX` | Il modello riggato nel formato impostato da `out_format`. Le uscite GLB e FBX contengono lo stesso file. | FILE3DFBX |
 

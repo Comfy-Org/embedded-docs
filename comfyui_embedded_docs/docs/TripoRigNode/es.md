@@ -26,8 +26,8 @@ Este nodo toma un modelo 3D existente de Tripo y crea una versión con rigging d
 
 | Nombre de salida | Descripción | Tipo de datos |
 |------------------|-------------|---------------|
-| `model_file` | El nombre del archivo de modelo con rigging generado (ID de tarea más extensión de formato). Se conserva solo por compatibilidad hacia atrás. | STRING |
-| `rig task_id` | El ID de tarea para hacer seguimiento del proceso de generación de rigging. | RIG_TASK_ID |
+| `archivo_del_modelo` | El nombre del archivo de modelo con rigging generado (ID de tarea más extensión de formato). Se conserva solo por compatibilidad hacia atrás. | STRING |
+| `id_de_tarea_de_rig` | El ID de tarea para hacer seguimiento del proceso de generación de rigging. | RIG_TASK_ID |
 | `GLB` | El modelo con rigging en el formato indicado por `out_format`. Las salidas GLB y FBX llevan el mismo archivo. | FILE3DGLB |
 | `FBX` | El modelo con rigging en el formato indicado por `out_format`. Las salidas GLB y FBX llevan el mismo archivo. | FILE3DFBX |
 

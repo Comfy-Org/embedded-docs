@@ -15,10 +15,10 @@ Tripo: Smart UV 會重新展開模型的 UV，並將其紋理、骨架和動畫�
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model task_id` | 完成的 UV 任務的任務 ID。可傳遞給其他 Tripo 節點，例如 Tripo: Texture。 | MODEL_TASK_ID |
+| `模型 task_id` | 完成的 UV 任務的任務 ID。可傳遞給其他 Tripo 節點，例如 Tripo: Texture。 | MODEL_TASK_ID |
 | `GLB` | 模型採用來源模型的格式：來源模型為 FBX（例如四邊形網格）時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE_3D_GLB |
 | `FBX` | 模型採用來源模型的格式：來源模型為 FBX（例如四邊形網格）時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE_3D_FBX |
-| `UV atlas` | 模型渲染後的 UV 配置圖像。 | IMAGE |
+| `UV 圖集` | 模型渲染後的 UV 配置圖像。 | IMAGE |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/zh-TW.md)
 

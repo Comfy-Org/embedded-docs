@@ -23,8 +23,8 @@ Nota: Animações no grupo `preset:*` funcionam com ambos os modelos de rig. Ani
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `model_file` | O arquivo de modelo 3D animado gerado (apenas para compatibilidade com versões anteriores). | STRING |
-| `retarget task_id` | O ID da tarefa para rastrear a operação de retargeting. | RETARGET_TASK_ID |
+| `arquivo_do_modelo` | O arquivo de modelo 3D animado gerado (apenas para compatibilidade com versões anteriores). | STRING |
+| `task_id_de_retarget` | O ID da tarefa para rastrear a operação de retargeting. | RETARGET_TASK_ID |
 | `GLB` | O modelo 3D animado no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
 | `FBX` | O modelo 3D animado no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 

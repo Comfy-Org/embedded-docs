@@ -24,7 +24,7 @@ Hinweis: Animationen in der `preset:*`-Gruppe funktionieren mit beiden Rig-Model
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
 | `model_file` | Die generierte animierte 3D-Modell-Datei (nur zur Abwärtskompatibilität). | STRING |
-| `retarget task_id` | Die Task-ID zur Verfolgung des Retargeting-Vorgangs. | RETARGET_TASK_ID |
+| `Retargeting task_id` | Die Task-ID zur Verfolgung des Retargeting-Vorgangs. | RETARGET_TASK_ID |
 | `GLB` | Das animierte 3D-Modell im von `out_format` vorgegebenen Format. GLB und FBX enthalten dieselbe Datei. | FILE3DGLB |
 | `FBX` | Das animierte 3D-Modell im von `out_format` vorgegebenen Format. GLB und FBX enthalten dieselbe Datei. | FILE3DFBX |
 

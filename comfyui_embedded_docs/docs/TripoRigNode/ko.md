@@ -26,8 +26,8 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `model_file` | 생성된 리깅된 모델 파일 이름입니다(task ID와 형식 확장자). 하위 호환성을 위해서만 유지됩니다. | STRING |
-| `rig task_id` | rig 생성 과정을 추적하기 위한 task ID입니다. | RIG_TASK_ID |
+| `모델 파일` | 생성된 리깅된 모델 파일 이름입니다(task ID와 형식 확장자). 하위 호환성을 위해서만 유지됩니다. | STRING |
+| `리깅 task_id` | rig 생성 과정을 추적하기 위한 task ID입니다. | RIG_TASK_ID |
 | `GLB` | `out_format`으로 지정한 형식의 리깅된 모델입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FILE3DGLB |
 | `FBX` | `out_format`으로 지정한 형식의 리깅된 모델입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FILE3DFBX |
 

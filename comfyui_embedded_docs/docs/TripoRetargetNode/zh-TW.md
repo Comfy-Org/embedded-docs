@@ -23,8 +23,8 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model_file` | 產生的動畫 3D 模型檔案（僅供回溯相容使用）。 | STRING |
-| `retarget task_id` | 用於追蹤重新定向操作的任務 ID。 | RETARGET_TASK_ID |
+| `模型檔案` | 產生的動畫 3D 模型檔案（僅供回溯相容使用）。 | STRING |
+| `重定向任務 ID` | 用於追蹤重新定向操作的任務 ID。 | RETARGET_TASK_ID |
 | `GLB` | 動畫後的 3D 模型，格式由 `out_format` 設定。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
 | `FBX` | 動畫後的 3D 模型，格式由 `out_format` 設定。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 

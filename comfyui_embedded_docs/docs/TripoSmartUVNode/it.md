@@ -15,10 +15,10 @@ Tripo: Smart UV riesegue l'unwrap delle UV di un modello e rimappa le sue textur
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|-----------|
-| `model task_id` | ID dell'attività UV completata. Può essere passato ad altri nodi Tripo, ad esempio Tripo: Texture. | MODEL_TASK_ID |
+| `task_id del modello` | ID dell'attività UV completata. Può essere passato ad altri nodi Tripo, ad esempio Tripo: Texture. | MODEL_TASK_ID |
 | `GLB` | Il modello nel formato del modello di origine: FBX se l'origine è FBX, ad esempio una mesh quad, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE_3D_GLB |
 | `FBX` | Il modello nel formato del modello di origine: FBX se l'origine è FBX, ad esempio una mesh quad, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE_3D_FBX |
-| `UV atlas` | Il layout UV renderizzato del modello come immagine. | IMAGE |
+| `Atlante UV` | Il layout UV renderizzato del modello come immagine. | IMAGE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/it.md)
 

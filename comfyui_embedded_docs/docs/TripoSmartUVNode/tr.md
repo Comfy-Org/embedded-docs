@@ -18,7 +18,7 @@ Tripo: Smart UV, bir modelin UV'lerini yeniden açar ve dokularını, rig ve ani
 | `model task_id` | Tamamlanan UV görevinin görev kimliği. Örneğin Tripo: Texture gibi diğer Tripo düğümlerine aktarılabilir. | MODEL_TASK_ID |
 | `GLB` | Model, kaynak modelin biçimindedir: kaynak FBX ise (örneğin dörtgen ağ) FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE_3D_GLB |
 | `FBX` | Model, kaynak modelin biçimindedir: kaynak FBX ise (örneğin dörtgen ağ) FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE_3D_FBX |
-| `UV atlas` | Modelin UV düzeninin görüntü olarak oluşturulmuş hali. | IMAGE |
+| `UV atlası` | Modelin UV düzeninin görüntü olarak oluşturulmuş hali. | IMAGE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/tr.md)
 

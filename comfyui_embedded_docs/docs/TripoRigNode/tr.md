@@ -26,8 +26,8 @@ Bu düğüm, mevcut bir Tripo 3D modelini alır ve onun iskeletli bir sürümün
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `model_file` | Oluşturulan iskeletli model dosyası adı (görev kimliği artı biçim uzantısı). Yalnızca geriye dönük uyumluluk için tutulur. | STRING |
-| `rig task_id` | Rig oluşturma sürecini izlemek için görev kimliği. | RIG_TASK_ID |
+| `model_dosyası` | Oluşturulan iskeletli model dosyası adı (görev kimliği artı biçim uzantısı). Yalnızca geriye dönük uyumluluk için tutulur. | STRING |
+| `rig_görev_id` | Rig oluşturma sürecini izlemek için görev kimliği. | RIG_TASK_ID |
 | `GLB` | `out_format` ile belirlenen biçimde iskeletli model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DGLB |
 | `FBX` | `out_format` ile belirlenen biçimde iskeletli model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DFBX |
 

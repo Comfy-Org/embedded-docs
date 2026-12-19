@@ -18,7 +18,7 @@ Tripo: Smart UV מבצע פריסת UV מחדש של מודל וממפה מחד�
 | `model task_id` | מזהה המשימה של משימת ה-UV שהסתיימה. ניתן להעבירו לצמתי Tripo אחרים, לדוגמה Tripo: Texture. | MODEL_TASK_ID |
 | `GLB` | המודל בפורמט של מודל המקור: FBX כאשר המקור הוא FBX, למשל רשת של מרובעים, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE_3D_GLB |
 | `FBX` | המודל בפורמט של מודל המקור: FBX כאשר המקור הוא FBX, למשל רשת של מרובעים, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE_3D_FBX |
-| `UV atlas` | פריסת ה-UV המרונדרת של המודל כתמונה. | IMAGE |
+| `אטלס UV` | פריסת ה-UV המרונדרת של המודל כתמונה. | IMAGE |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/he.md)
 

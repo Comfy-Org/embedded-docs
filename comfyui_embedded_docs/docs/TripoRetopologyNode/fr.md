@@ -21,7 +21,7 @@ Remarque : lorsque `face_limit` est défini sur -1, Tripo décide automatiquemen
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
 | `model_file` | Sortie rétrocompatible qui identifie le fichier de modèle terminé. Les workflows plus récents doivent plutôt utiliser les sorties GLB ou FBX. | STRING |
-| `model task_id` | ID de tâche du résultat de retopologie terminé. Peut être transmis à d'autres nœuds Tripo pour référencer ce modèle. | STRING |
+| `ID de tâche du modèle` | ID de tâche du résultat de retopologie terminé. Peut être transmis à d'autres nœuds Tripo pour référencer ce modèle. | STRING |
 | `GLB` | Le modèle tel que Tripo le renvoie : FBX lorsque `quad` est activé, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | GLB FILE |
 | `FBX` | Le modèle tel que Tripo le renvoie : FBX lorsque `quad` est activé, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FBX FILE |
 

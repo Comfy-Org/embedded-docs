@@ -26,8 +26,8 @@ Este nó recebe um modelo 3D Tripo existente e cria uma versão com rig dele, ou
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `model_file` | O nome do arquivo do modelo com rig gerado (ID da tarefa mais extensão de formato). Mantido apenas para compatibilidade com versões anteriores. | STRING |
-| `rig task_id` | O ID da tarefa para acompanhar o processo de geração de rig. | RIG_TASK_ID |
+| `arquivo_do_modelo` | O nome do arquivo do modelo com rig gerado (ID da tarefa mais extensão de formato). Mantido apenas para compatibilidade com versões anteriores. | STRING |
+| `task_id_de_rig` | O ID da tarefa para acompanhar o processo de geração de rig. | RIG_TASK_ID |
 | `GLB` | O modelo com rig no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
 | `FBX` | O modelo com rig no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 

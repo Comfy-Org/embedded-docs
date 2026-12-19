@@ -18,7 +18,7 @@ Tripo: Smart UV vuelve a desplegar las UV de un modelo y reasigna sus texturas, 
 | `model task_id` | ID de tarea de la tarea UV finalizada. Se puede pasar a otros nodos Tripo, por ejemplo Tripo: Texture. | MODEL_TASK_ID |
 | `GLB` | El modelo en el formato del modelo de origen: FBX si el origen es FBX, como una malla de quads, y GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo. | FILE_3D_GLB |
 | `FBX` | El modelo en el formato del modelo de origen: FBX si el origen es FBX, como una malla de quads, y GLB en caso contrario. Las salidas GLB y FBX llevan el mismo archivo. | FILE_3D_FBX |
-| `UV atlas` | La disposición UV renderizada del modelo como una imagen. | IMAGE |
+| `Atlas UV` | La disposición UV renderizada del modelo como una imagen. | IMAGE |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/es.md)
 

@@ -23,7 +23,7 @@ Remarque : Les animations du groupe `preset:*` fonctionnent avec les deux modèl
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `model_file` | Le fichier de modèle 3D animé généré (uniquement pour la rétrocompatibilité). | STRING |
+| `retarget task_id` | Le fichier de modèle 3D animé généré (uniquement pour la rétrocompatibilité). | STRING |
 | `retarget task_id` | L'ID de tâche pour le suivi de l'opération de retargeting. | RETARGET_TASK_ID |
 | `GLB` | Le modèle 3D animé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DGLB |
 | `FBX` | Le modèle 3D animé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DFBX |

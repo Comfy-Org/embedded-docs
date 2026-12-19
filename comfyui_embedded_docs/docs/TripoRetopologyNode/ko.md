@@ -21,7 +21,7 @@ Tripo: Retopology는 이전 Tripo 노드에서 생성된 고폴리곤 3D 모델�
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
 | `model_file` | 완료된 모델 파일을 식별하는 하위 호환 출력입니다. 최신 워크플로에서는 대신 GLB 또는 FBX 출력을 사용해야 합니다. | STRING |
-| `model task_id` | 완료된 리토폴로지 결과의 작업 ID입니다. 다른 Tripo 노드에 전달하여 이 모델을 참조할 수 있습니다. | STRING |
+| `모델 task_id` | 완료된 리토폴로지 결과의 작업 ID입니다. 다른 Tripo 노드에 전달하여 이 모델을 참조할 수 있습니다. | STRING |
 | `GLB` | Tripo가 반환한 모델입니다. `quad`가 활성화되면 FBX, 아니면 GLB입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | GLB FILE |
 | `FBX` | Tripo가 반환한 모델입니다. `quad`가 활성화되면 FBX, 아니면 GLB입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FBX FILE |
 

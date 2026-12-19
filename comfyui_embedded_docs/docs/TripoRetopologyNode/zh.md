@@ -21,7 +21,7 @@ Tripo: Retopology 接收由先前的 Tripo 节点生成的高多边形 3D 模型
 | 输出名称 | 描述 | 数据类型 |
 |----------|------|----------|
 | `model_file` | 向后兼容的输出，用于标识已完成的模型文件。较新的工作流应改用 GLB 或 FBX 输出。 | STRING |
-| `model task_id` | 完成的重拓扑结果的任务 ID。可传递给其他 Tripo 节点以引用此模型。 | STRING |
+| `模型 task_id` | 完成的重拓扑结果的任务 ID。可传递给其他 Tripo 节点以引用此模型。 | STRING |
 | `GLB` | Tripo 返回的模型：启用 `quad` 时为 FBX，否则为 GLB。GLB 和 FBX 输出携带同一个文件。 | GLB FILE |
 | `FBX` | Tripo 返回的模型：启用 `quad` 时为 FBX，否则为 GLB。GLB 和 FBX 输出携带同一个文件。 | FBX FILE |
 

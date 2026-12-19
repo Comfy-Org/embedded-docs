@@ -15,10 +15,10 @@ Tripo: Smart UV は、モデルの UV を再展開し、そのテクスチャ、
 
 | 出力名 | 説明 | データ型 |
 |-------------|-------------|-----------|
-| `model task_id` | 完了した UV タスクのタスク ID。他の Tripo ノード（例: Tripo: Texture）に渡せます。 | MODEL_TASK_ID |
+| `モデル task_id` | 完了した UV タスクのタスク ID。他の Tripo ノード（例: Tripo: Texture）に渡せます。 | MODEL_TASK_ID |
 | `GLB` | モデルはソースモデルの形式になります。ソースモデルが FBX（クアッドメッシュなど）の場合は FBX、それ以外は GLB です。GLB と FBX の出力には同じファイルが入ります。 | FILE_3D_GLB |
 | `FBX` | モデルはソースモデルの形式になります。ソースモデルが FBX（クアッドメッシュなど）の場合は FBX、それ以外は GLB です。GLB と FBX の出力には同じファイルが入ります。 | FILE_3D_FBX |
-| `UV atlas` | モデルの UV レイアウトを画像としてレンダリングしたもの。 | IMAGE |
+| `UVアトラス` | モデルの UV レイアウトを画像としてレンダリングしたもの。 | IMAGE |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/ja.md)
 

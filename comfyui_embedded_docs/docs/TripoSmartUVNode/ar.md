@@ -15,10 +15,10 @@
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
-| `model task_id` | معرّف مهمة UV المكتملة. يمكن تمريره إلى عُقد Tripo الأخرى، على سبيل المثال Tripo: Texture. | MODEL_TASK_ID |
+| `النموذج task_id` | معرّف مهمة UV المكتملة. يمكن تمريره إلى عُقد Tripo الأخرى، على سبيل المثال Tripo: Texture. | MODEL_TASK_ID |
 | `GLB` | النموذج بصيغة النموذج المصدر: FBX عندما يكون المصدر بصيغة FBX مثل شبكة رباعية، وGLB خلاف ذلك. يحمل مخرجا GLB وFBX الملف نفسه. | FILE_3D_GLB |
 | `FBX` | النموذج بصيغة النموذج المصدر: FBX عندما يكون المصدر بصيغة FBX مثل شبكة رباعية، وGLB خلاف ذلك. يحمل مخرجا GLB وFBX الملف نفسه. | FILE_3D_FBX |
-| `UV atlas` | تخطيط UV المعروض للطراز كصورة. | IMAGE |
+| `أطلس UV` | تخطيط UV المعروض للطراز كصورة. | IMAGE |
 
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/ar.md)
 

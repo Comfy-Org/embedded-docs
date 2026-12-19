@@ -23,8 +23,8 @@ Not: `preset:*` grubundaki animasyonlar her iki rig modeliyle de çalışır. `p
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `model_file` | Oluşturulan animasyonlu 3B model dosyası (yalnızca geriye dönük uyumluluk için). | STRING |
-| `retarget task_id` | Retarget işlemini izlemek için görev kimliği. | RETARGET_TASK_ID |
+| `retarget_görev_id` | Oluşturulan animasyonlu 3B model dosyası (yalnızca geriye dönük uyumluluk için). | STRING |
+| `yeniden hedefleme task_id` | Retarget işlemini izlemek için görev kimliği. | RETARGET_TASK_ID |
 | `GLB` | `out_format` ile belirlenen biçimde animasyonlu 3B model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DGLB |
 | `FBX` | `out_format` ile belirlenen biçimde animasyonlu 3B model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DFBX |
 

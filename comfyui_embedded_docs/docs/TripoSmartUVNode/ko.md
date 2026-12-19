@@ -15,10 +15,10 @@ Tripo: Smart UV는 모델의 UV를 다시 펼치고, 텍스처, 리그, 애니�
 
 | 출력 이름 | 설명 | 데이터 타입 |
 |-------------|-------------|-----------|
-| `model task_id` | 완료된 UV 작업의 작업 ID입니다. 예를 들어 Tripo: Texture와 같은 다른 Tripo 노드로 전달할 수 있습니다. | MODEL_TASK_ID |
+| `모델 task_id` | 완료된 UV 작업의 작업 ID입니다. 예를 들어 Tripo: Texture와 같은 다른 Tripo 노드로 전달할 수 있습니다. | MODEL_TASK_ID |
 | `GLB` | 모델은 원본 모델의 형식을 따릅니다. 원본 모델이 FBX(예: 쿼드 메시)이면 FBX, 아니면 GLB입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FILE_3D_GLB |
 | `FBX` | 모델은 원본 모델의 형식을 따릅니다. 원본 모델이 FBX(예: 쿼드 메시)이면 FBX, 아니면 GLB입니다. GLB와 FBX 출력에는 같은 파일이 들어 있습니다. | FILE_3D_FBX |
-| `UV atlas` | 모델의 UV 레이아웃을 이미지로 렌더링한 것입니다. | IMAGE |
+| `UV 아틀라스` | 모델의 UV 레이아웃을 이미지로 렌더링한 것입니다. | IMAGE |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/ko.md)
 

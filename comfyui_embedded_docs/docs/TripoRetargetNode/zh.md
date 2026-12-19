@@ -23,8 +23,8 @@ The TripoRetargetNode 将预设动画应用于现有的已绑定骨骼的 3D 模
 
 | 输出名称 | 描述 | 数据类型 |
 |-------------|-------------|-----------|
-| `model_file` | 生成的动画 3D 模型文件（仅用于向后兼容）。 | STRING |
-| `retarget task_id` | 用于跟踪重定向操作的任务 ID。 | RETARGET_TASK_ID |
+| `模型文件` | 生成的动画 3D 模型文件（仅用于向后兼容）。 | STRING |
+| `重定向任务ID` | 用于跟踪重定向操作的任务 ID。 | RETARGET_TASK_ID |
 | `GLB` | 动画后的 3D 模型，格式由 `out_format` 设置。GLB 和 FBX 输出携带同一个文件。 | FILE3DGLB |
 | `FBX` | 动画后的 3D 模型，格式由 `out_format` 设置。GLB 和 FBX 输出携带同一个文件。 | FILE3DFBX |
 

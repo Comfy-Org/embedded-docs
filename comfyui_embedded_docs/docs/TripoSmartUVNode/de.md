@@ -15,10 +15,10 @@ Tripo: Smart UV entpackt die UVs eines Modells neu und ordnet seine Texturen, se
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
-| `model task_id` | Aufgaben-ID der abgeschlossenen UV-Aufgabe. Kann an andere Tripo-Nodes weitergegeben werden, zum Beispiel an Tripo: Texture. | MODEL_TASK_ID |
+| `Modell task_id` | Aufgaben-ID der abgeschlossenen UV-Aufgabe. Kann an andere Tripo-Nodes weitergegeben werden, zum Beispiel an Tripo: Texture. | MODEL_TASK_ID |
 | `GLB` | Das Modell im Format des Quellmodells: FBX, wenn die Quelle FBX ist, etwa ein Quad-Mesh, sonst GLB. GLB und FBX enthalten dieselbe Datei. | FILE_3D_GLB |
 | `FBX` | Das Modell im Format des Quellmodells: FBX, wenn die Quelle FBX ist, etwa ein Quad-Mesh, sonst GLB. GLB und FBX enthalten dieselbe Datei. | FILE_3D_FBX |
-| `UV atlas` | Das gerenderte UV-Layout des Modells als Bild. | IMAGE |
+| `UV-Atlas` | Das gerenderte UV-Layout des Modells als Bild. | IMAGE |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoSmartUVNode/de.md)
 

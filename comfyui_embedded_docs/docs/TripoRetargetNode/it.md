@@ -23,8 +23,8 @@ Nota: Le animazioni nel gruppo `preset:*` funzionano con entrambi i modelli di r
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `model_file` | Il file del modello 3D animato generato (solo per retrocompatibilità). | STRING |
-| `retarget task_id` | L'ID attività per monitorare l'operazione di retargeting. | RETARGET_TASK_ID |
+| `file modello` | Il file del modello 3D animato generato (solo per retrocompatibilità). | STRING |
+| `ID task retarget` | L'ID attività per monitorare l'operazione di retargeting. | RETARGET_TASK_ID |
 | `GLB` | Il modello 3D animato nel formato impostato da `out_format`. Le uscite GLB e FBX contengono lo stesso file. | FILE3DGLB |
 | `FBX` | Il modello 3D animato nel formato impostato da `out_format`. Le uscite GLB e FBX contengono lo stesso file. | FILE3DFBX |
 

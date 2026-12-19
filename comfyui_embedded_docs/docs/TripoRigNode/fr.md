@@ -26,7 +26,7 @@ Ce nœud prend un modèle 3D Tripo existant et en crée une version riggée, c'e
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `model_file` | Le nom du fichier de modèle riggé généré (ID de tâche plus extension de format). Conservé uniquement pour la compatibilité ascendante. | STRING |
+| `fichier_modèle` | Le nom du fichier de modèle riggé généré (ID de tâche plus extension de format). Conservé uniquement pour la compatibilité ascendante. | STRING |
 | `rig task_id` | L'ID de tâche pour suivre le processus de génération du rig. | RIG_TASK_ID |
 | `GLB` | Le modèle riggé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DGLB |
 | `FBX` | Le modèle riggé au format défini par `out_format`. Les sorties GLB et FBX contiennent le même fichier. | FILE3DFBX |
