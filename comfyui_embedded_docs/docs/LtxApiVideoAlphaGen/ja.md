@@ -25,7 +25,7 @@
 
 | 出力名 | 説明 | データ型 |
 | --- | --- | --- |
-| `matte` | アルファマットを動画として出力します。入力フレームごとに 1 フレームで、音声は含まれません。 | VIDEO |
+| `マット` | アルファマットを動画として出力します。入力フレームごとに 1 フレームで、音声は含まれません。 | VIDEO |
 
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/ja.md)
 

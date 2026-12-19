@@ -25,7 +25,7 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `matte` | 以影片形式呈現的 Alpha 遮罩，每個輸入幀對應一個輸出幀，且不含音訊。 | VIDEO |
+| `遮罩` | 以影片形式呈現的 Alpha 遮罩，每個輸入幀對應一個輸出幀，且不含音訊。 | VIDEO |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/zh-TW.md)
 

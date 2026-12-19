@@ -25,7 +25,7 @@ Ces entrées apparaissent une fois par masque, nommées `mask_1` / `frame_1` jus
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `matte` | Le matte alpha sous forme de vidéo, une image pour chaque image d’entrée et sans audio. | VIDEO |
+| `cache` | Le matte alpha sous forme de vidéo, une image pour chaque image d’entrée et sans audio. | VIDEO |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/fr.md)
 

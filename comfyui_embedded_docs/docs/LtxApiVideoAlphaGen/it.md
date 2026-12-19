@@ -25,7 +25,7 @@ Questi input compaiono una volta per maschera, denominati `mask_1` / `frame_1` f
 
 | Nome output | Descrizione | Tipo di dato |
 | --- | --- | --- |
-| `matte` | La matte alfa come video, un fotogramma per ogni fotogramma di input e senza audio. | VIDEO |
+| `mascherino` | La matte alfa come video, un fotogramma per ogni fotogramma di input e senza audio. | VIDEO |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/it.md)
 

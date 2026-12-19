@@ -25,7 +25,7 @@
 
 | 출력 이름 | 설명 | 데이터 타입 |
 | --- | --- | --- |
-| `matte` | 비디오 형태의 알파 매트로, 입력 프레임당 한 프레임이며 오디오는 포함하지 않습니다. | VIDEO |
+| `매트` | 비디오 형태의 알파 매트로, 입력 프레임당 한 프레임이며 오디오는 포함하지 않습니다. | VIDEO |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/ko.md)
 

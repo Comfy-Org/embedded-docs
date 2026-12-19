@@ -25,7 +25,7 @@ Estas entradas aparecen una vez por máscara, denominadas `mask_1` / `frame_1` h
 
 | Nombre de salida | Descripción | Tipo de datos |
 | --- | --- | --- |
-| `matte` | La máscara alfa como vídeo, un fotograma por cada fotograma de entrada y sin audio. | VIDEO |
+| `mate` | La máscara alfa como vídeo, un fotograma por cada fotograma de entrada y sin audio. | VIDEO |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/es.md)
 

@@ -25,7 +25,7 @@
 
 | 输出名称 | 描述 | 数据类型 |
 | --- | --- | --- |
-| `matte` | 作为视频的 alpha 蒙版，每个输入帧对应一帧，且不含音频。 | VIDEO |
+| `蒙版` | 作为视频的 alpha 蒙版，每个输入帧对应一帧，且不含音频。 | VIDEO |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/zh.md)
 

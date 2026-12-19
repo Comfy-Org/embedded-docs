@@ -25,7 +25,7 @@ Diese Eingaben erscheinen einmal pro Maske und werden für die ausgewählte Anza
 
 | Ausgabename | Beschreibung | Datentyp |
 | --- | --- | --- |
-| `matte` | Die Alphamaske als Video, ein Frame pro Eingabe-Frame und ohne Audio. | VIDEO |
+| `Matte` | Die Alphamaske als Video, ein Frame pro Eingabe-Frame und ohne Audio. | VIDEO |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/de.md)
 

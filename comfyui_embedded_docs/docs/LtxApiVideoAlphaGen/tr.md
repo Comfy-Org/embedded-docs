@@ -25,7 +25,7 @@ Bu girdiler, seçilen sayı için her maske başına bir kez görünür ve `mask
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `matte` | Video olarak alfa matı; her girdi karesi için bir kare içerir ve ses içermez. | VIDEO |
+| `mat` | Video olarak alfa matı; her girdi karesi için bir kare içerir ve ses içermez. | VIDEO |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/LtxApiVideoAlphaGen/tr.md)
 
