@@ -18,7 +18,7 @@
 | `model.image_left` | מבט שמאל (90°), הצד השמאלי של הנושא עצמו. | IMAGE | לא | - |
 | `model.image_back` | מבט אחור (180°). | IMAGE | לא | - |
 | `model.image_right` | מבט ימין (270°), הצד הימני של הנושא עצמו. | IMAGE | לא | - |
-| `מרובע` | מחזיר רשת עם רוב של מרובעים בפלט FBX במקום רשת משולשים בפלט GLB (ברירת מחדל: False). | BOOLEAN | כן | True/False |
+| `מרובע` | רשת שבה רוב הפאות מרובעות, מוחזרת כ-FBX. כאשר כבוי, מוחזרת רשת משולשים כ-GLB (ברירת מחדל: False). | BOOLEAN | כן | True/False |
 | `model.face_limit` | מספר פאות יעד. `-1` נותן ל-Tripo לבחור. כאשר `model.quad` מופעל, המגבלה היא 48 עד 25,000, אחרת 48 עד 50,000 (ברירת מחדל: -1). | INT | כן | -1, or 48 עד 50000 |
 | `מרקם` | רזולוציית טקסטורת צבע בסיס: standard היא 2K, detailed היא 4K ו-extreme היא 8K. `"none"` מחזיר רשת ללא טקסטורה (ברירת מחדל: `"standard"`). | COMBO | כן | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `PBR` | מוסיף מפות מתכתיות, חספוס ונורמל לצבע הבסיס. מתעלמים ממנו כאשר `model.texture` הוא `"none"` (ברירת מחדל: True). | BOOLEAN | כן | True/False |
@@ -35,7 +35,7 @@
 - `model.image` הוא חובה, ולפחות אחד מבין `model.image_left`, `model.image_back` או `model.image_right` חייב להיות מחובר גם כן; הצומת מעלה שגיאה אם מבט החזית הוא התמונה היחידה.
 - רק התמונה הראשונה מכל אצווה (batch) משמשת.
 - `model.face_limit` הוא יעד ולא תקרה קשיחה, כך שהתוצאה יכולה להכיל יותר פאות מהמבוקש. `-1` משאיר את הבחירה ל-Tripo.
-- `model.quad` קובע איזה פלט נושא את הרשת. כאשר הוא מופעל, המודל מגיע בפלט FBX ופלט GLB נשאר ריק; כאשר הוא מושבת, המודל מגיע ב-GLB ו-FBX נשאר ריק. הצומת מעלה שגיאה אם הפלט הריק הוא זה שחיברת.
+- `model.quad` קובע את פורמט הרשת ש-Tripo מחזירה: רשת שרוב פאותיה מרובעות כ-FBX כאשר מופעל, או רשת משולשים כ-GLB אחרת. יציאות ה-`GLB` וה-`FBX` נושאות את אותו קובץ.
 - `model.texture`, `model.pbr`, `model.texture_seed`, `model.auto_size`, `model.texture_alignment` ו-`model.orientation` חלים רק על מודלים עם טקסטורה: כאשר `"none"`, הצומת אינו שולח הגדרות טקסטורה ומחזיר גיאומטריה חשופה.
 - `model.compress_geometry` אינו משפיע על רשתות מרובעים.
 
@@ -43,11 +43,11 @@
 
 | שם פלט | תיאור | סוג נתונים |
 | --- | --- | --- |
-| `model task_id` | מזהה המשימה הייחודי של בקשת יצירת המודל. | MODEL_TASK_ID |
-| `GLB` | המודל התלת-ממדי שנוצר בפורמט GLB. ריק כאשר `model.quad` מופעל. | FILE3DGLB |
-| `FBX` | המודל התלת-ממדי שנוצר בפורמט FBX. מאוכלס רק כאשר `model.quad` מופעל. | FILE3DFBX |
+| `מזהה משימת מודל` | מזהה המשימה הייחודי של בקשת יצירת המודל. | MODEL_TASK_ID |
+| `GLB` | המודל כפי ש-Tripo מחזיר אותו: FBX כאשר `quad` מופעל, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DGLB |
+| `FBX` | המודל כפי ש-Tripo מחזיר אותו: FBX כאשר `quad` מופעל, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DFBX |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesMultiviewToModelNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `cea0a65ca001bc8298af9fbe2a83f592abf497987e634b0126482f3d2a18571c`
+**Source fingerprint (SHA-256):** `d2697ac587e123e3b510ac6a34dd32b44239b7a5f2f5b0f7071a61975527bab8`

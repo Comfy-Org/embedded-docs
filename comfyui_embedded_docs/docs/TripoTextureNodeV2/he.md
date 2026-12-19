@@ -49,8 +49,8 @@
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
 | `model task_id` | מזהה המשימה של פעולת הטקסטור, שניתן להעבירו לצמתי Tripo אחרים. | MODEL_TASK_ID |
-| `GLB` | מודל עם טקסטורות בפורמט GLB. ריק כאשר המקור הוא quad mesh או ייבוא FBX. | FILE_3D_GLB |
-| `FBX` | מודל עם טקסטורות בפורמט FBX. Tripo מחזיר FBX עבור quad meshes וייבוא FBX; אחרת ריק. | FILE_3D_FBX |
+| `GLB` | המודל כפי ש-Tripo מחזיר אותו: FBX עבור משים מרובעים וייבוא FBX, אחרת GLB. יציאות ה-GLB וה-FBX נושאות את אותו קובץ. | FILE_3D_GLB |
+| `FBX` | המודל כפי ש-Tripo מחזיר אותו: FBX עבור משים מרובעים וייבוא FBX, אחרת GLB. יציאות ה-GLB וה-FBX נושאות את אותו קובץ. | FILE_3D_FBX |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNodeV2/he.md)
 

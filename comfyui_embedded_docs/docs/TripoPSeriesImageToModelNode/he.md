@@ -15,7 +15,7 @@
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
 | --- | --- | --- | --- | --- |
 | `model.image` | התמונה שממנה נוצר המודל. | IMAGE | כן | - |
-| `מרובע` | החזר רשת דומיננטית של מרובעים בפלט FBX במקום רשת משולשים בפלט GLB (ברירת מחדל: False). | BOOLEAN | כן | True/False |
+| `מרובע` | רשת שבה רוב הפאות מרובעות, מוחזרת כ-FBX. כאשר כבוי, מוחזרת רשת משולשים כ-GLB (ברירת מחדל: False). | BOOLEAN | כן | True/False |
 | `model.face_limit` | מספר הפאות המבוקש. `-1` נותן ל-Tripo לבחור. כאשר `model.quad` מופעל המגבלה היא 48 עד 25,000, אחרת 48 עד 50,000 (ברירת מחדל: -1). | INT | כן | -1, or 48 עד 50000 |
 | `מרקם` | רזולוציית טקסטורת צבע בסיס: standard היא 2K, detailed היא 4K ו-extreme היא 8K. `"none"` מחזיר רשת ללא טקסטורה (ברירת מחדל: `"standard"`). | COMBO | כן | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `PBR` | הוסף מפות מתכתיות, חספוס ונורמל לצבע הבסיס. לא חל כאשר `model.texture` הוא `"none"` (ברירת מחדל: True). | BOOLEAN | כן | True/False |
@@ -32,7 +32,7 @@
 
 - `model.image` הוא חובה ורק התמונה הראשונה באצווה משמשת.
 - `model.face_limit` הוא יעד ולא תקרה קשיחה, כך שהתוצאה יכולה להכיל יותר פאות מהמבוקש. `-1` משאיר את הבחירה ל-Tripo.
-- `model.quad` קובע איזה פלט נושא את הרשת. כאשר הוא מופעל, המודל מגיע בפלט FBX ופלט GLB נשאר ריק; כאשר הוא מושבת, המודל מגיע ב-GLB ו-FBX נשאר ריק. הצומת מעלה שגיאה אם הפלט הריק הוא זה שחיברת.
+- `model.quad` קובע את פורמט הרשת ש-Tripo מחזירה: רשת שרוב פאותיה מרובעות כ-FBX כאשר מופעל, או רשת משולשים כ-GLB אחרת. יציאות ה-`GLB` וה-`FBX` נושאות את אותו קובץ.
 - `model.texture`, `model.pbr`, `model.texture_seed`, `model.auto_size`, `model.texture_alignment` ו-`model.orientation` חלים רק על מודלים עם טקסטורה: עם `"none"` הצומת לא שולח הגדרות טקסטורה ומחזיר גאומטריה חשופה.
 - `model.compress_geometry` אינו משפיע על רשתות מרובעים.
 
@@ -41,10 +41,10 @@
 | שם פלט | תיאור | סוג נתונים |
 | --- | --- | --- |
 | `model task_id` | מזהה המשימה הייחודי עבור בקשת יצירת המודל. | MODEL_TASK_ID |
-| `GLB` | המודל התלת-ממדי שנוצר בפורמט GLB. ריק כאשר `model.quad` מופעל. | FILE3DGLB |
-| `FBX` | המודל התלת-ממדי שנוצר בפורמט FBX. מאוכלס רק כאשר `model.quad` מופעל. | FILE3DFBX |
+| `GLB` | המודל כפי ש-Tripo מחזיר אותו: FBX כאשר `quad` מופעל, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DGLB |
+| `FBX` | המודל כפי ש-Tripo מחזיר אותו: FBX כאשר `quad` מופעל, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DFBX |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesImageToModelNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `9bfad31ee00546d0603ce3273502cfc93c79e3b125941fed255866aa83f770a5`
+**Source fingerprint (SHA-256):** `d136295bfe1353ff391afd432bf8174e42e1a7e31f2f3c58f779994ce4652996`

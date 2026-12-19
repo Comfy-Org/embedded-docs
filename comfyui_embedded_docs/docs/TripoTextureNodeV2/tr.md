@@ -51,8 +51,8 @@ Bu düğüm, Tripo iş akışındaki mevcut bir 3B modele, önceki bir oluşturm
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
 | `model task_id` | Diğer Tripo düğümlerine aktarılabilecek doku işleminin görev kimliği. | MODEL_TASK_ID |
-| `GLB` | GLB formatında doku uygulanmış model. Kaynak bir quad mesh veya FBX içe aktarımı olduğunda boştur. | FILE_3D_GLB |
-| `FBX` | FBX formatında doku uygulanmış model. Tripo quad mesh'ler ve FBX içe aktarımları için FBX döndürür; aksi durumda boştur. | FILE_3D_FBX |
+| `GLB` | Tripo'nun döndürdüğü model: quad mesh'ler ve FBX içe aktarımları için FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE_3D_GLB |
+| `FBX` | Tripo'nun döndürdüğü model: quad mesh'ler ve FBX içe aktarımları için FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE_3D_FBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNodeV2/tr.md)
 

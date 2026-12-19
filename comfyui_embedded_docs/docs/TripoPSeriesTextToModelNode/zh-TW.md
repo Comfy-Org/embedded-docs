@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | `提示詞` | 要生成之 3D 模型的文字描述。不得為空，最多 1024 個字元（預設：空）。 | STRING | 是 | 最多 1024 個字元 |
 | `negative_prompt` | 要避免在生成模型中出現之內容的文字描述（預設：空）。 | STRING | 否 | 最多 255 個字元 |
-| `四邊形` | 在 FBX 輸出上傳回以四邊形為主的網格，而非在 GLB 輸出上傳回三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
+| `四邊形` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
 | `face_limit` | 目標面數。`-1` 讓 Tripo 自行選擇。啟用 `model.quad` 時，限制為 48 到 25,000，否則為 48 到 50,000（預設：-1）。 | INT | 是 | -1，或 48 到 50000 |
 | `紋理` | 基礎顏色貼圖解析度：standard 為 2K、detailed 為 4K、extreme 為 8K。`"none"` 會傳回無貼圖網格（預設：`"standard"`）。 | COMBO | 是 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 為基礎顏色加入金屬度、粗糙度與法線貼圖。當 `model.texture` 為 `"none"` 時忽略（預設：True）。 | BOOLEAN | 是 | True/False |
@@ -31,7 +31,7 @@
 
 - `model.prompt` 為必填；`model.negative_prompt` 為選填，且限制為 255 個字元。
 - `model.face_limit` 是目標值而非硬性上限，因此結果可能包含比要求更多的面數。`-1` 會將選擇權留給 Tripo。
-- `model.quad` 決定哪個輸出會帶有網格。啟用時，模型會出現在 FBX 輸出上，而 GLB 輸出會保持空白；停用時，模型會出現在 GLB 上，而 FBX 會保持空白。若你連接的是空白輸出，節點會引發錯誤。
+- `model.quad` 決定 Tripo 傳回的網格格式：啟用時傳回 FBX 格式的四邊形為主網格，否則傳回 GLB 格式的三角形網格。`GLB` 和 `FBX` 輸出帶有相同的檔案。
 - `model.texture`、`model.pbr`、`model.texture_seed` 和 `model.auto_size` 僅適用於有貼圖的模型：設為 `"none"` 時，節點不會傳送貼圖設定，並傳回裸幾何。
 - `model.compress_geometry` 對四邊形網格沒有影響。
 
@@ -39,11 +39,11 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `model task_id` | 模型生成請求的唯一任務 ID。 | MODEL_TASK_ID |
-| `GLB` | 以 GLB 格式生成的 3D 模型。啟用 `model.quad` 時為空。 | FILE3DGLB |
-| `FBX` | 以 FBX 格式生成的 3D 模型。僅在啟用 `model.quad` 時填入。 | FILE3DFBX |
+| `模型 task_id` | 模型生成請求的唯一任務 ID。 | MODEL_TASK_ID |
+| `GLB` | Tripo 回傳的模型：啟用 `quad` 時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
+| `FBX` | Tripo 回傳的模型：啟用 `quad` 時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesTextToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `e55596c1a237cf6b92e3bdead4359f380c6cba60992dcc61b5ee4e6b1bdd843b`
+**Source fingerprint (SHA-256):** `c8307faf92c711e0dbd47b036ab3748948b40aa5a1b449c9a3b6b330c57fe3bb`

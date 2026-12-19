@@ -15,7 +15,7 @@ Génère un modèle 3D low-poly avec une topologie propre à partir d'une seule 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 | --- | --- | --- | --- | --- |
 | `model.image` | L'image à partir de laquelle le modèle est généré. | IMAGE | Oui | - |
-| `quad` | Renvoie un maillage à dominante quadrangulaire sur la sortie FBX au lieu d'un maillage triangulaire sur la sortie GLB (par défaut : False). | BOOLEAN | Oui | True/False |
+| `quad` | Maillage à dominante quadrilatérale, renvoyé en FBX. Désactivé, renvoie un maillage triangulaire en GLB (par défaut : False) | BOOLEAN | Oui | True/False |
 | `face_limit` | Nombre de faces cible. `-1` laisse Tripo choisir. Lorsque `model.quad` est activé, la limite est de 48 à 25 000, sinon de 48 à 50 000 (par défaut : -1). | INT | Oui | -1, ou 48 à 50000 |
 | `texture` | Résolution de la texture de couleur de base : standard correspond à 2K, detailed à 4K et extreme à 8K. `"none"` renvoie un maillage non texturé (par défaut : `"standard"`). | COMBO | Oui | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | Ajoute des cartes de métallicité, de rugosité et de normales à la couleur de base. Ignoré lorsque `model.texture` est `"none"` (par défaut : True). | BOOLEAN | Oui | True/False |
@@ -32,7 +32,7 @@ Génère un modèle 3D low-poly avec une topologie propre à partir d'une seule 
 
 - `model.image` est obligatoire et seule la première image du lot est utilisée.
 - `model.face_limit` est une cible plutôt qu'un plafond strict, le résultat peut donc contenir plus de faces que demandé. `-1` laisse le choix à Tripo.
-- `model.quad` détermine quelle sortie porte le maillage. Lorsqu'il est activé, le modèle arrive sur la sortie FBX et la sortie GLB reste vide ; lorsqu'il est désactivé, le modèle arrive sur GLB et FBX reste vide. Le nœud renvoie une erreur si la sortie vide est celle que vous avez connectée.
+- `model.quad` définit le format de maillage renvoyé par Tripo : un maillage à dominante quadrilatérale en FBX lorsqu'il est activé, un maillage triangulaire en GLB sinon. Les sorties `GLB` et `FBX` contiennent le même fichier.
 - `model.texture`, `model.pbr`, `model.texture_seed`, `model.auto_size`, `model.texture_alignment` et `model.orientation` ne s'appliquent qu'aux modèles texturés : avec `"none"`, le nœud n'envoie aucun paramètre de texture et renvoie une géométrie brute.
 - `model.compress_geometry` n'a aucun effet sur les maillages quadrangulaires.
 
@@ -40,11 +40,11 @@ Génère un modèle 3D low-poly avec une topologie propre à partir d'une seule 
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `model task_id` | L'identifiant de tâche unique pour la requête de génération du modèle. | MODEL_TASK_ID |
-| `GLB` | Le modèle 3D généré au format GLB. Vide lorsque `model.quad` est activé. | FILE3DGLB |
-| `FBX` | Le modèle 3D généré au format FBX. Rempli uniquement lorsque `model.quad` est activé. | FILE3DFBX |
+| `ID de tâche du modèle` | L'identifiant de tâche unique pour la requête de génération du modèle. | MODEL_TASK_ID |
+| `GLB` | Le modèle tel que Tripo le renvoie : FBX lorsque `quad` est activé, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FILE3DGLB |
+| `FBX` | Le modèle tel que Tripo le renvoie : FBX lorsque `quad` est activé, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FILE3DFBX |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesImageToModelNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `9bfad31ee00546d0603ce3273502cfc93c79e3b125941fed255866aa83f770a5`
+**Source fingerprint (SHA-256):** `d136295bfe1353ff391afd432bf8174e42e1a7e31f2f3c58f779994ce4652996`

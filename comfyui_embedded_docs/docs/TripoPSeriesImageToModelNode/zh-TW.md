@@ -15,7 +15,7 @@
 | 參數 | 描述 | 資料類型 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
 | `model.image` | 用來生成模型的影像。 | IMAGE | 是 | - |
-| `quad` | 在 FBX 輸出上傳回以四邊形為主的網格，而非 GLB 輸出上的三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
+| `quad` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
 | `face_limit` | 目標面數。`-1` 讓 Tripo 自行選擇。啟用 `model.quad` 時，限制為 48 到 25,000；否則為 48 到 50,000（預設：-1）。 | INT | 是 | -1，或 48 至 50000 |
 | `紋理` | 基礎顏色紋理解析度：standard 為 2K，detailed 為 4K，extreme 為 8K。`"none"` 會傳回無紋理的網格（預設：`"standard"`）。 | COMBO | 是 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 將金屬度、粗糙度和法線貼圖加入基礎顏色。當 `model.texture` 為 `"none"` 時忽略（預設：True）。 | BOOLEAN | 是 | True/False |
@@ -32,7 +32,7 @@
 
 - `model.image` 為必填，且僅使用批次中的第一張影像。
 - `model.face_limit` 是目標值而非硬性上限，因此結果可能包含比要求更多的面。`-1` 會將選擇權留給 Tripo。
-- `model.quad` 會決定由哪個輸出攜帶網格。啟用時，模型會出現在 FBX 輸出上，GLB 輸出則保持空白；停用時，模型會出現在 GLB 輸出上，FBX 保持空白。若你連接的是空白的那個輸出，此節點會引發錯誤。
+- `model.quad` 決定 Tripo 傳回的網格格式：啟用時傳回 FBX 格式的四邊形為主網格，否則傳回 GLB 格式的三角形網格。`GLB` 和 `FBX` 輸出帶有相同的檔案。
 - `model.texture`、`model.pbr`、`model.texture_seed`、`model.auto_size`、`model.texture_alignment` 和 `model.orientation` 僅適用於有紋理的模型：當 `"none"` 時，此節點不會傳送任何紋理設定，並傳回裸幾何。
 - `model.compress_geometry` 對四邊形網格沒有作用。
 
@@ -40,11 +40,11 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `model task_id` | 模型生成請求的唯一任務 ID。 | MODEL_TASK_ID |
-| `GLB` | 生成的 3D 模型，格式為 GLB。啟用 `model.quad` 時為空白。 | FILE3DGLB |
-| `FBX` | 生成的 3D 模型，格式為 FBX。僅在啟用 `model.quad` 時填入。 | FILE3DFBX |
+| `模型 task_id` | 模型生成請求的唯一任務 ID。 | MODEL_TASK_ID |
+| `GLB` | Tripo 回傳的模型：啟用 `quad` 時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
+| `FBX` | Tripo 回傳的模型：啟用 `quad` 時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesImageToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `9bfad31ee00546d0603ce3273502cfc93c79e3b125941fed255866aa83f770a5`
+**Source fingerprint (SHA-256):** `d136295bfe1353ff391afd432bf8174e42e1a7e31f2f3c58f779994ce4652996`
