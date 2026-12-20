@@ -47,10 +47,10 @@ Bu girdiler, `reference` değeri `"multiview"` olarak ayarlandığında kullanı
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `model_file` | Üretilen model dosyası (yalnızca geriye dönük uyumluluk için). | STRING |
-| `model task_id` | Tamamlanan doku üretim görevinin görev kimliği; diğer Tripo düğümleri için girdi olarak kullanılabilir. | MODEL_TASK_ID |
-| `GLB` | GLB formatında üretilen dokulu model. Kaynak bir quad mesh veya FBX içe aktarımı olduğunda boştur. | FILE3DGLB |
-| `FBX` | FBX formatında üretilen dokulu model. Tripo, quad mesh'ler ve FBX içe aktarımları için FBX döndürür; aksi halde boştur. | FILE3DFBX |
+| `model_dosyası` | Üretilen model dosyası (yalnızca geriye dönük uyumluluk için). | STRING |
+| `model_görev_id` | Tamamlanan doku üretim görevinin görev kimliği; diğer Tripo düğümleri için girdi olarak kullanılabilir. | MODEL_TASK_ID |
+| `GLB` | Tripo'nun döndürdüğü model: quad mesh'ler ve FBX içe aktarımları için FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DGLB |
+| `FBX` | Tripo'nun döndürdüğü model: quad mesh'ler ve FBX içe aktarımları için FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNode/tr.md)
 

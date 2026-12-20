@@ -49,10 +49,10 @@ Estas entradas estão disponíveis quando `reference` está definido como `"mult
 
 | Nome da saída | Descrição | Tipo de dados |
 |-------------|-------------|-----------|
-| `model_file` | O arquivo de modelo gerado (apenas para compatibilidade com versões anteriores). | STRING |
-| `model task_id` | O ID da tarefa concluída de geração de textura, utilizável como entrada para outros nós do Tripo. | MODEL_TASK_ID |
-| `GLB` | O modelo texturizado gerado no formato GLB. Vazio quando a origem é uma malha quad ou uma importação FBX. | FILE3DGLB |
-| `FBX` | O modelo texturizado gerado no formato FBX. O Tripo retorna FBX para malhas quad e importações FBX; vazio caso contrário. | FILE3DFBX |
+| `arquivo_do_modelo` | O arquivo de modelo gerado (apenas para compatibilidade com versões anteriores). | STRING |
+| `task_id_do_modelo` | O ID da tarefa concluída de geração de textura, utilizável como entrada para outros nós do Tripo. | MODEL_TASK_ID |
+| `GLB` | O modelo como o Tripo retornou: FBX para malhas quad e importações FBX, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo como o Tripo retornou: FBX para malhas quad e importações FBX, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNode/pt-BR.md)
 

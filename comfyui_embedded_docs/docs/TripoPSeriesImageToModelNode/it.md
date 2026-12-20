@@ -15,7 +15,7 @@ Genera un modello 3D low-poly con topologia pulita a partire da una singola imma
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
 | `model.image` | L'immagine da cui viene generato il modello. | IMAGE | Sì | - |
-| `quad` | Restituisce una mesh a prevalenza di quad sull'output FBX invece di una mesh triangolare sull'output GLB (predefinito: False). | BOOLEAN | Sì | True/False |
+| `quad` | Mesh a dominanza di quad, restituita in FBX. Se disattivato, restituisce una mesh triangolare in GLB (predefinito: False) | BOOLEAN | Sì | True/False |
 | `face_limit` | Numero di facce desiderato. `-1` lascia scegliere a Tripo. Con `model.quad` abilitato il limite è da 48 a 25.000, altrimenti da 48 a 50.000 (predefinito: -1). | INT | Sì | -1, oppure da 48 a 50000 |
 | `texture` | Risoluzione della texture di colore di base: standard è 2K, detailed 4K ed extreme 8K. `"none"` restituisce una mesh non texturizzata (predefinito: `"standard"`). | COMBO | Sì | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | Aggiunge mappe metallic, roughness e normal al colore di base. Ignorato quando `model.texture` è `"none"` (predefinito: True). | BOOLEAN | Sì | True/False |
@@ -32,7 +32,7 @@ Genera un modello 3D low-poly con topologia pulita a partire da una singola imma
 
 - `model.image` è obbligatorio e viene utilizzata solo la prima immagine del batch.
 - `model.face_limit` è un obiettivo, non un limite massimo rigido, quindi il risultato può contenere più facce di quelle richieste. `-1` lascia la scelta a Tripo.
-- `model.quad` decide quale output contiene la mesh. Se abilitato, il modello arriva sull'output FBX e l'output GLB rimane vuoto; se disabilitato, il modello arriva su GLB e FBX rimane vuoto. Il nodo genera un errore se l'output vuoto è quello a cui ti sei collegato.
+- `model.quad` stabilisce il formato della mesh restituita da Tripo: una mesh a dominanza di quad in FBX quando abilitato, altrimenti una mesh triangolare in GLB. Le uscite `GLB` e `FBX` contengono lo stesso file.
 - `model.texture`, `model.pbr`, `model.texture_seed`, `model.auto_size`, `model.texture_alignment` e `model.orientation` si applicano solo ai modelli texturizzati: con `"none"` il nodo non invia impostazioni di texture e restituisce la sola geometria.
 - `model.compress_geometry` non ha effetto sulle mesh quad.
 
@@ -41,10 +41,10 @@ Genera un modello 3D low-poly con topologia pulita a partire da una singola imma
 | Nome output | Descrizione | Tipo di dato |
 | --- | --- | --- |
 | `model task_id` | L'ID univoco dell'attività per la richiesta di generazione del modello. | MODEL_TASK_ID |
-| `GLB` | Il modello 3D generato in formato GLB. Vuoto quando `model.quad` è abilitato. | FILE3DGLB |
-| `FBX` | Il modello 3D generato in formato FBX. Valorizzato solo quando `model.quad` è abilitato. | FILE3DFBX |
+| `GLB` | Il modello come lo restituisce Tripo: FBX quando `quad` è abilitato, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE3DGLB |
+| `FBX` | Il modello come lo restituisce Tripo: FBX quando `quad` è abilitato, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE3DFBX |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesImageToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `9bfad31ee00546d0603ce3273502cfc93c79e3b125941fed255866aa83f770a5`
+**Source fingerprint (SHA-256):** `d136295bfe1353ff391afd432bf8174e42e1a7e31f2f3c58f779994ce4652996`
