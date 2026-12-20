@@ -18,7 +18,7 @@ Générez un modèle 3D texturé à partir d’une ou plusieurs images avec Huny
 
 ### Entrées "Normal"
 
-Ces entrées apparaissent lorsque `generate_type` est défini sur `"Normal"`.
+Ces entrées apparaissent lorsque `type de génération` est défini sur `"Normal"`.
 
 | Paramètre | Description | Type de données | Obligatoire | Plage |
 |-----------|-------------|-----------------|-------------|-------|
@@ -29,16 +29,16 @@ Ces entrées apparaissent lorsque `generate_type` est défini sur `"Normal"`.
 **Contraintes :**
 
 * Chaque image est réduite à au plus 4900 pixels sur le côté long avant le téléversement, et doit encore mesurer au moins 128 pixels de chaque côté après cette réduction.
-* Connecter l’une quelconque des entrées `image_left`, `image_right` ou `image_back` fait basculer la requête en mode multi-vues.
-* `face_count` n’est qu’une cible approximative ; le maillage renvoyé peut avoir un nombre de faces différent.
-* Avec `generate_type` défini sur `"Geometry"`, la sortie GLB contient le maillage et la sortie OBJ contient le même fichier GLB ; les sorties de texture restent vides.
+* Connecter l’une quelconque des entrées `image gauche`, `image droite` ou `image arrière` fait basculer la requête en mode multi-vues.
+* `nombre de faces` n’est qu’une cible approximative ; le maillage renvoyé peut avoir un nombre de faces différent.
+* La sortie OBJ porte le même fichier GLB dès que la réponse de l'API ne contient aucun fichier OBJ ; les exécutions `"Geometry"` n'en renvoient jamais, c'est pourquoi la sortie GLB contient le maillage et les sorties de texture restent vides.
 
 ## Sorties
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
 | `GLB` | Le modèle généré au format GLB. | FILE3DGLB |
-| `OBJ` | Le modèle généré au format OBJ, avec ses textures. Pour les exécutions en mode géométrie uniquement, il contient le même fichier GLB. | FILE3DOBJ |
+| `OBJ` | Le modèle généré au format OBJ, avec ses textures. Lorsque la réponse ne contient aucun fichier OBJ, cette sortie porte le même fichier GLB que la sortie GLB. | FILE3DOBJ |
 | `image de texture` | La texture de couleur de base. | IMAGE |
 | `métallique` | La carte de métallicité. Vide pour les exécutions en mode géométrie uniquement ; une image noire de 1x1 lorsqu’un résultat OBJ n’a pas de carte de métallicité. | IMAGE |
 | `normale` | La carte de normales. Vide pour les exécutions en mode géométrie uniquement ; une image noire de 1x1 lorsqu’un résultat OBJ n’a pas de carte de normales. | IMAGE |

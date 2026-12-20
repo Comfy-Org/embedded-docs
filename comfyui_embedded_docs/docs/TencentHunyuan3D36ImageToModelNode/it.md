@@ -18,7 +18,7 @@ Genera un modello 3D texturizzato da una o più immagini con Hunyuan3D 3.6 (Hy3D
 
 ### Input di "Normal"
 
-Questi input compaiono quando `generate_type` è impostato su `"Normal"`.
+Questi input compaiono quando `tipo_generazione` è impostato su `"Normal"`.
 
 | Parametro | Descrizione | Tipo di dato | Obbligatorio | Intervallo |
 |-----------|-------------|--------------|--------------|------------|
@@ -29,16 +29,16 @@ Questi input compaiono quando `generate_type` è impostato su `"Normal"`.
 **Vincoli:**
 
 * Ogni immagine viene ridimensionata verso il basso a un massimo di 4900 pixel sul lato lungo prima del caricamento e, dopo, deve comunque avere almeno 128 pixel su ciascun lato.
-* Il collegamento di uno qualsiasi tra `image_left`, `image_right` o `image_back` commuta la richiesta in modalità multi-vista.
-* `face_count` è solo un obiettivo approssimativo; la mesh restituita può avere un numero di facce diverso.
-* Con `generate_type` impostato su `"Geometry"`, l'output GLB contiene la mesh e l'output OBJ riporta lo stesso file GLB; gli output delle texture restano vuoti.
+* Il collegamento di uno qualsiasi tra `immagine_sinistra`, `immagine_destra` o `immagine_posteriore` commuta la richiesta in modalità multi-vista.
+* `numero_facce` è solo un obiettivo approssimativo; la mesh restituita può avere un numero di facce diverso.
+* L'output OBJ contiene lo stesso file GLB ogni volta che la risposta dell'API non include alcun file OBJ; le esecuzioni `"Geometry"` non ne restituiscono mai uno, quindi l'output GLB contiene la mesh e gli output delle texture restano vuoti.
 
 ## Output
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
 | `GLB` | Il modello generato in formato GLB. | FILE3DGLB |
-| `OBJ` | Il modello generato in formato OBJ, con le sue texture. Per le esecuzioni di sola geometria riporta lo stesso file GLB. | FILE3DOBJ |
+| `OBJ` | Il modello generato in formato OBJ, con le sue texture. Quando la risposta non include un file OBJ, questo output contiene lo stesso file GLB dell'output GLB. | FILE3DOBJ |
 | `immagine_texture` | La texture del colore di base. | IMAGE |
 | `metallico` | La mappa metallica. Vuota per le esecuzioni di sola geometria; un'immagine nera 1x1 quando un risultato OBJ non ha una mappa metallica. | IMAGE |
 | `normale` | La mappa delle normali. Vuota per le esecuzioni di sola geometria; un'immagine nera 1x1 quando un risultato OBJ non ha una mappa delle normali. | IMAGE |

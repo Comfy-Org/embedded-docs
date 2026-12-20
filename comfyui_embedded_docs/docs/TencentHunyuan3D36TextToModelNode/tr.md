@@ -27,15 +27,15 @@ Bu girdiler, `generate_type` değeri `"Normal"` olarak ayarlandığında görün
 **Kısıtlar:**
 
 * İstem, en az 1 ve en fazla 1024 karakter içermelidir.
-* `face_count` yalnızca yaklaşık bir hedeftir; döndürülen mesh farklı bir yüz sayısına sahip olabilir.
-* `generate_type` değeri `"Geometry"` olarak ayarlandığında, GLB çıktısı ağı barındırır ve OBJ çıktısı aynı GLB dosyasını taşır; doku çıktıları boş kalır.
+* `yüz_sayısı` yalnızca yaklaşık bir hedeftir; döndürülen mesh farklı bir yüz sayısına sahip olabilir.
+* API yanıtında OBJ dosyası bulunmadığında OBJ çıktısı aynı GLB dosyasını taşır; `"Geometry"` çalıştırmaları hiç OBJ döndürmez, bu yüzden GLB çıktısı ağı barındırır ve doku çıktıları boş kalır.
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
 | `GLB` | Oluşturulan model, GLB biçiminde. | FILE3DGLB |
-| `OBJ` | Oluşturulan model OBJ biçiminde. Dokular ayrı doku çıktıları aracılığıyla gelir; yalnızca geometri çalıştırmalarında aynı GLB dosyasını taşır. | FILE3DOBJ |
+| `OBJ` | Oluşturulan model OBJ biçiminde. Dokular ayrı doku çıktıları aracılığıyla gelir. Yanıt bir OBJ dosyası içermediğinde bu çıktı, GLB çıktısıyla aynı GLB dosyasını taşır. | FILE3DOBJ |
 | `texture_image` | Temel renk dokusu. | IMAGE |
 | `metalik` | Metalik haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda metalik harita yoksa 1x1 siyah bir görüntüdür. | IMAGE |
 | `normal` | Normal haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda normal harita yoksa 1x1 siyah bir görüntüdür. | IMAGE |

@@ -27,15 +27,15 @@ Estas entradas aparecen cuando `generate_type` se establece en `"Normal"`.
 **Restricciones:**
 
 * El prompt debe contener al menos 1 carácter y como máximo 1024 caracteres.
-* `face_count` es solo un objetivo aproximado; la malla devuelta puede tener una cantidad de caras diferente.
-* Con `generate_type` establecido en `"Geometry"`, la salida GLB contiene la malla y la salida OBJ incluye el mismo archivo GLB; las salidas de textura permanecen vacías.
+* `recuento_de_caras` es solo un objetivo aproximado; la malla devuelta puede tener una cantidad de caras diferente.
+* La salida OBJ incluye el mismo archivo GLB siempre que la respuesta de la API no traiga ningún archivo OBJ; las ejecuciones `"Geometry"` nunca devuelven uno, por lo que la salida GLB contiene la malla y las salidas de textura permanecen vacías.
 
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |
 |-------------|-------------|-----------|
 | `GLB` | El modelo generado en formato GLB. | FILE3DGLB |
-| `OBJ` | El modelo generado en formato OBJ. Las texturas se entregan mediante las salidas de textura independientes; en ejecuciones de solo geometría, incluye el mismo archivo GLB. | FILE3DOBJ |
+| `OBJ` | El modelo generado en formato OBJ. Las texturas se entregan mediante las salidas de textura independientes. Cuando la respuesta no trae archivo OBJ, esta salida incluye el mismo archivo GLB que la salida GLB. | FILE3DOBJ |
 | `texture_image` | La textura de color base. | IMAGE |
 | `metálico` | El mapa metálico. Vacío para ejecuciones de solo geometría; una imagen negra de 1x1 cuando un resultado OBJ no tiene mapa metálico. | IMAGE |
 | `normal` | El mapa de normales. Vacío para ejecuciones de solo geometría; una imagen negra de 1x1 cuando un resultado OBJ no tiene mapa de normales. | IMAGE |
