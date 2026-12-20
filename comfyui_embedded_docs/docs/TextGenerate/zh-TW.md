@@ -19,7 +19,7 @@ TextGenerate 節點使用 CLIP 模型根據使用者的提示詞產生文字。�
 | `最大長度` | 模型將產生的最大 token 數量。預設值為 512。 | INT | 是 | 1 至 32768 |
 | `思考模式` | 若模型支援，則以思考模式運作。預設值為 False。 | BOOLEAN | 否 | True 或 False |
 | `use_default_template` | 若模型有內建的系統提示詞/範本，則使用它。預設值為 True。這是進階參數。 | BOOLEAN | 否 | True 或 False |
-| `mtp` | 使用檢查點的多 token 預測頭進行推測解碼。沒有 MTP 權重時無效。`"auto"` 會依觀察到的 token 匹配情況與執行開銷調整草稿深度與廣度，`"2"` 到 `"5"` 固定草稿深度，`tree` 模式則同時固定廣度與深度。取樣輸出仍保持正確的分布，但相同 `seed` 下會與非 MTP 輸出不同（預設：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
+| `mtp` | 推測解碼。`"auto"` 在可用時使用自適應原生 MTP，並根據觀察到的 token 匹配和執行成本調整草稿深度與廣度，`"2"` 至 `"5"` 固定常數草稿深度，而 `tree` 模式同時固定廣度和深度。`"dflash8"` 和 `"dflash16"` 固定內建的 DFlash 驗證寬度，`"dflash auto"` 在兩者之間自適應。`"off"` 使用一般產生方式。原生 MTP 模式在沒有 MTP 權重的檢查點上無效。`"dflash8"`、`"dflash16"` 和 `"dflash auto"` 需要帶有 DFlash 草稿模型（drafter）的檢查點，沒有時會報錯（即使沒有原生 MTP 頭，DFlash 草稿模型也能運作）；`"dflash16"` 還需要支援 16 行驗證的後端。對於相同的種子，取樣輸出與一般產生不同（預設：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"dflash8"`<br>`"dflash16"`<br>`"dflash auto"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `系統提示詞` | 取代模型聊天範本中的系統提示詞。未使用預設範本時會被忽略。以 STRING 輸入連接，而不是在節點中輸入（預設值：空）。 | STRING | 否 | N/A |
 | `model_state` | 延續此模型狀態中保存的對話，並用本輪內容擴充。提示詞應為單輪文字。 | MODEL_STATE | 否 | N/A |
 

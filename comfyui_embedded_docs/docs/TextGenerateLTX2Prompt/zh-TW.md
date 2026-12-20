@@ -17,7 +17,7 @@
 | `取樣模式` | 控制文字生成期間是否使用隨機取樣。設為 `"on"` 時，下方取樣參數會變為可用；設為 `"off"` 時，此節點會在不進行隨機取樣的情況下生成文字。 | DYNAMIC_COMBO | 是 | `"on"`<br>`"off"` |
 | `思考模式` | 啟用時，會指示模型在回答前進行推理。任何推理區塊會傳回到 `thinking` 輸出，而不是放在 `generated_text` 中（預設值：False）。 | BOOLEAN | 否 | True/False |
 | `use_default_template` | 啟用時，此節點會使用預設聊天範本進行格式化（預設值：True）。進階設定。 | BOOLEAN | 否 | True/False |
-| `mtp` | 使用檢查點的多 token 預測頭進行推測解碼。沒有 MTP 權重時不會有作用。`"auto"` 會調適草稿深度，`"2"` 至 `"5"` 則將其固定。取樣輸出會保持正確分佈，但在相同 `seed` 下與非 MTP 輸出不同（預設值：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"` |
+| `mtp` | 推測解碼。`"auto"` 在可用時使用自適應原生 MTP，並根據觀察到的 token 匹配和執行成本調整草稿深度與廣度，`"2"` 至 `"5"` 固定常數草稿深度，而 `tree` 模式同時固定廣度和深度。`"dflash8"` 和 `"dflash16"` 固定內建的 DFlash 驗證寬度，`"dflash auto"` 在兩者之間自適應。`"off"` 使用一般產生方式。原生 MTP 模式在沒有 MTP 權重的檢查點上無效。`"dflash8"`、`"dflash16"` 和 `"dflash auto"` 需要帶有 DFlash 草稿模型（drafter）的檢查點，沒有時會報錯（即使沒有原生 MTP 頭，DFlash 草稿模型也能運作）；`"dflash16"` 還需要支援 16 行驗證的後端。對於相同的種子，取樣輸出與一般產生不同（預設：`"auto"`）。 | COMBO | 否 | `"auto"`<br>`"off"`<br>`"dflash8"`<br>`"dflash16"`<br>`"dflash auto"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `系統提示詞` | 取代內建的 LTX-2 系統提示。留空時，此節點使用自身的指示：連接 `image` 時使用圖像轉影片提示，否則使用文字轉影片提示。以 STRING 輸入連接，而不是在節點中輸入（預設值：空）。 | STRING | 否 | - |
 
 ### 取樣參數（當 `sampling_mode` 為 "on" 時）
@@ -53,4 +53,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `a601a8bff65e8ee148d09f04ac0afc201dbc9ba5e09a65856400e9be37e085bb`
+**Source fingerprint (SHA-256):** `48b073d5733b437855b0cc0dfdc1f7e60391e33b39c35ff87904c2fc109d8035`
