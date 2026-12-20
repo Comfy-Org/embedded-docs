@@ -27,15 +27,15 @@ Ces entrées apparaissent lorsque `generate_type` est défini sur `"Normal"`.
 **Contraintes :**
 
 * L'invite doit contenir au moins 1 caractère et au plus 1024 caractères.
-* `face_count` n'est qu'une cible approximative ; le maillage renvoyé peut avoir un nombre de faces différent.
-* Lorsque `generate_type` est défini sur `"Geometry"`, la sortie GLB contient le maillage et la sortie OBJ porte le même fichier GLB ; les sorties de texture restent vides.
+* `nombre de faces` n'est qu'une cible approximative ; le maillage renvoyé peut avoir un nombre de faces différent.
+* La sortie OBJ porte le même fichier GLB dès que la réponse de l'API ne contient aucun fichier OBJ ; les exécutions `"Geometry"` n'en renvoient jamais, c'est pourquoi la sortie GLB contient le maillage et les sorties de texture restent vides.
 
 ## Sorties
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
 | `GLB` | Le modèle généré au format GLB. | FILE3DGLB |
-| `OBJ` | Le modèle généré au format OBJ. Les textures arrivent via les sorties de texture séparées ; pour les exécutions géométriques uniquement, il porte le même fichier GLB. | FILE3DOBJ |
+| `OBJ` | Le modèle généré au format OBJ. Les textures arrivent via les sorties de texture séparées. Lorsque la réponse ne contient aucun fichier OBJ, cette sortie porte le même fichier GLB que la sortie GLB. | FILE3DOBJ |
 | `texture_image` | La texture de couleur de base. | IMAGE |
 | `métallique` | La carte métallique. Vide pour les exécutions en mode géométrie seule ; une image noire 1x1 lorsqu'un résultat OBJ ne comporte pas de carte métallique. | IMAGE |
 | `normale` | La carte de normales. Vide pour les exécutions en mode géométrie seule ; une image noire 1x1 lorsqu'un résultat OBJ ne comporte pas de carte de normales. | IMAGE |

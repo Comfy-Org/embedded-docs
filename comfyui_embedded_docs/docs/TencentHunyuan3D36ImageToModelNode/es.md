@@ -18,7 +18,7 @@ Genera un modelo 3D texturizado a partir de una o más imágenes con Hunyuan3D 3
 
 ### Entradas de "Normal"
 
-Estas entradas aparecen cuando `generate_type` está establecido en `"Normal"`.
+Estas entradas aparecen cuando `tipo_de_generación` está establecido en `"Normal"`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
 |-----------|-------------|-----------|----------|-------|
@@ -29,16 +29,16 @@ Estas entradas aparecen cuando `generate_type` está establecido en `"Normal"`.
 **Restricciones:**
 
 * Cada imagen se reduce a un máximo de 4900 píxeles en el lado largo antes de la carga, y después debe seguir teniendo al menos 128 píxeles en cada lado.
-* Conectar cualquiera de `image_left`, `image_right` o `image_back` cambia la solicitud al modo multivista.
-* `face_count` es solo un objetivo aproximado; la malla devuelta puede tener una cantidad de caras diferente.
-* Con `generate_type` establecido en `"Geometry"`, la salida GLB contiene la malla y la salida OBJ transporta el mismo archivo GLB; las salidas de textura permanecen vacías.
+* Conectar cualquiera de `imagen_izquierda`, `imagen_derecha` o `imagen_trasera` cambia la solicitud al modo multivista.
+* `recuento_de_caras` es solo un objetivo aproximado; la malla devuelta puede tener una cantidad de caras diferente.
+* La salida OBJ incluye el mismo archivo GLB siempre que la respuesta de la API no traiga ningún archivo OBJ; las ejecuciones `"Geometry"` nunca devuelven uno, por lo que la salida GLB contiene la malla y las salidas de textura permanecen vacías.
 
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |
 |-------------|-------------|-----------|
 | `GLB` | El modelo generado en formato GLB. | FILE3DGLB |
-| `OBJ` | El modelo generado en formato OBJ, con sus texturas. En ejecuciones solo de geometría, incluye el mismo archivo GLB. | FILE3DOBJ |
+| `OBJ` | El modelo generado en formato OBJ, con sus texturas. Cuando la respuesta no trae archivo OBJ, esta salida incluye el mismo archivo GLB que la salida GLB. | FILE3DOBJ |
 | `imagen_de_textura` | La textura de color base. | IMAGE |
 | `metálico` | El mapa metálico. Vacío para ejecuciones de solo geometría; una imagen negra de 1x1 cuando un resultado OBJ no tiene mapa metálico. | IMAGE |
 | `normal` | El mapa de normales. Vacío para ejecuciones de solo geometría; una imagen negra de 1x1 cuando un resultado OBJ no tiene mapa de normales. | IMAGE |

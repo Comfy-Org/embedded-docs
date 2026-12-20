@@ -27,15 +27,15 @@ Questi input compaiono quando `generate_type` è impostato su `"Normal"`.
 **Vincoli:**
 
 * Il prompt deve contenere almeno 1 carattere e al massimo 1024 caratteri.
-* `face_count` è solo un obiettivo approssimativo; la mesh restituita può avere un numero di facce diverso.
-* Con `generate_type` impostato su `"Geometry"`, l'output GLB contiene la mesh e l'output OBJ contiene lo stesso file GLB; gli output delle texture restano vuoti.
+* `numero_facce` è solo un obiettivo approssimativo; la mesh restituita può avere un numero di facce diverso.
+* L'output OBJ contiene lo stesso file GLB ogni volta che la risposta dell'API non include alcun file OBJ; le esecuzioni `"Geometry"` non ne restituiscono mai uno, quindi l'output GLB contiene la mesh e gli output delle texture restano vuoti.
 
 ## Output
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|-----------|
 | `GLB` | Il modello generato in formato GLB. | FILE3DGLB |
-| `OBJ` | Il modello generato in formato OBJ. Le texture arrivano tramite gli output texture separati; per le esecuzioni di sola geometria contiene lo stesso file GLB. | FILE3DOBJ |
+| `OBJ` | Il modello generato in formato OBJ. Le texture arrivano tramite gli output texture separati. Quando la risposta non include un file OBJ, questo output contiene lo stesso file GLB dell'output GLB. | FILE3DOBJ |
 | `texture_image` | La texture del colore di base. | IMAGE |
 | `metallico` | La mappa metallica. Vuota per le esecuzioni solo geometriche; un'immagine nera 1x1 quando un risultato OBJ non ha una mappa metallica. | IMAGE |
 | `normale` | La mappa normale. Vuota per le esecuzioni solo geometriche; un'immagine nera 1x1 quando un risultato OBJ non ha una mappa normale. | IMAGE |

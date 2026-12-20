@@ -18,7 +18,7 @@ Erzeugen Sie mit Hunyuan3D 3.6 (Hy3D 3.6) ein texturiertes 3D-Modell aus einem o
 
 ### "Normal" Eingaben
 
-Diese Eingaben erscheinen, wenn `generate_type` auf `"Normal"` gesetzt ist.
+Diese Eingaben erscheinen, wenn `Generierungstyp` auf `"Normal"` gesetzt ist.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
@@ -29,16 +29,16 @@ Diese Eingaben erscheinen, wenn `generate_type` auf `"Normal"` gesetzt ist.
 **Einschränkungen:**
 
 * Jedes Bild wird vor dem Upload auf höchstens 4900 Pixel an der langen Seite herunterskaliert und muss danach weiterhin mindestens 128 Pixel je Seite aufweisen.
-* Das Verbinden von `image_left`, `image_right` oder `image_back` schaltet die Anfrage in den Multi-View-Modus um.
-* `face_count` ist nur ein ungefährer Zielwert; das zurückgegebene Mesh kann eine andere Flächenanzahl haben.
-* Wenn `generate_type` auf `"Geometry"` gesetzt ist, enthält der GLB-Ausgang das Mesh und der OBJ-Ausgang trägt dieselbe GLB-Datei; die Textur-Ausgänge bleiben leer.
+* Das Verbinden von `linkes_Bild`, `rechtes_Bild` oder `hinteres_Bild` schaltet die Anfrage in den Multi-View-Modus um.
+* `Flächenanzahl` ist nur ein ungefährer Zielwert; das zurückgegebene Mesh kann eine andere Flächenanzahl haben.
+* Der OBJ-Ausgang enthält dieselbe GLB-Datei, wann immer die API-Antwort keine OBJ-Datei enthält; `"Geometry"`-Läufe geben nie eine zurück, daher enthält der GLB-Ausgang das Mesh und die Textur-Ausgänge bleiben leer.
 
 ## Ausgaben
 
 | Ausgabename | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
 | `GLB` | Das generierte Modell im GLB-Format. | FILE3DGLB |
-| `OBJ` | Das generierte Modell im OBJ-Format, mit seinen Texturen. Bei reinen Geometrie-Läufen trägt es dieselbe GLB-Datei. | FILE3DOBJ |
+| `OBJ` | Das generierte Modell im OBJ-Format, mit seinen Texturen. Enthält die Antwort keine OBJ-Datei, liefert dieser Ausgang dieselbe GLB-Datei wie der GLB-Ausgang. | FILE3DOBJ |
 | `Texturbild` | Die Grundfarbtextur. | IMAGE |
 | `Metallisch` | Die Metallic-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Metallic-Map hat. | IMAGE |
 | `Normalen` | Die Normal-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Normal-Map hat. | IMAGE |

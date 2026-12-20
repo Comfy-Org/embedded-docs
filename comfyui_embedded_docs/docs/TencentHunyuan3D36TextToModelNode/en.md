@@ -28,14 +28,14 @@ These inputs appear when `generate_type` is set to `"Normal"`.
 
 * The prompt must contain at least 1 character and at most 1024 characters.
 * `face_count` is an approximate target only; the returned mesh can have a different face count.
-* With `generate_type` set to `"Geometry"`, the GLB output holds the mesh and the OBJ output carries the same GLB file; the texture outputs stay empty.
+* The OBJ output carries the same GLB file whenever the API response has no OBJ file; `"Geometry"` runs never return one, so the GLB output holds the mesh and the texture outputs stay empty.
 
 ## Outputs
 
 | Output Name | Description | Data Type |
 |-------------|-------------|-----------|
 | `GLB` | The generated model in GLB format. | FILE3DGLB |
-| `OBJ` | The generated model in OBJ format. Textures arrive through the separate texture outputs; for geometry-only runs it carries the same GLB file. | FILE3DOBJ |
+| `OBJ` | The generated model in OBJ format. Textures arrive through the separate texture outputs. When the response has no OBJ file, this output carries the same GLB file as the GLB output. | FILE3DOBJ |
 | `texture_image` | The base color texture. | IMAGE |
 | `metallic` | The metallic map. Empty for geometry-only runs; a black 1x1 image when an OBJ result has no metallic map. | IMAGE |
 | `normal` | The normal map. Empty for geometry-only runs; a black 1x1 image when an OBJ result has no normal map. | IMAGE |

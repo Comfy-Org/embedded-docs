@@ -18,7 +18,7 @@ Hunyuan3D 3.6 (Hy3D 3.6) ile bir veya daha fazla görüntüden dokulu bir 3D mod
 
 ### "Normal" Girdileri
 
-Bu girdiler `generate_type` değeri `"Normal"` olarak ayarlandığında görünür.
+Bu girdiler `oluşturma_türü` değeri `"Normal"` olarak ayarlandığında görünür.
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
@@ -29,16 +29,16 @@ Bu girdiler `generate_type` değeri `"Normal"` olarak ayarlandığında görün�
 **Kısıtlar:**
 
 * Her görüntü yüklenmeden önce uzun kenarda en fazla 4900 piksele küçültülür ve sonrasında yine de her kenarda en az 128 piksel olmalıdır.
-* `image_left`, `image_right` veya `image_back` girdilerinden herhangi birinin bağlanması isteği çok görünümlü moda geçirir.
-* `face_count` yalnızca yaklaşık bir hedeftir; döndürülen mesh farklı bir yüz sayısına sahip olabilir.
-* `generate_type` `"Geometry"` olarak ayarlandığında, GLB çıktısı ağı içerir ve OBJ çıktısı aynı GLB dosyasını taşır; doku çıktıları boş kalır.
+* `sol_görüntü`, `sağ_görüntü` veya `arka_görüntü` girdilerinden herhangi birinin bağlanması isteği çok görünümlü moda geçirir.
+* `yüz_sayısı` yalnızca yaklaşık bir hedeftir; döndürülen mesh farklı bir yüz sayısına sahip olabilir.
+* API yanıtında OBJ dosyası bulunmadığında OBJ çıktısı aynı GLB dosyasını taşır; `"Geometry"` çalıştırmaları hiç OBJ döndürmez, bu yüzden GLB çıktısı ağı barındırır ve doku çıktıları boş kalır.
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
 | `GLB` | Oluşturulan model (GLB biçiminde). | FILE3DGLB |
-| `OBJ` | Oluşturulan model, dokularıyla birlikte OBJ biçiminde. Yalnızca geometri çalışmalarında aynı GLB dosyasını taşır. | FILE3DOBJ |
+| `OBJ` | Oluşturulan model, dokularıyla birlikte OBJ biçiminde. Yanıt bir OBJ dosyası içermediğinde bu çıktı, GLB çıktısıyla aynı GLB dosyasını taşır. | FILE3DOBJ |
 | `doku_görüntüsü` | Temel renk dokusu. | IMAGE |
 | `metalik` | Metalik haritası. Yalnızca geometri çalıştırmalarında boş; bir OBJ sonucunda metalik harita yoksa siyah 1x1 görüntü. | IMAGE |
 | `normal` | Normal haritası. Yalnızca geometri çalıştırmalarında boş; bir OBJ sonucunda normal harita yoksa siyah 1x1 görüntü. | IMAGE |

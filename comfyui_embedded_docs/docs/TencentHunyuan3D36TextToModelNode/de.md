@@ -16,7 +16,7 @@ Erstellen Sie ein texturiertes 3D-Modell aus einem Text-Prompt mit Hunyuan3D 3.6
 
 ### "Normal" Eingaben
 
-Diese Eingaben erscheinen, wenn `generate_type` auf `"Normal"` gesetzt ist.
+Diese Eingaben erscheinen, wenn `Generierungstyp` auf `"Normal"` gesetzt ist.
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
@@ -27,15 +27,15 @@ Diese Eingaben erscheinen, wenn `generate_type` auf `"Normal"` gesetzt ist.
 **Einschränkungen:**
 
 * Der Prompt muss mindestens 1 Zeichen und höchstens 1024 Zeichen enthalten.
-* `face_count` ist nur ein ungefähres Ziel; das zurückgegebene Mesh kann eine andere Flächenanzahl haben.
-* Wenn `generate_type` auf `"Geometry"` gesetzt ist, enthält der GLB-Ausgang das Mesh und der OBJ-Ausgang dieselbe GLB-Datei; die Textur-Ausgänge bleiben leer.
+* `Flächenanzahl` ist nur ein ungefähres Ziel; das zurückgegebene Mesh kann eine andere Flächenanzahl haben.
+* Der OBJ-Ausgang enthält dieselbe GLB-Datei, wann immer die API-Antwort keine OBJ-Datei enthält; `"Geometry"`-Läufe geben nie eine zurück, daher enthält der GLB-Ausgang das Mesh und die Textur-Ausgänge bleiben leer.
 
 ## Ausgaben
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
 | `GLB` | Das generierte Modell im GLB-Format. | FILE3DGLB |
-| `OBJ` | Das generierte Modell im OBJ-Format. Texturen gelangen über die separaten Textur-Ausgänge; bei reinen Geometrie-Läufen enthält er dieselbe GLB-Datei. | FILE3DOBJ |
+| `OBJ` | Das generierte Modell im OBJ-Format. Texturen gelangen über die separaten Textur-Ausgänge. Enthält die Antwort keine OBJ-Datei, liefert dieser Ausgang dieselbe GLB-Datei wie der GLB-Ausgang. | FILE3DOBJ |
 | `Texturbild` | Die Grundfarbentextur. | IMAGE |
 | `Metallisch` | Die Metallic-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Metallic-Map hat. | IMAGE |
 | `Normal` | Die Normal-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Normal-Map hat. | IMAGE |

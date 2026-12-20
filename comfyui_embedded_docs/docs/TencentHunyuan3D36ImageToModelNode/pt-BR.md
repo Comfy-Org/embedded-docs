@@ -18,7 +18,7 @@ Gere um modelo 3D texturizado a partir de uma ou mais imagens com Hunyuan3D 3.6 
 
 ### Entradas de "Normal"
 
-Estas entradas aparecem quando `generate_type` está definido como `"Normal"`.
+Estas entradas aparecem quando `tipo de geração` está definido como `"Normal"`.
 
 | Parâmetro | Descrição | Tipo de dados | Obrigatório | Intervalo |
 |-----------|-------------|-----------|----------|-------|
@@ -29,16 +29,16 @@ Estas entradas aparecem quando `generate_type` está definido como `"Normal"`.
 **Restrições:**
 
 * Cada imagem é redimensionada para no máximo 4900 pixels no lado maior antes do upload e ainda deve ter pelo menos 128 pixels em cada lado depois disso.
-* Conectar qualquer um de `image_left`, `image_right` ou `image_back` alterna a solicitação para o modo multivisão.
-* `face_count` é apenas um alvo aproximado; a malha retornada pode ter uma contagem de faces diferente.
-* Com `generate_type` definido como `"Geometry"`, a saída GLB contém a malha e a saída OBJ carrega o mesmo arquivo GLB; as saídas de textura permanecem vazias.
+* Conectar qualquer um de `imagem esquerda`, `imagem direita` ou `imagem traseira` alterna a solicitação para o modo multivisão.
+* `contagem de faces` é apenas um alvo aproximado; a malha retornada pode ter uma contagem de faces diferente.
+* A saída OBJ carrega o mesmo arquivo GLB sempre que a resposta da API não traz nenhum arquivo OBJ; execuções `"Geometry"` nunca retornam um, por isso a saída GLB contém a malha e as saídas de textura ficam vazias.
 
 ## Saídas
 
 | Nome da saída | Descrição | Tipo de dados |
 |-------------|-------------|-----------|
 | `GLB` | O modelo gerado no formato GLB. | FILE3DGLB |
-| `OBJ` | O modelo gerado em formato OBJ, com suas texturas. Para execuções somente de geometria, carrega o mesmo arquivo GLB. | FILE3DOBJ |
+| `OBJ` | O modelo gerado em formato OBJ, com suas texturas. Quando a resposta não traz um arquivo OBJ, esta saída carrega o mesmo arquivo GLB da saída GLB. | FILE3DOBJ |
 | `imagem de textura` | A textura de cor base. | IMAGE |
 | `metálico` | O mapa metálico. Vazio para execuções apenas de geometria; uma imagem preta 1x1 quando um resultado OBJ não tem mapa metálico. | IMAGE |
 | `normal` | O mapa normal. Vazio para execuções apenas de geometria; uma imagem preta 1x1 quando um resultado OBJ não tem mapa normal. | IMAGE |
