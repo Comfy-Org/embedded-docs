@@ -1,7 +1,5 @@
 # ByteDance Seedance 2.5 Text zu Video
 
-This node generates... → translate:
-
 Dieser Node erzeugt ein Video aus einem Text-Prompt mithilfe der Modelle Seedance 2.6, 2.5 oder 2.0 von ByteDance. Er sendet den Prompt an das ausgewählte Modell, wartet auf den Abschluss der Videoverarbeitung und gibt die resultierende Videodatei zurück. Wenn Sie das Modell `Seedance 2.5 Draft` auswählen, wird stattdessen eine schnelle 480p-Vorschau gerendert; verbinden Sie die resultierende `draft_task_id` mit dem Node „ByteDance Seedance 2.5 Draft to Final Video“, um das finale Video in 1080p oder 4k zu rendern.
 
 ## Eingaben
