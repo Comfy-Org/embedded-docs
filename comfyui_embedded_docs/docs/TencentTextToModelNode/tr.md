@@ -22,10 +22,10 @@ Bu düğüm, Tencent'in Hunyuan3D Pro API'sini kullanarak bir metin açıklamas�
 | --- | --- | --- |
 | `model_dosyası` | Geriye dönük uyumluluk için eski bir çıktı. | STRING |
 | `GLB` | GLB dosya formatında oluşturulan 3B model. | FILE3DGLB |
-| `OBJ` | OBJ dosya formatında oluşturulan 3B model. | FILE3DOBJ |
+| `OBJ` | OBJ dosya formatında oluşturulan 3D model. API bir OBJ dosyası döndürmediğinde, çıktı bunun yerine GLB dosyasını taşır. | FILE3DOBJ |
 | `doku_görseli` | Varsa, oluşturulan OBJ dosyasından çıkarılan doku görüntüsü. | IMAGE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `e35f5165941cc7761639dd72e78141326d37d5e169be9a0e326afcbcdc572b7d`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`

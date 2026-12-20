@@ -52,7 +52,7 @@ O nó **Block Sparse Attention** modifica um modelo para que suas camadas de ate
 
 ## Restrições e limitações
 
-- Sequências mais curtas que `min_tokens`, blocos listados em `dense_blocks` e etapas de amostragem fora da janela de `start_percent` a `end_percent` recorrem ao backend de atenção densa do modelo selecionado pelo nó Model Attention Backend.
+- Sequências mais curtas que `min_tokens`, blocos listados em `dense_blocks`, etapas de amostragem fora da janela de `start_percent` a `end_percent` e execuções com Ladrilhamento sem emendas ativo recorrem ao backend de atenção densa do modelo selecionado pelo nó Model Attention Backend.
 - `extra_tokens` é ignorado quando o método `spark-attn` ou `vsa` está selecionado: o spark-attn substitui esses tokens pelo resumo por linha dos blocos não selecionados, e os pesos do VSA foram treinados com base em seu padrão esparso. Uma mensagem é registrada no log para o VSA.
 - O método `vsa` requer um modelo MiniMax-H3 ou PAN2; qualquer outro modelo gera um erro. Se o modelo não tiver camadas `to_gate_compress`, o estágio fino é executado sem o ramo grosseiro e um aviso é registrado no log.
 - `dense_blocks` é ignorado para modelos que não relatam índices de bloco, o que é indicado no log quando `verbose` está habilitado.
@@ -61,4 +61,4 @@ O nó **Block Sparse Attention** modifica um modelo para que suas camadas de ate
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

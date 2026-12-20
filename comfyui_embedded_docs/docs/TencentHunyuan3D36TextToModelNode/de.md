@@ -8,11 +8,11 @@ Erstellen Sie ein texturiertes 3D-Modell aus einem Text-Prompt mit Hunyuan3D 3.6
 
 | Parameter | Beschreibung | Datentyp | Erforderlich | Bereich |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | Textbeschreibung des zu generierenden Modells. Bis zu 1024 Zeichen. | STRING | Ja | 1 bis 1024 Zeichen |
-| `style` | Stil des generierten Modells. `qinghuaci` ist blau-weißes Porzellan. (Standard: `"none"`) | COMBO | Ja | `"none"`<br>`"cartoon"`<br>`"china_style"`<br>`"cyberpunk"`<br>`"qinghuaci"`<br>`"sculpture"` |
-| `face_count` | Ungefähre Ziel-Flächenanzahl; das Ergebnis kann abweichen. (Standard: 500000) | INT | Ja | 1000 bis 2000000 |
-| `generate_type` | Was der Node generiert. `"Geometry"` gibt ein untexturiertes Mesh nur als GLB zurück. | DYNAMIC_COMBO | Ja | `"Normal"`<br>`"Geometry"` |
-| `seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht-deterministisch. (Standard: 42) | INT | Ja | 0 bis 2147483647 |
+| `Prompt` | Textbeschreibung des zu generierenden Modells. Bis zu 1024 Zeichen. | STRING | Ja | 1 bis 1024 Zeichen |
+| `Stil` | Stil des generierten Modells. `qinghuaci` ist blau-weißes Porzellan. (Standard: `"none"`) | COMBO | Ja | `"none"`<br>`"cartoon"`<br>`"china_style"`<br>`"cyberpunk"`<br>`"qinghuaci"`<br>`"sculpture"` |
+| `Flächenanzahl` | Ungefähre Ziel-Flächenanzahl; das Ergebnis kann abweichen. (Standard: 500000) | INT | Ja | 1000 bis 2000000 |
+| `Generierungstyp` | Was der Node generiert. `"Geometry"` gibt ein untexturiertes Mesh nur als GLB zurück, das dann auch der OBJ-Ausgang enthält. | DYNAMIC_COMBO | Ja | `"Normal"`<br>`"Geometry"` |
+| `Seed` | Der Seed steuert, ob der Node erneut ausgeführt werden soll; die Ergebnisse sind unabhängig vom Seed nicht-deterministisch. (Standard: 42) | INT | Ja | 0 bis 2147483647 |
 
 ### "Normal" Eingaben
 
@@ -28,20 +28,20 @@ Diese Eingaben erscheinen, wenn `generate_type` auf `"Normal"` gesetzt ist.
 
 * Der Prompt muss mindestens 1 Zeichen und höchstens 1024 Zeichen enthalten.
 * `face_count` ist nur ein ungefähres Ziel; das zurückgegebene Mesh kann eine andere Flächenanzahl haben.
-* Wenn `generate_type` auf `"Geometry"` gesetzt ist, wird nur die GLB-Ausgabe gefüllt; die OBJ- und Texturausgaben bleiben leer.
+* Wenn `generate_type` auf `"Geometry"` gesetzt ist, enthält der GLB-Ausgang das Mesh und der OBJ-Ausgang dieselbe GLB-Datei; die Textur-Ausgänge bleiben leer.
 
 ## Ausgaben
 
 | Ausgabenname | Beschreibung | Datentyp |
 |-------------|-------------|-----------|
 | `GLB` | Das generierte Modell im GLB-Format. | FILE3DGLB |
-| `OBJ` | Das generierte Modell im OBJ-Format. Texturen kommen über die separaten Texturausgaben, und die Ausgabe ist bei reinen Geometrie-Läufen leer. | FILE3DOBJ |
-| `texture_image` | Die Grundfarbentextur. | IMAGE |
-| `metallic` | Die Metallic-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Metallic-Map hat. | IMAGE |
-| `normal` | Die Normal-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Normal-Map hat. | IMAGE |
-| `roughness` | Die Roughness-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Roughness-Map hat. | IMAGE |
+| `OBJ` | Das generierte Modell im OBJ-Format. Texturen gelangen über die separaten Textur-Ausgänge; bei reinen Geometrie-Läufen enthält er dieselbe GLB-Datei. | FILE3DOBJ |
+| `Texturbild` | Die Grundfarbentextur. | IMAGE |
+| `Metallisch` | Die Metallic-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Metallic-Map hat. | IMAGE |
+| `Normal` | Die Normal-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Normal-Map hat. | IMAGE |
+| `Rauheit` | Die Roughness-Map. Leer bei reinen Geometrie-Läufen; ein schwarzes 1x1-Bild, wenn ein OBJ-Ergebnis keine Roughness-Map hat. | IMAGE |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36TextToModelNode/de.md)
 
 ---
-**Source fingerprint (SHA-256):** `491a89d621e01e1e7bbb3d3eeb68b4a92e97576878c67bebd572451c8efca081`
+**Source fingerprint (SHA-256):** `c178bffefd97ef71e3d1ee19179d4b6fce9fbcb6080c79ac07e96f33b832d2d4`

@@ -6,7 +6,7 @@ Ce nœud effectue le rendu de la vidéo finale d'un Seedance 2.5 Draft en 1080p 
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `draft_task_id` | La sortie `draft_task_id` d'un nœud Seedance 2.5 exécuté avec le modèle Seedance 2.5 Draft, ou un ID de tâche de brouillon collé. Lorsque vous réexécutez le nœud producteur, définissez son contrôle de graine sur fixed ; sinon, l'exécution suivante génère un nouveau brouillon au lieu de réutiliser celui que vous avez examiné. | STRING | Oui | - |
+| `draft_task_id` | La sortie `draft_task_id` d'un nœud Seedance exécuté avec le modèle Seedance 2.5 Draft, ou un ID de tâche de brouillon collé. Lorsque vous réexécutez le nœud producteur, définissez son contrôle de graine sur fixed ; sinon, l'exécution suivante génère un nouveau brouillon au lieu de réutiliser celui que vous avez examiné. | STRING | Oui | - |
 | `watermark` | Indique s'il faut ajouter un filigrane à la vidéo. La valeur par défaut est False. Il s'agit d'un paramètre avancé. | BOOLEAN | Non | True / False |
 | `résolution` | Résolution de la vidéo finale. Pour un rendu en 4k, utilisez exactement la valeur en minuscules `"4k"`. Valeur par défaut : `"1080p"`. | COMBO | Non | `"1080p"`<br>`"4k"` |
 
@@ -21,4 +21,4 @@ Ce nœud effectue le rendu de la vidéo finale d'un Seedance 2.5 Draft en 1080p 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2DraftToFinalVideoNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `757f1330775554d654012daa83880c3a2fbcee5b0a9efe0a2d2650f940962be6`
+**Source fingerprint (SHA-256):** `f3e0831f434a186756cf6af18afa92a8b448e4c184fb2695ccce93c690e84abe`

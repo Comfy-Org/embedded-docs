@@ -52,7 +52,7 @@
 
 ## القيود والحدود
 
-- التسلسلات الأقصر من `min_tokens`، والكتل المدرجة في `dense_blocks`، وخطوات أخذ العينات خارج نطاق `start_percent` إلى `end_percent`، تعود جميعها إلى الواجهة الخلفية لانتباه النموذج الكثيف التي تحددها عقدة Model Attention Backend.
+- التسلسلات الأقصر من `min_tokens`، والكتل المدرجة في `dense_blocks`، وخطوات أخذ العينات خارج نطاق `start_percent` إلى `end_percent`، والتشغيلات التي يكون فيها التبليط السلس مفعّلًا، تعود جميعها إلى الواجهة الخلفية لانتباه النموذج الكثيف التي تحددها عقدة Model Attention Backend.
 - يُتجاهل `extra_tokens` عند تحديد طريقة `spark-attn` أو `vsa`: يستبدل spark-attn تلك الرموز بالملخص لكل صف للكتل غير المحددة، كما دُرّبت أوزان VSA وفق نمطها المتناثر. وتُسجّل رسالة بشأن VSA.
 - تتطلب طريقة `vsa` نموذج MiniMax-H3 أو PAN2؛ وأي نموذج آخر يرفع خطأً. إذا كان النموذج يفتقر إلى طبقات `to_gate_compress`، تعمل المرحلة الدقيقة دون الفرع الخشن وتُسجّل تحذير.
 - يُتجاهل `dense_blocks` مع النماذج التي لا تُبلّغ عن فهارس الكتل، ويُذكر ذلك في السجل عند تفعيل `verbose`.
@@ -61,4 +61,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

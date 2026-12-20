@@ -52,7 +52,7 @@
 
 ## אילוצים ומגבלות
 
-- רצפים קצרים מ-`min_tokens`, בלוקים המופיעים ב-`dense_blocks`, ושלבי דגימה מחוץ לחלון `start_percent` עד `end_percent` נופלים חזרה למנגנון תשומת הלב הצפוף של המודל שנבחר על ידי הצומת Model Attention Backend.
+- רצפים קצרים מ-`min_tokens`, בלוקים המופיעים ב-`dense_blocks`, שלבי דגימה מחוץ לחלון `start_percent` עד `end_percent` והרצות שבהן ריצוף רציף פעיל נופלים חזרה למנגנון תשומת הלב הצפוף של המודל שנבחר על ידי הצומת Model Attention Backend.
 - `extra_tokens` מתעלמים ממנו כאשר נבחרת השיטה `spark-attn` או `vsa`: spark-attn מחליף טוקנים אלה בסיכום לכל שורה של הבלוקים שלא נבחרו, ומשקלי VSA אומנו כנגד התבנית הדלילה שלהם. עבור VSA נרשמת הודעה ביומן.
 - השיטה `vsa` דורשת מודל MiniMax-H3 או PAN2; כל מודל אחר מעלה שגיאה. אם למודל חסרות שכבות `to_gate_compress`, השלב העדין רץ ללא הענף הגס ונרשמת אזהרה ביומן.
 - `dense_blocks` מתעלמים ממנו עבור מודלים שאינם מדווחים על אינדקסי בלוקים, והדבר מצוין ביומן כאשר `verbose` מופעל.
@@ -61,4 +61,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

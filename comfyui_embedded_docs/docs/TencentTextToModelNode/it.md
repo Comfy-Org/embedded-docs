@@ -20,12 +20,12 @@ Questo nodo usa l'API Hunyuan3D Pro di Tencent per generare un modello 3D da una
 
 | Nome output | Descrizione | Tipo di dato |
 |-------------|-------------|--------------|
-| `model_file` | Un output legacy per compatibilità con le versioni precedenti. | STRING |
+| `file_modello` | Un output legacy per compatibilità con le versioni precedenti. | STRING |
 | `GLB` | Il modello 3D generato nel formato file GLB. | FILE3DGLB |
-| `OBJ` | Il modello 3D generato nel formato file OBJ. | FILE3DOBJ |
-| `texture_image` | L'immagine di texture estratta dal file OBJ generato, se disponibile. | IMAGE |
+| `OBJ` | Il modello 3D generato nel formato di file OBJ. Quando l'API non restituisce alcun file OBJ, l'output contiene il file GLB. | FILE3DOBJ |
+| `immagine_texture` | L'immagine di texture estratta dal file OBJ generato, se disponibile. | IMAGE |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `8110b6a70cdd26d5d0dcb791e654a6292895693e25076b982951c65f787422d6`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`
