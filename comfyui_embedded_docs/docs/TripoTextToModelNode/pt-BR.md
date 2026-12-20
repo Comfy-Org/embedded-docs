@@ -17,18 +17,18 @@ Este nó legado gera modelos 3D finalizados a partir de uma descrição textual 
 | `semente_da_textura` | Semente usada para o estágio de geração de textura (padrão: 42). | INT | Não | 0 a 2147483647 |
 | `qualidade_da_textura` | Qualidade das texturas geradas. detailed = texturas HD, extreme = texturas 8K Ultra (padrão: standard). | COMBO | Não | "standard"<br>"detailed"<br>"extreme" |
 | `limite_de_faces` | Contagem máxima de faces. -1 permite que a Tripo escolha de forma adaptativa (cerca de 1.4M de faces na v3.1, 1.9M na v3.5; com geometria detalhada, 2M e 4.7M). A Tripo limita silenciosamente: malhas quad em 150.000. (padrão: -1) | INT | Não | -1 a 5000000 |
-| `quad` | Saída de malha quad. A Tripo entrega malhas quad como FBX, então o resultado chega na saída FBX e a saída GLB permanece vazia. (padrão: False) | BOOLEAN | Não | true / false |
+| `quad` | Saída de malha quad. O Tripo entrega malhas quad como FBX. (padrão: False) | BOOLEAN | Não | true / false |
 | `qualidade_da_geometria` | Qualidade da geometria gerada (padrão: standard). | COMBO | Não | "standard"<br>"detailed" |
 | `smart_low_poly` | Malha low-poly com topologia limpa, no estilo feito à mão (500-20.000 faces, quad 500-10.000). Melhor para objetos simples; objetos complexos podem falhar. (padrão: False) | BOOLEAN | Não | true / false |
 | `auto_size` | Escala modelos texturizados para seu tamanho real em metros. A Tripo armazena o tamanho como a transformação de cena do modelo e o incorpora quando o modelo é convertido, rigado ou retargetado; ignorado sem textura. (padrão: True) | BOOLEAN | Não | true / false |
-| `upscale` | Aumenta a escala da imagem de entrada antes da geração (no Text to Model, a imagem de conceito gerada). Ganho grande para imagens abaixo de cerca de 256 px, pequeno acima disso. Somente com `model_version` v3.5-20261108. | BOOLEAN | Não | true / false |
+| `aumentar resolução` | Aumenta a escala da imagem de entrada antes da geração (no Text to Model, a imagem de conceito gerada). Ganho grande para imagens abaixo de cerca de 256 px, pequeno acima disso. Somente com `model_version` v3.5-20261108. | BOOLEAN | Não | true / false |
 
 **Notas:**
 - Este nó está obsoleto e marcado como nó legado. Ele é mantido para compatibilidade retroativa com fluxos de trabalho mais antigos.
 - O parâmetro `prompt` é obrigatório: um prompt vazio faz o nó lançar um erro.
 - `pbr` exige `texture`. Quando `texture` está desativado, o nó força `pbr` para desativado e ignora seu valor. `auto_size` também não tem efeito sem `texture`.
 - Quando `smart_low_poly` está ativado e `face_limit` está definido com um valor diferente de -1, o limite de faces deve estar entre 500 e 20.000 para saída de triângulos, ou entre 500 e 10.000 quando `quad` está ativado; caso contrário, o nó lança um erro.
-- Quando `quad` está ativado, a malha quad gerada é entregue como FBX, então a saída FBX é preenchida e a saída GLB permanece vazia.
+- Quando `quad` está ativado, a malha quad gerada é entregue como FBX; as saídas `GLB` e `FBX` então trazem o mesmo arquivo.
 - O parâmetro `style` é aceito, mas ignorado.
 
 ## Saídas
@@ -37,8 +37,8 @@ Este nó legado gera modelos 3D finalizados a partir de uma descrição textual 
 |-------------|-------------|-----------|
 | `arquivo_do_modelo` | O nome do arquivo do modelo 3D gerado no formato `<task_id>.<format>`, mantido apenas para compatibilidade retroativa. | STRING |
 | `task_id_do_modelo` | O identificador único de tarefa para o processo de geração do modelo. | MODEL_TASK_ID |
-| `GLB` | O modelo 3D gerado no formato GLB. Vazio quando `quad` está ativado. | FILE3DGLB |
-| `FBX` | O modelo 3D gerado no formato FBX. Preenchido somente quando `quad` está ativado. | FILE3DFBX |
+| `GLB` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextToModelNode/pt-BR.md)
 
