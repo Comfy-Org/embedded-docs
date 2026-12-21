@@ -52,7 +52,7 @@
 
 ## 限制與限制條件
 
-- 短於 `min_tokens` 的序列、列於 `dense_blocks` 的區塊，以及取樣步驟落在 `start_percent` 至 `end_percent` 範圍之外的取樣步驟，都會回退到由 Model Attention Backend 節點所選的稠密模型注意力後端。
+- 短於 `min_tokens` 的序列、列於 `dense_blocks` 的區塊、取樣步驟落在 `start_percent` 至 `end_percent` 範圍之外，以及啟用無縫平鋪的執行，都會回退到由 Model Attention Backend 節點所選的稠密模型注意力後端。
 - 當選取 `spark-attn` 或 `vsa` 方法時，會忽略 `extra_tokens`：spark-attn 會以未選取區塊的逐列摘要取代這些詞元，而 VSA 權重是針對其稀疏模式訓練的。VSA 會記錄一則訊息。
 - `vsa` 方法需要 MiniMax-H3 或 PAN2 模型；其他任何模型都會引發錯誤。若模型缺少 `to_gate_compress` 層，精細階段會在沒有粗略分支的情況下執行，並記錄一則警告。
 - 對於不報告區塊索引的模型，會忽略 `dense_blocks`；當啟用 `verbose` 時，日誌中會註明此事。
@@ -61,4 +61,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

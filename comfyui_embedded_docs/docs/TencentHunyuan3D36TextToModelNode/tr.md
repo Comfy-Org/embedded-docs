@@ -8,11 +8,11 @@ Hunyuan3D 3.6 (Hy3D 3.6) ile bir metin isteminden dokulu bir 3D model oluşturun
 
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 |-----------|-------------|-----------|----------|-------|
-| `prompt` | Oluşturulacak modelin metin açıklaması. En fazla 1024 karakter. | STRING | Evet | 1 ile 1024 karakter arası |
-| `style` | Oluşturulan modelin stili. `qinghuaci` mavi-beyaz porselendir. (varsayılan: `"none"`) | COMBO | Evet | `"none"`<br>`"cartoon"`<br>`"china_style"`<br>`"cyberpunk"`<br>`"qinghuaci"`<br>`"sculpture"` |
-| `face_count` | Yaklaşık hedef yüz sayısı; sonuç farklı olabilir. (varsayılan: 500000) | INT | Evet | 1000 ile 2000000 arası |
-| `generate_type` | Düğümün ne oluşturduğu. `"Geometry"` yalnızca GLB olarak dokusuz bir mesh döndürür. | DYNAMIC_COMBO | Evet | `"Normal"`<br>`"Geometry"` |
-| `seed` | Seed, düğümün yeniden çalışıp çalışmayacağını kontrol eder; sonuçlar seed'den bağımsız olarak deterministik değildir. (varsayılan: 42) | INT | Evet | 0 ile 2147483647 arası |
+| `istem` | Oluşturulacak modelin metin açıklaması. En fazla 1024 karakter. | STRING | Evet | 1 ile 1024 karakter arası |
+| `stil` | Oluşturulan modelin stili. `qinghuaci` mavi-beyaz porselendir. (varsayılan: `"none"`) | COMBO | Evet | `"none"`<br>`"cartoon"`<br>`"china_style"`<br>`"cyberpunk"`<br>`"qinghuaci"`<br>`"sculpture"` |
+| `yüz_sayısı` | Yaklaşık hedef yüz sayısı; sonuç farklı olabilir. (varsayılan: 500000) | INT | Evet | 1000 ile 2000000 arası |
+| `generate_type` | Düğümün ne oluşturduğu. `"Geometry"` yalnızca GLB olarak dokusuz bir ağ döndürür; OBJ çıktısı da bunu taşır. | DYNAMIC_COMBO | Evet | `"Normal"`<br>`"Geometry"` |
+| `tohum` | Seed, düğümün yeniden çalışıp çalışmayacağını kontrol eder; sonuçlar seed'den bağımsız olarak deterministik değildir. (varsayılan: 42) | INT | Evet | 0 ile 2147483647 arası |
 
 ### "Normal" Girdileri
 
@@ -27,21 +27,21 @@ Bu girdiler, `generate_type` değeri `"Normal"` olarak ayarlandığında görün
 **Kısıtlar:**
 
 * İstem, en az 1 ve en fazla 1024 karakter içermelidir.
-* `face_count` yalnızca yaklaşık bir hedeftir; döndürülen mesh farklı bir yüz sayısına sahip olabilir.
-* `generate_type` değeri `"Geometry"` olarak ayarlandığında yalnızca GLB çıktısı doldurulur; OBJ ve doku çıktıları boş kalır.
+* `yüz_sayısı` yalnızca yaklaşık bir hedeftir; döndürülen mesh farklı bir yüz sayısına sahip olabilir.
+* API yanıtında OBJ dosyası bulunmadığında OBJ çıktısı aynı GLB dosyasını taşır; `"Geometry"` çalıştırmaları hiç OBJ döndürmez, bu yüzden GLB çıktısı ağı barındırır ve doku çıktıları boş kalır.
 
 ## Çıktılar
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
 | `GLB` | Oluşturulan model, GLB biçiminde. | FILE3DGLB |
-| `OBJ` | Oluşturulan model, OBJ biçiminde. Dokular ayrı doku çıktıları aracılığıyla gelir ve yalnızca geometri çalıştırmalarında bu çıktı boştur. | FILE3DOBJ |
+| `OBJ` | Oluşturulan model OBJ biçiminde. Dokular ayrı doku çıktıları aracılığıyla gelir. Yanıt bir OBJ dosyası içermediğinde bu çıktı, GLB çıktısıyla aynı GLB dosyasını taşır. | FILE3DOBJ |
 | `texture_image` | Temel renk dokusu. | IMAGE |
-| `metallic` | Metalik haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda metalik harita yoksa 1x1 siyah bir görüntüdür. | IMAGE |
+| `metalik` | Metalik haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda metalik harita yoksa 1x1 siyah bir görüntüdür. | IMAGE |
 | `normal` | Normal haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda normal harita yoksa 1x1 siyah bir görüntüdür. | IMAGE |
-| `roughness` | Pürüzlülük haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda pürüzlülük haritası yoksa 1x1 siyah bir görüntüdür. | IMAGE |
+| `pürüzlülük` | Pürüzlülük haritası. Yalnızca geometri çalıştırmalarında boştur; bir OBJ sonucunda pürüzlülük haritası yoksa 1x1 siyah bir görüntüdür. | IMAGE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentHunyuan3D36TextToModelNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `491a89d621e01e1e7bbb3d3eeb68b4a92e97576878c67bebd572451c8efca081`
+**Source fingerprint (SHA-256):** `c178bffefd97ef71e3d1ee19179d4b6fce9fbcb6080c79ac07e96f33b832d2d4`

@@ -52,7 +52,7 @@ Il nodo **Block Sparse Attention** modifica un modello in modo che i suoi livell
 
 ## Vincoli e limitazioni
 
-- Le sequenze più corte di `min_tokens`, i blocchi elencati in `dense_blocks` e i passaggi di campionamento al di fuori dell'intervallo da `start_percent` a `end_percent` tornano al backend di attenzione densa del modello selezionato dal nodo Model Attention Backend.
+- Le sequenze più corte di `min_tokens`, i blocchi elencati in `dense_blocks`, i passaggi di campionamento al di fuori dell'intervallo da `start_percent` a `end_percent` e le esecuzioni con Ripetizione senza giunzioni attiva tornano al backend di attenzione densa del modello selezionato dal nodo Model Attention Backend.
 - `extra_tokens` viene ignorato quando è selezionato il metodo `spark-attn` o `vsa`: spark-attn sostituisce quei token con il riepilogo per riga dei blocchi non selezionati, e i pesi VSA sono stati addestrati in base al loro schema sparso. Per VSA viene registrato un messaggio nei log.
 - Il metodo `vsa` richiede un modello MiniMax-H3 o PAN2; qualsiasi altro modello genera un errore. Se al modello mancano i livelli `to_gate_compress`, la fase fine viene eseguita senza il ramo grossolano e viene registrato un avviso nei log.
 - `dense_blocks` viene ignorato per i modelli che non riportano gli indici dei blocchi; ciò viene annotato nel log quando `verbose` è abilitato.
@@ -61,4 +61,4 @@ Il nodo **Block Sparse Attention** modifica un modello in modo che i suoi livell
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/BlockSparseAttention/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `0c381b1377639dec7c5d1fbf01e35db2bc90af26ceab5f9dfd6ac42a76bd0c6d`
+**Source fingerprint (SHA-256):** `d105853ea084935d0086a0976b7c49b19d9b92243fcb24e39c9a89cb187f1bcf`

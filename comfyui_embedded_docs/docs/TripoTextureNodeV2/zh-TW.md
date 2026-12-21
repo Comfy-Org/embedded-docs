@@ -50,9 +50,9 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 |-------------|-------------|-----------|
-| `model task_id` | 紋理操作的任務 ID，可傳遞給其他 Tripo 節點。 | MODEL_TASK_ID |
-| `GLB` | GLB 格式的已貼圖模型。當來源是四邊形網格或 FBX 匯入時為空。 | FILE_3D_GLB |
-| `FBX` | FBX 格式的已貼圖模型。Tripo 會為四邊形網格與 FBX 匯入回傳 FBX；其他情況為空。 | FILE_3D_FBX |
+| `模型 task_id` | 紋理操作的任務 ID，可傳遞給其他 Tripo 節點。 | MODEL_TASK_ID |
+| `GLB` | Tripo 傳回的模型：四邊形網格與 FBX 匯入為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE_3D_GLB |
+| `FBX` | Tripo 傳回的模型：四邊形網格與 FBX 匯入為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE_3D_FBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNodeV2/zh-TW.md)
 

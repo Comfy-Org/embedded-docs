@@ -22,10 +22,10 @@
 | --- | --- | --- |
 | `فایل مدل` | یک خروجی قدیمی برای سازگاری با نسخه‌های قبلی. | STRING |
 | `GLB` | مدل سه‌بعدی تولیدشده در قالب فایل GLB. | FILE3DGLB |
-| `OBJ` | مدل سه‌بعدی تولیدشده در قالب فایل OBJ. | FILE3DOBJ |
+| `OBJ` | مدل سه‌بعدی تولیدشده در قالب فایل OBJ. اگر API فایل OBJ برنگرداند، این خروجی به‌جای آن فایل GLB را ارائه می‌کند. | FILE3DOBJ |
 | `تصویر بافت` | تصویر بافت استخراج‌شده از فایل OBJ تولیدشده، در صورت وجود. | IMAGE |
 
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentTextToModelNode/fa.md)
 
 ---
-**Source fingerprint (SHA-256):** `e35f5165941cc7761639dd72e78141326d37d5e169be9a0e326afcbcdc572b7d`
+**Source fingerprint (SHA-256):** `1cf725b31363aa04c39d134c09f8dbb3ca528c8790abb8e30c687899adbf3b3c`

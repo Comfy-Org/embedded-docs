@@ -18,7 +18,7 @@
 | `model.image_left` | 左視圖 (90°)，即主體本身的左側。 | IMAGE | 否 | - |
 | `model.image_back` | 背面視圖 (180°)。 | IMAGE | 否 | - |
 | `model.image_right` | 右視圖 (270°)，即主體本身的右側。 | IMAGE | 否 | - |
-| `quad` | 在 FBX 輸出上傳回以四邊形為主的網格，而非在 GLB 輸出上傳回三角形網格（預設：False）。 | BOOLEAN | 是 | True/False |
+| `quad` | 以四邊形為主的網格，以 FBX 格式傳回。關閉時傳回以 GLB 格式的三角形網格（預設：False） | BOOLEAN | 是 | True/False |
 | `face_limit` | 目標面數。`-1` 讓 Tripo 自行選擇。啟用 `model.quad` 時，上限為 48 到 25,000；否則為 48 到 50,000（預設：-1）。 | INT | 是 | -1，或 48 至 50000 |
 | `紋理` | 基礎顏色貼圖解析度：standard 為 2K、detailed 為 4K、extreme 為 8K。`"none"` 會傳回無貼圖網格（預設：`"standard"`）。 | COMBO | 是 | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | 為基礎顏色加入金屬度、粗糙度與法線貼圖。當 `model.texture` 為 `"none"` 時忽略（預設：True）。 | BOOLEAN | 是 | True/False |
@@ -35,7 +35,7 @@
 - `model.image` 為必填，且必須至少連接 `model.image_left`、`model.image_back` 或 `model.image_right` 其中之一；若僅有正面視圖，節點會引發錯誤。
 - 每個批次只會使用第一張影像。
 - `model.face_limit` 是目標值而非硬性上限，因此結果可能包含比要求更多的面。`-1` 會讓 Tripo 自行決定。
-- `model.quad` 決定由哪個輸出承載網格。啟用時，模型會出現在 FBX 輸出，而 GLB 輸出會保持空白；停用時，模型會出現在 GLB，而 FBX 會保持空白。若你連接的是空白的輸出，節點會引發錯誤。
+- `model.quad` 決定 Tripo 傳回的網格格式：啟用時傳回 FBX 格式的四邊形為主網格，否則傳回 GLB 格式的三角形網格。`GLB` 和 `FBX` 輸出帶有相同的檔案。
 - `model.texture`、`model.pbr`、`model.texture_seed`、`model.auto_size`、`model.texture_alignment` 與 `model.orientation` 僅適用於有貼圖的模型：使用 `"none"` 時，節點不會傳送任何貼圖設定，並傳回未貼圖的幾何。
 - `model.compress_geometry` 對四邊形網格沒有影響。
 
@@ -43,11 +43,11 @@
 
 | 輸出名稱 | 描述 | 資料類型 |
 | --- | --- | --- |
-| `model task_id` | 模型生成請求的唯一任務 ID。 | MODEL_TASK_ID |
-| `GLB` | 以 GLB 格式生成的 3D 模型。啟用 `model.quad` 時為空。 | FILE3DGLB |
-| `FBX` | 以 FBX 格式生成的 3D 模型。僅在啟用 `model.quad` 時才有內容。 | FILE3DFBX |
+| `模型 task_id` | 模型生成請求的唯一任務 ID。 | MODEL_TASK_ID |
+| `GLB` | Tripo 回傳的模型：啟用 `quad` 時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
+| `FBX` | Tripo 回傳的模型：啟用 `quad` 時為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesMultiviewToModelNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `cea0a65ca001bc8298af9fbe2a83f592abf497987e634b0126482f3d2a18571c`
+**Source fingerprint (SHA-256):** `d2697ac587e123e3b510ac6a34dd32b44239b7a5f2f5b0f7071a61975527bab8`

@@ -23,12 +23,12 @@ Nota: Animações no grupo `preset:*` funcionam com ambos os modelos de rig. Ani
 
 | Nome da Saída | Descrição | Tipo de Dados |
 |-------------|-------------|-----------|
-| `model_file` | O arquivo de modelo 3D animado gerado (apenas para compatibilidade com versões anteriores). | STRING |
-| `retarget task_id` | O ID da tarefa para rastrear a operação de retargeting. | RETARGET_TASK_ID |
-| `GLB` | O modelo 3D animado no formato GLB. Preenchido quando `out_format` é glb. | FILE3DGLB |
-| `FBX` | O modelo 3D animado no formato FBX. Preenchido quando `out_format` é fbx. | FILE3DFBX |
+| `arquivo_do_modelo` | O arquivo de modelo 3D animado gerado (apenas para compatibilidade com versões anteriores). | STRING |
+| `task_id_de_retarget` | O ID da tarefa para rastrear a operação de retargeting. | RETARGET_TASK_ID |
+| `GLB` | O modelo 3D animado no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo 3D animado no formato definido por `out_format`. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`

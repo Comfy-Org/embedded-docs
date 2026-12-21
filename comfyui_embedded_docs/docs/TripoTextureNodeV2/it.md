@@ -50,9 +50,9 @@ Mostrati quando `reference` è impostato su "multiview".
 
 | Nome output | Descrizione | Tipo di dati |
 |-------------|-------------|--------------|
-| `model task_id` | ID attività dell'operazione di texturizzazione, che può essere passato ad altri nodi Tripo. | MODEL_TASK_ID |
-| `GLB` | Modello texturizzato in formato GLB. Vuoto quando l'origine è una mesh quad o un import FBX. | FILE_3D_GLB |
-| `FBX` | Modello texturizzato in formato FBX. Tripo restituisce FBX per mesh quad e import FBX; vuoto negli altri casi. | FILE_3D_FBX |
+| `task_id del modello` | ID attività dell'operazione di texturizzazione, che può essere passato ad altri nodi Tripo. | MODEL_TASK_ID |
+| `GLB` | Il modello come lo restituisce Tripo: FBX per mesh quad e importazioni FBX, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE_3D_GLB |
+| `FBX` | Il modello come lo restituisce Tripo: FBX per mesh quad e importazioni FBX, GLB altrimenti. Le uscite GLB e FBX contengono lo stesso file. | FILE_3D_FBX |
 
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNodeV2/it.md)
 

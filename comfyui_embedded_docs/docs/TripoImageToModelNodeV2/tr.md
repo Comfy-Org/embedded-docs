@@ -16,11 +16,11 @@ Tripo: Image to Model düğümü, tek bir referans görüntüyü Tripo'nun görs
 | `texture_quality` | detailed = HD dokular, extreme = 8K Ultra dokular (varsayılan: "standard"). | COMBO | Hayır | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | Dokuların üretilen geometri üzerinde nasıl hizalandığı (varsayılan: "original_image"). | COMBO | Hayır | "original_image"<br>"geometry" |
 | `face_limit` | Maksimum yüz sayısı. -1, Tripo'nun uyarlamalı seçim yapmasını sağlar (v3.1'de yaklaşık 1.4M yüz, v3.5'te 1.9M; ayrıntılı geometri ile 2M ve 4.7M). Tripo sessizce sınırlar: quad mesh'ler için 150.000 (varsayılan: -1). | INT | Hayır | -1 ile 5000000 arası |
-| `quad` | Quad mesh çıktısı. Tripo, quad mesh'leri FBX olarak teslim eder; bu nedenle sonuç FBX çıktısına gelir ve GLB çıktısı boş kalır (varsayılan: false). | BOOLEAN | Hayır | true<br>false |
+| `quad` | Dörtgen ağ çıktısı. Tripo, dörtgen ağları FBX olarak teslim eder. (varsayılan: false) | BOOLEAN | Hayır | true<br>false |
 | `geometry_quality` | Üretilen geometrinin kalite düzeyi (varsayılan: "standard"). | COMBO | Hayır | "standard"<br>"detailed" |
 | `smart_low_poly` | Temiz, el yapımı tarzda topolojiye sahip düşük poligonlu mesh (500-20.000 yüz, quad 500-10.000). Basit nesneler için en iyisidir; karmaşık olanlar başarısız olabilir (varsayılan: false). | BOOLEAN | Hayır | true<br>false |
 | `auto_size` | Dokulu modelleri metre cinsinden gerçek dünya boyutlarına ölçekler. Tripo, boyutu modelin sahne dönüşümü olarak saklar ve model dönüştürüldüğünde, riglendiğinde veya yeniden hedeflendiğinde bunu içine işler; doku olmadan yok sayılır (varsayılan: true). | BOOLEAN | Hayır | true<br>false |
-| `upscale` | Üretimden önce giriş görüntüsünü büyüt (Text to Model'de, oluşturulan konsept görüntüsü). Yaklaşık 256 px altındaki görüntülerde büyük kazanç sağlar, üstündekilerde az. Yalnızca `model_version` v3.5-20261108 ile. | BOOLEAN | Hayır | true<br>false |
+| `yükseltme` | Üretimden önce giriş görüntüsünü büyüt (Text to Model'de, oluşturulan konsept görüntüsü). Yaklaşık 256 px altındaki görüntülerde büyük kazanç sağlar, üstündekilerde az. Yalnızca `model_version` v3.5-20261108 ile. | BOOLEAN | Hayır | true<br>false |
 
 **Notlar:**
 
@@ -35,8 +35,8 @@ Tripo: Image to Model düğümü, tek bir referans görüntüyü Tripo'nun görs
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
 | `model task_id` | Üretim işinin Tripo görev kimliği. | MODEL_TASK_ID |
-| `GLB` | Üretilen model GLB dosyası olarak. `quad` etkinleştirildiğinde boş olur. | FILE3DGLB |
-| `FBX` | Üretilen model FBX dosyası olarak. Yalnızca `quad` etkinleştirildiğinde doldurulur. | FILE3DFBX |
+| `GLB` | Tripo'nun döndürdüğü model: `quad` etkinleştirildiğinde FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DGLB |
+| `FBX` | Tripo'nun döndürdüğü model: `quad` etkinleştirildiğinde FBX, aksi halde GLB. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/tr.md)
 

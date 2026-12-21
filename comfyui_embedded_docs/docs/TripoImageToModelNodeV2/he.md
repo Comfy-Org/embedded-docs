@@ -16,11 +16,11 @@
 | `texture_quality` | detailed = טקסטורות HD, extreme = טקסטורות 8K Ultra (ברירת מחדל: "standard"). | COMBO | לא | "standard"<br>"detailed"<br>"extreme" |
 | `texture_alignment` | כיצד הטקסטורות מיושרות על הגאומטריה שנוצרה (ברירת מחדל: "original_image"). | COMBO | לא | "original_image"<br>"geometry" |
 | `face_limit` | מספר הפאות המקסימלי. -1 מאפשר ל-Tripo לבחור באופן אדפטיבי (כ-1.4M פאות ב-v3.1, 1.9M ב-v3.5; עם גיאומטריה מפורטת 2M ו-4.7M). Tripo מגביל בשקט: רשתות quad ב-150,000 (ברירת מחדל: -1). | INT | לא | -1 עד 5000000 |
-| `quad` | פלט רשת quad. Tripo מספק רשתות quad כ-FBX, כך שהתוצאה מגיעה לפלט FBX ופלט GLB נשאר ריק (ברירת מחדל: false). | BOOLEAN | לא | true<br>false |
+| `quad` | פלט רשת קווד. Tripo מספק רשתות קווד כקובצי FBX. (ברירת מחדל: false) | BOOLEAN | לא | true<br>false |
 | `geometry_quality` | רמת האיכות של הגאומטריה שנוצרה (ברירת מחדל: "standard"). | COMBO | לא | "standard"<br>"detailed" |
 | `smart_low_poly` | רשת low-poly עם טופולוגיה נקייה בסגנון עבודת יד (500-20,000 פאות, quad 500-10,000). מתאים ביותר לאובייקטים פשוטים; אובייקטים מורכבים עלולים להיכשל (ברירת מחדל: false). | BOOLEAN | לא | true<br>false |
 | `auto_size` | מתאים את קנה המידה של מודלים עם טקסטורה לגודל המציאותי שלהם במטרים. Tripo שומר את הגודל כטרנספורם הסצנה של המודל וצורב אותו פנימה כאשר המודל מומר, מורכב עליו ריג או עובר retargeting; מתעלם ממנו כשאין טקסטורה (ברירת מחדל: true). | BOOLEAN | לא | true<br>false |
-| `upscale` | הגדל את תמונת הקלט לפני היצירה (ב-Text to Model, תמונת הקונספט שנוצרה). שיפור גדול עבור תמונות מתחת לכ-256 px, מועט מעל. רק עם `model_version` v3.5-20261108. | BOOLEAN | לא | true<br>false |
+| `הגדלה` | הגדל את תמונת הקלט לפני היצירה (ב-Text to Model, תמונת הקונספט שנוצרה). שיפור גדול עבור תמונות מתחת לכ-256 px, מועט מעל. רק עם `model_version` v3.5-20261108. | BOOLEAN | לא | true<br>false |
 
 **הערות:**
 
@@ -35,8 +35,8 @@
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
 | `model task_id` | מזהה המשימה (task ID) של Tripo עבור עבודת היצירה. | MODEL_TASK_ID |
-| `GLB` | המודל שנוצר כקובץ GLB. ריק כאשר `quad` מופעל. | FILE3DGLB |
-| `FBX` | המודל שנוצר כקובץ FBX. מאוכלס רק כאשר `quad` מופעל. | FILE3DFBX |
+| `GLB` | המודל כפי ש-Tripo מחזיר אותו: FBX כאשר `quad` מופעל, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DGLB |
+| `FBX` | המודל כפי ש-Tripo מחזיר אותו: FBX כאשר `quad` מופעל, אחרת GLB. יציאות GLB ו-FBX נושאות את אותו קובץ. | FILE3DFBX |
 
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoImageToModelNodeV2/he.md)
 

@@ -23,12 +23,12 @@ Not: `preset:*` grubundaki animasyonlar her iki rig modeliyle de çalışır. `p
 
 | Çıktı Adı | Açıklama | Veri Türü |
 |-------------|-------------|-----------|
-| `model_file` | Oluşturulan animasyonlu 3B model dosyası (yalnızca geriye dönük uyumluluk için). | STRING |
-| `retarget task_id` | Retarget işlemini izlemek için görev kimliği. | RETARGET_TASK_ID |
-| `GLB` | GLB biçimindeki animasyonlu 3B model. `out_format` glb olduğunda doldurulur. | FILE3DGLB |
-| `FBX` | FBX biçimindeki animasyonlu 3B model. `out_format` fbx olduğunda doldurulur. | FILE3DFBX |
+| `retarget_görev_id` | Oluşturulan animasyonlu 3B model dosyası (yalnızca geriye dönük uyumluluk için). | STRING |
+| `yeniden hedefleme task_id` | Retarget işlemini izlemek için görev kimliği. | RETARGET_TASK_ID |
+| `GLB` | `out_format` ile belirlenen biçimde animasyonlu 3B model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DGLB |
+| `FBX` | `out_format` ile belirlenen biçimde animasyonlu 3B model. GLB ve FBX çıkışları aynı dosyayı taşır. | FILE3DFBX |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoRetargetNode/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `4814858b940ece13f85010ff81fcdac0258fe8550aebd914be2613e8f40c0e5a`
+**Source fingerprint (SHA-256):** `a710628f6149b0e6a951381992825b2d85ffd95779d37817ad8b0d09e9504a6b`

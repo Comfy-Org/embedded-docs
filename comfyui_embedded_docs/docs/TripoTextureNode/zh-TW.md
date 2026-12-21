@@ -49,10 +49,10 @@ Tripo: Texture model (Legacy) 節點會透過 Tripo API 為現有的 Tripo 3D �
 
 | 輸出名稱 | 說明 | 資料類型 |
 |-------------|-------------|-----------|
-| `model_file` | 產生的模型檔案（僅為回溯相容性而保留）。 | STRING |
-| `model task_id` | 完成的紋理產生任務的任務 ID，可作為其他 Tripo 節點的輸入。 | MODEL_TASK_ID |
-| `GLB` | 以 GLB 格式產生的紋理模型。當來源為四邊形網格或 FBX 匯入時為空。 | FILE3DGLB |
-| `FBX` | 以 FBX 格式產生的紋理模型。Tripo 會為四邊形網格與 FBX 匯入傳回 FBX；其他情況為空。 | FILE3DFBX |
+| `模型檔案` | 產生的模型檔案（僅為回溯相容性而保留）。 | STRING |
+| `模型任務 ID` | 完成的紋理產生任務的任務 ID，可作為其他 Tripo 節點的輸入。 | MODEL_TASK_ID |
+| `GLB` | Tripo 傳回的模型：四邊形網格與 FBX 匯入為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DGLB |
+| `FBX` | Tripo 傳回的模型：四邊形網格與 FBX 匯入為 FBX，否則為 GLB。GLB 和 FBX 輸出帶有相同的檔案。 | FILE3DFBX |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNode/zh-TW.md)
 

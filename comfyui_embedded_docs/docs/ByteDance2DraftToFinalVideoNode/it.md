@@ -6,7 +6,7 @@ Questo nodo esegue il rendering del video finale di una bozza Seedance 2.5 a 108
 
 | Parametro | Descrizione | Tipo di dati | Obbligatorio | Intervallo |
 | --- | --- | --- | --- | --- |
-| `draft_task_id` | L'output `draft_task_id` di un nodo Seedance 2.5 eseguito con il modello Seedance 2.5 Draft, oppure un ID attività della bozza incollato. Quando riesegui il nodo produttore, imposta il controllo del seed su fisso; altrimenti l'esecuzione successiva genera una nuova bozza invece di riutilizzare quella che hai esaminato. | STRING | Sì | - |
+| `draft_task_id` | L'output `draft_task_id` di un nodo Seedance eseguito con il modello Seedance 2.5 Draft, oppure un ID attività della bozza incollato. Quando riesegui il nodo produttore, imposta il controllo del seed su fisso; altrimenti l'esecuzione successiva genera una nuova bozza invece di riutilizzare quella che hai esaminato. | STRING | Sì | - |
 | `filigrana` | Indica se aggiungere una filigrana al video. Il valore predefinito è False. Questa è un'impostazione avanzata. | BOOLEAN | No | True / False |
 | `risoluzione` | Risoluzione del video finale. Per il 4k, usa esattamente il valore minuscolo `"4k"`. Predefinito: `"1080p"`. | COMBO | No | `"1080p"`<br>`"4k"` |
 
@@ -21,4 +21,4 @@ Questo nodo esegue il rendering del video finale di una bozza Seedance 2.5 a 108
 > Questa documentazione è stata generata dall'IA. Se trovi errori o hai suggerimenti per migliorarla, sentiti libero di contribuire! [Modifica su GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2DraftToFinalVideoNode/it.md)
 
 ---
-**Source fingerprint (SHA-256):** `757f1330775554d654012daa83880c3a2fbcee5b0a9efe0a2d2650f940962be6`
+**Source fingerprint (SHA-256):** `f3e0831f434a186756cf6af18afa92a8b448e4c184fb2695ccce93c690e84abe`

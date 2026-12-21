@@ -16,7 +16,7 @@ Gera um modelo 3D low-poly com topologia limpa a partir de um prompt de texto us
 | --- | --- | --- | --- | --- |
 | `prompt` | Descrição textual do modelo 3D a ser gerado. Não pode ficar vazio, até 1024 caracteres (padrão: vazio). | STRING | Sim | Até 1024 caracteres |
 | `negative_prompt` | Descrição textual do que evitar no modelo gerado (padrão: vazio). | STRING | Não | Até 255 caracteres |
-| `quad` | Retorna uma malha com predominância de quads na saída FBX em vez de uma malha triangular na saída GLB (padrão: False). | BOOLEAN | Sim | True/False |
+| `quad` | Malha com predominância de quads, retornada em FBX. Desativado, retorna uma malha triangular em GLB (padrão: False) | BOOLEAN | Sim | True/False |
 | `face_limit` | Contagem alvo de faces. `-1` deixa a Tripo escolher. Com `model.quad` habilitado, o limite é de 48 a 25.000; caso contrário, de 48 a 50.000 (padrão: -1). | INT | Sim | -1, ou 48 a 50000 |
 | `textura` | Resolução da textura de cor base: standard é 2K, detailed é 4K e extreme é 8K. `"none"` retorna uma malha sem textura (padrão: `"standard"`). | COMBO | Sim | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | Adiciona mapas de metalicidade, rugosidade e normais à cor base. Ignorado quando `model.texture` é `"none"` (padrão: True). | BOOLEAN | Sim | True/False |
@@ -31,7 +31,7 @@ Gera um modelo 3D low-poly com topologia limpa a partir de um prompt de texto us
 
 - `model.prompt` é obrigatório; `model.negative_prompt` é opcional e limitado a 255 caracteres.
 - `model.face_limit` é um alvo, não um limite rígido, então o resultado pode conter mais faces do que o solicitado. `-1` deixa a escolha para a Tripo.
-- `model.quad` decide qual saída carrega a malha. Com ele habilitado, o modelo chega à saída FBX e a saída GLB permanece vazia; com ele desabilitado, o modelo chega à saída GLB e a saída FBX permanece vazia. O nó gera um erro se a saída vazia for a que você conectou.
+- `model.quad` define o formato de malha que o Tripo retorna: uma malha com predominância de quads em FBX quando habilitado, ou uma malha triangular em GLB caso contrário. As saídas `GLB` e `FBX` trazem o mesmo arquivo.
 - `model.texture`, `model.pbr`, `model.texture_seed` e `model.auto_size` só se aplicam a modelos com textura: com `"none"`, o nó não envia configurações de textura e retorna geometria sem textura.
 - `model.compress_geometry` não tem efeito sobre malhas de quads.
 
@@ -39,11 +39,11 @@ Gera um modelo 3D low-poly com topologia limpa a partir de um prompt de texto us
 
 | Nome da saída | Descrição | Tipo de dados |
 | --- | --- | --- |
-| `model task_id` | O ID de tarefa exclusivo para a solicitação de geração do modelo. | MODEL_TASK_ID |
-| `GLB` | O modelo 3D gerado no formato GLB. Vazio quando `model.quad` está habilitado. | FILE3DGLB |
-| `FBX` | O modelo 3D gerado no formato FBX. Só é preenchido quando `model.quad` está habilitado. | FILE3DFBX |
+| `ID da tarefa do modelo` | O ID de tarefa exclusivo para a solicitação de geração do modelo. | MODEL_TASK_ID |
+| `GLB` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesTextToModelNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `e55596c1a237cf6b92e3bdead4359f380c6cba60992dcc61b5ee4e6b1bdd843b`
+**Source fingerprint (SHA-256):** `c8307faf92c711e0dbd47b036ab3748948b40aa5a1b449c9a3b6b330c57fe3bb`

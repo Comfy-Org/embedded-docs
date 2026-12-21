@@ -18,7 +18,7 @@ Gera um modelo 3D low-poly com topologia limpa a partir de várias vistas do mes
 | `model.image_left` | Vista esquerda (90°), o lado esquerdo do próprio objeto. | IMAGE | Não | - |
 | `model.image_back` | Vista traseira (180°). | IMAGE | Não | - |
 | `model.image_right` | Vista direita (270°), o lado direito do próprio objeto. | IMAGE | Não | - |
-| `quad` | Retorna uma malha com predominância de quads na saída FBX em vez de uma malha triangular na saída GLB (padrão: False). | BOOLEAN | Sim | True/False |
+| `quad` | Malha com predominância de quads, retornada em FBX. Desativado, retorna uma malha triangular em GLB (padrão: False) | BOOLEAN | Sim | True/False |
 | `face_limit` | Contagem alvo de faces. `-1` permite que a Tripo escolha. Com `model.quad` habilitado, o limite é de 48 a 25.000; caso contrário, de 48 a 50.000 (padrão: -1). | INT | Sim | -1, ou 48 a 50000 |
 | `textura` | Resolução da textura de cor base: standard é 2K, detailed é 4K e extreme é 8K. `"none"` retorna uma malha sem textura (padrão: `"standard"`). | COMBO | Sim | `"standard"`<br>`"detailed"`<br>`"extreme"`<br>`"none"` |
 | `pbr` | Adiciona mapas de metalicidade, rugosidade e normal à cor base. Ignorado quando `model.texture` é `"none"` (padrão: True). | BOOLEAN | Sim | True/False |
@@ -35,7 +35,7 @@ Gera um modelo 3D low-poly com topologia limpa a partir de várias vistas do mes
 - `model.image` é obrigatório, e pelo menos uma das entradas `model.image_left`, `model.image_back` ou `model.image_right` também precisa estar conectada; o nó gera um erro se a vista frontal for a única imagem.
 - Apenas a primeira imagem de cada lote é usada.
 - `model.face_limit` é um alvo, e não um limite rígido, então o resultado pode conter mais faces do que o solicitado. `-1` deixa a escolha para a Tripo.
-- `model.quad` decide qual saída carrega a malha. Com ele habilitado, o modelo chega na saída FBX e a saída GLB permanece vazia; com ele desabilitado, o modelo chega em GLB e FBX permanece vazio. O nó gera um erro se a saída vazia for a que você conectou.
+- `model.quad` define o formato de malha que o Tripo retorna: uma malha com predominância de quads em FBX quando habilitado, ou uma malha triangular em GLB caso contrário. As saídas `GLB` e `FBX` trazem o mesmo arquivo.
 - `model.texture`, `model.pbr`, `model.texture_seed`, `model.auto_size`, `model.texture_alignment` e `model.orientation` se aplicam apenas a modelos com textura: com `"none"`, o nó não envia configurações de textura e retorna geometria sem textura.
 - `model.compress_geometry` não tem efeito sobre malhas de quads.
 
@@ -43,11 +43,11 @@ Gera um modelo 3D low-poly com topologia limpa a partir de várias vistas do mes
 
 | Nome da saída | Descrição | Tipo de dados |
 | --- | --- | --- |
-| `model task_id` | O ID de tarefa exclusivo para a solicitação de geração do modelo. | MODEL_TASK_ID |
-| `GLB` | O modelo 3D gerado no formato GLB. Vazio quando `model.quad` está habilitado. | FILE3DGLB |
-| `FBX` | O modelo 3D gerado no formato FBX. Só é preenchido quando `model.quad` está habilitado. | FILE3DFBX |
+| `ID da tarefa do modelo` | O ID de tarefa exclusivo para a solicitação de geração do modelo. | MODEL_TASK_ID |
+| `GLB` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DGLB |
+| `FBX` | O modelo como o Tripo retornou: FBX quando `quad` está habilitado, GLB caso contrário. As saídas GLB e FBX trazem o mesmo arquivo. | FILE3DFBX |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoPSeriesMultiviewToModelNode/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `cea0a65ca001bc8298af9fbe2a83f592abf497987e634b0126482f3d2a18571c`
+**Source fingerprint (SHA-256):** `d2697ac587e123e3b510ac6a34dd32b44239b7a5f2f5b0f7071a61975527bab8`

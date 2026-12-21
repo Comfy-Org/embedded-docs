@@ -13,7 +13,7 @@
 | `תמונה אחורית` | תמונה אופציונלית של הצד האחורי של האובייקט ליצירה מרובת-מבטים. חייבת להיות בגודל של לפחות 128x128 פיקסלים. | IMAGE | לא | - |
 | `מספר פאות` | מספר הפאות (faces) היעד עבור המודל התלת-ממדי שנוצר (ברירת מחדל: 500000). | INT | כן | 3000 - 1500000 |
 | `סוג יצירה` | סוג המודל התלת-ממדי שיש ליצור. בחירת אפשרות חושפת פרמטרים נוספים קשורים. | DYNAMICCOMBO | כן | `"Normal"`<br>`"LowPoly"`<br>`"Geometry"` |
-| `generate_type.pbr` | מפעיל יצירת חומרים בשיטת רינדור מבוסס פיזיקה (PBR). פרמטר זה מוצג רק כאשר `generate_type` מוגדר כ־"Normal" או "LowPoly" (ברירת מחדל: False). | BOOLEAN | לא | - |
+| `PBR` | מפעיל יצירת חומרים בשיטת רינדור מבוסס פיזיקה (PBR). פרמטר זה מוצג רק כאשר `generate_type` מוגדר כ־"Normal" או "LowPoly" (ברירת מחדל: False). | BOOLEAN | לא | - |
 | `generate_type.polygon_type` | סוג המצולע (polygon) שבו יש להשתמש עבור הרשת. פרמטר זה מוצג רק כאשר `generate_type` מוגדר כ־"LowPoly". | COMBO | לא | `"triangle"`<br>`"quadrilateral"` |
 | `seed` | ערך seed עבור תהליך היצירה. ה-seed קובע אם הצומת צריך לרוץ מחדש; התוצאות אינן דטרמיניסטיות ללא תלות ב-seed (ברירת מחדל: 0). | INT | כן | 0 - 2147483647 |
 
@@ -23,10 +23,10 @@
 
 | שם פלט | תיאור | סוג נתונים |
 |-------------|-------------|-----------|
-| `model_file` | פלט מדור קודם לצורך תאימות לאחור. | STRING |
+| `קובץ מודל` | פלט מדור קודם לצורך תאימות לאחור. | STRING |
 | `GLB` | המודל התלת-ממדי שנוצר בפורמט קובץ GLB (Binary GL Transmission Format). | FILE3DGLB |
-| `OBJ` | המודל התלת-ממדי שנוצר בפורמט קובץ OBJ (Wavefront). | FILE3DOBJ |
-| `texture_image` | תמונת הטקסטורה עבור המודל התלת-ממדי שנוצר. | IMAGE |
+| `OBJ` | המודל התלת-ממדי שנוצר בפורמט קובץ OBJ (Wavefront). כאשר ה-API אינו מחזיר קובץ OBJ, הפלט נושא את קובץ ה-GLB במקומו. | FILE3DOBJ |
+| `תמונת טקסטורה` | תמונת הטקסטורה עבור המודל התלת-ממדי שנוצר. | IMAGE |
 | `optional_metallic` | מפת מטאליות (metallic) עבור חומרי PBR. מחזיר תמונה שחורה אם אינה זמינה. | IMAGE |
 | `optional_normal` | מפת נורמל (normal) עבור חומרי PBR. מחזיר תמונה שחורה אם אינה זמינה. | IMAGE |
 | `optional_roughness` | מפת חספוס (roughness) עבור חומרי PBR. מחזיר תמונה שחורה אם אינה זמינה. | IMAGE |
@@ -34,4 +34,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TencentImageToModelNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `fe422cfa714dbff7cd5dabb286d93d59afe9a01daf711ca09ebcf47ef100a52e`
+**Source fingerprint (SHA-256):** `dcf627a30c7680f652e158b54d73bdcaff56321134940cc36630342f3d34d52a`

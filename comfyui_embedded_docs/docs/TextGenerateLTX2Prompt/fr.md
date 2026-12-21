@@ -17,7 +17,7 @@ Le nœud TextGenerateLTX2Prompt développe une courte invite utilisateur en une 
 | `mode_d'échantillonnage` | Contrôle si un échantillonnage aléatoire est utilisé pendant la génération de texte. Lorsqu’il est défini sur `"on"`, les paramètres d’échantillonnage ci-dessous deviennent disponibles ; avec `"off"`, le nœud génère du texte sans échantillonnage aléatoire. | DYNAMIC_COMBO | Oui | `"on"`<br>`"off"` |
 | `réflexion` | Lorsque cette option est activée, le modèle reçoit l'instruction de raisonner avant de répondre. Tout bloc de raisonnement est renvoyé sur la sortie `thinking` plutôt que dans `generated_text` (par défaut : False). | BOOLEAN | Non | True/False |
 | `utiliser le modèle par défaut` | Lorsque cette option est activée, le nœud utilise le gabarit de chat par défaut pour le formatage (par défaut : True). Paramètre avancé. | BOOLEAN | Non | True/False |
-| `mtp` | Décodage spéculatif avec la tête de prédiction multi-token du checkpoint. N’a aucun effet sans les poids MTP. `"auto"` adapte la profondeur du brouillon ; `"2"` à `"5"` la fixent. La sortie échantillonnée reste correctement distribuée mais diffère de la sortie non-MTP pour la même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"` |
+| `mtp` | Décodage spéculatif. `"auto"` utilise le MTP natif adaptatif lorsqu'il est disponible et adapte la profondeur et l'étendue du brouillon aux correspondances de tokens et au coût d'exécution observés, `"2"` à `"5"` fixent une profondeur de brouillon constante, et les modes `tree` fixent à la fois l'étendue et la profondeur. `"dflash8"` et `"dflash16"` fixent la largeur de vérification DFlash intégrée, et `"dflash auto"` bascule de manière adaptative entre elles. `"off"` utilise la génération ordinaire. Les modes MTP natifs n'ont aucun effet sur les checkpoints sans poids MTP. `"dflash8"`, `"dflash16"` et `"dflash auto"` ont besoin d'un checkpoint avec un brouillon DFlash et lèvent une erreur sans lui (un brouillon DFlash fonctionne même sans tête MTP native), et `"dflash16"` nécessite aussi un backend avec prise en charge de la vérification sur 16 lignes. La sortie échantillonnée diffère de la génération ordinaire pour la même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"dflash8"`<br>`"dflash16"`<br>`"dflash auto"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `invite système` | Remplace l'invite système LTX-2 intégrée. Si elle est laissée vide, le nœud utilise ses propres instructions : l'invite image-vers-vidéo lorsqu'une `image` est connectée, sinon l'invite texte-vers-vidéo. Connectez une entrée STRING au lieu de la saisir dans le nœud (par défaut : vide). | STRING | Non | - |
 
 ### Paramètres d’échantillonnage (lorsque `sampling_mode` est "on")
@@ -47,10 +47,10 @@ Le nœud TextGenerateLTX2Prompt développe une courte invite utilisateur en une 
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `generated_text` | L'invite de génération vidéo améliorée produite par le modèle de langage, tout bloc de raisonnement étant séparé dans la sortie `thinking`. Si le résultat est vide, l'invite utilisateur d'origine est renvoyée. | STRING |
-| `thinking` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement ; avec les modèles Gemma 4, un bloc de raisonnement n'est attendu que si `thinking` est activé. | STRING |
+| `texte_généré` | L'invite de génération vidéo améliorée produite par le modèle de langage, tout bloc de raisonnement étant séparé dans la sortie `thinking`. Si le résultat est vide, l'invite utilisateur d'origine est renvoyée. | STRING |
+| `réflexion` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement ; avec les modèles Gemma 4, un bloc de raisonnement n'est attendu que si `thinking` est activé. | STRING |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `a601a8bff65e8ee148d09f04ac0afc201dbc9ba5e09a65856400e9be37e085bb`
+**Source fingerprint (SHA-256):** `48b073d5733b437855b0cc0dfdc1f7e60391e33b39c35ff87904c2fc109d8035`

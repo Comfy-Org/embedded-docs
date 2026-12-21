@@ -49,10 +49,10 @@ Ces entrées sont disponibles lorsque `reference` est défini sur `"multiview"`.
 
 | Nom de sortie | Description | Type de données |
 |---------------|-------------|-----------------|
-| `model_file` | Le fichier de modèle généré (uniquement pour la compatibilité ascendante). | STRING |
-| `model task_id` | L’ID de la tâche de génération de texture terminée, utilisable comme entrée pour d’autres nœuds Tripo. | MODEL_TASK_ID |
-| `GLB` | Le modèle texturé généré au format GLB. Vide lorsque la source est un maillage quadrangulaire ou un import FBX. | FILE3DGLB |
-| `FBX` | Le modèle texturé généré au format FBX. Tripo renvoie du FBX pour les maillages quadrangulaires et les imports FBX ; vide sinon. | FILE3DFBX |
+| `fichier_modèle` | Le fichier de modèle généré (uniquement pour la compatibilité ascendante). | STRING |
+| `modèle task_id` | L’ID de la tâche de génération de texture terminée, utilisable comme entrée pour d’autres nœuds Tripo. | MODEL_TASK_ID |
+| `GLB` | Le modèle tel que Tripo le renvoie : FBX pour les maillages à quads et les imports FBX, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FILE3DGLB |
+| `FBX` | Le modèle tel que Tripo le renvoie : FBX pour les maillages à quads et les imports FBX, GLB sinon. Les sorties GLB et FBX contiennent le même fichier. | FILE3DFBX |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TripoTextureNode/fr.md)
 
