@@ -47,8 +47,8 @@ TextGenerateLTX2Prompt 节点可将简短的用户提示词扩展为详细的音
 
 | 输出名称 | 描述 | 数据类型 |
 | --- | --- | --- |
-| `generated_text` | 由语言模型生成的增强视频生成提示词，推理块会单独输出到 `thinking`。如果结果为空，则返回原始用户提示词。 | STRING |
-| `thinking` | 模型产生的推理块，已移除开头的 `<think>` 标签。模型未产生推理块时为空；对于 Gemma 4 模型，只有启用 `thinking` 时才会产生推理块。 | STRING |
+| `生成文本` | 由语言模型生成的增强视频生成提示词，推理块会单独输出到 `thinking`。如果结果为空，则返回原始用户提示词。 | STRING |
+| `思考` | 模型产生的推理块，已移除开头的 `<think>` 标签。模型未产生推理块时为空；对于 Gemma 4 模型，只有启用 `thinking` 时才会产生推理块。 | STRING |
 
 > 本文档由 AI 生成。如果您发现任何错误或有改进建议，欢迎贡献！ [在 GitHub 上编辑](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/zh.md)
 

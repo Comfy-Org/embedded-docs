@@ -21,7 +21,7 @@ Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du 
 | `utiliser le modèle par défaut` | Utilise le prompt système/gabarit intégré si le modèle en possède un. La valeur par défaut est True. Il s'agit d'un paramètre avancé. | BOOLEAN | Non | True ou False |
 | `mtp` | Décodage spéculatif. `"auto"` utilise le MTP natif adaptatif lorsqu'il est disponible et adapte la profondeur et l'étendue du brouillon aux correspondances de tokens et au coût d'exécution observés, `"2"` à `"5"` fixent une profondeur de brouillon constante, et les modes `tree` fixent à la fois l'étendue et la profondeur. `"dflash8"` et `"dflash16"` fixent la largeur de vérification DFlash intégrée, et `"dflash auto"` bascule de manière adaptative entre elles. `"off"` utilise la génération ordinaire. Les modes MTP natifs n'ont aucun effet sur les checkpoints sans poids MTP. `"dflash8"`, `"dflash16"` et `"dflash auto"` ont besoin d'un checkpoint avec un brouillon DFlash et lèvent une erreur sans lui (un brouillon DFlash fonctionne même sans tête MTP native), et `"dflash16"` nécessite aussi un backend avec prise en charge de la vérification sur 16 lignes. La sortie échantillonnée diffère de la génération ordinaire pour la même graine (par défaut : `"auto"`). | COMBO | Non | `"auto"`<br>`"off"`<br>`"dflash8"`<br>`"dflash16"`<br>`"dflash auto"`<br>`"2"`<br>`"3"`<br>`"4"`<br>`"5"`<br>`"tree2s1"`<br>`"tree2s2"`<br>`"tree3s1"`<br>`"tree4s1m8"` |
 | `invite système` | Remplace l'invite système dans le gabarit de chat du modèle. Ignoré lorsque le gabarit par défaut n'est pas utilisé. Connectez une entrée STRING au lieu de la saisir dans le nœud (par défaut : vide). | STRING | Non | N/A |
-| `model_state` | Poursuit la conversation conservée dans cet état de modèle et l’étend avec ce tour. Le prompt doit être un seul tour de texte. | MODEL_STATE | Non | N/A |
+| `état du modèle` | Poursuit la conversation conservée dans cet état de modèle et l’étend avec ce tour. Le prompt doit être un seul tour de texte. | MODEL_STATE | Non | N/A |
 
 ### Paramètres d'échantillonnage (lorsque `sampling_mode` est défini sur "on")
 
@@ -43,9 +43,9 @@ Le nœud TextGenerate utilise un modèle CLIP pour créer du texte à partir du 
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `generated_text` | Le texte généré par le modèle en fonction de l'invite d'entrée et éventuellement de l'image, de la vidéo ou de l'audio, tout bloc de raisonnement étant séparé dans la sortie `thinking`. | STRING |
-| `thinking` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement. | STRING |
-| `model_state` | Une copie de l’état d’entrée étendu par ce tour ; l’entrée reste inchangée. | MODEL_STATE |
+| `texte_généré` | Le texte généré par le modèle en fonction de l'invite d'entrée et éventuellement de l'image, de la vidéo ou de l'audio, tout bloc de raisonnement étant séparé dans la sortie `thinking`. | STRING |
+| `réflexion` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement. | STRING |
+| `état du modèle` | Une copie de l’état d’entrée étendu par ce tour ; l’entrée reste inchangée. | MODEL_STATE |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/fr.md)
 

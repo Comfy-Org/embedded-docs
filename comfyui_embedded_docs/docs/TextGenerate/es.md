@@ -43,8 +43,8 @@ El nodo TextGenerate usa un modelo CLIP para crear texto basado en el prompt del
 
 | Nombre de salida | Descripción | Tipo de datos |
 | --- | --- | --- |
-| `generated_text` | El texto generado por el modelo basado en el prompt de entrada y la imagen, video o audio opcionales, con cualquier bloque de razonamiento separado en la salida `thinking`. | STRING |
-| `thinking` | El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento. | STRING |
+| `texto_generado` | El texto generado por el modelo basado en el prompt de entrada y la imagen, video o audio opcionales, con cualquier bloque de razonamiento separado en la salida `thinking`. | STRING |
+| `razonamiento` | El bloque de razonamiento que produjo el modelo, sin la etiqueta de apertura `<think>`. Vacío si el modelo no produjo ningún bloque de razonamiento. | STRING |
 | `model_state` | Una copia del estado de entrada ampliada con este turno; la entrada queda como estaba. | MODEL_STATE |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/es.md)

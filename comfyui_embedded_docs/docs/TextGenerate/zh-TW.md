@@ -43,8 +43,8 @@ TextGenerate 節點使用 CLIP 模型根據使用者的提示詞產生文字。�
 
 | 輸出名稱 | 說明 | 資料類型 |
 | --- | --- | --- |
-| `generated_text` | 模型根據輸入提示詞及可選的圖像、影片或音訊所產生的文字，推理區塊會單獨輸出至 `thinking`。 | STRING |
-| `thinking` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。模型未產生推理區塊時為空。 | STRING |
+| `生成文字` | 模型根據輸入提示詞及可選的圖像、影片或音訊所產生的文字，推理區塊會單獨輸出至 `thinking`。 | STRING |
+| `思考` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。模型未產生推理區塊時為空。 | STRING |
 | `model_state` | 本輪擴充後的輸入狀態副本；輸入本身保持不變。 | MODEL_STATE |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/zh-TW.md)

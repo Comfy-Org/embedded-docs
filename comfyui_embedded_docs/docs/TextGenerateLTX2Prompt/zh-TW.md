@@ -47,8 +47,8 @@
 
 | 輸出名稱 | 說明 | 資料類型 |
 | --- | --- | --- |
-| `generated_text` | 由語言模型產生的增強影片生成提示，推理區塊會單獨輸出至 `thinking`。如果結果為空，則傳回原始使用者提示。 | STRING |
-| `thinking` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。模型未產生推理區塊時為空；對於 Gemma 4 模型，只有啟用 `thinking` 時才預期會有推理區塊。 | STRING |
+| `生成文字` | 由語言模型產生的增強影片生成提示，推理區塊會單獨輸出至 `thinking`。如果結果為空，則傳回原始使用者提示。 | STRING |
+| `思考` | 模型產生的推理區塊，已移除開頭的 `<think>` 標籤。模型未產生推理區塊時為空；對於 Gemma 4 模型，只有啟用 `thinking` 時才預期會有推理區塊。 | STRING |
 
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/zh-TW.md)
 

@@ -48,7 +48,7 @@ Der Node TextGenerateLTX2Prompt erweitert einen kurzen Benutzer-Prompt zu einer 
 | Ausgabename | Beschreibung | Datentyp |
 | --- | --- | --- |
 | `generated_text` | Der vom Sprachmodell erzeugte verbesserte Prompt zur Videogenerierung, wobei jeder Reasoning-Block in die Ausgabe `thinking` ausgelagert wird. Wenn das Ergebnis leer ist, wird der ursprüngliche Benutzer-Prompt zurückgegeben. | STRING |
-| `thinking` | Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat; bei Gemma-4-Modellen wird ein Reasoning-Block nur erwartet, wenn `thinking` aktiviert ist. | STRING |
+| `Denken` | Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat; bei Gemma-4-Modellen wird ein Reasoning-Block nur erwartet, wenn `thinking` aktiviert ist. | STRING |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/de.md)
 

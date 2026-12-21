@@ -43,8 +43,8 @@ TextGenerate düğümü, kullanıcının istemine dayalı metin oluşturmak içi
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `generated_text` | Model tarafından giriş istemine ve isteğe bağlı görsel, video veya sese dayalı olarak oluşturulan metin; akıl yürütme bloğu `thinking` çıktısına ayrılır. | STRING |
-| `thinking` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi çıkarılmıştır. Model akıl yürütme bloğu üretmediyse boştur. | STRING |
+| `oluşturulan_metin` | Model tarafından giriş istemine ve isteğe bağlı görsel, video veya sese dayalı olarak oluşturulan metin; akıl yürütme bloğu `thinking` çıktısına ayrılır. | STRING |
+| `düşünme` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi çıkarılmıştır. Model akıl yürütme bloğu üretmediyse boştur. | STRING |
 | `model_state` | Bu turla genişletilmiş giriş durumunun bir kopyası; giriş olduğu gibi kalır. | MODEL_STATE |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/tr.md)

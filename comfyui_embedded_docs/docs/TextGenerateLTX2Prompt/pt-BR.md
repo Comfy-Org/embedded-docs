@@ -47,8 +47,8 @@ O nó TextGenerateLTX2Prompt expande um prompt curto do usuário em uma descriç
 
 | Nome da Saída | Descrição | Tipo de Dados |
 | --- | --- | --- |
-| `generated_text` | O prompt de geração de vídeo aprimorado produzido pelo modelo de linguagem, com qualquer bloco de raciocínio separado na saída `thinking`. Se o resultado estiver vazio, o prompt original do usuário é retornado. | STRING |
-| `thinking` | O bloco de raciocínio produzido pelo modelo, sem a tag de abertura `<think>`. Vazio quando o modelo não produziu nenhum bloco de raciocínio; em modelos Gemma 4, um bloco de raciocínio só é esperado quando `thinking` está habilitado. | STRING |
+| `texto_gerado` | O prompt de geração de vídeo aprimorado produzido pelo modelo de linguagem, com qualquer bloco de raciocínio separado na saída `thinking`. Se o resultado estiver vazio, o prompt original do usuário é retornado. | STRING |
+| `raciocínio` | O bloco de raciocínio produzido pelo modelo, sem a tag de abertura `<think>`. Vazio quando o modelo não produziu nenhum bloco de raciocínio; em modelos Gemma 4, um bloco de raciocínio só é esperado quando `thinking` está habilitado. | STRING |
 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/pt-BR.md)
 

@@ -43,8 +43,8 @@ Der TextGenerate-Node verwendet ein CLIP-Modell, um Text basierend auf dem Promp
 
 | Ausgabename | Beschreibung | Datentyp |
 | --- | --- | --- |
-| `generated_text` | Der vom Modell generierte Text basierend auf dem Eingabe-Prompt und optionalem Bild, Video oder Audio, wobei jeder Reasoning-Block in die `thinking`-Ausgabe ausgelagert wird. | STRING |
-| `thinking` | Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat. | STRING |
+| `Generierter Text` | Der vom Modell generierte Text basierend auf dem Eingabe-Prompt und optionalem Bild, Video oder Audio, wobei jeder Reasoning-Block in die `thinking`-Ausgabe ausgelagert wird. | STRING |
+| `Denken` | Der vom Modell erzeugte Reasoning-Block, wobei das öffnende `<think>`-Tag entfernt wurde. Leer, wenn das Modell keinen Reasoning-Block erzeugt hat. | STRING |
 | `model_state` | Eine Kopie des um diesen Zug erweiterten Eingabezustands; die Eingabe bleibt unverändert. | MODEL_STATE |
 
 > Diese Dokumentation wurde von KI generiert. Wenn Sie Fehler finden oder Verbesserungsvorschläge haben, tragen Sie gerne dazu bei! [Auf GitHub bearbeiten](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerate/de.md)

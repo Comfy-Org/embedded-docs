@@ -47,8 +47,8 @@ TextGenerateLTX2Prompt düğümü, kısa bir kullanıcı istemini LTX-2 serisi v
 
 | Çıktı Adı | Açıklama | Veri Türü |
 | --- | --- | --- |
-| `generated_text` | Dil modeli tarafından üretilen geliştirilmiş video üretim istemi; akıl yürütme bloğu `thinking` çıktısına ayrılır. Sonuç boşsa, özgün kullanıcı istemi döndürülür. | STRING |
-| `thinking` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi çıkarılmıştır. Model akıl yürütme bloğu üretmediyse boştur; Gemma 4 modellerinde akıl yürütme bloğu yalnızca `thinking` etkinleştirildiğinde beklenir. | STRING |
+| `üretilen_metin` | Dil modeli tarafından üretilen geliştirilmiş video üretim istemi; akıl yürütme bloğu `thinking` çıktısına ayrılır. Sonuç boşsa, özgün kullanıcı istemi döndürülür. | STRING |
+| `düşünme` | Modelin ürettiği akıl yürütme bloğu; açılış `<think>` etiketi çıkarılmıştır. Model akıl yürütme bloğu üretmediyse boştur; Gemma 4 modellerinde akıl yürütme bloğu yalnızca `thinking` etkinleştirildiğinde beklenir. | STRING |
 
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/tr.md)
 

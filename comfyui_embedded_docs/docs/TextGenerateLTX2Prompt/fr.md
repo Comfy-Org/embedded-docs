@@ -47,8 +47,8 @@ Le nœud TextGenerateLTX2Prompt développe une courte invite utilisateur en une 
 
 | Nom de sortie | Description | Type de données |
 | --- | --- | --- |
-| `generated_text` | L'invite de génération vidéo améliorée produite par le modèle de langage, tout bloc de raisonnement étant séparé dans la sortie `thinking`. Si le résultat est vide, l'invite utilisateur d'origine est renvoyée. | STRING |
-| `thinking` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement ; avec les modèles Gemma 4, un bloc de raisonnement n'est attendu que si `thinking` est activé. | STRING |
+| `texte_généré` | L'invite de génération vidéo améliorée produite par le modèle de langage, tout bloc de raisonnement étant séparé dans la sortie `thinking`. Si le résultat est vide, l'invite utilisateur d'origine est renvoyée. | STRING |
+| `réflexion` | Le bloc de raisonnement produit par le modèle, sans la balise d'ouverture `<think>`. Vide si le modèle n'a produit aucun bloc de raisonnement ; avec les modèles Gemma 4, un bloc de raisonnement n'est attendu que si `thinking` est activé. | STRING |
 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/fr.md)
 

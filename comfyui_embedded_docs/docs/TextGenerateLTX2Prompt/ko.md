@@ -47,8 +47,8 @@ TextGenerateLTX2Prompt 노드는 짧은 사용자 프롬프트를 LTX-2 시리�
 
 | 출력 이름 | 설명 | 데이터 타입 |
 | --- | --- | --- |
-| `generated_text` | 언어 모델이 생성한 향상된 비디오 생성 프롬프트이며, 추론 블록은 `thinking` 출력으로 분리됩니다. 결과가 비어 있으면 원래 사용자 프롬프트가 반환됩니다. | STRING |
-| `thinking` | 모델이 생성한 추론 블록이며, 여는 `<think>` 태그가 제거됩니다. 모델이 추론 블록을 생성하지 않으면 비어 있습니다. Gemma 4 모델에서는 `thinking`이 활성화된 경우에만 추론 블록이 생성됩니다. | STRING |
+| `생성된 텍스트` | 언어 모델이 생성한 향상된 비디오 생성 프롬프트이며, 추론 블록은 `thinking` 출력으로 분리됩니다. 결과가 비어 있으면 원래 사용자 프롬프트가 반환됩니다. | STRING |
+| `사고 과정` | 모델이 생성한 추론 블록이며, 여는 `<think>` 태그가 제거됩니다. 모델이 추론 블록을 생성하지 않으면 비어 있습니다. Gemma 4 모델에서는 `thinking`이 활성화된 경우에만 추론 블록이 생성됩니다. | STRING |
 
 > 이 문서는 AI에 의해 생성되었습니다. 오류를 발견하거나 개선 제안이 있으시면 기여해 주세요! [GitHub에서 편집](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateLTX2Prompt/ko.md)
 
