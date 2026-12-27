@@ -17,7 +17,7 @@
 | `megapixels` | إجمالي عدد الميغابكسل الهدف. مطلوب عندما يكون `نوع تغيير الحجم` هو `SCALE_TOTAL_PIXELS` (افتراضي: 1.0). | FLOAT | لا | 0.01 إلى 16.0 |
 | `match` | صورة أو قناع سيتم تغيير حجم المدخل لمطابقة أبعاده. مطلوب عندما يكون `نوع تغيير الحجم` هو `MATCH_SIZE`. | IMAGE أو MASK | لا | لا ينطبق |
 | `multiple` | الرقم الذي يُجعل العرض والارتفاع قابلين للقسمة عليه؛ مفيد لمحاذاة latent (مثل 8 أو 64). مطلوب عندما يكون `نوع تغيير الحجم` هو `SCALE_TO_MULTIPLE` أو `STRETCH_TO_MULTIPLE` (افتراضي: 8). يقوم `SCALE_TO_MULTIPLE` بتغيير الحجم إلى الحجم المقرّب للأسفل إلى أقرب مضاعف، والذي لا يكون أكبر من المدخل أبدًا، ثم يقتص من المركز إلى ذلك الحجم؛ ويعيد المدخل دون تغيير عندما يكون أحد الأبعاد أصغر من `multiple`. يقوم `STRETCH_TO_MULTIPLE` بتغيير حجم كل بُعد للأسفل إلى أقرب مضاعف دون اقتصاص، ولكن ليس أقل من `multiple`. تُرفع أي أبعاد أقل من `multiple` إلى `multiple`. | INT | لا | 1 إلى 16384 |
-| `طريقة التحجيم` | خوارزمية الاستيفاء المستخدمة في التحجيم (افتراضي: "area"). | COMBO | نعم | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
+| `طريقة التحجيم` | خوارزمية الاستيفاء المستخدمة في التحجيم (افتراضي: "area"). | COMBO | نعم | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"`<br>`"ravu"` |
 
 **ملاحظة:** يكون المعامل `crop` متاحًا وذا صلة فقط عندما يكون `نوع تغيير الحجم` مضبوطًا على `SCALE_DIMENSIONS` أو `MATCH_SIZE`. عند استخدام `SCALE_WIDTH` أو `SCALE_HEIGHT`، يتم تحجيم البُعد الآخر تلقائيًا للحفاظ على نسبة العرض إلى الارتفاع الأصلية.
 
@@ -30,4 +30,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeImageMaskNode/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `0f6b000be5f521addefd0eb2b0bbb2852c3b11627ebd8a8279ebc3d31b2017c8`
+**Source fingerprint (SHA-256):** `6155e5d5d98a2c7b14099bb42f4234f8da1a0fe714a10c16096546fbf6ad0a8c`

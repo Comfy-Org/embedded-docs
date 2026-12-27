@@ -7,7 +7,7 @@ ImageScaleToMaxDimension düğümü, görüntüleri orijinal en-boy oranını ko
 | Parametre | Açıklama | Veri Türü | Gerekli | Aralık |
 | --- | --- | --- | --- | --- |
 | `görüntü` | Ölçeklenecek giriş görüntüsü | IMAGE | Evet | - |
-| `ölçeklendirme yöntemi` | Görüntüyü ölçeklemek için kullanılan enterpolasyon yöntemi (varsayılan: "area") | STRING | Evet | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic" |
+| `ölçeklendirme yöntemi` | Görüntüyü ölçeklemek için kullanılan enterpolasyon yöntemi (varsayılan: "area") | STRING | Evet | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic"<br>"ravu" |
 | `en büyük boyut` | Ölçeklenen görüntü için maksimum boyut (varsayılan: 512) | INT | Evet | 0 ile 16384 |
 
 ## Çıkışlar
@@ -19,4 +19,4 @@ ImageScaleToMaxDimension düğümü, görüntüleri orijinal en-boy oranını ko
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageScaleToMaxDimension/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`

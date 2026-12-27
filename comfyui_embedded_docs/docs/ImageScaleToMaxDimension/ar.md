@@ -7,7 +7,7 @@
 | المعامل | الوصف | نوع البيانات | إلزامي | النطاق |
 | --- | --- | --- | --- | --- |
 | `صورة` | الصورة المدخلة المراد تغيير حجمها | IMAGE | نعم | - |
-| `طريقة_التكبير` | طريقة الاستيفاء المستخدمة لقياس الصورة (الافتراضي: "area") | STRING | نعم | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic" |
+| `طريقة_التكبير` | طريقة الاستيفاء المستخدمة لقياس الصورة (الافتراضي: "area") | STRING | نعم | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic"<br>"ravu" |
 | `أكبر_حجم` | البُعد الأقصى للصورة بعد القياس (الافتراضي: 512) | INT | نعم | 0 إلى 16384 |
 
 ## المخرجات
@@ -19,4 +19,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageScaleToMaxDimension/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`

@@ -10,7 +10,7 @@ O nó ResizeAndPadImage redimensiona uma imagem para caber dentro de dimensões 
 | `largura_alvo` | A largura desejada da imagem de saída (padrão: 512) | INT | Sim | 1 a MAX_RESOLUTION |
 | `altura_alvo` | A altura desejada da imagem de saída (padrão: 512) | INT | Sim | 1 a MAX_RESOLUTION |
 | `cor_do_preenchimento` | A cor a ser usada para as áreas de preenchimento ao redor da imagem redimensionada (padrão: "white") | COMBO | Sim | "white"<br>"black" |
-| `interpolação` | O método de interpolação usado para redimensionar a imagem (padrão: "area") | COMBO | Sim | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos" |
+| `interpolação` | O método de interpolação usado para redimensionar a imagem (padrão: "area") | COMBO | Sim | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos"<br>"ravu" |
 
 ## Saídas
 
@@ -21,4 +21,4 @@ O nó ResizeAndPadImage redimensiona uma imagem para caber dentro de dimensões 
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeAndPadImage/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`

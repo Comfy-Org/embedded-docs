@@ -7,7 +7,7 @@ Le nœud ImageScaleToMaxDimension redimensionne les images pour qu'elles s'adapt
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
 | `image` | L'image d'entrée à redimensionner | IMAGE | Oui | - |
-| `méthode_d'agrandissement` | La méthode d'interpolation utilisée pour redimensionner l'image (par défaut : "area") | STRING | Oui | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic" |
+| `méthode_d'agrandissement` | La méthode d'interpolation utilisée pour redimensionner l'image (par défaut : "area") | STRING | Oui | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic"<br>"ravu" |
 | `taille_maximale` | La dimension maximale pour l'image redimensionnée (par défaut : 512) | INT | Oui | 0 à 16384 |
 
 ## Sorties
@@ -19,4 +19,4 @@ Le nœud ImageScaleToMaxDimension redimensionne les images pour qu'elles s'adapt
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageScaleToMaxDimension/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`

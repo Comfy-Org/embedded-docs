@@ -7,7 +7,7 @@
 | پارامتر | توضیحات | نوع داده | الزامی | محدوده |
 | --- | --- | --- | --- | --- |
 | `تصویر` | تصویر ورودی که باید مقیاس شود | IMAGE | بله | - |
-| `روش بزرگ‌نمایی` | روش درون‌یابی مورد استفاده برای مقیاس‌بندی تصویر (پیش‌فرض: "area") | STRING | بله | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic" |
+| `روش بزرگ‌نمایی` | روش درون‌یابی مورد استفاده برای مقیاس‌بندی تصویر (پیش‌فرض: "area") | STRING | بله | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic"<br>"ravu" |
 | `بیشترین اندازه` | حداکثر ابعاد برای تصویر مقیاس‌شده (پیش‌فرض: 512) | INT | بله | 0 تا 16384 |
 
 ## خروجی‌ها
@@ -19,4 +19,4 @@
 > این مستند با هوش مصنوعی تهیه شده است. اگر خطایی دیدید یا پیشنهادی برای بهبود دارید، خوشحال می‌شویم مشارکت کنید! [ویرایش در GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageScaleToMaxDimension/fa.md)
 
 ---
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`

@@ -10,7 +10,7 @@
 | `target_width` | הרוחב הרצוי של תמונת הפלט (ברירת מחדל: 512) | INT | כן | 1 עד MAX_RESOLUTION |
 | `target_height` | הגובה הרצוי של תמונת הפלט (ברירת מחדל: 512) | INT | כן | 1 עד MAX_RESOLUTION |
 | `padding_color` | הצבע שישמש לאזורי הריפוד סביב התמונה ששונתה בגודלה (ברירת מחדל: "white") | COMBO | כן | "white"<br>"black" |
-| `interpolation` | שיטת האינטרפולציה שבה משתמשים לשינוי גודל התמונה (ברירת מחדל: "area") | COMBO | כן | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos" |
+| `interpolation` | שיטת האינטרפולציה שבה משתמשים לשינוי גודל התמונה (ברירת מחדל: "area") | COMBO | כן | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos"<br>"ravu" |
 
 ## פלטים
 
@@ -21,4 +21,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeAndPadImage/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `cc516caee9f466d557e1c8e3c7fcef25acc1e33d181bc4b100302dc93530cb95`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`

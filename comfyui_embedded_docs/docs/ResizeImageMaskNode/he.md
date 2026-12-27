@@ -17,7 +17,7 @@
 | `megapixels` | המספר הכולל הרצוי של מגה-פיקסלים. נדרש כאשר `resize_type` הוא `SCALE_TOTAL_PIXELS` (ברירת מחדל: 1.0). | FLOAT | לא | 0.01 עד 16.0 |
 | `match` | תמונה או מסכה שאליהן יותאם גודל הקלט. נדרש כאשר `resize_type` הוא `MATCH_SIZE`. | IMAGE או MASK | לא | לא רלוונטי |
 | `multiple` | המספר שאליו הרוחב והגובה יותאמו כך שיתחלקו בו; שימושי ליישור ל-latent (למשל 8 או 64). נדרש כאשר `resize_type` הוא `SCALE_TO_MULTIPLE` או `STRETCH_TO_MULTIPLE` (ברירת מחדל: 8). `SCALE_TO_MULTIPLE` משנה את הגודל לגודל המעוגל כלפי מטה לכפולה הקרובה, שלעולם אינו גדול מהקלט, ומבצע חיתוך מרכזי בהתאם; הוא מחזיר את הקלט ללא שינוי כאשר ממד כלשהו קטן מ-`multiple`. `STRETCH_TO_MULTIPLE` משנה את הגודל של כל ממד כלפי מטה לכפולה הקרובה ללא חיתוך, אך לעולם לא מתחת ל-`multiple`. מידה קטנה מ-`multiple` מוגדלת ל-`multiple`. | INT | לא | 1 עד 16384 |
-| `scale_method` | אלגוריתם האינטרפולציה המשמש לשינוי קנה המידה (ברירת מחדל: "area"). | COMBO | כן | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
+| `scale_method` | אלגוריתם האינטרפולציה המשמש לשינוי קנה המידה (ברירת מחדל: "area"). | COMBO | כן | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"`<br>`"ravu"` |
 
 **הערה:** הפרמטר `crop` זמין ורלוונטי רק כאשר `resize_type` מוגדר ל-`SCALE_DIMENSIONS` או `MATCH_SIZE`. כאשר משתמשים ב-`SCALE_WIDTH` או `SCALE_HEIGHT`, הממד האחר משתנה אוטומטית כדי לשמור על יחס הגובה-רוחב המקורי.
 
@@ -30,4 +30,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeImageMaskNode/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `0f6b000be5f521addefd0eb2b0bbb2852c3b11627ebd8a8279ebc3d31b2017c8`
+**Source fingerprint (SHA-256):** `6155e5d5d98a2c7b14099bb42f4234f8da1a0fe714a10c16096546fbf6ad0a8c`

@@ -9,7 +9,7 @@ ImageScaleToMaxDimension 節點會將圖片調整大小，以符合指定的最�
 | 參數 | 說明 | 資料類型 | 必要 | 範圍 |
 | --- | --- | --- | --- | --- |
 | `影像` | 要進行縮放的輸入圖片 | IMAGE | 是 | - |
-| `放大方法` | 用於縮放圖片的插值方法（預設值："area"） | STRING | 是 | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic" |
+| `放大方法` | 用於縮放圖片的插值方法（預設值："area"） | STRING | 是 | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic"<br>"ravu" |
 | `最大尺寸` | 縮放後圖片的最大尺寸（預設值：512） | INT | 是 | 0 至 16384 |
 
 ## 輸出
@@ -21,4 +21,4 @@ ImageScaleToMaxDimension 節點會將圖片調整大小，以符合指定的最�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageScaleToMaxDimension/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `be113c1a98ab9d884b2c728b790c41fb236857d59af567e43e2be0ef0362cc5e`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`
