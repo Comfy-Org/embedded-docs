@@ -8,7 +8,7 @@ ByteDance Seedance 2.5 Reference to Video generates, edits, or extends videos us
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Model selector. Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 720p and 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a fast 480p preview whose `draft_task_id` output renders the 1080p or 4k final in the ByteDance Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation. Selecting a model changes the input widgets shown below. | DYNAMIC_COMBO | Yes | "Seedance 2.6"<br>"Seedance 2.6 Flash"<br>"Seedance 2.5"<br>"Seedance 2.5 Draft"<br>"Seedance 2.5 Flash"<br>"Seedance 2.0"<br>"Seedance 2.0 Fast"<br>"Seedance 2.0 Mini" |
+| `model` | Model selector. Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 480p to 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a fast 480p preview whose `draft_task_id` output renders the 1080p or 4k final in the ByteDance Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation. Selecting a model changes the input widgets shown below. | DYNAMIC_COMBO | Yes | "Seedance 2.6"<br>"Seedance 2.6 Flash"<br>"Seedance 2.5"<br>"Seedance 2.5 Draft"<br>"Seedance 2.5 Flash"<br>"Seedance 2.0"<br>"Seedance 2.0 Fast"<br>"Seedance 2.0 Mini" |
 | `seed` | Seed controls whether the node should re-run; results are non-deterministic regardless of seed. Default: 0. | INT | Yes | 0 to 2147483647 |
 | `watermark` | Whether to add a watermark to the video. Default: False. Advanced setting. | BOOLEAN | Yes | true<br>false |
 
@@ -33,7 +33,7 @@ These inputs appear when `model` is set to "Seedance 2.6 Flash".
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `prompt` | Text prompt for video generation. Put spoken lines in double quotes to steer the generated dialogue. Default: empty string. | STRING | Yes | Multiline text |
-| `resolution` | Resolution of the output video. (default: `"720p"`) | COMBO | Yes | "720p"<br>"1080p" |
+| `resolution` | Resolution of the output video. (default: `"720p"`) | COMBO | Yes | "480p"<br>"720p"<br>"1080p" |
 | `ratio` | Aspect ratio of the output video. Default: 16:9. | COMBO | Yes | "16:9"<br>"4:3"<br>"1:1"<br>"3:4"<br>"9:16"<br>"21:9"<br>"adaptive" |
 | `duration` | Duration of the output video in seconds (4-30). Default: 5. | INT | Yes | 4 to 30 |
 | `generate_audio` | Enable audio generation for the output video. Default: True. | BOOLEAN | Yes | true<br>false |
@@ -121,4 +121,4 @@ These growable reference slots are available for all models. The maximum number 
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2ReferenceNodeV2/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `e87f82060e3aa58ae70c06b4bc07cbecc0a7485e43699d9d7dc2e38997c7061f`
+**Source fingerprint (SHA-256):** `f228467b570181aafe0451bbccc5fe7da9c0c9c87898e72c0f12b350bb2ab326`

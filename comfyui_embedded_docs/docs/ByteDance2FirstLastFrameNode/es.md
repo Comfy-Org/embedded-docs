@@ -1,14 +1,14 @@
 # ByteDance Seedance 2.6 de primer y último fotograma a vídeo
 
-Este nodo genera un video a partir de una imagen de primer fotograma obligatoria y una imagen de último fotograma opcional, utilizando modelos ByteDance Seedance. El video se describe con un prompt de texto; el primer fotograma guía el inicio del video y el último fotograma guía el final. Es compatible con Seedance 2.6, Seedance 2.5 y la familia Seedance 2.0 (Seedance 2.0, Seedance 2.0 Fast y Seedance 2.0 Mini). Seleccionar el modelo `Seedance 2.5 Draft` renderiza en su lugar una vista previa rápida de 480p; conecte el `draft_task_id` resultante al nodo ByteDance Seedance 2.5 Draft to Final Video para renderizar el video final en 1080p o 4k.
+Este nodo genera un video a partir de una imagen de primer fotograma obligatoria y una imagen de último fotograma opcional usando los modelos ByteDance Seedance. Describes el video con un prompt de texto; el primer fotograma guía el inicio del video y el último fotograma guía el final. Es compatible con Seedance 2.6, Seedance 2.5 y la familia Seedance 2.0 (Seedance 2.0, Seedance 2.0 Fast y Seedance 2.0 Mini). Al seleccionar el modelo `Seedance 2.5 Draft` se renderiza en su lugar una vista previa rápida de 480p; conecta el `draft_task_id` resultante al nodo ByteDance Seedance 2.5 Draft to Final Video para renderizar el final en 1080p o 4k.
 
 ## Entradas
 
 ### Entradas comunes
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
-| `modelo` | Seedance 2.6 para el modelo más reciente, videos de 720p a 4k de hasta 30 segundos; Seedance 2.6 Flash para videos de 720p y 1080p de menor costo de hasta 30 segundos; Seedance 2.5 para videos de 480p a 4k de hasta 30 segundos; Seedance 2.5 Draft para una vista previa rápida de 480p cuya salida `draft_task_id` renderiza el resultado final de 1080p o 4k en el nodo ByteDance Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash para videos de 480p y 720p de hasta 30 segundos; Seedance 2.0 para máxima calidad y 4k; Fast para optimización de velocidad; Mini para la generación más rápida y de menor costo. Al seleccionar un modelo se muestran a continuación las entradas específicas del modelo. | DYNAMIC_COMBO | Sí | `"Seedance 2.6"`<br>`"Seedance 2.6 Flash"`<br>`"Seedance 2.5"`<br>`"Seedance 2.5 Draft"`<br>`"Seedance 2.5 Flash"`<br>`"Seedance 2.0"`<br>`"Seedance 2.0 Fast"`<br>`"Seedance 2.0 Mini"` |
+|-----------|-------------|-----------|----------|-------|
+| `modelo` | Seedance 2.6 para el modelo más reciente, videos de 720p a 4k de hasta 30 segundos; Seedance 2.6 Flash para videos de 480p a 1080p de menor coste y hasta 30 segundos; Seedance 2.5 para videos de 480p a 4k de hasta 30 segundos; Seedance 2.5 Draft para una vista previa rápida de 480p cuya salida `draft_task_id` renderiza el final en 1080p o 4k en el nodo ByteDance Seedance 2.5 Draft to Final Video; Seedance 2.5 Flash para videos de 480p y 720p de hasta 30 segundos; Seedance 2.0 para máxima calidad y 4k; Fast para optimización de velocidad; Mini para la generación más rápida y de menor coste. Al seleccionar un modelo se muestran a continuación entradas específicas del modelo. | DYNAMIC_COMBO | Sí | `"Seedance 2.6"`<br>`"Seedance 2.6 Flash"`<br>`"Seedance 2.5"`<br>`"Seedance 2.5 Draft"`<br>`"Seedance 2.5 Flash"`<br>`"Seedance 2.0"`<br>`"Seedance 2.0 Fast"`<br>`"Seedance 2.0 Mini"` |
 | `primer_fotograma` | Imagen del primer fotograma para el video. | IMAGE | No | - |
 | `último_fotograma` | Imagen del último fotograma para el video. | IMAGE | No | - |
 | `first_frame_asset_id` | asset_id de Seedance que se usará como primer fotograma. Es mutuamente excluyente con la entrada de imagen `first_frame`. El valor predeterminado es una cadena vacía. | STRING | No | - |
@@ -21,9 +21,9 @@ Este nodo genera un video a partir de una imagen de primer fotograma obligatoria
 Estas entradas aparecen cuando se selecciona `Seedance 2.6`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
-| `prompt` | Prompt de texto para la generación de video. Incluya las líneas habladas entre comillas dobles para orientar el diálogo generado. | STRING | Sí | - |
-| `resolution` | Resolución del video de salida. Use el valor exacto en minúsculas `"4k"` para renderizar en 4k. El valor predeterminado es 720p. | COMBO | Sí | `"720p"`<br>`"1080p"`<br>`"4k"` |
+|-----------|-------------|-----------|----------|-------|
+| `prompt` | Prompt de texto para la generación de video. Coloca las líneas habladas entre comillas dobles para dirigir el diálogo generado. | STRING | Sí | - |
+| `resolution` | Resolución del video de salida. Usa el valor exacto en minúsculas `"4k"` para renderizar en 4k. El valor predeterminado es 720p. | COMBO | Sí | `"720p"`<br>`"1080p"`<br>`"4k"` |
 | `duration` | Duración del video de salida en segundos (4-30). El valor predeterminado es 5. | INT | Sí | 4 a 30 |
 | `generate_audio` | Habilita la generación de audio para el video de salida. El valor predeterminado es True. | BOOLEAN | Sí | False<br>True |
 | `output_format` | Formato de contenedor del video de salida. El valor predeterminado es mp4. | COMBO | Sí | `"mp4"` |
@@ -33,9 +33,9 @@ Estas entradas aparecen cuando se selecciona `Seedance 2.6`.
 Estas entradas aparecen cuando se selecciona `Seedance 2.6 Flash`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
-| `prompt` | Prompt de texto para la generación de video. Incluya las líneas habladas entre comillas dobles para orientar el diálogo generado. | STRING | Sí | - |
-| `resolution` | Resolución del video de salida. (predeterminado: `"720p"`) | COMBO | Sí | `"720p"`<br>`"1080p"` |
+|-----------|-------------|-----------|----------|-------|
+| `prompt` | Prompt de texto para la generación de video. Coloca las líneas habladas entre comillas dobles para dirigir el diálogo generado. | STRING | Sí | - |
+| `resolution` | Resolución del video de salida. (predeterminado: `"720p"`) | COMBO | Sí | `"480p"`<br>`"720p"`<br>`"1080p"` |
 | `duration` | Duración del video de salida en segundos (4-30). El valor predeterminado es 5. | INT | Sí | 4 a 30 |
 | `generate_audio` | Habilita la generación de audio para el video de salida. El valor predeterminado es True. | BOOLEAN | Sí | False<br>True |
 | `output_format` | Formato de contenedor del video de salida. El valor predeterminado es mp4. | COMBO | Sí | `"mp4"` |
@@ -45,24 +45,24 @@ Estas entradas aparecen cuando se selecciona `Seedance 2.6 Flash`.
 Estas entradas aparecen cuando se selecciona `Seedance 2.5`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
-| `prompt` | Prompt de texto para la generación de video. Incluya las líneas habladas entre comillas dobles para orientar el diálogo generado. | STRING | Sí | - |
-| `resolution` | Resolución del video de salida. El valor predeterminado es 720p. Use el valor exacto en minúsculas `"4k"` para renderizar en 4k. El modelo Seedance 2.5 Draft solo renderiza 480p; para obtener 4k, renderice el resultado final del borrador con el nodo ByteDance Seedance 2.5 Draft to Final Video y establezca la `resolution` de ese nodo en `"4k"` (su valor predeterminado es `"1080p"`). Si vuelve a ejecutar el borrador, establezca primero su control de semilla en fijo (o pegue el `draft_task_id` del borrador que revisó en ese nodo); de lo contrario, la nueva ejecución crea un borrador nuevo y el resultado final no coincidirá con el que revisó. | COMBO | Sí | `"480p"`<br>`"720p"`<br>`"1080p"`<br>`"4k"` |
+|-----------|-------------|-----------|----------|-------|
+| `prompt` | Prompt de texto para la generación de video. Coloca las líneas habladas entre comillas dobles para dirigir el diálogo generado. | STRING | Sí | - |
+| `resolution` | Resolución del video de salida. El valor predeterminado es 720p. Usa el valor exacto en minúsculas `"4k"` para renderizar en 4k. El modelo Seedance 2.5 Draft solo renderiza en 480p; para obtener 4k, renderiza el final del borrador con el nodo ByteDance Seedance 2.5 Draft to Final Video y establece el `resolution` de ese nodo en `"4k"` (su valor predeterminado es `"1080p"`). Si vuelves a ejecutar el Draft, establece primero su control de semilla en fijo (o pega el `draft_task_id` del borrador que revisaste en ese nodo); de lo contrario, la nueva ejecución crea un nuevo borrador y el final no coincidirá con el que revisaste. | COMBO | Sí | `"480p"`<br>`"720p"`<br>`"1080p"`<br>`"4k"` |
 | `duration` | Duración del video de salida en segundos (4-30). El valor predeterminado es 5. | INT | Sí | 4 a 30 |
 | `generate_audio` | Habilita la generación de audio para el video de salida. El valor predeterminado es True. | BOOLEAN | Sí | False<br>True |
 | `output_format` | Formato de contenedor del video de salida. El valor predeterminado es mp4. | COMBO | Sí | `"mp4"` |
 
 ### Entradas de Seedance 2.5 Draft
 
-Estas entradas aparecen cuando se selecciona `Seedance 2.5 Draft`. El conjunto de parámetros coincide con el de Seedance 2.5 anterior, excepto que `resolution` solo ofrece `"480p"` (predeterminado `"480p"`).
+Estas entradas aparecen cuando se selecciona `Seedance 2.5 Draft`. El conjunto de parámetros coincide con el de Seedance 2.5 anterior, salvo que `resolution` solo ofrece `"480p"` (predeterminado `"480p"`).
 
 ### Entradas de Seedance 2.5 Flash
 
 Estas entradas aparecen cuando se selecciona `Seedance 2.5 Flash`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
-| `prompt` | Prompt de texto para la generación de video. Incluya las líneas habladas entre comillas dobles para orientar el diálogo generado. | STRING | Sí | - |
+|-----------|-------------|-----------|----------|-------|
+| `prompt` | Prompt de texto para la generación de video. Coloca las líneas habladas entre comillas dobles para dirigir el diálogo generado. | STRING | Sí | - |
 | `resolution` | Resolución del video de salida. (predeterminado: `"720p"`) | COMBO | Sí | `"480p"`<br>`"720p"` |
 | `duration` | Duración del video de salida en segundos (4-30). El valor predeterminado es 5. | INT | Sí | 4 a 30 |
 | `generate_audio` | Habilita la generación de audio para el video de salida. El valor predeterminado es True. | BOOLEAN | Sí | False<br>True |
@@ -73,10 +73,10 @@ Estas entradas aparecen cuando se selecciona `Seedance 2.5 Flash`.
 Estas entradas aparecen cuando se selecciona `Seedance 2.0`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
+|-----------|-------------|-----------|----------|-------|
 | `prompt` | Prompt de texto para la generación de video. | STRING | Sí | - |
 | `resolution` | Resolución del video de salida. | COMBO | Sí | `"480p"`<br>`"720p"`<br>`"1080p"`<br>`"4k"` |
-| `ratio` | Relación de aspecto del video de salida. El valor predeterminado es `adaptive`, que utiliza la relación compatible más cercana a la relación de aspecto del fotograma de entrada. | COMBO | Sí | `"16:9"`<br>`"4:3"`<br>`"1:1"`<br>`"3:4"`<br>`"9:16"`<br>`"21:9"`<br>`"adaptive"` |
+| `ratio` | Relación de aspecto del video de salida. El valor predeterminado es `adaptive`, que usa la relación compatible más cercana a la relación de aspecto del fotograma de entrada. | COMBO | Sí | `"16:9"`<br>`"4:3"`<br>`"1:1"`<br>`"3:4"`<br>`"9:16"`<br>`"21:9"`<br>`"adaptive"` |
 | `duration` | Duración del video de salida en segundos (4-15). El valor predeterminado es 7. | INT | Sí | 4 a 15 |
 | `generate_audio` | Habilita la generación de audio para el video de salida. El valor predeterminado es True. | BOOLEAN | Sí | False<br>True |
 
@@ -85,32 +85,32 @@ Estas entradas aparecen cuando se selecciona `Seedance 2.0`.
 Compartidas por `Seedance 2.0 Fast` y `Seedance 2.0 Mini`.
 
 | Parámetro | Descripción | Tipo de datos | Obligatorio | Rango |
-|-----------|-------------|---------------|-------------|-------|
+|-----------|-------------|-----------|----------|-------|
 | `prompt` | Prompt de texto para la generación de video. | STRING | Sí | - |
 | `resolution` | Resolución del video de salida. | COMBO | Sí | `"480p"`<br>`"720p"` |
-| `ratio` | Relación de aspecto del video de salida. El valor predeterminado es `adaptive`, que utiliza la relación compatible más cercana a la relación de aspecto del fotograma de entrada. | COMBO | Sí | `"16:9"`<br>`"4:3"`<br>`"1:1"`<br>`"3:4"`<br>`"9:16"`<br>`"21:9"`<br>`"adaptive"` |
+| `ratio` | Relación de aspecto del video de salida. El valor predeterminado es `adaptive`, que usa la relación compatible más cercana a la relación de aspecto del fotograma de entrada. | COMBO | Sí | `"16:9"`<br>`"4:3"`<br>`"1:1"`<br>`"3:4"`<br>`"9:16"`<br>`"21:9"`<br>`"adaptive"` |
 | `duration` | Duración del video de salida en segundos (4-15). El valor predeterminado es 7. | INT | Sí | 4 a 15 |
 | `generate_audio` | Habilita la generación de audio para el video de salida. El valor predeterminado es True. | BOOLEAN | Sí | False<br>True |
 
-**Restricciones de los parámetros**
+**Restricciones de parámetros**
 
-- Debe proporcionar el primer fotograma ya sea como una imagen `first_frame` o como un `first_frame_asset_id`. Proporcionar ambos genera un error; no proporcionar ninguno también genera un error.
-- Las entradas `last_frame` y `last_frame_asset_id` son opcionales, pero no puede proporcionar ambas para el mismo fotograma.
+- Debes proporcionar el primer fotograma ya sea como una imagen `first_frame` o como un `first_frame_asset_id`. Proporcionar ambos genera un error; no proporcionar ninguno también genera un error.
+- Las entradas `last_frame` y `last_frame_asset_id` son opcionales, pero no puedes proporcionar ambas para el mismo fotograma.
 - Los ID de asset deben hacer referencia a assets de imagen de Seedance existentes y activos.
 - La entrada `prompt` es obligatoria y no puede estar vacía.
 - Cada ejecución devuelve su ID de tarea como `draft_task_id`, pero solo el ID de una ejecución de `Seedance 2.5 Draft` puede ser renderizado por el nodo ByteDance Seedance 2.5 Draft to Final Video. Con cualquier otro modelo, la salida debe dejarse sin conectar; de lo contrario, la ejecución falla.
 - Con `Seedance 2.6`, `Seedance 2.6 Flash`, `Seedance 2.5` y `Seedance 2.5 Flash`, la relación de aspecto de salida siempre es adaptativa y sigue la relación de aspecto del propio primer fotograma, por lo que no se muestra ninguna entrada `ratio`.
-- Con los modelos de la familia Seedance 2.0 y las imágenes de fotograma locales, las imágenes se recortan desde el centro y se redimensionan a la resolución y relación de aspecto de salida objetivo antes de la generación. Cuando `ratio` es `adaptive`, se utiliza la relación compatible más cercana a la imagen de entrada.
-- Las imágenes de fotograma locales se validan para comprobar que tengan una relación de aspecto y dimensiones compatibles; las imágenes demasiado grandes se reducen.
+- Con los modelos de la familia Seedance 2.0 y las imágenes de fotograma locales, las imágenes se recortan desde el centro y se redimensionan a la resolución y relación de salida objetivo antes de la generación. Cuando `ratio` es `adaptive`, se usa la relación compatible más cercana a la imagen de entrada.
+- Las imágenes de fotograma locales se validan para comprobar que su relación de aspecto y dimensiones sean compatibles; las imágenes demasiado grandes se reducen de tamaño.
 
 ## Salidas
 
 | Nombre de salida | Descripción | Tipo de datos |
-|------------------|-------------|---------------|
+|-------------|-------------|-----------|
 | `output` | El video generado. | VIDEO |
 | `draft_task_id` | ID de tarea devuelto por la ejecución. Solo una ejecución de `Seedance 2.5 Draft` produce un borrador que el nodo ByteDance Seedance 2.5 Draft to Final Video puede renderizar; con cualquier otro modelo, la salida debe dejarse sin conectar; de lo contrario, la ejecución falla. | STRING |
 
 > Esta documentación fue generada por IA. Si encuentra algún error o tiene sugerencias de mejora, ¡no dude en contribuir! [Editar en GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2FirstLastFrameNode/es.md)
 
 ---
-**Source fingerprint (SHA-256):** `4b21af2dbf4291c1eea8f362aae900fa1fd740460e396a41ea446fa46bc60303`
+**Source fingerprint (SHA-256):** `90cf628c73db983cab8930e6a57cb0055a16664d9eb64d7655f6484c8fdd51b9`

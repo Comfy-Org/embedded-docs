@@ -8,7 +8,7 @@ This node generates a video from a required first frame image and an optional la
 
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
-| `model` | Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 720p and 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a fast 480p preview whose `draft_task_id` output renders the 1080p or 4k final in the ByteDance Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation. Selecting a model reveals model-specific inputs below. | DYNAMIC_COMBO | Yes | `"Seedance 2.6"`<br>`"Seedance 2.6 Flash"`<br>`"Seedance 2.5"`<br>`"Seedance 2.5 Draft"`<br>`"Seedance 2.5 Flash"`<br>`"Seedance 2.0"`<br>`"Seedance 2.0 Fast"`<br>`"Seedance 2.0 Mini"` |
+| `model` | Seedance 2.6 for the newest model, 720p to 4k videos up to 30 seconds; Seedance 2.6 Flash for lower-cost 480p to 1080p videos up to 30 seconds; Seedance 2.5 for 480p to 4k videos up to 30 seconds; Seedance 2.5 Draft for a fast 480p preview whose `draft_task_id` output renders the 1080p or 4k final in the ByteDance Seedance 2.5 Draft to Final Video node; Seedance 2.5 Flash for 480p and 720p videos up to 30 seconds; Seedance 2.0 for maximum quality and 4k; Fast for speed optimization; Mini for the fastest, lowest-cost generation. Selecting a model reveals model-specific inputs below. | DYNAMIC_COMBO | Yes | `"Seedance 2.6"`<br>`"Seedance 2.6 Flash"`<br>`"Seedance 2.5"`<br>`"Seedance 2.5 Draft"`<br>`"Seedance 2.5 Flash"`<br>`"Seedance 2.0"`<br>`"Seedance 2.0 Fast"`<br>`"Seedance 2.0 Mini"` |
 | `first_frame` | First frame image for the video. | IMAGE | No | - |
 | `last_frame` | Last frame image for the video. | IMAGE | No | - |
 | `first_frame_asset_id` | Seedance asset_id to use as the first frame. Mutually exclusive with the `first_frame` image input. Default is an empty string. | STRING | No | - |
@@ -35,7 +35,7 @@ These inputs appear when `Seedance 2.6 Flash` is selected.
 | Parameter | Description | Data Type | Required | Range |
 |-----------|-------------|-----------|----------|-------|
 | `prompt` | Text prompt for video generation. Put spoken lines in double quotes to steer the generated dialogue. | STRING | Yes | - |
-| `resolution` | Resolution of the output video. (default: `"720p"`) | COMBO | Yes | `"720p"`<br>`"1080p"` |
+| `resolution` | Resolution of the output video. (default: `"720p"`) | COMBO | Yes | `"480p"`<br>`"720p"`<br>`"1080p"` |
 | `duration` | Duration of the output video in seconds (4-30). Default is 5. | INT | Yes | 4 to 30 |
 | `generate_audio` | Enable audio generation for the output video. Default is True. | BOOLEAN | Yes | False<br>True |
 | `output_format` | Container format of the output video. Default is mp4. | COMBO | Yes | `"mp4"` |
@@ -113,4 +113,4 @@ Shared by `Seedance 2.0 Fast` and `Seedance 2.0 Mini`.
 > This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ByteDance2FirstLastFrameNode/en.md)
 
 ---
-**Source fingerprint (SHA-256):** `4b21af2dbf4291c1eea8f362aae900fa1fd740460e396a41ea446fa46bc60303`
+**Source fingerprint (SHA-256):** `90cf628c73db983cab8930e6a57cb0055a16664d9eb64d7655f6484c8fdd51b9`
