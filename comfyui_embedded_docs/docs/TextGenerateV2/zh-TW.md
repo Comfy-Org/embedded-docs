@@ -48,4 +48,4 @@ Generate Text 節點使用 CLIP 模型從提示詞產生文字。與較舊的單
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `714f5044d4b47be6a57950d6d8672ae60f918a920f63b4c30b1d038d2f8916c3`
+**Source fingerprint (SHA-256):** `714f5044d4b47be63287151e9e2fe1f0986d69d1e92aaef0e47333e823aad287`

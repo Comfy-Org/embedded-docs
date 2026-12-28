@@ -48,4 +48,4 @@ O nó Generate Text usa um modelo CLIP para produzir texto a partir de um prompt
 > Esta documentação foi gerada por IA. Se você encontrar erros ou tiver sugestões de melhoria, sinta-se à vontade para contribuir! [Editar no GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/pt-BR.md)
 
 ---
-**Source fingerprint (SHA-256):** `714f5044d4b47be6a57950d6d8672ae60f918a920f63b4c30b1d038d2f8916c3`
+**Source fingerprint (SHA-256):** `714f5044d4b47be63287151e9e2fe1f0986d69d1e92aaef0e47333e823aad287`

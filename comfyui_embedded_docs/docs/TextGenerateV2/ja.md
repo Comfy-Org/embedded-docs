@@ -48,4 +48,4 @@ Generate Text ノードは CLIP モデルを使用して、プロンプトから
 > このドキュメントは AI によって生成されました。エラーを見つけた場合や改善のご提案がある場合は、ぜひ貢献してください！ [GitHub で編集](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/ja.md)
 
 ---
-**Source fingerprint (SHA-256):** `714f5044d4b47be6a57950d6d8672ae60f918a920f63b4c30b1d038d2f8916c3`
+**Source fingerprint (SHA-256):** `714f5044d4b47be63287151e9e2fe1f0986d69d1e92aaef0e47333e823aad287`

@@ -48,4 +48,4 @@ The Generate Text düğümü, bir istemden metin üretmek için CLIP modeli kull
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TextGenerateV2/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `714f5044d4b47be6a57950d6d8672ae60f918a920f63b4c30b1d038d2f8916c3`
+**Source fingerprint (SHA-256):** `714f5044d4b47be63287151e9e2fe1f0986d69d1e92aaef0e47333e823aad287`
