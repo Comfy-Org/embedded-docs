@@ -10,7 +10,7 @@ ResizeAndPadImage düğümü, bir görüntüyü orijinal en-boy oranını koruya
 | `hedef_genişlik` | Çıktı görüntüsünün istenen genişliği (varsayılan: 512) | INT | Evet | 1 ile MAX_RESOLUTION |
 | `hedef_yükseklik` | Çıktı görüntüsünün istenen yüksekliği (varsayılan: 512) | INT | Evet | 1 ile MAX_RESOLUTION |
 | `dolgu_rengi` | Yeniden boyutlandırılmış görüntünün etrafındaki dolgu alanları için kullanılacak renk (varsayılan: "white") | COMBO | Evet | "white"<br>"black" |
-| `enterpolasyon` | Görüntüyü yeniden boyutlandırmak için kullanılan enterpolasyon yöntemi (varsayılan: "area") | COMBO | Evet | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos" |
+| `enterpolasyon` | Görüntüyü yeniden boyutlandırmak için kullanılan enterpolasyon yöntemi (varsayılan: "area") | COMBO | Evet | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos"<br>"ravu" |
 
 ## Çıktılar
 
@@ -21,4 +21,4 @@ ResizeAndPadImage düğümü, bir görüntüyü orijinal en-boy oranını koruya
 > Bu belge yapay zeka tarafından oluşturulmuştur. Herhangi bir hata bulursanız veya iyileştirme önerileriniz varsa, katkıda bulunmaktan çekinmeyin! [GitHub'da Düzenle](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeAndPadImage/tr.md)
 
 ---
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`

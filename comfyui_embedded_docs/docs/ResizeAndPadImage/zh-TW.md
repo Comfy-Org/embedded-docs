@@ -12,7 +12,7 @@ ResizeAndPadImage 節點會將影像調整為符合指定尺寸，同時保持�
 | `目標寬度` | 輸出影像的目標寬度（預設值：512） | INT | 是 | 1 至 MAX_RESOLUTION |
 | `目標高度` | 輸出影像的目標高度（預設值：512） | INT | 是 | 1 至 MAX_RESOLUTION |
 | `填充顏色` | 用於調整大小後影像周圍填充區域的顏色（預設值："white"） | COMBO | 是 | "white"<br>"black" |
-| `插值方法` | 用於調整影像大小的插值方法（預設值："area"） | COMBO | 是 | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos" |
+| `插值方法` | 用於調整影像大小的插值方法（預設值："area"） | COMBO | 是 | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos"<br>"ravu" |
 
 ## 輸出
 
@@ -23,4 +23,4 @@ ResizeAndPadImage 節點會將影像調整為符合指定尺寸，同時保持�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeAndPadImage/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`

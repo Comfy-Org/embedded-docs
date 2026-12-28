@@ -2,6 +2,8 @@
 
 Le nœud **Topaz Video Enhance V2** donne une nouvelle vie aux vidéos grâce à une puissante technologie d’upscaling et de récupération. Il peut augmenter la résolution d’une vidéo à l’aide de différents modèles d’upscaler Topaz, ajuster la fréquence d’images par interpolation d’images et appliquer des paramètres d’amélioration créatifs ou réalistes.
 
+**Remarque :** Ce nœud est marqué comme obsolète dans le code source.
+
 ## Entrées
 
 ### Entrées communes
@@ -19,30 +21,30 @@ Les sections suivantes décrivent les sous-paramètres qui apparaissent pour cha
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque « Astra 2 » est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
-| `upscaler_model.creativity` | Intensité créative de l’upscale (par défaut : 0.5). | FLOAT | Non | 0.0 à 1.0 (step 0.1) |
-| `upscaler_model.prompt` | Invite de scène descriptive facultative (non instructive). Limite l’entrée à 450 images (~15 s à 30 images/s) lorsqu’elle est définie (par défaut : vide). | STRING | Non | - |
-| `upscaler_model.sharp` | Netteté de pré-amélioration : 0.0 = flou gaussien, 0.5 = passthrough (par défaut), 1.0 = accentuation USM. | FLOAT | Non | 0.0 à 1.0 (step 0.01) |
-| `upscaler_model.realism` | Tire la sortie vers un réalisme photographique. Laissez à 0 pour le réglage par défaut du modèle (par défaut : 0.0). | FLOAT | Non | 0.0 à 1.0 (step 0.01) |
+| `résolution d’agrandissement` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque « Astra 2 » est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `créativité` | Intensité créative de l’upscale (par défaut : 0.5). | FLOAT | Non | 0.0 à 1.0 (step 0.1) |
+| `invite` | Invite de scène descriptive facultative (non instructive). Limite l’entrée à 450 images (~15 s à 30 images/s) lorsqu’elle est définie (par défaut : vide). | STRING | Non | - |
+| `netteté` | Netteté de pré-amélioration : 0.0 = flou gaussien, 0.5 = passthrough (par défaut), 1.0 = accentuation USM. | FLOAT | Non | 0.0 à 1.0 (step 0.01) |
+| `réalisme` | Tire la sortie vers un réalisme photographique. Laissez à 0 pour le réglage par défaut du modèle (par défaut : 0.0). | FLOAT | Non | 0.0 à 1.0 (step 0.01) |
 
 ### Entrées Starlight (Astra) Fast
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque ce modèle est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `résolution d’agrandissement` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque ce modèle est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
 
 ### Entrées Starlight (Astra) Creative
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque ce modèle est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
-| `upscaler_model.creativity` | Intensité créative de l’upscale (par défaut : `"low"`). | COMBO | Non | `"low"`<br>`"middle"`<br>`"high"` |
+| `résolution d’agrandissement` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque ce modèle est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `créativité` | Intensité créative de l’upscale (par défaut : `"low"`). | COMBO | Non | `"low"`<br>`"middle"`<br>`"high"` |
 
 ### Entrées Starlight Precise 2.5
 
 | Paramètre | Description | Type de données | Requis | Plage |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque ce modèle est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `résolution d’agrandissement` | Résolution de sortie cible pour l’upscale. | COMBO | Oui (lorsque ce modèle est sélectionné) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
 
 ### Entrées apo-8
 
@@ -72,4 +74,4 @@ Les sections suivantes décrivent les sous-paramètres qui apparaissent pour cha
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TopazVideoEnhanceV2/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `14627dc772a6a46a645517bd34b545e0986a84561e24bdfe810b67f791ee47e3`
+**Source fingerprint (SHA-256):** `43741440632b65806412688816e639006fcf1c9b95ae4c1c8eabe320d76cbb29`

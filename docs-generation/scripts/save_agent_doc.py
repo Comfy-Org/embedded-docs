@@ -95,6 +95,14 @@ VALID_TYPES = {
     # Camera info handle (IO.Load3DCamera.Input, io_type LOAD3D_CAMERA),
     # e.g. the optional `camera_info` of MiniMax H3 Max Camera Control.
     "LOAD3D_CAMERA",
+    # CLIP vision model handle (IO.ClipVision.Input), e.g. Direct3D-V3 Conditioning.
+    "CLIP_VISION",
+    # Task id handle emitted by the Rodin nodes (IO.Custom("RODIN_TASK_ID,STRING")).
+    "RODIN_TASK_ID",
+    # Motion clip handle emitted by Meshy: Video to Motion (IO.Custom("MESHY_MOTION_TASK_ID,STRING")).
+    "MESHY_MOTION_TASK_ID",
+    # Any 3D file handle (IO.File3DAny), e.g. the multi-type `model_3d` of the Rodin nodes.
+    "FILE3DANY",
     # File handle emitted by OpenAI ChatGPT Input Files (IO.Custom("OPENAI_INPUT_FILES")),
     # consumed by the `files` input of the OpenAI ChatGPT nodes.
     "OPENAI_INPUT_FILES",

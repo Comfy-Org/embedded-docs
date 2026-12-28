@@ -2,6 +2,8 @@
 
 **Topaz Video Enhance V2** 節點藉由強大的解析度提升與修復技術，為影片注入新生命。它可使用不同的 Topaz 放大模型來提高影片解析度、透過幀插值調整幀率，並套用創意或寫實的增強設定。
 
+**注意：** 此節點在原始碼中標記為已棄用。
+
 ## 輸入
 
 ### 通用輸入
@@ -19,30 +21,30 @@
 
 | 參數 | 說明 | 資料型別 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | 目標輸出解析度。 | COMBO | 是（選取「Astra 2」時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
-| `upscaler_model.creativity` | 放大效果的創意強度（預設：0.5）。 | FLOAT | 否 | 0.0 至 1.0 （步進值：0.1） |
-| `upscaler_model.prompt` | 選用的描述性（非指令性）場景提示。設定後輸入上限為 450 幀（約 15 秒 @ 30fps）（預設：空白）。 | STRING | 否 | - |
-| `upscaler_model.sharp` | 增強前的銳利度：0.0=高斯模糊，0.5=原樣通過（預設），1.0=USM 銳化。 | FLOAT | 否 | 0.0 至 1.0 （步進值：0.01） |
-| `upscaler_model.realism` | 將輸出推向照片寫實風格。保持為 0 以使用模型預設（預設：0.0）。 | FLOAT | 否 | 0.0 至 1.0 （步進值：0.01） |
+| `升頻解析度` | 目標輸出解析度。 | COMBO | 是（選取「Astra 2」時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `創意` | 放大效果的創意強度（預設：0.5）。 | FLOAT | 否 | 0.0 至 1.0 （步進值：0.1） |
+| `提示詞` | 選用的描述性（非指令性）場景提示。設定後輸入上限為 450 幀（約 15 秒 @ 30fps）（預設：空白）。 | STRING | 否 | - |
+| `銳利度` | 增強前的銳利度：0.0=高斯模糊，0.5=原樣通過（預設），1.0=USM 銳化。 | FLOAT | 否 | 0.0 至 1.0 （步進值：0.01） |
+| `寫實度` | 將輸出推向照片寫實風格。保持為 0 以使用模型預設（預設：0.0）。 | FLOAT | 否 | 0.0 至 1.0 （步進值：0.01） |
 
 ### Starlight (Astra) Fast 輸入
 
 | 參數 | 說明 | 資料型別 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | 目標輸出解析度。 | COMBO | 是（選取此模型時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `升頻解析度` | 目標輸出解析度。 | COMBO | 是（選取此模型時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
 
 ### Starlight (Astra) Creative 輸入
 
 | 參數 | 說明 | 資料型別 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | 目標輸出解析度。 | COMBO | 是（選取此模型時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
-| `upscaler_model.creativity` | 放大效果的創意強度（預設：`"low"`）。 | COMBO | 否 | `"low"`<br>`"middle"`<br>`"high"` |
+| `升頻解析度` | 目標輸出解析度。 | COMBO | 是（選取此模型時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `創意` | 放大效果的創意強度（預設：`"low"`）。 | COMBO | 否 | `"low"`<br>`"middle"`<br>`"high"` |
 
 ### Starlight Precise 2.5 輸入
 
 | 參數 | 說明 | 資料型別 | 必填 | 範圍 |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | 目標輸出解析度。 | COMBO | 是（選取此模型時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `升頻解析度` | 目標輸出解析度。 | COMBO | 是（選取此模型時） | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
 
 ### apo-8 輸入
 
@@ -72,4 +74,4 @@
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TopazVideoEnhanceV2/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `14627dc772a6a46a645517bd34b545e0986a84561e24bdfe810b67f791ee47e3`
+**Source fingerprint (SHA-256):** `43741440632b65806412688816e639006fcf1c9b95ae4c1c8eabe320d76cbb29`

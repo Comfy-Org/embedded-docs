@@ -1,0 +1,18 @@
+# Empty Conditioning
+
+The Empty Conditioning node produces an empty conditioning that carries no prompt text. It is meant for models that do not use a prompt, so no text encoder is needed: connect its conditioning output to a sampler or to another conditioning node.
+
+## Inputs
+
+This node has no inputs.
+
+## Outputs
+
+| Output Name | Description | Data Type |
+|-------------|-------------|-----------|
+| `CONDITIONING` | An empty conditioning with no prompt or text embeddings. | CONDITIONING |
+
+> This documentation was AI-generated. If you find any errors or have suggestions for improvement, please feel free to contribute! [Edit on GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ConditioningEmpty/en.md)
+
+---
+**Source fingerprint (SHA-256):** `60a4cf85f0244031bb5a218ea95d6c7951b6dfaf7420bd3b13e6bc63bd8ef161`

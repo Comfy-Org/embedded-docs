@@ -7,7 +7,7 @@
 | פרמטר | תיאור | סוג נתונים | חובה | טווח |
 | --- | --- | --- | --- | --- |
 | `image` | תמונת הקלט שיש לשנות את גודלה | IMAGE | כן | - |
-| `upscale_method` | שיטת האינטרפולציה המשמשת לשינוי גודל התמונה (ברירת מחדל: "area") | STRING | כן | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic" |
+| `upscale_method` | שיטת האינטרפולציה המשמשת לשינוי גודל התמונה (ברירת מחדל: "area") | STRING | כן | "area"<br>"lanczos"<br>"bilinear"<br>"nearest-exact"<br>"bilinear"<br>"bicubic"<br>"ravu" |
 | `largest_size` | הממד המקסימלי עבור התמונה לאחר שינוי הגודל (ברירת מחדל: 512) | INT | כן | 0 עד 16384 |
 
 ## פלטים
@@ -19,4 +19,4 @@
 > מסמך זה נוצר על ידי בינה מלאכותית. אם מצאתם שגיאות או שיש לכם הצעות לשיפור, אתם מוזמנים לתרום! [עריכה ב-GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ImageScaleToMaxDimension/he.md)
 
 ---
-**Source fingerprint (SHA-256):** `83eba56d9f673fb570edc6504fd82f1274ead1d3e055a1a8bcc207c178388015`
+**Source fingerprint (SHA-256):** `ce90c5107466927cb0e17c16e37e47ef939273253497acd4a23c4a73608e4f22`

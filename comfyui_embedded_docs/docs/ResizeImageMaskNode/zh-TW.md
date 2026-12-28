@@ -17,7 +17,7 @@ Resize Image/Mask 節點提供多種變更輸入影像或遮罩尺寸的方法�
 | `megapixels` | 目標總百萬像素數。當 `resize_type` 為 `SCALE_TOTAL_PIXELS` 時必填（預設：1.0）。 | FLOAT | 否 | 0.01 至 16.0 |
 | `match` | 要讓輸入調整尺寸以符合其尺寸的影像或遮罩。當 `resize_type` 為 `MATCH_SIZE` 時必填。 | IMAGE 或 MASK | 否 | 不適用 |
 | `multiple` | 讓寬度和高度可被其整除的數字；適用於潛在空間對齊（例如 8 或 64）。當 `resize_type` 為 `SCALE_TO_MULTIPLE` 或 `STRETCH_TO_MULTIPLE` 時必填（預設：8）。`SCALE_TO_MULTIPLE` 會調整為向下取整至最接近倍數的尺寸，該尺寸永遠不會大於輸入，並置中裁切至該尺寸；當某個維度小於 `multiple` 時，會回傳未變更的輸入。`STRETCH_TO_MULTIPLE` 會將每個維度向下調整至最接近的倍數而不裁切，但不會低於 `multiple`。 小於 `multiple` 的尺寸會增大至 `multiple`。 | INT | 否 | 1 至 16384 |
-| `scale_method` | 用於縮放的插值演算法（預設："area"）。 | COMBO | 是 | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
+| `scale_method` | 用於縮放的插值演算法（預設："area"）。 | COMBO | 是 | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"`<br>`"ravu"` |
 
 **注意：** `crop` 參數僅在 `resize_type` 設為 `SCALE_DIMENSIONS` 或 `MATCH_SIZE` 時可用且相關。使用 `SCALE_WIDTH` 或 `SCALE_HEIGHT` 時，另一個維度會自動縮放以維持原始長寬比。
 
@@ -30,4 +30,4 @@ Resize Image/Mask 節點提供多種變更輸入影像或遮罩尺寸的方法�
 > 本文檔由 AI 生成。如果您發現任何錯誤或有改進建議，歡迎貢獻！ [在 GitHub 上編輯](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeImageMaskNode/zh-TW.md)
 
 ---
-**Source fingerprint (SHA-256):** `0f6b000be5f521addefd0eb2b0bbb2852c3b11627ebd8a8279ebc3d31b2017c8`
+**Source fingerprint (SHA-256):** `6155e5d5d98a2c7b14099bb42f4234f8da1a0fe714a10c16096546fbf6ad0a8c`

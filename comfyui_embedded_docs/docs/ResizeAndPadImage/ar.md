@@ -10,7 +10,7 @@
 | `العرض_الهدف` | العرض المطلوب للصورة الناتجة (الافتراضي: 512) | INT | نعم | 1 إلى MAX_RESOLUTION |
 | `الارتفاع_الهدف` | الارتفاع المطلوب للصورة الناتجة (الافتراضي: 512) | INT | نعم | 1 إلى MAX_RESOLUTION |
 | `لون_الحشوة` | اللون المستخدم لمناطق الحشوة حول الصورة المعاد تحجيمها (الافتراضي: "white") | COMBO | نعم | "white"<br>"black" |
-| `استيفاء` | طريقة الاستيفاء المستخدمة لتغيير حجم الصورة (الافتراضي: "area") | COMBO | نعم | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos" |
+| `استيفاء` | طريقة الاستيفاء المستخدمة لتغيير حجم الصورة (الافتراضي: "area") | COMBO | نعم | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos"<br>"ravu" |
 
 ## المخرجات
 
@@ -21,4 +21,4 @@
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeAndPadImage/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`

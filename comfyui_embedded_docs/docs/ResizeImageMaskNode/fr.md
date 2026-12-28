@@ -17,7 +17,7 @@ Le nœud Resize Image/Mask propose plusieurs méthodes pour modifier les dimensi
 | `megapixels` | Le nombre total cible de mégapixels. Requis lorsque `resize_type` est `SCALE_TOTAL_PIXELS` (par défaut : 1.0). | FLOAT | Non | 0.01 à 16.0 |
 | `match` | Une image ou un masque dont les dimensions serviront de référence pour redimensionner l’entrée. Requis lorsque `resize_type` est `MATCH_SIZE`. | IMAGE ou MASK | Non | N/A |
 | `multiple` | Le nombre par lequel la largeur et la hauteur sont rendues divisibles ; utile pour l’alignement des latents (p. ex. 8 ou 64). Requis lorsque `resize_type` est `SCALE_TO_MULTIPLE` ou `STRETCH_TO_MULTIPLE` (par défaut : 8). `SCALE_TO_MULTIPLE` redimensionne à la taille arrondie vers le bas au multiple le plus proche, qui n’est jamais supérieure à l’entrée, puis effectue un recadrage centré sur cette taille ; il renvoie l’entrée inchangée lorsqu’une dimension est inférieure à `multiple`. `STRETCH_TO_MULTIPLE` redimensionne chaque dimension à la baisse jusqu’au multiple le plus proche sans recadrage, mais jamais en dessous de `multiple`. Une dimension inférieure à `multiple` est augmentée jusqu'à `multiple`. | INT | Non | 1 à 16384 |
-| `scale_method` | L’algorithme d’interpolation utilisé pour la mise à l’échelle (par défaut : "area"). | COMBO | Oui | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"` |
+| `scale_method` | L’algorithme d’interpolation utilisé pour la mise à l’échelle (par défaut : "area"). | COMBO | Oui | `"nearest-exact"`<br>`"bilinear"`<br>`"area"`<br>`"bicubic"`<br>`"lanczos"`<br>`"ravu"` |
 
 **Remarque :** Le paramètre `crop` est disponible et pertinent uniquement lorsque `resize_type` est défini sur `SCALE_DIMENSIONS` ou `MATCH_SIZE`. Lors de l’utilisation de `SCALE_WIDTH` ou `SCALE_HEIGHT`, l’autre dimension est automatiquement mise à l’échelle pour conserver le rapport d’aspect d’origine.
 
@@ -30,4 +30,4 @@ Le nœud Resize Image/Mask propose plusieurs méthodes pour modifier les dimensi
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeImageMaskNode/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `0f6b000be5f521addefd0eb2b0bbb2852c3b11627ebd8a8279ebc3d31b2017c8`
+**Source fingerprint (SHA-256):** `6155e5d5d98a2c7b14099bb42f4234f8da1a0fe714a10c16096546fbf6ad0a8c`

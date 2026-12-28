@@ -10,7 +10,7 @@ Le nœud ResizeAndPadImage redimensionne une image pour qu'elle s'adapte à des 
 | `largeur_cible` | La largeur souhaitée de l'image de sortie (par défaut : 512) | INT | Oui | 1 à MAX_RESOLUTION |
 | `hauteur_cible` | La hauteur souhaitée de l'image de sortie (par défaut : 512) | INT | Oui | 1 à MAX_RESOLUTION |
 | `couleur_rembourrage` | La couleur à utiliser pour les zones de remplissage autour de l'image redimensionnée (par défaut : "white") | COMBO | Oui | "white"<br>"black" |
-| `interpolation` | La méthode d'interpolation utilisée pour redimensionner l'image (par défaut : "area") | COMBO | Oui | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos" |
+| `interpolation` | La méthode d'interpolation utilisée pour redimensionner l'image (par défaut : "area") | COMBO | Oui | "area"<br>"bicubic"<br>"nearest-exact"<br>"bilinear"<br>"lanczos"<br>"ravu" |
 
 ## Sorties
 
@@ -21,4 +21,4 @@ Le nœud ResizeAndPadImage redimensionne une image pour qu'elle s'adapte à des 
 > Cette documentation a été générée par IA. Si vous trouvez des erreurs ou avez des suggestions d'amélioration, n'hésitez pas à contribuer ! [Modifier sur GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/ResizeAndPadImage/fr.md)
 
 ---
-**Source fingerprint (SHA-256):** `01566327d46043d1ff9ce404b4df8f49e853d0b01d07cc189fb843157dac1cac`
+**Source fingerprint (SHA-256):** `527a7260282f5233478e00fb33812c5a179d46f69db5e3c8546b8c2551dac176`

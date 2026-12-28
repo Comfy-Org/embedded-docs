@@ -2,6 +2,8 @@
 
 The **Topaz Video Enhance V2** node breathes new life into video with powerful upscaling and recovery technology. It can increase the resolution of a video using different Topaz upscaler models, adjust the frame rate through frame interpolation, and apply creative or realistic enhancement settings.
 
+**ملاحظة:** تم وضع علامة على هذه العقدة على أنها مهملة في الكود المصدري.
+
 ## المدخلات
 
 ### المدخلات العامة
@@ -19,30 +21,30 @@ The **Topaz Video Enhance V2** node breathes new life into video with powerful u
 
 | المعامل | الوصف | نوع البيانات | إلزامي | النطاق |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد "Astra 2") | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
-| `upscaler_model.creativity` | درجة الإبداع في رفع الدقة (الافتراضي: 0.5). | FLOAT | لا | 0.0 إلى 1.0 (الخطوة 0.1) |
-| `upscaler_model.prompt` | موجّه وصف اختياري للمشهد (وصفي وليس توجيهيًا). يحدّ من الإدخال إلى 450 إطارًا (~15 ثانية بمعدل 30 إطارًا في الثانية) عند تعيينه (الافتراضي: فارغ). | STRING | لا | - |
-| `upscaler_model.sharp` | الحدة قبل التحسين: 0.0=تمويه غاوسي، 0.5=تمرير مباشر (الافتراضي)، 1.0=شحذ USM. | FLOAT | لا | 0.0 إلى 1.0 (الخطوة 0.01) |
-| `upscaler_model.realism` | يسحب الإخراج نحو الواقعية الفوتوغرافية. اتركه عند 0 لاستخدام قيمة النموذج الافتراضية (الافتراضي: 0.0). | FLOAT | لا | 0.0 إلى 1.0 (الخطوة 0.01) |
+| `دقة التكبير` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد "Astra 2") | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `الإبداع` | درجة الإبداع في رفع الدقة (الافتراضي: 0.5). | FLOAT | لا | 0.0 إلى 1.0 (الخطوة 0.1) |
+| `الموجه` | موجّه وصف اختياري للمشهد (وصفي وليس توجيهيًا). يحدّ من الإدخال إلى 450 إطارًا (~15 ثانية بمعدل 30 إطارًا في الثانية) عند تعيينه (الافتراضي: فارغ). | STRING | لا | - |
+| `الحدة` | الحدة قبل التحسين: 0.0=تمويه غاوسي، 0.5=تمرير مباشر (الافتراضي)، 1.0=شحذ USM. | FLOAT | لا | 0.0 إلى 1.0 (الخطوة 0.01) |
+| `الواقعية` | يسحب الإخراج نحو الواقعية الفوتوغرافية. اتركه عند 0 لاستخدام قيمة النموذج الافتراضية (الافتراضي: 0.0). | FLOAT | لا | 0.0 إلى 1.0 (الخطوة 0.01) |
 
 ### مدخلات Starlight (Astra) Fast
 
 | المعامل | الوصف | نوع البيانات | إلزامي | النطاق |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد هذا النموذج) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `دقة التكبير` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد هذا النموذج) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
 
 ### مدخلات Starlight (Astra) Creative
 
 | المعامل | الوصف | نوع البيانات | إلزامي | النطاق |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد هذا النموذج) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
-| `upscaler_model.creativity` | درجة الإبداع في رفع الدقة (الافتراضي: `"low"`). | COMBO | لا | `"low"`<br>`"middle"`<br>`"high"` |
+| `دقة التكبير` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد هذا النموذج) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `الإبداع` | درجة الإبداع في رفع الدقة (الافتراضي: `"low"`). | COMBO | لا | `"low"`<br>`"middle"`<br>`"high"` |
 
 ### مدخلات Starlight Precise 2.5
 
 | المعامل | الوصف | نوع البيانات | إلزامي | النطاق |
 | --- | --- | --- | --- | --- |
-| `upscaler_model.upscaler_resolution` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد هذا النموذج) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
+| `دقة التكبير` | دقة الإخراج المستهدفة لرفع الدقة. | COMBO | نعم (عند تحديد هذا النموذج) | `"FullHD (1080p)"`<br>`"4K (2160p)"` |
 
 ### مدخلات apo-8
 
@@ -72,4 +74,4 @@ The **Topaz Video Enhance V2** node breathes new life into video with powerful u
 > تم إنشاء هذه الوثيقة بواسطة الذكاء الاصطناعي. إذا وجدت أي أخطاء أو لديك اقتراحات للتحسين، فلا تتردد في المساهمة! [تحرير على GitHub](https://github.com/Comfy-Org/embedded-docs/blob/main/comfyui_embedded_docs/docs/TopazVideoEnhanceV2/ar.md)
 
 ---
-**Source fingerprint (SHA-256):** `14627dc772a6a46a645517bd34b545e0986a84561e24bdfe810b67f791ee47e3`
+**Source fingerprint (SHA-256):** `43741440632b65806412688816e639006fcf1c9b95ae4c1c8eabe320d76cbb29`
