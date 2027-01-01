@@ -2,10 +2,19 @@ name: Check Markdown Resource Links
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
 
 jobs:
   check-links:
+    # Every PR runs the full-tree scan. The labeled trigger lets you re-run it
+    # on demand by adding the `full-scan` label; unrelated label events are
+    # ignored instead of starting another run.
+    if: >-
+      github.event_name != 'pull_request'
+      || github.event.action != 'labeled'
+      || contains(github.event.pull_request.labels.*.name, 'full-scan')
+      || contains(github.event.pull_request.labels.*.name, 'full scan')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
