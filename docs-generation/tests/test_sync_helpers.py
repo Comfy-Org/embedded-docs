@@ -378,5 +378,27 @@ class CrossDirAssetCollisionTests(unittest.TestCase):
             self.assertIn("assets_icon.webp", names)
 
 
+class OrphanPageRedirectTests(unittest.TestCase):
+    def test_normalize_matches_spacing_and_case(self):
+        self.assertEqual(
+            sc._normalize_page_name("EpsilonScaling"),
+            sc._normalize_page_name("Epsilon Scaling"),
+        )
+
+    def test_redirect_alias_then_normalized_then_overview(self):
+        valid = {"CombineHooks2", "Epsilon Scaling", "SamplerDPMPP_2M_SDE"}
+        original = sc.published_node_name
+        sc.published_node_name = lambda name, locale=None: name
+        try:
+            self.assertEqual(sc._redirect_page_for_orphan("CombineHooks", valid, "en"), "CombineHooks2")
+            self.assertEqual(sc._redirect_page_for_orphan("EpsilonScaling", valid, "en"), "Epsilon Scaling")
+            self.assertEqual(
+                sc._redirect_page_for_orphan("SamplerDpmpp2mSde", valid, "en"), "SamplerDPMPP_2M_SDE"
+            )
+            self.assertEqual(sc._redirect_page_for_orphan("RetiredTestNode", valid, "en"), "overview")
+        finally:
+            sc.published_node_name = original
+
+
 if __name__ == "__main__":
     unittest.main()

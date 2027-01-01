@@ -16,6 +16,7 @@ import re
 import shutil
 import sys
 from functools import lru_cache
+from urllib.parse import quote
 from urllib.request import urlopen
 from pathlib import Path
 from typing import Any, Optional
@@ -1467,6 +1468,69 @@ def sync_node(
     return True, full_category, synced_locales
 
 
+# Pages left behind when a node's source docs folder disappears (retired nodes,
+# renamed folders) are deleted and redirected: to their replacement page when
+# one exists, otherwise to the built-in-nodes overview.
+BUILTIN_OVERVIEW_SLUG = "overview"
+RETIRED_PAGE_ALIASES = {
+    "CombineHooks": "CombineHooks2",
+    "CombineHooksFour": "CombineHooks4",
+    "CombineHooksEight": "CombineHooks8",
+    "ConditioningSetDefaultAndCombine": "ConditioningSetDefaultCombine",
+    "PairConditioningSetDefaultAndCombine": "PairConditioningSetDefaultCombine",
+    "Load3DAnimation": "Load3D",
+    "Preview3DAnimation": "Preview3D",
+}
+
+
+def _normalize_page_name(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower())
+
+
+def _redirect_page_for_orphan(name: str, valid_names: set[str], locale_code: str) -> str:
+    """Replacement page for a retired built-in node page, or the overview."""
+    alias = RETIRED_PAGE_ALIASES.get(name)
+    if alias:
+        alias_published = published_node_name(alias, locale_code)
+        if alias_published in valid_names:
+            return alias_published
+    target_norm = _normalize_page_name(name)
+    matches = [c for c in valid_names if _normalize_page_name(c) == target_norm]
+    if len(matches) == 1:
+        return matches[0]
+    return BUILTIN_OVERVIEW_SLUG
+
+
+def find_orphan_pages(nodes: list[str]) -> tuple[list[tuple[dict[str, Any], Path]], dict[str, set[str]]]:
+    """Built-in node pages in TARGET_DOCS that have no embedded-docs source folder."""
+    valid_names = {
+        locale["code"]: {
+            published_node_name(canonical_node_name(name), locale["code"]) for name in nodes
+        }
+        for locale in LOCALE_CONFIGS
+    }
+    orphans: list[tuple[dict[str, Any], Path]] = []
+    for locale in LOCALE_CONFIGS:
+        d = locale["builtin_dir"]
+        if not d.is_dir():
+            continue
+        for entry in sorted(d.glob("*.mdx")):
+            if not entry.is_file():
+                continue
+            if entry.stem == BUILTIN_OVERVIEW_SLUG:
+                continue
+            if entry.stem not in valid_names[locale["code"]]:
+                orphans.append((locale, entry))
+    return orphans, valid_names
+
+
+def remove_page_everywhere(nav: dict[str, Any], page_key: str) -> None:
+    for lang_entry in nav.get("navigation", {}).get("languages", []):
+        for tab in lang_entry.get("tabs", []):
+            if "pages" in tab:
+                remove_page_from_pages(tab["pages"], page_key)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync embedded-docs to comfy/docs (built-in-nodes + docs.json)")
     parser.add_argument("--node", type=str, help="Sync only this node")
@@ -1498,6 +1562,25 @@ def main():
         if args.mode == "test":
             nodes = nodes[: args.count]
 
+    # Prune built-in node pages whose embedded-docs source folder is gone and
+    # redirect their old URLs. Only safe on a full sync with docs.json updates:
+    # a partial or dry run would treat every unsynced node as an orphan.
+    orphans: list[tuple[dict[str, Any], Path]] = []
+    valid_names: dict[str, set[str]] = {}
+    if args.mode == "all" and args.node is None:
+        orphans, valid_names = find_orphan_pages(nodes)
+    if orphans:
+        if args.dry_run or args.no_docs_json or not DOCS_JSON.exists():
+            print(
+                f"Skipping removal of {len(orphans)} orphan built-in node page(s): "
+                "a full sync with docs.json updates is required."
+            )
+            orphans = []
+        else:
+            for _locale, orphan_path in orphans:
+                orphan_path.unlink()
+            print(f"Removed {len(orphans)} orphan built-in node page(s) with no source folder.")
+
     update_docs_json = not args.no_docs_json and not args.dry_run
     print(f"Syncing {len(nodes)} nodes to {TARGET_DOCS} (dry_run={args.dry_run}, update_docs_json={update_docs_json})")
     if update_docs_json:
@@ -1510,12 +1593,32 @@ def main():
         if ok:
             synced.append((node_name, category, synced_locales))
 
-    if synced and not args.dry_run and not args.no_docs_json:
+    if (synced or orphans) and not args.dry_run and not args.no_docs_json:
         if not DOCS_JSON.exists():
             print("docs.json: skipped (file not found).")
         else:
             with open(DOCS_JSON, "r", encoding="utf-8") as f:
                 nav = json.load(f)
+            # Remove the retired pages from navigation and redirect their old URLs
+            # before the nav rebuild passes (which would otherwise re-place them).
+            redirects = nav.setdefault("redirects", [])
+            existing_sources = {
+                r.get("source") for r in redirects if isinstance(r, dict)
+            }
+            redirects_added = 0
+            for locale, orphan_path in orphans:
+                page_key = f"{locale['page_prefix']}/{orphan_path.stem}"
+                remove_page_everywhere(nav, page_key)
+                source = f"/{page_key}"
+                if source in existing_sources:
+                    continue
+                target_slug = _redirect_page_for_orphan(
+                    orphan_path.stem, valid_names.get(locale["code"], set()), locale["code"]
+                )
+                destination = f"/{locale['page_prefix']}/{quote(target_slug)}"
+                redirects.append({"source": source, "destination": destination})
+                existing_sources.add(source)
+                redirects_added += 1
             # Position a newly created locale tab exactly where the reference locale has
             # its own, so DE/RU sidebars keep the same order as EN instead of trailing.
             ref_entry = _find_lang_entry(nav, LOCALE_CONFIGS[0]["code"]) or {}
@@ -1613,6 +1716,8 @@ def main():
                         print(f"  + {locale['code'].upper()}:  {key}")
             else:
                 print("docs.json: no new entries (all synced nodes already in nav).")
+            if redirects_added:
+                print(f"docs.json: added {redirects_added} redirect(s) for removed pages.")
 
     print("Done.")
 
