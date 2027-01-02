@@ -41,6 +41,22 @@ _EDIT_LINK_HINTS = (
 
 
 
+# Fallback target for the "Edit on GitHub" link when the node has no docs
+# directory: a link to a missing directory/file returns 404, while the docs tree
+# is always valid and lands the reader in the right repository.
+DOCS_TREE_URL = (
+    "https://github.com/Comfy-Org/embedded-docs/tree/main/comfyui_embedded_docs/docs"
+)
+
+
+def _docs_root(docs_root=None) -> Path:
+    if docs_root is None:
+        from lib.paths import embedded_docs_dir
+
+        docs_root = embedded_docs_dir()
+    return Path(docs_root)
+
+
 def resolve_doc_dir(node_name: str, docs_root=None) -> str:
     """Directory that holds this node's docs.
 
@@ -49,11 +65,7 @@ def resolve_doc_dir(node_name: str, docs_root=None) -> str:
     link built from the class name 404s.  Resolve case-insensitively against the
     docs tree and fall back to the given name.
     """
-    if docs_root is None:
-        from lib.paths import embedded_docs_dir
-
-        docs_root = embedded_docs_dir()
-    root = Path(docs_root)
+    root = _docs_root(docs_root)
     if not root.is_dir():
         return node_name
     # List the directory instead of probing `(root / name).is_dir()`: on a
@@ -64,6 +76,28 @@ def resolve_doc_dir(node_name: str, docs_root=None) -> str:
         return node_name
     folded = {name.casefold(): name for name in names}
     return folded.get(node_name.casefold(), node_name)
+
+
+def _edit_link(node_name: str, filename: str, docs_root=None) -> str:
+    """GitHub URL for a node doc file, or the docs tree when the dir is gone.
+
+    Retired nodes had their docs folders deleted; renamed folders no longer
+    carry the old class-name spelling.  A per-file link in those cases 404s, so
+    fall back to the docs tree instead.  When the local docs tree cannot be
+    read at all, keep the historical per-file link (nothing to verify against).
+    """
+    doc_dir = resolve_doc_dir(node_name, docs_root)
+    root = _docs_root(docs_root)
+    if root.is_dir():
+        exists = any(
+            entry.is_dir() and entry.name == doc_dir for entry in root.iterdir()
+        )
+        if not exists:
+            return DOCS_TREE_URL
+    return (
+        f"https://github.com/Comfy-Org/embedded-docs/blob/main/"
+        f"comfyui_embedded_docs/docs/{doc_dir}/{filename}"
+    )
 
 
 def is_disclaimer_line(line: str) -> bool:
@@ -110,11 +144,7 @@ def strip_ai_disclaimer(content: str) -> str:
 
 
 def create_en_disclaimer(node_name: str, docs_root=None) -> str:
-    doc_dir = resolve_doc_dir(node_name, docs_root)
-    github_link = (
-        f"https://github.com/Comfy-Org/embedded-docs/blob/main/"
-        f"comfyui_embedded_docs/docs/{doc_dir}/en.md"
-    )
+    github_link = _edit_link(node_name, "en.md", docs_root)
     return (
         "> This documentation was AI-generated. If you find any errors or have suggestions "
         f"for improvement, please feel free to contribute! [Edit on GitHub]({github_link})"
@@ -122,11 +152,7 @@ def create_en_disclaimer(node_name: str, docs_root=None) -> str:
 
 
 def create_translated_disclaimer(target_lang: str, node_name: str, lang_config: dict, docs_root=None) -> str:
-    doc_dir = resolve_doc_dir(node_name, docs_root)
-    github_link = (
-        f"https://github.com/Comfy-Org/embedded-docs/blob/main/"
-        f"comfyui_embedded_docs/docs/{doc_dir}/{target_lang}.md"
-    )
+    github_link = _edit_link(node_name, f"{target_lang}.md", docs_root)
     disclaimer_text = lang_config.get("disclaimer", "This documentation was AI-generated.")
     edit_text = {
         "zh": "在 GitHub 上编辑",

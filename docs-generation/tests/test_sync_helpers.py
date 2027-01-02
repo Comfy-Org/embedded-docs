@@ -378,5 +378,49 @@ class CrossDirAssetCollisionTests(unittest.TestCase):
             self.assertIn("assets_icon.webp", names)
 
 
+class OrphanPageRedirectTests(unittest.TestCase):
+    def test_normalize_matches_spacing_and_case(self):
+        self.assertEqual(
+            sc._normalize_page_name("EpsilonScaling"),
+            sc._normalize_page_name("Epsilon Scaling"),
+        )
+
+    def test_redirect_alias_then_normalized_then_overview(self):
+        valid = {"CombineHooks2", "Epsilon Scaling", "SamplerDPMPP_2M_SDE"}
+        original = sc.published_node_name
+        sc.published_node_name = lambda name, locale=None: name
+        try:
+            self.assertEqual(sc._redirect_page_for_orphan("CombineHooks", valid, "en"), "CombineHooks2")
+            self.assertEqual(sc._redirect_page_for_orphan("EpsilonScaling", valid, "en"), "Epsilon Scaling")
+            self.assertEqual(
+                sc._redirect_page_for_orphan("SamplerDpmpp2mSde", valid, "en"), "SamplerDPMPP_2M_SDE"
+            )
+            self.assertEqual(sc._redirect_page_for_orphan("RetiredTestNode", valid, "en"), "overview")
+        finally:
+            sc.published_node_name = original
+
+    def test_redirect_target_missing_in_locale_falls_back_to_overview(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            builtin = Path(tmp)
+            (builtin / "CombineHooks2.mdx").write_text("x", encoding="utf-8")
+            locale = {"code": "ja", "builtin_dir": builtin}
+            valid = {"CombineHooks2"}
+            original = sc.published_node_name
+            sc.published_node_name = lambda name, locale=None: name
+            try:
+                self.assertEqual(
+                    sc._orphan_redirect_destination(locale, "CombineHooks", valid),
+                    "CombineHooks2",
+                )
+                # No ja page for the replacement -> the overview is the only safe target.
+                (builtin / "CombineHooks2.mdx").unlink()
+                self.assertEqual(
+                    sc._orphan_redirect_destination(locale, "CombineHooks", valid),
+                    "overview",
+                )
+            finally:
+                sc.published_node_name = original
+
+
 if __name__ == "__main__":
     unittest.main()

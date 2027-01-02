@@ -78,6 +78,10 @@ TARGET_DOCS=/path/to/comfy/docs python3 scripts/sync_to_comfy_docs.py --mode all
 - Generates per-locale `.mdx` (`built-in-nodes/X.mdx`, `zh/...`, `ja/...`, `ko/...`)
 - Frontmatter `description` is a **concrete summary extracted from the node's
   `en.md` overview first sentence**, not a templated string
+- Built-in node pages whose embedded-docs source folder is gone (retired
+  nodes, renamed folders) are removed from every published locale, dropped
+  from `docs.json` navigation, and redirected: to the replacement page when
+  one exists, otherwise to `built-in-nodes/overview`
 - Node slugs in `docs.json` are resolved per-locale against real on-disk file
   names (case-sensitive) — prevents the case-mismatch 404s that occurred when
   macOS's case-insensitive filesystem hid slug/filename differences

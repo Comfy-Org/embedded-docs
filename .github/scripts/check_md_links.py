@@ -2,6 +2,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 # Try to find the docs directory relative to the script location first
 # If that fails, try relative to current working directory
@@ -51,6 +52,55 @@ def find_links_in_line(line):
             links.append(g)
     return links
 
+# Absolute GitHub links into this repository (the "Edit on GitHub" disclaimer
+# link and other source links) are skipped by is_local_link, so a renamed or
+# deleted docs folder leaves a 404 that nothing checked. Validate them against
+# the same checkout.
+REPO_SELF_PREFIX_RE = re.compile(
+    r'^https://github\.com/Comfy-Org/embedded-docs/(blob|tree)/(?:main|master)/(.+)$'
+)
+REPO_ROOT = DOCS_ROOT.parent.parent
+
+
+_MD_TITLE_RE = re.compile(r'\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\))\s*$')
+
+
+def repo_link_destination(dest):
+    """Link target without an optional Markdown title.
+
+    ``[x](url "Title")`` has to be checked against ``url``; a folder name with a
+    literal space (``.../Video Slice/en.md``) is still one destination.
+    """
+    dest = dest.strip()
+    if dest.startswith('<') and dest.endswith('>'):
+        return dest[1:-1]
+    return _MD_TITLE_RE.sub('', dest)
+
+
+def find_repo_links_in_line(line):
+    for m in MD_LINK_RE.finditer(line):
+        for dest in m.groups():
+            if not dest:
+                continue
+            dest = repo_link_destination(dest)
+            dest = dest.split('#', 1)[0].split('?', 1)[0]
+            match = REPO_SELF_PREFIX_RE.match(dest)
+            if match:
+                yield match.group(1), match.group(2)
+
+
+def repo_link_exists(kind, path):
+    rel = path.lstrip('/')
+    target = REPO_ROOT / rel
+    if not target.exists():
+        # Markdown links sometimes encode a space in a folder name.
+        unquoted = unquote(rel)
+        if unquoted != rel:
+            target = REPO_ROOT / unquoted
+    if not target.exists():
+        return False
+    return target.is_file() if kind == 'blob' else target.is_dir()
+
 def check_links():
     if not DOCS_ROOT.exists():
         print(f"ERROR: DOCS_ROOT directory does not exist: {DOCS_ROOT}")
@@ -76,6 +126,13 @@ def check_links():
                 rel_fpath = fpath.relative_to(DOCS_ROOT.parent.parent)
                 with open(fpath, encoding='utf-8') as f:
                     for idx, line in enumerate(f, 1):
+                        for kind, path in find_repo_links_in_line(line):
+                            if not repo_link_exists(kind, path):
+                                errors.append(
+                                    f"[BROKEN REPO LINK] {rel_fpath}:{idx}: "
+                                    f"https://github.com/Comfy-Org/embedded-docs/"
+                                    f"{kind}/main/{path}"
+                                )
                         for link in find_links_in_line(line):
                             # Handle anchors and query parameters
                             link_path = link.split('#')[0].split('?')[0]

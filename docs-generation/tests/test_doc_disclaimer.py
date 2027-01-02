@@ -30,6 +30,16 @@ class ResolveDocDirTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(dd.resolve_doc_dir("NotANode", tmp), "NotANode")
 
+    def test_missing_directory_links_to_docs_tree(self):
+        # A retired node had its docs folder deleted; a per-file link 404s.
+        with tempfile.TemporaryDirectory() as tmp:
+            en = dd.create_en_disclaimer("RetiredNode", tmp)
+            ja = dd.create_translated_disclaimer("ja", "RetiredNode", {}, tmp)
+            self.assertIn(f"[Edit on GitHub]({dd.DOCS_TREE_URL})", en)
+            self.assertIn(f"]({dd.DOCS_TREE_URL})", ja)
+            self.assertNotIn("blob/main/comfyui_embedded_docs/docs/RetiredNode", en)
+            self.assertNotIn("blob/main/comfyui_embedded_docs/docs/RetiredNode", ja)
+
     def test_disclaimer_link_uses_resolved_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "ClipSetLastLayer").mkdir()
