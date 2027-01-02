@@ -62,18 +62,31 @@ REPO_SELF_PREFIX_RE = re.compile(
 REPO_ROOT = DOCS_ROOT.parent.parent
 
 
+_MD_TITLE_RE = re.compile(r'\s+(?:"[^"]*"|\'[^\']*\'|\([^)]*\))\s*$')
+
+
+def repo_link_destination(dest):
+    """Link target without an optional Markdown title.
+
+    ``[x](url "Title")`` has to be checked against ``url``; a folder name with a
+    literal space (``.../Video Slice/en.md``) is still one destination.
+    """
+    dest = dest.strip()
+    if dest.startswith('<') and dest.endswith('>'):
+        return dest[1:-1]
+    return _MD_TITLE_RE.sub('', dest)
+
+
 def find_repo_links_in_line(line):
     for m in MD_LINK_RE.finditer(line):
         for dest in m.groups():
             if not dest:
                 continue
-            dest = dest.strip()
-            if dest.startswith('<') and dest.endswith('>'):
-                dest = dest[1:-1]
+            dest = repo_link_destination(dest)
             dest = dest.split('#', 1)[0].split('?', 1)[0]
             match = REPO_SELF_PREFIX_RE.match(dest)
             if match:
-                yield match.group(1), match.group(2).rstrip('.,;:')
+                yield match.group(1), match.group(2)
 
 
 def repo_link_exists(kind, path):

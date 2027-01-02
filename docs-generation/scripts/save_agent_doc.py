@@ -226,21 +226,25 @@ def main() -> int:
     else:
         footer = format_source_hash_footer(sha)
 
+    doc_dir = DOCS_OUTPUT_PATH / node
+    doc_file = doc_dir / "en.md"
+    # The directory has to exist before the disclaimer is built, otherwise the
+    # "Edit on GitHub" link falls back to the docs tree on a node's first save.
+    if not args.dry_run:
+        doc_dir.mkdir(parents=True, exist_ok=True)
+
     final = compose_document(
         ensure_doc_title(strip_leading_h1(body), node, "en"),
         create_en_disclaimer(node),
         footer,
     )
 
-    doc_dir = DOCS_OUTPUT_PATH / node
-    doc_file = doc_dir / "en.md"
     if args.dry_run:
         print(f"✅ {node}: validation passed ({len(final)} bytes) [dry-run, not written]")
         print("-" * 70)
         print(final)
         return 0
 
-    doc_dir.mkdir(parents=True, exist_ok=True)
     doc_file.write_text(final, encoding="utf-8")
     print(f"✅ {node}: en.md saved ({len(final)} bytes, fingerprint {'yes' if footer else 'none'})")
     return 0

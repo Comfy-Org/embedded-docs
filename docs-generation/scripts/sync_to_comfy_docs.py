@@ -1501,6 +1501,19 @@ def _redirect_page_for_orphan(name: str, valid_names: set[str], locale_code: str
     return BUILTIN_OVERVIEW_SLUG
 
 
+def _orphan_redirect_destination(locale: dict[str, Any], name: str, valid_names: set[str]) -> str:
+    """Redirect slug for an orphan page, only pointing at a page that exists.
+
+    ``valid_names`` lists every node with an en.md, but a locale page is only
+    generated when that locale's translation exists, so a node can be valid
+    without having a page in this locale.
+    """
+    slug = _redirect_page_for_orphan(name, valid_names, locale["code"])
+    if slug != BUILTIN_OVERVIEW_SLUG and not (locale["builtin_dir"] / f"{slug}.mdx").exists():
+        return BUILTIN_OVERVIEW_SLUG
+    return slug
+
+
 def find_orphan_pages(nodes: list[str]) -> tuple[list[tuple[dict[str, Any], Path]], dict[str, set[str]]]:
     """Built-in node pages in TARGET_DOCS that have no embedded-docs source folder."""
     valid_names = {
@@ -1576,10 +1589,6 @@ def main():
                 "a full sync with docs.json updates is required."
             )
             orphans = []
-        else:
-            for _locale, orphan_path in orphans:
-                orphan_path.unlink()
-            print(f"Removed {len(orphans)} orphan built-in node page(s) with no source folder.")
 
     update_docs_json = not args.no_docs_json and not args.dry_run
     print(f"Syncing {len(nodes)} nodes to {TARGET_DOCS} (dry_run={args.dry_run}, update_docs_json={update_docs_json})")
@@ -1612,8 +1621,8 @@ def main():
                 source = f"/{page_key}"
                 if source in existing_sources:
                     continue
-                target_slug = _redirect_page_for_orphan(
-                    orphan_path.stem, valid_names.get(locale["code"], set()), locale["code"]
+                target_slug = _orphan_redirect_destination(
+                    locale, orphan_path.stem, valid_names.get(locale["code"], set())
                 )
                 destination = f"/{locale['page_prefix']}/{quote(target_slug)}"
                 redirects.append({"source": source, "destination": destination})
@@ -1718,6 +1727,13 @@ def main():
                 print("docs.json: no new entries (all synced nodes already in nav).")
             if redirects_added:
                 print(f"docs.json: added {redirects_added} redirect(s) for removed pages.")
+            if orphans:
+                # Delete only after the navigation and redirects are on disk: a
+                # failed sync or docs.json write then leaves the pages in place,
+                # so a retry still finds them as orphans.
+                for _locale, orphan_path in orphans:
+                    orphan_path.unlink()
+                print(f"Removed {len(orphans)} orphan built-in node page(s) with no source folder.")
 
     print("Done.")
 
